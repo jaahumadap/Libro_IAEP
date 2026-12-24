@@ -211,6 +211,7 @@ No siempre se puede seguir a un grupo de organismos durante toda su vida para co
 
 Hasta ahora únicamente hemos examinado tablas de vida para especies semélparas. Obtuvimos $R_0$ como una medida del cambio en la población de una generación a otra. Sin embargo, ¿cómo podemos obtener este cambio cuando los individuos son iteróparos? Hay individuos reproduciéndose a varias edades y varias veces en su vida. Veamos una tabla de vida para una población de caracoles:
 
+::: {#tbl-caracoles}
 | Edad en años ($x$) | $a_x$ | $l_x$ | $m_x$ |
 |:------------------:|------:|------:|------:|
 |         0          |   500 |  1.00 |   0.0 |
@@ -218,7 +219,8 @@ Hasta ahora únicamente hemos examinado tablas de vida para especies semélparas
 |         2          |    40 |  0.08 |   3.0 |
 |         3          |     0 |  0.00 |   0.0 |
 
-: Tabla de vida de una población hipotética de caracoles iteróparos.
+Tabla de vida de una población hipotética de caracoles iteróparos.
+:::
 
 Podemos calcular $R_0$ como
 

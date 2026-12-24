@@ -1058,7 +1058,7 @@ Verhulst, Pierre-François. 1838. <span>«Notice sur la loi que la population su
 </section>
 
 </main> <!-- /main -->
-<!-- Simulaciones de los capítulos 3 y 4. No dependen de ninguna librería externa. -->
+<!-- Simulaciones de los capítulos 3, 4 y 5. No dependen de ninguna librería externa. -->
 <style>
 .csl-entry a { overflow-wrap: anywhere; }
 .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
@@ -1093,7 +1093,7 @@ Verhulst, Pierre-François. 1838. <span>«Notice sur la loi que la population su
 </style>
 <script>
 {
-const AZUL='#257de0', NARANJA='#f47230', GRIS='#666';
+const AZUL='#257de0', NARANJA='#f47230', GRIS='#666', VERDE='#00b894', MORADO='#8e44ad';
 const num=(x,d=0)=>{ if(!isFinite(x))return '∞';
   const [e,f]=Math.abs(x).toFixed(d).split('.');
   const s=e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e;
@@ -1333,6 +1333,81 @@ function armar(id){ const s=document.getElementById(id); if(!s)return null;
       {id:'r',t:'Tasa de crecimiento (r)',min:.1,max:.6,paso:.02,ini:.4,dec:2},
       {id:'mal',t:'Mortalidad en el mal año',min:0,max:80,paso:5,ini:0,ver:x=>x+'%'}],()=>pinta());
     fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+/* ---------- Capítulo 5, simulación 1: matriz de Leslie ---------- */
+{ const a=armar('sim-leslie');
+  if(a){ const EJ={
+      texto:{t:'Ejemplo del texto',F:[1.6,1.5,.25,0],P:[.8,.5,.25],N:[200,0,0,0]},
+      una:{t:'Una sola reproducción',F:[0,3,0,0],P:[.4,0,0],N:[200,0,0,0]},
+      baja:{t:'Población que disminuye',F:[0,0,.9,.9],P:[.6,.85,.9],N:[200,200,200,200]}};
+    const COL=[AZUL,NARANJA,VERDE,MORADO], K=[0,1,2,3], T=20; let ej='texto';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="leslie" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    const campo=(id,i,max,paso,que)=>`<input type="number" id="sim-leslie-${id}${i+1}" min="0" ${max?`max="${max}"`:''} step="${paso}" aria-label="${que} ${i+1}">`;
+    caja.innerHTML='<table><thead><tr><th>Clase</th><th>F<sub>i</sub></th><th>P<sub>i</sub></th><th>N<sub>i</sub>(0)</th><th>n<sub>i</sub></th><th>v<sub>i</sub></th></tr></thead><tbody>'
+      +K.map(i=>`<tr><td>${i+1}</td><td>${campo('F',i,0,.1,'Fertilidad de la clase')}</td><td>${i<3?campo('P',i,1,.05,'Probabilidad de pasar a la siguiente clase desde la clase'):'0'}</td><td>${campo('N',i,0,50,'Número inicial de individuos de la clase')}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Individuos de cada clase'), g2=grafica(a.g,'Proporción de cada clase');
+    const E=(id,n)=>K.slice(0,n).map(i=>caja.querySelector(`#sim-leslie-${id}${i+1}`)), EF=E('F',4), EP=E('P',3), EN=E('N',4), filas=caja.querySelectorAll('tbody tr');
+    const lee=(i,b)=>Math.min(b,Math.max(0,+i.value||0));
+    const pinta=()=>{ const F=EF.map(i=>lee(i,1e4)), P=[...EP.map(i=>lee(i,1)),0], N0=EN.map(i=>lee(i,1e6));
+      const l=[1,P[0],P[0]*P[1],P[0]*P[1]*P[2]], fl=F.map((f,i)=>f*l[i]), R0=fl.reduce((p,q)=>p+q,0);
+      // Autovalor dominante con la ecuación de Euler-Lotka: suma de F_i l_i / λ^i = 1
+      let lo=-40,hi=40; if(R0>0)for(let k=0;k<200;k++){const r=(lo+hi)/2; fl.reduce((p,q,i)=>p+q*Math.exp(-r*(i+1)),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, L=R0>0?Math.exp(r):0;
+      let w=null,v=null;
+      if(R0>0){ w=l.map((x,i)=>x/L**i); const s=w.reduce((p,q)=>p+q,0); w=w.map(x=>x/s);
+        v=[0,0,0,0]; v[3]=F[3]/L; for(let i=2;i>=0;i--)v[i]=(F[i]+P[i]*v[i+1])/L; }
+      filas.forEach((f,i)=>{f.cells[4].textContent=w?num(w[i]*100,1)+'%':'–';f.cells[5].textContent=v?num(v[i],2):'–'});
+      const X=[N0]; for(let t=1;t<=T;t++){const n=X[t-1];X.push([F.reduce((p,f,i)=>p+f*n[i],0),P[0]*n[0],P[1]*n[1],P[2]*n[2]])}
+      const tot=X.map(n=>n.reduce((p,q)=>p+q,0)), logs=X.flat().filter(x=>x>0).map(Math.log10);
+      const y0=Math.max(-3,Math.min(0,Math.floor(Math.min(0,...logs)))), y1=Math.max(1,Math.ceil(Math.max(0,...logs)));
+      const ley=K.map(i=>({c:COL[i],t:'Clase '+(i+1)}));
+      g1.dibujar({x:[0,T],y:[y0,y1],ejex:'Tiempo',ejey:'log₁₀ (individuos)',entero:1,leyenda:ley,
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,n[i]]).filter(q=>q[1]>0).map(([t,n])=>[t,Math.log10(n)])})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+K.map(i=>`Clase ${i+1}: ${num(X[t][i],X[t][i]<10?1:0)}`).join('<br>')});
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Tiempo',ejey:'Proporción',entero:1,leyenda:[...ley,{c:GRIS,raya:1,t:'Estable'}],horiz:w?w.filter(x=>x>0):[],
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,tot[t]>0?n[i]/tot[t]:NaN]).filter(q=>isFinite(q[1]))})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+(tot[t]>0?K.map(i=>`Clase ${i+1}: ${num(X[t][i]/tot[t]*100,1)}%`).join('<br>'):'No quedan individuos')});
+      if(R0<=0){a.r.textContent='λ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const mcd=(p,q)=>q?mcd(q,p%q):p, per=fl.reduce((p,q,i)=>q>0?mcd(i+1,p):p,0);
+      const extinta=tot[T]<=0, que=extinta?'Los individuos iniciales ya no van a tener más crías, así que esta población se extingue aunque λ no sea cero.'
+        :(Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.')
+        +(per>1?` La estructura de edades no se estabiliza: oscila cada ${per} unidades de tiempo.`:'');
+      a.r.innerHTML=`λ = ${num(L,2)} &nbsp; r = ${num(r,2)} &nbsp; R₀ = ${num(R0,2)} &nbsp; Total en el tiempo ${T}: ${num(tot[T],tot[T]>0&&tot[T]<10?1:0)}<br>${que}`; };
+    const cargar=()=>{const e=EJ[ej];e.F.forEach((x,i)=>EF[i].value=x);e.P.forEach((x,i)=>EP[i].value=x);e.N.forEach((x,i)=>EN[i].value=x);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 5, simulación 2: tortugas (datos de Crouse y colaboradores, 1987) ---------- */
+{ const a=armar('sim-tortugas');
+  if(a){ const S=[.6747,.7857,.6758,.7425,.8091,.8091,.8091], D=[1,7,8,6,1,1,32], H=[0,0,0,0,127,4,80], T=60;
+    const GR=[{id:'h',t:'Huevos y recién nacidos',e:[0],c:NARANJA},{id:'p',t:'Juveniles pequeños',e:[1],c:VERDE},{id:'g',t:'Juveniles grandes',e:[2],c:AZUL},{id:'s',t:'Subadultos',e:[3],c:MORADO},{id:'a',t:'Hembras adultas',e:[4,5,6],c:'#333333'}];
+    // red[i] = fracción de la mortalidad del estado i que se evita
+    const matriz=red=>{ const M=H.map(()=>Array(7).fill(0)); M[0]=[...H];
+      S.forEach((s,i)=>{ const p=1-(1-s)*(1-red[i]), d=D[i], pasa=d===1?p:p>1-1e-9?1/d:p**d*(1-p)/(1-p**d);
+        M[i][i]+=p-pasa; if(i<6)M[i+1][i]=pasa; }); return M; };
+    const por=(M,n)=>M.map(f=>f.reduce((p,q,j)=>p+q*n[j],0));
+    const dom=M=>{ let n=Array(7).fill(1),L=1; for(let k=0;k<3000;k++){n=por(M,n);const s=n.reduce((p,q)=>p+q,0);n=n.map(x=>x/s);if(k>50&&Math.abs(s-L)<1e-12){L=s;break}L=s;} return {L,n}; };
+    const red=f=>{const x=Array(7).fill(0);GR.forEach(g=>g.e.forEach(i=>x[i]=f(g)));return x};
+    const base=dom(matriz(red(()=>0))), ad=n=>n[4]+n[5]+n[6], ini=base.n.map(x=>x*1000/ad(base.n)), M0=matriz(red(()=>0));
+    const XS=Array.from({length:21},(_,i)=>i*5), CUR=GR.map(g=>XS.map(x=>dom(matriz(red(q=>q===g?x/100:0))).L));
+    let c; const g1=grafica(a.g,'Hembras adultas'), g2=grafica(a.g,'λ si se protege un solo estado');
+    const pinta=()=>{ const M=matriz(red(g=>c.v[g.id]/100)), {L}=dom(M); let n=ini,m=ini; const A=[ad(n)],B=[ad(m)];
+      for(let t=1;t<=T;t++){n=por(M,n);m=por(M0,m);A.push(ad(n));B.push(ad(m))}
+      g1.dibujar({x:[0,T],y:[0,Math.min(1e4,Math.max(1100,...A)*1.05)],ejex:'Años',ejey:'Hembras adultas',entero:1,
+        leyenda:[{c:AZUL,t:'Con protección'},{c:GRIS,raya:1,t:'Sin cambios'}],
+        series:[{c:GRIS,raya:1,p:B.map((v,t)=>[t,v])},{c:AZUL,w:2.5,p:A.map((v,t)=>[t,v])}],
+        info:t=>`Año ${t}<br>Con protección: ${num(A[t])}<br>Sin cambios: ${num(B[t])}`});
+      g2.dibujar({x:[0,100],y:[.9,Math.ceil(Math.max(...CUR.flat())*20)/20],ejex:'Reducción de la mortalidad (%)',ejey:'λ',horiz:[1],
+        leyenda:GR.map(g=>({c:g.c,t:g.t})),series:GR.map((g,k)=>({c:g.c,p:XS.map((x,i)=>[x,CUR[k][i]])})),
+        info:x=>{const i=Math.round(x/5);return `Reducción de ${XS[i]}%<br>`+GR.map((g,k)=>`${g.t}: ${num(CUR[k][i],3)}`).join('<br>')}});
+      const cambio=(L-1)*100;
+      a.r.innerHTML=`λ = ${num(L,3)}. A largo plazo la población ${Math.abs(cambio)<.05?'se mantiene casi constante':`${cambio>0?'aumenta':'disminuye'} ${num(Math.abs(cambio),1)}% por año`}.<br>`
+        +`En el año ${T} hay ${num(A[T])} hembras adultas`+'.'; };
+    c=controles(a.s,GR.map(g=>({id:g.id,t:g.t,min:0,max:100,paso:5,ini:0,ver:x=>`−${x}% (sobrevive ${num(1-(1-S[g.e[0]])*(1-x/100),2)})`.replace('−0%','0%')})),pinta);
     a.fin(()=>c.reiniciar()); pinta(); } }
 }
 </script>

@@ -1,1 +1,391 @@
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
 # Modelos con estructura de edad
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+verde   <- "#00b894"
+morado  <- "#8e44ad"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          legend.position  = "none")
+)
+```
+
+Todos los modelos discutidos hasta ahora han ignorado el efecto de la edad de los individuos en el crecimiento de una población. Desde el punto de vista de su aplicabilidad, los modelos con estructura de edad ofrecen una herramienta valiosa pues permiten predecir qué pasa con individuos de diferentes edades en la población. La idea general es escribir una ecuación para cada clase de edad con su mortalidad y natalidad específicas. Hagamos una distinción primero entre **edad** y **clase de edad**.
+
+La edad simplemente denota el tiempo que ha pasado (en alguna unidad conveniente) desde el nacimiento de un individuo hasta el presente. Entre más pequeña es la unidad utilizada, más precisa es nuestra medida de la edad. Sin embargo, utilizar una unidad muy pequeña (por ejemplo, días para humanos) constituye un problema desde el punto de vista analítico, pues el número de ecuaciones que tendríamos que escribir sería demasiado grande (una para cada edad en días). Por ello en los modelos con estructura de edades se agrupan intervalos de edades en grupos o clases de edades. La @fig-clases ilustra la diferencia entre estos dos conceptos:
+
+```{r}
+#| label: fig-clases
+#| fig-cap: "Diferencia entre edad y clases de edad. La clase 1 agrupa a los individuos que tienen entre 0 y 1 unidades de edad, la clase 2 a los que tienen entre 1 y 2, y así sucesivamente."
+#| fig-width: 6.5
+#| fig-height: 1.7
+
+punta <- arrow(length = unit(0.2, "cm"), type = "closed")
+
+ggplot() +
+  geom_rect(aes(xmin = 0:2, xmax = 1:3, ymin = 0.05, ymax = 0.55), fill = c("#d6e6fa", "#eaf2fc", "#d6e6fa")) +
+  geom_text(aes(x = 0:2 + 0.5, y = 0.3, label = 1:3), size = 5, colour = azul, fontface = "bold") +
+  annotate("segment", x = 0, xend = 3.5, y = 0, yend = 0, arrow = punta, colour = "#333333") +
+  annotate("segment", x = 0:3, xend = 0:3, y = -0.07, yend = 0.07, colour = "#333333") +
+  annotate("text", x = 0:3, y = -0.24, label = 0:3, size = 4.5) +
+  annotate("text", x = -0.15, y = c(0.3, -0.24), label = c("Clase de edad", "Edad"), hjust = 1, size = 4.2, colour = "#333333") +
+  coord_cartesian(xlim = c(-0.95, 3.5), ylim = c(-0.35, 0.6)) +
+  theme_void()
+```
+
+¿Cómo describimos la estructura de edades de una población? La manera más sencilla es colocando el número de individuos en cada clase de edad observados en un tiempo determinado. Esto se puede visualizar más fácilmente en un vector:
+
+$$
+\begin{bmatrix} N_1(t) \\ N_2(t) \\ N_3(t) \\ N_4(t) \end{bmatrix} = \mathbf{N}(t)
+$$
+
+Nótese que hemos hecho un cambio en la notación. $N_1(t)$ denota el número de individuos en la **clase de edad** 1 en el tiempo $t$ y así para los demás elementos del vector. La negrilla en $\mathbf{N}(t)$ indica que se trata de un vector. Lógicamente, la suma de todos los elementos del vector resulta en el número total de individuos en el tiempo $t$, denotado simplemente como $N(t)$.
+
+Ya estamos en posición de escribir ecuaciones para cada clase de edad. Simplemente hay que reconocer que cada clase es como un estado en el ciclo de vida del animal:
+
+```{r}
+#| label: fig-leslie
+#| fig-cap: "Representación de la dinámica de una población de cuatro clases de edad. Los individuos de la clase 1 no se reproducen, mientras que cada individuo de las clases 2, 3 y 4 contribuye con $F_2$, $F_3$ y $F_4$ individuos a la clase 1, respectivamente. $P_1$, $P_2$ y $P_3$ representan las probabilidades de transición de la clase 1 a la 2, de la 2 a la 3 y de la 3 a la 4, respectivamente."
+#| fig-width: 7.5
+#| fig-height: 2.6
+
+vuelta <- function(i) data.frame(x = c(i, i, 1.2 - 0.13 * (i - 2), 1.2 - 0.13 * (i - 2)),
+                                 y = c(0.7, 0.42 - 0.24 * (i - 2), 0.42 - 0.24 * (i - 2), 0.7))
+
+ggplot() +
+  geom_rect(aes(xmin = 1:4 - 0.28, xmax = 1:4 + 0.28, ymin = 0.72, ymax = 1.28), fill = "#eaf2fc", colour = azul, linewidth = 0.7) +
+  geom_text(aes(1:4, 1, label = paste0("N[", 1:4, "]")), parse = TRUE, size = 5.5) +
+  geom_segment(aes(x = 1:3 + 0.3, xend = 1:3 + 0.7, y = 1, yend = 1), arrow = punta, colour = "#333333") +
+  geom_text(aes(1:3 + 0.49, 1.14, label = paste0("P[", 1:3, "]")), parse = TRUE, size = 4.8) +
+  lapply(2:4, function(i) geom_path(data = vuelta(i), aes(x, y), arrow = punta, colour = naranja, linewidth = 0.8)) +
+  geom_text(aes(2:4 - 0.35, 0.52 - 0.24 * (0:2), label = paste0("F[", 2:4, "]")), parse = TRUE, size = 4.8) +
+  coord_cartesian(xlim = c(0.7, 4.3), ylim = c(-0.1, 1.3)) +
+  theme_void()
+```
+
+En la @fig-leslie tenemos todos los elementos para escribir un modelo con estructura de edades. $P_i$ denota la probabilidad de pasar de la clase $i$ a la clase $i+1$, o lo que es lo mismo:
+
+$$
+P_i = \frac{l(i)}{l(i-1)}
+$$
+
+donde $l(i)$ es la probabilidad de llegar vivo a la **edad** $i$ (la columna $l_x$ de la @tbl-caracoles). $F_i$ es la fertilidad de la clase $i$ corregida por la probabilidad de pasar de la clase $i$ a la clase $i+1$:
+
+$$
+F_i = b(i)\,P_i
+$$
+
+donde $b(i)$ es el número de crías que tiene un individuo al cumplir la edad $i$ (la columna $m_x$ de la misma tabla). De esta manera podemos escribir cuatro ecuaciones de diferencia, una para cada clase de edad:
+
+$$
+\begin{aligned}
+N_1(t+1) &= F_2 N_2(t) + F_3 N_3(t) + F_4 N_4(t) \\
+N_2(t+1) &= P_1 N_1(t) \\
+N_3(t+1) &= P_2 N_2(t) \\
+N_4(t+1) &= P_3 N_3(t)
+\end{aligned}
+$$
+
+La primera ecuación solamente tiene tres términos pues estamos asumiendo que la clase 1 no se reproduce. Las siguientes tres ecuaciones describen las probabilidades de transición de una clase de edad a la otra. Todo esto lo podemos escribir de una manera más simplificada utilizando notación de matrices:
+
+$$
+\begin{bmatrix} N_1 \\ N_2 \\ N_3 \\ N_4 \end{bmatrix}_{t+1} =
+\begin{bmatrix} 0 & F_2 & F_3 & F_4 \\ P_1 & 0 & 0 & 0 \\ 0 & P_2 & 0 & 0 \\ 0 & 0 & P_3 & 0 \end{bmatrix}
+\begin{bmatrix} N_1 \\ N_2 \\ N_3 \\ N_4 \end{bmatrix}_{t}
+$$
+
+o también como
+
+$$
+\mathbf{N}(t+1) = \mathbf{A}\,\mathbf{N}(t)
+$$ {#eq-leslie}
+
+donde $\mathbf{A}$ se denomina comúnmente como la **matriz de Leslie** [@Leslie1945]. La primera fila de esta matriz contiene las fertilidades de cada clase de edad mientras que la sub-diagonal consiste de las probabilidades de transición de una clase de edad a la otra. Todos los parámetros de esta matriz se pueden determinar directamente a partir de una tabla de vida como la @tbl-caracoles.
+
+## ¿Cuándo se cuentan los individuos?
+
+La corrección $F_i = b(i)P_i$ parece un detalle, pero es fácil equivocarse. Aquí estamos suponiendo que la población se cuenta justo **después** de la época de reproducción. La clase 1 son entonces los recién nacidos, y para que un individuo tenga crías en el siguiente conteo primero tiene que sobrevivir una unidad de tiempo; por eso se multiplica por $P_i$. Esto tiene una consecuencia: los individuos de la clase 1 que sobreviven cumplen un año justo antes del siguiente conteo. Si la especie se reproduce al cumplir un año, $F_1$ no es cero, aunque los recién nacidos no puedan reproducirse.
+
+Si la población se cuenta justo **antes** de la época de reproducción, los individuos más jóvenes que se ven ya tienen casi un año. En este caso lo que hay que descontar es la mortalidad de las crías durante su primer año, y la fertilidad sería $F_i = b(i)\,l(1)$. Las dos maneras de contar dan la misma tasa de crecimiento si no se mezclan. Una revisión de los modelos publicados para animales encontró que en 34% de los estudios se había olvidado incluir la sobrevivencia en la fertilidad, y que en 62% se había retrasado por error un año la primera reproducción [@Kendall2019].
+
+## Estructura de edades estable
+
+¿Qué sucede si iteramos este modelo muchísimas veces? Supongamos que tenemos una especie con la siguiente matriz de Leslie, en la que los individuos sí se reproducen al cumplir un año ($F_1 = 1.6$):
+
+$$
+\mathbf{A} = \begin{bmatrix} 1.6 & 1.5 & 0.25 & 0 \\ 0.8 & 0 & 0 & 0 \\ 0 & 0.5 & 0 & 0 \\ 0 & 0 & 0.25 & 0 \end{bmatrix}
+$$
+
+y las siguientes condiciones iniciales:
+
+$$
+\mathbf{N}(0) = \begin{bmatrix} 200 \\ 0 \\ 0 \\ 0 \end{bmatrix}
+$$
+
+Es decir, comenzamos con 200 individuos de la clase 1 y ningún individuo de las otras clases. Si iteramos la @eq-leslie una vez nos resulta el siguiente vector:
+
+$$
+\mathbf{N}(1) = \begin{bmatrix} 320 \\ 160 \\ 0 \\ 0 \end{bmatrix}
+$$
+
+Si seguimos iterando muchísimas veces y graficamos los resultados obtendremos la siguiente figura:
+
+```{r}
+#| label: fig-estable
+#| fig-cap: "Variación en el número de individuos de 4 clases de edad dada la matriz anterior y las condiciones iniciales [200, 0, 0, 0]. El eje vertical es logarítmico, así que cada línea comienza cuando aparecen los primeros individuos de esa clase."
+#| fig-width: 6.5
+#| fig-height: 3.9
+
+A <- rbind(c(1.6, 1.5, 0.25, 0),
+           c(0.8, 0,   0,    0),
+           c(0,   0.5, 0,    0),
+           c(0,   0,   0.25, 0))
+N <- matrix(0, nrow = 4, ncol = 11)       # una fila por clase, una columna por tiempo (0 a 10)
+N[, 1] <- c(200, 0, 0, 0)
+for (t in 1:10) N[, t + 1] <- A %*% N[, t]
+
+datos <- data.frame(t = rep(0:10, each = 4), clase = factor(rep(1:4, 11)), n = as.vector(N))
+datos <- subset(datos, n > 0)
+
+ggplot(datos, aes(t, n, colour = clase)) +
+  geom_line(linewidth = 1) + geom_point(size = 1.7) +
+  geom_text(data = subset(datos, t == 10), aes(label = paste("Clase", clase)), hjust = 0, nudge_x = 0.2, size = 4.2, colour = "#333333") +
+  scale_colour_manual(values = c(azul, naranja, verde, morado)) +
+  scale_x_continuous(breaks = 0:10, limits = c(0, 11.3)) +
+  scale_y_log10(breaks = 10^(0:6), limits = c(1, 1e6), labels = scales::label_log()) +
+  labs(x = "Tiempo", y = "Número de individuos (escala log)")
+```
+
+Nótese que después del tiempo 4, la **proporción relativa** de individuos en las diferentes clases casi no cambia aunque la población sigue creciendo. A partir de estos resultados se puede calcular la **distribución de edad estable de la población**:
+
+$$
+\mathbf{N}(10) = \begin{bmatrix} 369\,196 \\ 135\,901 \\ 31\,266 \\ 3\,596 \end{bmatrix}
+\quad \text{o en proporci}\acute{\text{o}}\text{n:} \quad
+\begin{bmatrix} 0.68 \\ 0.25 \\ 0.06 \\ 0.01 \end{bmatrix}
+$$
+
+Es decir, después de cierto tiempo la proporción de individuos en cada clase de edad se estabiliza de la siguiente manera: 68% individuos de la clase 1, 25% clase 2, 6% clase 3 y 1% clase 4.
+
+Esto nos lleva a una propiedad muy importante sobre los modelos con estructura de edades de una población: **toda población con tasas de nacimiento y mortalidad *constantes* llega a una estructura de edad estable**, sin importar con cuántos individuos de cada clase haya comenzado. La excepción son especies como el salmón rosado, en las que todos los individuos se reproducen a la misma edad (dos años) y después mueren. En este caso las generaciones nunca se mezclan y la estructura de edades oscila para siempre.
+
+¿Existe alguna manera analítica de calcular la estructura de edad estable de una población? Para todo sistema del tipo:
+
+$$
+\mathbf{N}(t+1) = \mathbf{A}\,\mathbf{N}(t)
+$$
+
+existe un vector $\mathbf{n}$ y un valor $\lambda$ tales que:
+
+$$
+\mathbf{A}\,\mathbf{n} = \lambda\,\mathbf{n}
+$$
+
+donde $\mathbf{A}$ es la matriz de Leslie, $\lambda$ es el **autovalor dominante** de $\mathbf{A}$ (valor propio o *dominant eigenvalue* en inglés) y $\mathbf{n}$ es el **autovector derecho** (vector propio derecho o *right eigenvector* en inglés). En palabras, cuando la población tiene la estructura de edades $\mathbf{n}$, multiplicarla por la matriz es lo mismo que multiplicarla por un solo número. Este número es la tasa finita de aumento que vimos en el [capítulo 3](Ind_Pob_Dist.qmd), y por lo tanto $r = \ln(\lambda)$. No hay que confundirlo con $R_0$: $\lambda$ es el aumento por unidad de tiempo y $R_0$ el aumento por generación. En nuestro ejemplo $\lambda = 2.17$ y $R_0 = 2.9$.
+
+Los elementos del autovector derecho representan las proporciones de cada clase de edad en el equilibrio, es decir, la distribución de edad estable. Cada elemento de este vector es igual a:
+
+$$
+c(x) = \frac{e^{-rx}\, l(x)}{\sum_{x=0}^{k} e^{-rx}\, l(x)}
+$$ {#eq-estable}
+
+donde $x$ representa la edad de un individuo, $k$ es la última edad y $l(x)$ es la probabilidad de un individuo de llegar vivo a la edad $x$. Como contamos justo después de la reproducción, los individuos de edad $x$ son los de la clase $x+1$. De esta manera, conociendo el valor de $r$ (calculado a partir de una tabla de vida, por ejemplo) puedo calcular la distribución de edad estable de la población sin iterar.
+
+```{r}
+#| label: autovalores
+#| code-summary: "Ver cómo se calcula en R"
+#| results: hide
+
+e <- eigen(A)
+lambda <- Re(e$values[1])                 # 2.173
+r <- log(lambda)                          # 0.776
+n <- Re(e$vectors[, 1]); n / sum(n)       # 0.684 0.252 0.058 0.007
+
+# Lo mismo a partir de la tabla de vida, sin iterar
+x  <- 0:3
+lx <- c(1, 0.8, 0.4, 0.1)
+exp(-r * x) * lx / sum(exp(-r * x) * lx)
+```
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 1: la matriz de Leslie
+
+Cambie las fertilidades ($F_i$), las probabilidades de transición ($P_i$) o el número inicial de individuos. Las dos últimas columnas son la distribución de edad estable ($n_i$) y el valor reproductivo ($v_i$), que veremos un poco más adelante. El primer ejemplo es el del texto; los otros dos son inventados.
+
+1.  Con el primer ejemplo, comience con 200 individuos de la clase 2 en vez de la clase 1. ¿Cambia $\lambda$? ¿Cambia la distribución estable? ¿Cambia el número de individuos al final? Pruebe también con 200 individuos de la clase 4.
+2.  En el ejemplo de una sola reproducción, ¿por qué las proporciones nunca se estabilizan? Haga que unos pocos individuos se reproduzcan un año más tarde ($P_2 = 0.2$ y $F_3 = 3$). ¿Qué pasa?
+3.  En la población que disminuye, ¿cuál tasa hay que aumentar en menor porcentaje para detener la caída: $P_1$ o $F_4$?
+
+```{=html}
+<div class="sim" id="sim-leslie"></div>
+```
+:::
+:::
+
+## Distribución de edad estacionaria
+
+Si una población no está creciendo ($\lambda = 1$ ó $r = 0$) se dice que la población tiene una **distribución de edad estacionaria**, pues la proporción de individuos en cada clase de edad no varía con el tiempo (estable) pero tampoco varía el número total de individuos en la población a través del tiempo. En realidad la distribución de edad estacionaria es un caso especial de una distribución de edad estable donde el tamaño de la población no varía en el tiempo.
+
+Una población no deja de crecer apenas sus tasas de nacimiento y mortalidad llegan al punto de reemplazo ($R_0 = 1$). Si venía creciendo rápidamente tiene muchos jóvenes que todavía no se han reproducido. Cuando lo hagan, el número de nacimientos seguirá siendo mayor que el de muertes, y pasarán varias décadas hasta que la población llegue a su distribución estacionaria. Este fenómeno se llama **inercia demográfica** [@Keyfitz1971] y es muy importante en nuestra propia especie: las Naciones Unidas calculan que el 79% del aumento de la población mundial entre 2024 y 2054 se deberá a la estructura de edades joven que ya tenemos hoy [@UN2024].
+
+## Valor reproductivo
+
+En una población con estructura de edades, no todos los individuos tienen el mismo valor en términos de su contribución al crecimiento de la población. Esto lo podemos llamar el **valor reproductivo** y es simplemente el número relativo de crías que quedan por nacer de un individuo de determinada edad. El valor reproductivo se calcula para cada edad ($x$) asumiendo que la población ha llegado a su estructura de edad estable. Escribamos una ecuación para el valor reproductivo identificando todos sus términos:
+
+$$
+\underbrace{v(x)}_{\substack{\text{Valor} \\ \text{reproductivo} \\ \text{ahora}}} = \int_{y=x}^{x_{\text{max}}} \underbrace{b(y)}_{\substack{\text{Fecundidad} \\ \text{a la edad } y}} \; \underbrace{\frac{l(y)}{l(x)}}_{\substack{\text{Probabilidad de} \\ \text{sobrevivir de la} \\ \text{edad } x \text{ a la edad } y}} \; \underbrace{e^{-r(y-x)}}_{\substack{\text{Descuento por} \\ \text{nacer en} \\ \text{el futuro}}} \, dy
+$$ {#eq-valor}
+
+donde $y$ es la edad que varía desde el presente $x$ hasta la edad máxima que puede alcanzar un individuo ($x_{\text{max}}$). El último término de la ecuación representa lo que hay que descontar por el valor de una cría hacia el futuro; no es lo mismo producir crías a la edad $x$ que producirlas en una futura edad $y$. En una población que crece, las crías producidas ahora tienen más valor pues generan más "interés compuesto" en el futuro. Lógicamente, hay que integrar desde $x$ hasta $x_{\text{max}}$ pues el valor reproductivo es el potencial de un individuo de la edad $x$ de contribuir con nuevos individuos ahora y en el futuro. Para facilitar el cálculo del valor reproductivo a partir de una tabla de vida, se puede re-arreglar esta ecuación de la siguiente manera:
+
+$$
+v(x) = \frac{e^{rx}}{l(x)} \sum_{y=x}^{x_{\text{max}}} b(y)\,l(y)\,e^{-ry}
+$$ {#eq-valorsuma}
+
+En la @eq-valorsuma se ha sustituido la integral por una sumatoria para el caso en que las edades no se consideren continuas sino discretas. La siguiente tabla ilustra la manera como se calcula el valor reproductivo a partir de una tabla de vida. Es la misma población del ejemplo anterior ($r = 0.776$):
+
+```{r}
+#| label: tbl-valor
+#| tbl-cap: "Cálculo del valor reproductivo a partir de una tabla de vida."
+
+bx <- c(0, 2, 3, 1)
+crias  <- bx * lx * exp(-r * x)              # b(y) l(y) e^(-ry)
+quedan <- rev(cumsum(rev(crias)))            # suma desde la edad x hasta la última
+vx     <- exp(r * x) / lx * quedan
+
+d <- function(x, n) formatC(x, digits = n, format = "f")
+knitr::kable(data.frame(x, d(lx, 1), bx, d(exp(r * x) / lx, 3), d(crias, 3), d(quedan, 3), d(vx, 3)),
+             col.names = c("$x$", "$l(x)$", "$b(x)$", "$e^{rx}/l(x)$", "$b(x)\\,l(x)\\,e^{-rx}$",
+                           "$\\sum_{y=x} b(y)\\,l(y)\\,e^{-ry}$", "$v(x)$"),
+             align = "crrrrrr", format = "pipe")
+```
+
+En el ejemplo de la @tbl-valor se puede observar cómo los individuos de la edad 2 son los que mayor valor reproductivo tienen para este caso específico. Los recién nacidos valen menos porque muchos morirán antes de reproducirse, y los de edad 3 porque ya no les queda sino una cría por tener.
+
+En general, para cualquier sistema dado por la @eq-leslie el vector cuyos elementos son el valor reproductivo para cada clase está dado por el **autovector izquierdo** de la matriz de Leslie ($\mathbf{A}$):
+
+$$
+\mathbf{v}'\mathbf{A} = \lambda\,\mathbf{v}'
+$$
+
+donde $\mathbf{v}'$ es el transpuesto del autovector izquierdo que contiene los valores reproductivos y $\lambda$ es el autovalor dominante de $\mathbf{A}$.
+
+Si calculamos este autovector para nuestro ejemplo el resultado es $[1,\ 0.72,\ 0.12,\ 0]$, que no se parece a la última columna de la @tbl-valor. No hay ningún error. En la tabla estamos viendo a cada individuo justo **antes** de reproducirse, mientras que en la matriz lo contamos justo **después**, cuando sus crías ya están en la clase 1. La diferencia entre los dos valores es exactamente $b(x)$, las crías que acaban de nacer: para la edad 2, por ejemplo, $3.12 - 3 = 0.12$. Lo que queda es el valor reproductivo **residual**, es decir, el que depende de las crías que todavía no ha tenido.
+
+## Clases que no son edades
+
+En muchas especies la edad no es lo más importante, o es imposible de medir. La probabilidad de que un árbol sobreviva y se reproduzca depende más de su tamaño que de los años que tiene, y a una tortuga adulta no se le puede preguntar la edad. En estos casos se agrupan los individuos por **estados**: huevos, juveniles y adultos, por ejemplo, o clases de tamaño [@Lefkovitch1965]. La diferencia con la matriz de Leslie es que en una unidad de tiempo un individuo puede **permanecer** en el mismo estado, además de pasar al siguiente. La diagonal de la matriz ya no es siempre cero. Todo lo demás ($\lambda$, la distribución estable y el valor reproductivo) se calcula de la misma manera.
+
+El ejemplo más conocido es el de la tortuga caguama (*Caretta caretta*) en el sureste de Estados Unidos [@Crouse1987]. El ciclo de vida se dividió en siete estados: huevos y recién nacidos (1), juveniles pequeños (2), juveniles grandes (3), subadultos (4) y tres estados de hembras adultas: las que anidan por primera vez (5), las que lo hicieron el año anterior (6) y las demás (7). La unidad de tiempo es un año:
+
+$$
+\mathbf{A} = \begin{bmatrix}
+0 & 0 & 0 & 0 & 127 & 4 & 80 \\
+0.6747 & 0.7370 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0.0486 & 0.6610 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0.0147 & 0.6907 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0.0518 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0.8091 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0.8091 & 0.8089
+\end{bmatrix}
+$$
+
+Un juvenil grande, por ejemplo, tiene cada año una probabilidad de 0.66 de sobrevivir y seguir siendo juvenil grande, y de apenas 0.015 de sobrevivir y pasar a subadulto. El autovalor dominante de esta matriz es $\lambda = 0.945$. Es decir, con estas tasas la población disminuiría 5.5% cada año.
+
+## ¿Qué tasa importa más?
+
+¿Qué se puede hacer para que la población de tortugas deje de disminuir? Se pueden proteger los nidos en las playas, o evitar que los juveniles y adultos mueran en las redes de pesca. El modelo permite comparar estas opciones antes de gastar tiempo y dinero en ellas. La **elasticidad** mide en qué porcentaje cambia $\lambda$ cuando una tasa aumenta en 1% [@deKroon1986]. Para un elemento $a_{ij}$ de la matriz (fila $i$, columna $j$),
+
+$$
+e_{ij} = \frac{a_{ij}}{\lambda}\,\frac{\partial \lambda}{\partial a_{ij}} = \frac{a_{ij}}{\lambda}\,\frac{v_i\, n_j}{\sum_{k} v_k\, n_k}
+$$ {#eq-elasticidad}
+
+donde $\mathbf{n}$ es la distribución estable y $\mathbf{v}$ el valor reproductivo. La ecuación tiene una lógica sencilla: una transición importa mucho cuando hay muchos individuos que la pueden hacer ($n_j$) y cuando el estado al que llegan es valioso ($v_i$).
+
+La sobrevivencia anual de cada estado aparece en dos elementos de la matriz (permanecer y pasar al siguiente), así que en la @fig-elasticidad se cambió directamente la sobrevivencia y se volvió a calcular $\lambda$:
+
+```{r}
+#| label: fig-elasticidad
+#| fig-cap: "Elasticidad de $\\lambda$ en la tortuga caguama: porcentaje en que aumenta $\\lambda$ si la sobrevivencia anual de cada estado, o la fecundidad, aumenta en 1%. Calculada con los datos de Crouse y colaboradores [-@Crouse1987]."
+#| fig-width: 6.8
+#| fig-height: 3.1
+
+sobrevive <- c(0.6747, 0.7857, 0.6758, 0.7425, 0.8091, 0.8091, 0.8091)   # sobrevivencia anual
+duracion  <- c(1, 7, 8, 6, 1, 1, 32)                                     # años en cada estado
+huevos    <- c(0, 0, 0, 0, 127, 4, 80)                                   # huevos por hembra
+
+tortugas <- function(p, f = huevos) {
+  pasa <- ifelse(duracion == 1, p, p^duracion * (1 - p) / (1 - p^duracion))
+  M <- diag(p - pasa)                                  # permanecer en el estado
+  M[cbind(2:7, 1:6)] <- pasa[1:6]                      # pasar al siguiente
+  M[1, ] <- M[1, ] + f
+  M
+}
+crece <- function(M) max(Re(eigen(M)$values))
+
+base   <- crece(tortugas(sobrevive))                   # 0.945
+sube   <- function(i) replace(sobrevive, i, sobrevive[i] * 1.001)
+cambio <- c(sapply(list(1, 2, 3, 4, 5:7), function(i) crece(tortugas(sube(i)))),
+            crece(tortugas(sobrevive, huevos * 1.001)))
+
+nombres <- c("Huevos y recién nacidos", "Juveniles pequeños", "Juveniles grandes", "Subadultos", "Adultas", "Fecundidad")
+elas <- data.frame(tasa = factor(nombres, levels = rev(nombres)), e = (cambio / base - 1) / 0.001)
+
+ggplot(elas, aes(e, tasa)) +
+  geom_col(width = 0.62, fill = c(naranja, rep(azul, 4), naranja)) +
+  geom_text(aes(label = formatC(e, digits = 2, format = "f")), hjust = -0.25, size = 4.2, colour = "#333333") +
+  scale_x_continuous(limits = c(0, 0.48), expand = expansion(mult = 0)) +
+  labs(x = expression("Elasticidad de " * lambda), y = NULL) +
+  theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 12, colour = "#333333"))
+```
+
+El resultado puede sorprender. La sobrevivencia de los huevos es la que menos importa: aunque se salvaran *todos* los huevos y recién nacidos, $\lambda$ subiría apenas a 0.97 y la población seguiría disminuyendo. En cambio, basta con que la sobrevivencia anual de los juveniles grandes suba de 0.68 a 0.77 para que la población se estabilice. Los juveniles grandes, subadultos y adultas son los que se ahogan en las redes de arrastre camaroneras. La solución son los **dispositivos excluidores de tortugas**, una reja con una salida de escape en la red. Estados Unidos los exigió en la pesca de camarón a partir de 1992, y un segundo modelo predijo que la población aumentaría, pero muy lentamente: con las reglas de esa época tardaría unos 70 años en multiplicarse por diez [@Crowder1994].
+
+¿Funcionó? Solo en parte. Tres décadas después, el número de nidos en el Atlántico noroccidental lleva más de veinte años estable, sin aumentar ni disminuir, y la captura accidental sigue siendo la principal amenaza [@NMFS2023]. Esto nos recuerda dos cosas. Primero, estos modelos no predicen el futuro: nos dicen qué pasaría **si** las tasas se mantuvieran constantes. Segundo, los números de la matriz también tienen errores. En la matriz original, por ejemplo, la fecundidad no está corregida por la sobrevivencia de las adultas, como vimos al comienzo del capítulo. Al hacer la corrección $\lambda$ baja a 0.935, pero la conclusión es la misma: proteger solamente los huevos no es suficiente.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 2: ¿cómo salvar a las tortugas?
+
+Cada control reduce la mortalidad anual de un estado. La población comienza con su distribución estable y 1000 hembras adultas. La gráfica de la derecha muestra qué pasa con $\lambda$ si se protege un solo estado a la vez.
+
+1.  Reduzca a cero la mortalidad de los huevos y recién nacidos. ¿Es suficiente?
+2.  ¿Cuánto hay que reducir la mortalidad de los juveniles grandes para que la población deje de disminuir?
+3.  Los excluidores de tortugas protegen a la vez a juveniles grandes, subadultos y adultas. Reduzca la mortalidad de los tres en 20%. ¿Qué pasa si además se protegen los nidos?
+4.  Elimine otra vez solamente la mortalidad de los huevos y mire los primeros años. ¿Por qué al principio el número de adultas es casi igual al que habría sin protección?
+
+```{=html}
+<div class="sim" id="sim-tortugas"></div>
+```
+:::
+:::
+
+## Más allá de la matriz constante
+
+Los modelos de este capítulo suponen que las tasas son constantes y se concentran en lo que pasa a largo plazo. En los últimos 25 años la teoría ha avanzado sobre todo en relajar estas dos suposiciones.
+
+**Dinámica transitoria.** Después de una sequía, una cosecha o la liberación de animales criados en cautiverio, la estructura de edades está lejos de ser estable. Durante un tiempo la población puede crecer mucho más rápido o más despacio de lo que indica $\lambda$, e incluso disminuir aunque $\lambda$ sea mayor que 1. Hoy existen índices para medir estos efectos [@Stott2011]. En un análisis de 132 especies de plantas, estos cambios transitorios explicaron cerca de la mitad o más de la dinámica de las poblaciones en ambientes variables [@McDonald2016]. Por eso no basta con conocer $\lambda$ si lo que nos interesa son los próximos cinco años.
+
+**Ambientes variables.** Si las tasas cambian de un año a otro, cada año tiene su propia matriz. Igual que en el modelo exponencial con $r$ variable del [capítulo 4](Modelos1pob.qmd), la población crece a largo plazo más despacio que lo que indica la matriz promedio. Supongamos que en los años buenos la población se multiplica por 1.3 y en los malos por 0.7. En promedio $\lambda = 1$, pero después de un año bueno y uno malo queda $1.3 \times 0.7 = 0.91$ de la población original.
+
+**Tamaños continuos.** Dividir a los individuos en clases de tamaño es arbitrario: ¿dónde termina un árbol pequeño y comienza uno mediano? Los **modelos integrales de proyección** evitan este problema [@Easterling2000]. En vez de una matriz utilizan curvas que describen cómo la sobrevivencia, el crecimiento y la reproducción cambian de manera continua con el tamaño. Estas curvas se estiman con regresiones a partir de los datos de cada individuo, y el resultado se analiza igual que una matriz: tiene un $\lambda$, una distribución estable, un valor reproductivo y elasticidades [@Merow2014].

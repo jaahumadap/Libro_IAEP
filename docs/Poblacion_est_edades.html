@@ -26,7 +26,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -76,6 +130,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -179,8 +262,20 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#cuándo-se-cuentan-los-individuos" id="toc-cuándo-se-cuentan-los-individuos" class="nav-link active" data-scroll-target="#cuándo-se-cuentan-los-individuos"><span class="header-section-number">5.1</span> ¿Cuándo se cuentan los individuos?</a></li>
+  <li><a href="#estructura-de-edades-estable" id="toc-estructura-de-edades-estable" class="nav-link" data-scroll-target="#estructura-de-edades-estable"><span class="header-section-number">5.2</span> Estructura de edades estable</a></li>
+  <li><a href="#distribución-de-edad-estacionaria" id="toc-distribución-de-edad-estacionaria" class="nav-link" data-scroll-target="#distribución-de-edad-estacionaria"><span class="header-section-number">5.3</span> Distribución de edad estacionaria</a></li>
+  <li><a href="#valor-reproductivo" id="toc-valor-reproductivo" class="nav-link" data-scroll-target="#valor-reproductivo"><span class="header-section-number">5.4</span> Valor reproductivo</a></li>
+  <li><a href="#clases-que-no-son-edades" id="toc-clases-que-no-son-edades" class="nav-link" data-scroll-target="#clases-que-no-son-edades"><span class="header-section-number">5.5</span> Clases que no son edades</a></li>
+  <li><a href="#qué-tasa-importa-más" id="toc-qué-tasa-importa-más" class="nav-link" data-scroll-target="#qué-tasa-importa-más"><span class="header-section-number">5.6</span> ¿Qué tasa importa más?</a></li>
+  <li><a href="#más-allá-de-la-matriz-constante" id="toc-más-allá-de-la-matriz-constante" class="nav-link" data-scroll-target="#más-allá-de-la-matriz-constante"><span class="header-section-number">5.7</span> Más allá de la matriz constante</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -204,10 +299,827 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Todos los modelos discutidos hasta ahora han ignorado el efecto de la edad de los individuos en el crecimiento de una población. Desde el punto de vista de su aplicabilidad, los modelos con estructura de edad ofrecen una herramienta valiosa pues permiten predecir qué pasa con individuos de diferentes edades en la población. La idea general es escribir una ecuación para cada clase de edad con su mortalidad y natalidad específicas. Hagamos una distinción primero entre <strong>edad</strong> y <strong>clase de edad</strong>.</p>
+<p>La edad simplemente denota el tiempo que ha pasado (en alguna unidad conveniente) desde el nacimiento de un individuo hasta el presente. Entre más pequeña es la unidad utilizada, más precisa es nuestra medida de la edad. Sin embargo, utilizar una unidad muy pequeña (por ejemplo, días para humanos) constituye un problema desde el punto de vista analítico, pues el número de ecuaciones que tendríamos que escribir sería demasiado grande (una para cada edad en días). Por ello en los modelos con estructura de edades se agrupan intervalos de edades en grupos o clases de edades. La <a href="#fig-clases" class="quarto-xref">Figura&nbsp;<span>5.1</span></a> ilustra la diferencia entre estos dos conceptos:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>punta <span class="ot">&lt;-</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.2</span>, <span class="st">"cm"</span>), <span class="at">type =</span> <span class="st">"closed"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rect</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">xmax =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">ymin =</span> <span class="fl">0.05</span>, <span class="at">ymax =</span> <span class="fl">0.55</span>), <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"#d6e6fa"</span>, <span class="st">"#eaf2fc"</span>, <span class="st">"#d6e6fa"</span>)) <span class="sc">+</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">y =</span> <span class="fl">0.3</span>, <span class="at">label =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>), <span class="at">size =</span> <span class="dv">5</span>, <span class="at">colour =</span> azul, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> <span class="fl">3.5</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="dv">0</span>, <span class="at">arrow =</span> punta, <span class="at">colour =</span> <span class="st">"#333333"</span>) <span class="sc">+</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">xend =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.07</span>, <span class="at">yend =</span> <span class="fl">0.07</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>) <span class="sc">+</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.24</span>, <span class="at">label =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">size =</span> <span class="fl">4.5</span>) <span class="sc">+</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="sc">-</span><span class="fl">0.15</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="sc">-</span><span class="fl">0.24</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Clase de edad"</span>, <span class="st">"Edad"</span>), <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">4.2</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>) <span class="sc">+</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.95</span>, <span class="fl">3.5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.35</span>, <span class="fl">0.6</span>)) <span class="sc">+</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-clases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Poblacion_est_edades_files/figure-html/fig-clases-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.1: Diferencia entre edad y clases de edad. La clase 1 agrupa a los individuos que tienen entre 0 y 1 unidades de edad, la clase 2 a los que tienen entre 1 y 2, y así sucesivamente.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>¿Cómo describimos la estructura de edades de una población? La manera más sencilla es colocando el número de individuos en cada clase de edad observados en un tiempo determinado. Esto se puede visualizar más fácilmente en un vector:</p>
+<p><span class="math display">\[
+\begin{bmatrix} N_1(t) \\ N_2(t) \\ N_3(t) \\ N_4(t) \end{bmatrix} = \mathbf{N}(t)
+\]</span></p>
+<p>Nótese que hemos hecho un cambio en la notación. <span class="math inline">\(N_1(t)\)</span> denota el número de individuos en la <strong>clase de edad</strong> 1 en el tiempo <span class="math inline">\(t\)</span> y así para los demás elementos del vector. La negrilla en <span class="math inline">\(\mathbf{N}(t)\)</span> indica que se trata de un vector. Lógicamente, la suma de todos los elementos del vector resulta en el número total de individuos en el tiempo <span class="math inline">\(t\)</span>, denotado simplemente como <span class="math inline">\(N(t)\)</span>.</p>
+<p>Ya estamos en posición de escribir ecuaciones para cada clase de edad. Simplemente hay que reconocer que cada clase es como un estado en el ciclo de vida del animal:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>vuelta <span class="ot">&lt;-</span> <span class="cf">function</span>(i) <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(i, i, <span class="fl">1.2</span> <span class="sc">-</span> <span class="fl">0.13</span> <span class="sc">*</span> (i <span class="sc">-</span> <span class="dv">2</span>), <span class="fl">1.2</span> <span class="sc">-</span> <span class="fl">0.13</span> <span class="sc">*</span> (i <span class="sc">-</span> <span class="dv">2</span>)),</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">0.42</span> <span class="sc">-</span> <span class="fl">0.24</span> <span class="sc">*</span> (i <span class="sc">-</span> <span class="dv">2</span>), <span class="fl">0.42</span> <span class="sc">-</span> <span class="fl">0.24</span> <span class="sc">*</span> (i <span class="sc">-</span> <span class="dv">2</span>), <span class="fl">0.7</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rect</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span> <span class="sc">-</span> <span class="fl">0.28</span>, <span class="at">xmax =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.28</span>, <span class="at">ymin =</span> <span class="fl">0.72</span>, <span class="at">ymax =</span> <span class="fl">1.28</span>), <span class="at">fill =</span> <span class="st">"#eaf2fc"</span>, <span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">1</span>, <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"N["</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="st">"]"</span>)), <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="fl">5.5</span>) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span> <span class="sc">+</span> <span class="fl">0.3</span>, <span class="at">xend =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span> <span class="sc">+</span> <span class="fl">0.7</span>, <span class="at">y =</span> <span class="dv">1</span>, <span class="at">yend =</span> <span class="dv">1</span>), <span class="at">arrow =</span> punta, <span class="at">colour =</span> <span class="st">"#333333"</span>) <span class="sc">+</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span> <span class="sc">+</span> <span class="fl">0.49</span>, <span class="fl">1.14</span>, <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"P["</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="st">"]"</span>)), <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="fl">4.8</span>) <span class="sc">+</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lapply</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>, <span class="cf">function</span>(i) <span class="fu">geom_path</span>(<span class="at">data =</span> <span class="fu">vuelta</span>(i), <span class="fu">aes</span>(x, y), <span class="at">arrow =</span> punta, <span class="at">colour =</span> naranja, <span class="at">linewidth =</span> <span class="fl">0.8</span>)) <span class="sc">+</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span> <span class="sc">-</span> <span class="fl">0.35</span>, <span class="fl">0.52</span> <span class="sc">-</span> <span class="fl">0.24</span> <span class="sc">*</span> (<span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>), <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"F["</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>, <span class="st">"]"</span>)), <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="fl">4.8</span>) <span class="sc">+</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">4.3</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.3</span>)) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-leslie" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-leslie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Poblacion_est_edades_files/figure-html/fig-leslie-1.png" class="img-fluid figure-img" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-leslie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.2: Representación de la dinámica de una población de cuatro clases de edad. Los individuos de la clase 1 no se reproducen, mientras que cada individuo de las clases 2, 3 y 4 contribuye con <span class="math inline">\(F_2\)</span>, <span class="math inline">\(F_3\)</span> y <span class="math inline">\(F_4\)</span> individuos a la clase 1, respectivamente. <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> y <span class="math inline">\(P_3\)</span> representan las probabilidades de transición de la clase 1 a la 2, de la 2 a la 3 y de la 3 a la 4, respectivamente.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En la <a href="#fig-leslie" class="quarto-xref">Figura&nbsp;<span>5.2</span></a> tenemos todos los elementos para escribir un modelo con estructura de edades. <span class="math inline">\(P_i\)</span> denota la probabilidad de pasar de la clase <span class="math inline">\(i\)</span> a la clase <span class="math inline">\(i+1\)</span>, o lo que es lo mismo:</p>
+<p><span class="math display">\[
+P_i = \frac{l(i)}{l(i-1)}
+\]</span></p>
+<p>donde <span class="math inline">\(l(i)\)</span> es la probabilidad de llegar vivo a la <strong>edad</strong> <span class="math inline">\(i\)</span> (la columna <span class="math inline">\(l_x\)</span> de la <a href="Ind_Pob_Dist.html#tbl-caracoles" class="quarto-xref">Tabla&nbsp;<span>3.2</span></a>). <span class="math inline">\(F_i\)</span> es la fertilidad de la clase <span class="math inline">\(i\)</span> corregida por la probabilidad de pasar de la clase <span class="math inline">\(i\)</span> a la clase <span class="math inline">\(i+1\)</span>:</p>
+<p><span class="math display">\[
+F_i = b(i)\,P_i
+\]</span></p>
+<p>donde <span class="math inline">\(b(i)\)</span> es el número de crías que tiene un individuo al cumplir la edad <span class="math inline">\(i\)</span> (la columna <span class="math inline">\(m_x\)</span> de la misma tabla). De esta manera podemos escribir cuatro ecuaciones de diferencia, una para cada clase de edad:</p>
+<p><span class="math display">\[
+\begin{aligned}
+N_1(t+1) &amp;= F_2 N_2(t) + F_3 N_3(t) + F_4 N_4(t) \\
+N_2(t+1) &amp;= P_1 N_1(t) \\
+N_3(t+1) &amp;= P_2 N_2(t) \\
+N_4(t+1) &amp;= P_3 N_3(t)
+\end{aligned}
+\]</span></p>
+<p>La primera ecuación solamente tiene tres términos pues estamos asumiendo que la clase 1 no se reproduce. Las siguientes tres ecuaciones describen las probabilidades de transición de una clase de edad a la otra. Todo esto lo podemos escribir de una manera más simplificada utilizando notación de matrices:</p>
+<p><span class="math display">\[
+\begin{bmatrix} N_1 \\ N_2 \\ N_3 \\ N_4 \end{bmatrix}_{t+1} =
+\begin{bmatrix} 0 &amp; F_2 &amp; F_3 &amp; F_4 \\ P_1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; P_2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; P_3 &amp; 0 \end{bmatrix}
+\begin{bmatrix} N_1 \\ N_2 \\ N_3 \\ N_4 \end{bmatrix}_{t}
+\]</span></p>
+<p>o también como</p>
+<p><span id="eq-leslie"><span class="math display">\[
+\mathbf{N}(t+1) = \mathbf{A}\,\mathbf{N}(t)
+\tag{5.1}\]</span></span></p>
+<p>donde <span class="math inline">\(\mathbf{A}\)</span> se denomina comúnmente como la <strong>matriz de Leslie</strong> <span class="citation" data-cites="Leslie1945">(<a href="#ref-Leslie1945" role="doc-biblioref">Leslie 1945</a>)</span>. La primera fila de esta matriz contiene las fertilidades de cada clase de edad mientras que la sub-diagonal consiste de las probabilidades de transición de una clase de edad a la otra. Todos los parámetros de esta matriz se pueden determinar directamente a partir de una tabla de vida como la <a href="Ind_Pob_Dist.html#tbl-caracoles" class="quarto-xref">Tabla&nbsp;<span>3.2</span></a>.</p>
+<section id="cuándo-se-cuentan-los-individuos" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="cuándo-se-cuentan-los-individuos"><span class="header-section-number">5.1</span> ¿Cuándo se cuentan los individuos?</h2>
+<p>La corrección <span class="math inline">\(F_i = b(i)P_i\)</span> parece un detalle, pero es fácil equivocarse. Aquí estamos suponiendo que la población se cuenta justo <strong>después</strong> de la época de reproducción. La clase 1 son entonces los recién nacidos, y para que un individuo tenga crías en el siguiente conteo primero tiene que sobrevivir una unidad de tiempo; por eso se multiplica por <span class="math inline">\(P_i\)</span>. Esto tiene una consecuencia: los individuos de la clase 1 que sobreviven cumplen un año justo antes del siguiente conteo. Si la especie se reproduce al cumplir un año, <span class="math inline">\(F_1\)</span> no es cero, aunque los recién nacidos no puedan reproducirse.</p>
+<p>Si la población se cuenta justo <strong>antes</strong> de la época de reproducción, los individuos más jóvenes que se ven ya tienen casi un año. En este caso lo que hay que descontar es la mortalidad de las crías durante su primer año, y la fertilidad sería <span class="math inline">\(F_i = b(i)\,l(1)\)</span>. Las dos maneras de contar dan la misma tasa de crecimiento si no se mezclan. Una revisión de los modelos publicados para animales encontró que en 34% de los estudios se había olvidado incluir la sobrevivencia en la fertilidad, y que en 62% se había retrasado por error un año la primera reproducción <span class="citation" data-cites="Kendall2019">(<a href="#ref-Kendall2019" role="doc-biblioref">Kendall et&nbsp;al. 2019</a>)</span>.</p>
+</section>
+<section id="estructura-de-edades-estable" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="estructura-de-edades-estable"><span class="header-section-number">5.2</span> Estructura de edades estable</h2>
+<p>¿Qué sucede si iteramos este modelo muchísimas veces? Supongamos que tenemos una especie con la siguiente matriz de Leslie, en la que los individuos sí se reproducen al cumplir un año (<span class="math inline">\(F_1 = 1.6\)</span>):</p>
+<p><span class="math display">\[
+\mathbf{A} = \begin{bmatrix} 1.6 &amp; 1.5 &amp; 0.25 &amp; 0 \\ 0.8 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0.5 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0.25 &amp; 0 \end{bmatrix}
+\]</span></p>
+<p>y las siguientes condiciones iniciales:</p>
+<p><span class="math display">\[
+\mathbf{N}(0) = \begin{bmatrix} 200 \\ 0 \\ 0 \\ 0 \end{bmatrix}
+\]</span></p>
+<p>Es decir, comenzamos con 200 individuos de la clase 1 y ningún individuo de las otras clases. Si iteramos la <a href="#eq-leslie" class="quarto-xref">Ecuación&nbsp;<span>5.1</span></a> una vez nos resulta el siguiente vector:</p>
+<p><span class="math display">\[
+\mathbf{N}(1) = \begin{bmatrix} 320 \\ 160 \\ 0 \\ 0 \end{bmatrix}
+\]</span></p>
+<p>Si seguimos iterando muchísimas veces y graficamos los resultados obtendremos la siguiente figura:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">c</span>(<span class="fl">1.6</span>, <span class="fl">1.5</span>, <span class="fl">0.25</span>, <span class="dv">0</span>),</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>           <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="dv">0</span>,   <span class="dv">0</span>,    <span class="dv">0</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>           <span class="fu">c</span>(<span class="dv">0</span>,   <span class="fl">0.5</span>, <span class="dv">0</span>,    <span class="dv">0</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>           <span class="fu">c</span>(<span class="dv">0</span>,   <span class="dv">0</span>,   <span class="fl">0.25</span>, <span class="dv">0</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="at">nrow =</span> <span class="dv">4</span>, <span class="at">ncol =</span> <span class="dv">11</span>)       <span class="co"># una fila por clase, una columna por tiempo (0 a 10)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>N[, <span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) N[, t <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> A <span class="sc">%*%</span> N[, t]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">each =</span> <span class="dv">4</span>), <span class="at">clase =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">11</span>)), <span class="at">n =</span> <span class="fu">as.vector</span>(N))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">subset</span>(datos, n <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(datos, <span class="fu">aes</span>(t, n, <span class="at">colour =</span> clase)) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.7</span>) <span class="sc">+</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> <span class="fu">subset</span>(datos, t <span class="sc">==</span> <span class="dv">10</span>), <span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"Clase"</span>, clase)), <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">nudge_x =</span> <span class="fl">0.2</span>, <span class="at">size =</span> <span class="fl">4.2</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>) <span class="sc">+</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja, verde, morado)) <span class="sc">+</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">11.3</span>)) <span class="sc">+</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">breaks =</span> <span class="dv">10</span><span class="sc">^</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">6</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">1e6</span>), <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_log</span>()) <span class="sc">+</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"Número de individuos (escala log)"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-estable" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-estable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Poblacion_est_edades_files/figure-html/fig-estable-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-estable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.3: Variación en el número de individuos de 4 clases de edad dada la matriz anterior y las condiciones iniciales [200, 0, 0, 0]. El eje vertical es logarítmico, así que cada línea comienza cuando aparecen los primeros individuos de esa clase.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Nótese que después del tiempo 4, la <strong>proporción relativa</strong> de individuos en las diferentes clases casi no cambia aunque la población sigue creciendo. A partir de estos resultados se puede calcular la <strong>distribución de edad estable de la población</strong>:</p>
+<p><span class="math display">\[
+\mathbf{N}(10) = \begin{bmatrix} 369\,196 \\ 135\,901 \\ 31\,266 \\ 3\,596 \end{bmatrix}
+\quad \text{o en proporci}\acute{\text{o}}\text{n:} \quad
+\begin{bmatrix} 0.68 \\ 0.25 \\ 0.06 \\ 0.01 \end{bmatrix}
+\]</span></p>
+<p>Es decir, después de cierto tiempo la proporción de individuos en cada clase de edad se estabiliza de la siguiente manera: 68% individuos de la clase 1, 25% clase 2, 6% clase 3 y 1% clase 4.</p>
+<p>Esto nos lleva a una propiedad muy importante sobre los modelos con estructura de edades de una población: <strong>toda población con tasas de nacimiento y mortalidad <em>constantes</em> llega a una estructura de edad estable</strong>, sin importar con cuántos individuos de cada clase haya comenzado. La excepción son especies como el salmón rosado, en las que todos los individuos se reproducen a la misma edad (dos años) y después mueren. En este caso las generaciones nunca se mezclan y la estructura de edades oscila para siempre.</p>
+<p>¿Existe alguna manera analítica de calcular la estructura de edad estable de una población? Para todo sistema del tipo:</p>
+<p><span class="math display">\[
+\mathbf{N}(t+1) = \mathbf{A}\,\mathbf{N}(t)
+\]</span></p>
+<p>existe un vector <span class="math inline">\(\mathbf{n}\)</span> y un valor <span class="math inline">\(\lambda\)</span> tales que:</p>
+<p><span class="math display">\[
+\mathbf{A}\,\mathbf{n} = \lambda\,\mathbf{n}
+\]</span></p>
+<p>donde <span class="math inline">\(\mathbf{A}\)</span> es la matriz de Leslie, <span class="math inline">\(\lambda\)</span> es el <strong>autovalor dominante</strong> de <span class="math inline">\(\mathbf{A}\)</span> (valor propio o <em>dominant eigenvalue</em> en inglés) y <span class="math inline">\(\mathbf{n}\)</span> es el <strong>autovector derecho</strong> (vector propio derecho o <em>right eigenvector</em> en inglés). En palabras, cuando la población tiene la estructura de edades <span class="math inline">\(\mathbf{n}\)</span>, multiplicarla por la matriz es lo mismo que multiplicarla por un solo número. Este número es la tasa finita de aumento que vimos en el <a href="./Ind_Pob_Dist.html">capítulo 3</a>, y por lo tanto <span class="math inline">\(r = \ln(\lambda)\)</span>. No hay que confundirlo con <span class="math inline">\(R_0\)</span>: <span class="math inline">\(\lambda\)</span> es el aumento por unidad de tiempo y <span class="math inline">\(R_0\)</span> el aumento por generación. En nuestro ejemplo <span class="math inline">\(\lambda = 2.17\)</span> y <span class="math inline">\(R_0 = 2.9\)</span>.</p>
+<p>Los elementos del autovector derecho representan las proporciones de cada clase de edad en el equilibrio, es decir, la distribución de edad estable. Cada elemento de este vector es igual a:</p>
+<p><span id="eq-estable"><span class="math display">\[
+c(x) = \frac{e^{-rx}\, l(x)}{\sum_{x=0}^{k} e^{-rx}\, l(x)}
+\tag{5.2}\]</span></span></p>
+<p>donde <span class="math inline">\(x\)</span> representa la edad de un individuo, <span class="math inline">\(k\)</span> es la última edad y <span class="math inline">\(l(x)\)</span> es la probabilidad de un individuo de llegar vivo a la edad <span class="math inline">\(x\)</span>. Como contamos justo después de la reproducción, los individuos de edad <span class="math inline">\(x\)</span> son los de la clase <span class="math inline">\(x+1\)</span>. De esta manera, conociendo el valor de <span class="math inline">\(r\)</span> (calculado a partir de una tabla de vida, por ejemplo) puedo calcular la distribución de edad estable de la población sin iterar.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver cómo se calcula en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">eigen</span>(A)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="fu">Re</span>(e<span class="sc">$</span>values[<span class="dv">1</span>])                 <span class="co"># 2.173</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">log</span>(lambda)                          <span class="co"># 0.776</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">Re</span>(e<span class="sc">$</span>vectors[, <span class="dv">1</span>]); n <span class="sc">/</span> <span class="fu">sum</span>(n)       <span class="co"># 0.684 0.252 0.058 0.007</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Lo mismo a partir de la tabla de vida, sin iterar</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>x  <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>lx <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.8</span>, <span class="fl">0.4</span>, <span class="fl">0.1</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="sc">-</span>r <span class="sc">*</span> x) <span class="sc">*</span> lx <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">exp</span>(<span class="sc">-</span>r <span class="sc">*</span> x) <span class="sc">*</span> lx)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 1: la matriz de Leslie
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cambie las fertilidades (<span class="math inline">\(F_i\)</span>), las probabilidades de transición (<span class="math inline">\(P_i\)</span>) o el número inicial de individuos. Las dos últimas columnas son la distribución de edad estable (<span class="math inline">\(n_i\)</span>) y el valor reproductivo (<span class="math inline">\(v_i\)</span>), que veremos un poco más adelante. El primer ejemplo es el del texto; los otros dos son inventados.</p>
+<ol type="1">
+<li>Con el primer ejemplo, comience con 200 individuos de la clase 2 en vez de la clase 1. ¿Cambia <span class="math inline">\(\lambda\)</span>? ¿Cambia la distribución estable? ¿Cambia el número de individuos al final? Pruebe también con 200 individuos de la clase 4.</li>
+<li>En el ejemplo de una sola reproducción, ¿por qué las proporciones nunca se estabilizan? Haga que unos pocos individuos se reproduzcan un año más tarde (<span class="math inline">\(P_2 = 0.2\)</span> y <span class="math inline">\(F_3 = 3\)</span>). ¿Qué pasa?</li>
+<li>En la población que disminuye, ¿cuál tasa hay que aumentar en menor porcentaje para detener la caída: <span class="math inline">\(P_1\)</span> o <span class="math inline">\(F_4\)</span>?</li>
+</ol>
+<div class="sim" id="sim-leslie"></div>
+</div>
+</div>
+</section>
+<section id="distribución-de-edad-estacionaria" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="distribución-de-edad-estacionaria"><span class="header-section-number">5.3</span> Distribución de edad estacionaria</h2>
+<p>Si una población no está creciendo (<span class="math inline">\(\lambda = 1\)</span> ó <span class="math inline">\(r = 0\)</span>) se dice que la población tiene una <strong>distribución de edad estacionaria</strong>, pues la proporción de individuos en cada clase de edad no varía con el tiempo (estable) pero tampoco varía el número total de individuos en la población a través del tiempo. En realidad la distribución de edad estacionaria es un caso especial de una distribución de edad estable donde el tamaño de la población no varía en el tiempo.</p>
+<p>Una población no deja de crecer apenas sus tasas de nacimiento y mortalidad llegan al punto de reemplazo (<span class="math inline">\(R_0 = 1\)</span>). Si venía creciendo rápidamente tiene muchos jóvenes que todavía no se han reproducido. Cuando lo hagan, el número de nacimientos seguirá siendo mayor que el de muertes, y pasarán varias décadas hasta que la población llegue a su distribución estacionaria. Este fenómeno se llama <strong>inercia demográfica</strong> <span class="citation" data-cites="Keyfitz1971">(<a href="#ref-Keyfitz1971" role="doc-biblioref">Keyfitz 1971</a>)</span> y es muy importante en nuestra propia especie: las Naciones Unidas calculan que el 79% del aumento de la población mundial entre 2024 y 2054 se deberá a la estructura de edades joven que ya tenemos hoy <span class="citation" data-cites="UN2024">(<a href="#ref-UN2024" role="doc-biblioref">United Nations 2024</a>)</span>.</p>
+</section>
+<section id="valor-reproductivo" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="valor-reproductivo"><span class="header-section-number">5.4</span> Valor reproductivo</h2>
+<p>En una población con estructura de edades, no todos los individuos tienen el mismo valor en términos de su contribución al crecimiento de la población. Esto lo podemos llamar el <strong>valor reproductivo</strong> y es simplemente el número relativo de crías que quedan por nacer de un individuo de determinada edad. El valor reproductivo se calcula para cada edad (<span class="math inline">\(x\)</span>) asumiendo que la población ha llegado a su estructura de edad estable. Escribamos una ecuación para el valor reproductivo identificando todos sus términos:</p>
+<p><span id="eq-valor"><span class="math display">\[
+\underbrace{v(x)}_{\substack{\text{Valor} \\ \text{reproductivo} \\ \text{ahora}}} = \int_{y=x}^{x_{\text{max}}} \underbrace{b(y)}_{\substack{\text{Fecundidad} \\ \text{a la edad } y}} \; \underbrace{\frac{l(y)}{l(x)}}_{\substack{\text{Probabilidad de} \\ \text{sobrevivir de la} \\ \text{edad } x \text{ a la edad } y}} \; \underbrace{e^{-r(y-x)}}_{\substack{\text{Descuento por} \\ \text{nacer en} \\ \text{el futuro}}} \, dy
+\tag{5.3}\]</span></span></p>
+<p>donde <span class="math inline">\(y\)</span> es la edad que varía desde el presente <span class="math inline">\(x\)</span> hasta la edad máxima que puede alcanzar un individuo (<span class="math inline">\(x_{\text{max}}\)</span>). El último término de la ecuación representa lo que hay que descontar por el valor de una cría hacia el futuro; no es lo mismo producir crías a la edad <span class="math inline">\(x\)</span> que producirlas en una futura edad <span class="math inline">\(y\)</span>. En una población que crece, las crías producidas ahora tienen más valor pues generan más “interés compuesto” en el futuro. Lógicamente, hay que integrar desde <span class="math inline">\(x\)</span> hasta <span class="math inline">\(x_{\text{max}}\)</span> pues el valor reproductivo es el potencial de un individuo de la edad <span class="math inline">\(x\)</span> de contribuir con nuevos individuos ahora y en el futuro. Para facilitar el cálculo del valor reproductivo a partir de una tabla de vida, se puede re-arreglar esta ecuación de la siguiente manera:</p>
+<p><span id="eq-valorsuma"><span class="math display">\[
+v(x) = \frac{e^{rx}}{l(x)} \sum_{y=x}^{x_{\text{max}}} b(y)\,l(y)\,e^{-ry}
+\tag{5.4}\]</span></span></p>
+<p>En la <a href="#eq-valorsuma" class="quarto-xref">Ecuación&nbsp;<span>5.4</span></a> se ha sustituido la integral por una sumatoria para el caso en que las edades no se consideren continuas sino discretas. La siguiente tabla ilustra la manera como se calcula el valor reproductivo a partir de una tabla de vida. Es la misma población del ejemplo anterior (<span class="math inline">\(r = 0.776\)</span>):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>bx <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>crias  <span class="ot">&lt;-</span> bx <span class="sc">*</span> lx <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>r <span class="sc">*</span> x)              <span class="co"># b(y) l(y) e^(-ry)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>quedan <span class="ot">&lt;-</span> <span class="fu">rev</span>(<span class="fu">cumsum</span>(<span class="fu">rev</span>(crias)))            <span class="co"># suma desde la edad x hasta la última</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>vx     <span class="ot">&lt;-</span> <span class="fu">exp</span>(r <span class="sc">*</span> x) <span class="sc">/</span> lx <span class="sc">*</span> quedan</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="cf">function</span>(x, n) <span class="fu">formatC</span>(x, <span class="at">digits =</span> n, <span class="at">format =</span> <span class="st">"f"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(x, <span class="fu">d</span>(lx, <span class="dv">1</span>), bx, <span class="fu">d</span>(<span class="fu">exp</span>(r <span class="sc">*</span> x) <span class="sc">/</span> lx, <span class="dv">3</span>), <span class="fu">d</span>(crias, <span class="dv">3</span>), <span class="fu">d</span>(quedan, <span class="dv">3</span>), <span class="fu">d</span>(vx, <span class="dv">3</span>)),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"$x$"</span>, <span class="st">"$l(x)$"</span>, <span class="st">"$b(x)$"</span>, <span class="st">"$e^{rx}/l(x)$"</span>, <span class="st">"$b(x)</span><span class="sc">\\</span><span class="st">,l(x)</span><span class="sc">\\</span><span class="st">,e^{-rx}$"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"$</span><span class="sc">\\</span><span class="st">sum_{y=x} b(y)</span><span class="sc">\\</span><span class="st">,l(y)</span><span class="sc">\\</span><span class="st">,e^{-ry}$"</span>, <span class="st">"$v(x)$"</span>),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">align =</span> <span class="st">"crrrrrr"</span>, <span class="at">format =</span> <span class="st">"pipe"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in attr(x, "align"): 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in attr(x, "format"): 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div id="tbl-valor" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-valor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;5.1: Cálculo del valor reproductivo a partir de una tabla de vida.
+</figcaption>
+<div aria-describedby="tbl-valor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 14%">
+<col style="width: 23%">
+<col style="width: 34%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(l(x)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(b(x)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(e^{rx}/l(x)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(b(x)\,l(x)\,e^{-rx}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sum_{y=x} b(y)\,l(y)\,e^{-ry}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(v(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2.717</td>
+<td style="text-align: right;">0.736</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">2.717</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">11.808</td>
+<td style="text-align: right;">0.254</td>
+<td style="text-align: right;">0.264</td>
+<td style="text-align: right;">3.115</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">102.653</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>En el ejemplo de la <a href="#tbl-valor" class="quarto-xref">Tabla&nbsp;<span>5.1</span></a> se puede observar cómo los individuos de la edad 2 son los que mayor valor reproductivo tienen para este caso específico. Los recién nacidos valen menos porque muchos morirán antes de reproducirse, y los de edad 3 porque ya no les queda sino una cría por tener.</p>
+<p>En general, para cualquier sistema dado por la <a href="#eq-leslie" class="quarto-xref">Ecuación&nbsp;<span>5.1</span></a> el vector cuyos elementos son el valor reproductivo para cada clase está dado por el <strong>autovector izquierdo</strong> de la matriz de Leslie (<span class="math inline">\(\mathbf{A}\)</span>):</p>
+<p><span class="math display">\[
+\mathbf{v}'\mathbf{A} = \lambda\,\mathbf{v}'
+\]</span></p>
+<p>donde <span class="math inline">\(\mathbf{v}'\)</span> es el transpuesto del autovector izquierdo que contiene los valores reproductivos y <span class="math inline">\(\lambda\)</span> es el autovalor dominante de <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<p>Si calculamos este autovector para nuestro ejemplo el resultado es <span class="math inline">\([1,\ 0.72,\ 0.12,\ 0]\)</span>, que no se parece a la última columna de la <a href="#tbl-valor" class="quarto-xref">Tabla&nbsp;<span>5.1</span></a>. No hay ningún error. En la tabla estamos viendo a cada individuo justo <strong>antes</strong> de reproducirse, mientras que en la matriz lo contamos justo <strong>después</strong>, cuando sus crías ya están en la clase 1. La diferencia entre los dos valores es exactamente <span class="math inline">\(b(x)\)</span>, las crías que acaban de nacer: para la edad 2, por ejemplo, <span class="math inline">\(3.12 - 3 = 0.12\)</span>. Lo que queda es el valor reproductivo <strong>residual</strong>, es decir, el que depende de las crías que todavía no ha tenido.</p>
+</section>
+<section id="clases-que-no-son-edades" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="clases-que-no-son-edades"><span class="header-section-number">5.5</span> Clases que no son edades</h2>
+<p>En muchas especies la edad no es lo más importante, o es imposible de medir. La probabilidad de que un árbol sobreviva y se reproduzca depende más de su tamaño que de los años que tiene, y a una tortuga adulta no se le puede preguntar la edad. En estos casos se agrupan los individuos por <strong>estados</strong>: huevos, juveniles y adultos, por ejemplo, o clases de tamaño <span class="citation" data-cites="Lefkovitch1965">(<a href="#ref-Lefkovitch1965" role="doc-biblioref">Lefkovitch 1965</a>)</span>. La diferencia con la matriz de Leslie es que en una unidad de tiempo un individuo puede <strong>permanecer</strong> en el mismo estado, además de pasar al siguiente. La diagonal de la matriz ya no es siempre cero. Todo lo demás (<span class="math inline">\(\lambda\)</span>, la distribución estable y el valor reproductivo) se calcula de la misma manera.</p>
+<p>El ejemplo más conocido es el de la tortuga caguama (<em>Caretta caretta</em>) en el sureste de Estados Unidos <span class="citation" data-cites="Crouse1987">(<a href="#ref-Crouse1987" role="doc-biblioref">Crouse et&nbsp;al. 1987</a>)</span>. El ciclo de vida se dividió en siete estados: huevos y recién nacidos (1), juveniles pequeños (2), juveniles grandes (3), subadultos (4) y tres estados de hembras adultas: las que anidan por primera vez (5), las que lo hicieron el año anterior (6) y las demás (7). La unidad de tiempo es un año:</p>
+<p><span class="math display">\[
+\mathbf{A} = \begin{bmatrix}
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 127 &amp; 4 &amp; 80 \\
+0.6747 &amp; 0.7370 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0.0486 &amp; 0.6610 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0.0147 &amp; 0.6907 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0.0518 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 0.8091 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0.8091 &amp; 0.8089
+\end{bmatrix}
+\]</span></p>
+<p>Un juvenil grande, por ejemplo, tiene cada año una probabilidad de 0.66 de sobrevivir y seguir siendo juvenil grande, y de apenas 0.015 de sobrevivir y pasar a subadulto. El autovalor dominante de esta matriz es <span class="math inline">\(\lambda = 0.945\)</span>. Es decir, con estas tasas la población disminuiría 5.5% cada año.</p>
+</section>
+<section id="qué-tasa-importa-más" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="qué-tasa-importa-más"><span class="header-section-number">5.6</span> ¿Qué tasa importa más?</h2>
+<p>¿Qué se puede hacer para que la población de tortugas deje de disminuir? Se pueden proteger los nidos en las playas, o evitar que los juveniles y adultos mueran en las redes de pesca. El modelo permite comparar estas opciones antes de gastar tiempo y dinero en ellas. La <strong>elasticidad</strong> mide en qué porcentaje cambia <span class="math inline">\(\lambda\)</span> cuando una tasa aumenta en 1% <span class="citation" data-cites="deKroon1986">(<a href="#ref-deKroon1986" role="doc-biblioref"><span class="nocase">de Kroon et&nbsp;al.</span> 1986</a>)</span>. Para un elemento <span class="math inline">\(a_{ij}\)</span> de la matriz (fila <span class="math inline">\(i\)</span>, columna <span class="math inline">\(j\)</span>),</p>
+<p><span id="eq-elasticidad"><span class="math display">\[
+e_{ij} = \frac{a_{ij}}{\lambda}\,\frac{\partial \lambda}{\partial a_{ij}} = \frac{a_{ij}}{\lambda}\,\frac{v_i\, n_j}{\sum_{k} v_k\, n_k}
+\tag{5.5}\]</span></span></p>
+<p>donde <span class="math inline">\(\mathbf{n}\)</span> es la distribución estable y <span class="math inline">\(\mathbf{v}\)</span> el valor reproductivo. La ecuación tiene una lógica sencilla: una transición importa mucho cuando hay muchos individuos que la pueden hacer (<span class="math inline">\(n_j\)</span>) y cuando el estado al que llegan es valioso (<span class="math inline">\(v_i\)</span>).</p>
+<p>La sobrevivencia anual de cada estado aparece en dos elementos de la matriz (permanecer y pasar al siguiente), así que en la <a href="#fig-elasticidad" class="quarto-xref">Figura&nbsp;<span>5.4</span></a> se cambió directamente la sobrevivencia y se volvió a calcular <span class="math inline">\(\lambda\)</span>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sobrevive <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.6747</span>, <span class="fl">0.7857</span>, <span class="fl">0.6758</span>, <span class="fl">0.7425</span>, <span class="fl">0.8091</span>, <span class="fl">0.8091</span>, <span class="fl">0.8091</span>)   <span class="co"># sobrevivencia anual</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>duracion  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">32</span>)                                     <span class="co"># años en cada estado</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>huevos    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">127</span>, <span class="dv">4</span>, <span class="dv">80</span>)                                   <span class="co"># huevos por hembra</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>tortugas <span class="ot">&lt;-</span> <span class="cf">function</span>(p, <span class="at">f =</span> huevos) {</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  pasa <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(duracion <span class="sc">==</span> <span class="dv">1</span>, p, p<span class="sc">^</span>duracion <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p<span class="sc">^</span>duracion))</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  M <span class="ot">&lt;-</span> <span class="fu">diag</span>(p <span class="sc">-</span> pasa)                                  <span class="co"># permanecer en el estado</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  M[<span class="fu">cbind</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">7</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>)] <span class="ot">&lt;-</span> pasa[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>]                      <span class="co"># pasar al siguiente</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  M[<span class="dv">1</span>, ] <span class="ot">&lt;-</span> M[<span class="dv">1</span>, ] <span class="sc">+</span> f</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  M</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>crece <span class="ot">&lt;-</span> <span class="cf">function</span>(M) <span class="fu">max</span>(<span class="fu">Re</span>(<span class="fu">eigen</span>(M)<span class="sc">$</span>values))</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>base   <span class="ot">&lt;-</span> <span class="fu">crece</span>(<span class="fu">tortugas</span>(sobrevive))                   <span class="co"># 0.945</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>sube   <span class="ot">&lt;-</span> <span class="cf">function</span>(i) <span class="fu">replace</span>(sobrevive, i, sobrevive[i] <span class="sc">*</span> <span class="fl">1.001</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>cambio <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">sapply</span>(<span class="fu">list</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span><span class="sc">:</span><span class="dv">7</span>), <span class="cf">function</span>(i) <span class="fu">crece</span>(<span class="fu">tortugas</span>(<span class="fu">sube</span>(i)))),</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>            <span class="fu">crece</span>(<span class="fu">tortugas</span>(sobrevive, huevos <span class="sc">*</span> <span class="fl">1.001</span>)))</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>nombres <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Huevos y recién nacidos"</span>, <span class="st">"Juveniles pequeños"</span>, <span class="st">"Juveniles grandes"</span>, <span class="st">"Subadultos"</span>, <span class="st">"Adultas"</span>, <span class="st">"Fecundidad"</span>)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>elas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">tasa =</span> <span class="fu">factor</span>(nombres, <span class="at">levels =</span> <span class="fu">rev</span>(nombres)), <span class="at">e =</span> (cambio <span class="sc">/</span> base <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="fl">0.001</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(elas, <span class="fu">aes</span>(e, tasa)) <span class="sc">+</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.62</span>, <span class="at">fill =</span> <span class="fu">c</span>(naranja, <span class="fu">rep</span>(azul, <span class="dv">4</span>), naranja)) <span class="sc">+</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">formatC</span>(e, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">format =</span> <span class="st">"f"</span>)), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.25</span>, <span class="at">size =</span> <span class="fl">4.2</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>) <span class="sc">+</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.48</span>), <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Elasticidad de "</span> <span class="sc">*</span> lambda), <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.major.y =</span> <span class="fu">element_blank</span>(), <span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-elasticidad" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-elasticidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Poblacion_est_edades_files/figure-html/fig-elasticidad-1.png" class="img-fluid figure-img" width="652">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-elasticidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.4: Elasticidad de <span class="math inline">\(\lambda\)</span> en la tortuga caguama: porcentaje en que aumenta <span class="math inline">\(\lambda\)</span> si la sobrevivencia anual de cada estado, o la fecundidad, aumenta en 1%. Calculada con los datos de Crouse y colaboradores <span class="citation" data-cites="Crouse1987">(<a href="#ref-Crouse1987" role="doc-biblioref">1987</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>El resultado puede sorprender. La sobrevivencia de los huevos es la que menos importa: aunque se salvaran <em>todos</em> los huevos y recién nacidos, <span class="math inline">\(\lambda\)</span> subiría apenas a 0.97 y la población seguiría disminuyendo. En cambio, basta con que la sobrevivencia anual de los juveniles grandes suba de 0.68 a 0.77 para que la población se estabilice. Los juveniles grandes, subadultos y adultas son los que se ahogan en las redes de arrastre camaroneras. La solución son los <strong>dispositivos excluidores de tortugas</strong>, una reja con una salida de escape en la red. Estados Unidos los exigió en la pesca de camarón a partir de 1992, y un segundo modelo predijo que la población aumentaría, pero muy lentamente: con las reglas de esa época tardaría unos 70 años en multiplicarse por diez <span class="citation" data-cites="Crowder1994">(<a href="#ref-Crowder1994" role="doc-biblioref">Crowder et&nbsp;al. 1994</a>)</span>.</p>
+<p>¿Funcionó? Solo en parte. Tres décadas después, el número de nidos en el Atlántico noroccidental lleva más de veinte años estable, sin aumentar ni disminuir, y la captura accidental sigue siendo la principal amenaza <span class="citation" data-cites="NMFS2023">(<a href="#ref-NMFS2023" role="doc-biblioref">National Marine Fisheries Service y U.S. Fish and Wildlife Service 2023</a>)</span>. Esto nos recuerda dos cosas. Primero, estos modelos no predicen el futuro: nos dicen qué pasaría <strong>si</strong> las tasas se mantuvieran constantes. Segundo, los números de la matriz también tienen errores. En la matriz original, por ejemplo, la fecundidad no está corregida por la sobrevivencia de las adultas, como vimos al comienzo del capítulo. Al hacer la corrección <span class="math inline">\(\lambda\)</span> baja a 0.935, pero la conclusión es la misma: proteger solamente los huevos no es suficiente.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 2: ¿cómo salvar a las tortugas?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cada control reduce la mortalidad anual de un estado. La población comienza con su distribución estable y 1000 hembras adultas. La gráfica de la derecha muestra qué pasa con <span class="math inline">\(\lambda\)</span> si se protege un solo estado a la vez.</p>
+<ol type="1">
+<li>Reduzca a cero la mortalidad de los huevos y recién nacidos. ¿Es suficiente?</li>
+<li>¿Cuánto hay que reducir la mortalidad de los juveniles grandes para que la población deje de disminuir?</li>
+<li>Los excluidores de tortugas protegen a la vez a juveniles grandes, subadultos y adultas. Reduzca la mortalidad de los tres en 20%. ¿Qué pasa si además se protegen los nidos?</li>
+<li>Elimine otra vez solamente la mortalidad de los huevos y mire los primeros años. ¿Por qué al principio el número de adultas es casi igual al que habría sin protección?</li>
+</ol>
+<div class="sim" id="sim-tortugas"></div>
+</div>
+</div>
+</section>
+<section id="más-allá-de-la-matriz-constante" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="más-allá-de-la-matriz-constante"><span class="header-section-number">5.7</span> Más allá de la matriz constante</h2>
+<p>Los modelos de este capítulo suponen que las tasas son constantes y se concentran en lo que pasa a largo plazo. En los últimos 25 años la teoría ha avanzado sobre todo en relajar estas dos suposiciones.</p>
+<p><strong>Dinámica transitoria.</strong> Después de una sequía, una cosecha o la liberación de animales criados en cautiverio, la estructura de edades está lejos de ser estable. Durante un tiempo la población puede crecer mucho más rápido o más despacio de lo que indica <span class="math inline">\(\lambda\)</span>, e incluso disminuir aunque <span class="math inline">\(\lambda\)</span> sea mayor que 1. Hoy existen índices para medir estos efectos <span class="citation" data-cites="Stott2011">(<a href="#ref-Stott2011" role="doc-biblioref">Stott et&nbsp;al. 2011</a>)</span>. En un análisis de 132 especies de plantas, estos cambios transitorios explicaron cerca de la mitad o más de la dinámica de las poblaciones en ambientes variables <span class="citation" data-cites="McDonald2016">(<a href="#ref-McDonald2016" role="doc-biblioref">McDonald et&nbsp;al. 2016</a>)</span>. Por eso no basta con conocer <span class="math inline">\(\lambda\)</span> si lo que nos interesa son los próximos cinco años.</p>
+<p><strong>Ambientes variables.</strong> Si las tasas cambian de un año a otro, cada año tiene su propia matriz. Igual que en el modelo exponencial con <span class="math inline">\(r\)</span> variable del <a href="./Modelos1pob.html">capítulo 4</a>, la población crece a largo plazo más despacio que lo que indica la matriz promedio. Supongamos que en los años buenos la población se multiplica por 1.3 y en los malos por 0.7. En promedio <span class="math inline">\(\lambda = 1\)</span>, pero después de un año bueno y uno malo queda <span class="math inline">\(1.3 \times 0.7 = 0.91\)</span> de la población original.</p>
+<p><strong>Tamaños continuos.</strong> Dividir a los individuos en clases de tamaño es arbitrario: ¿dónde termina un árbol pequeño y comienza uno mediano? Los <strong>modelos integrales de proyección</strong> evitan este problema <span class="citation" data-cites="Easterling2000">(<a href="#ref-Easterling2000" role="doc-biblioref">Easterling et&nbsp;al. 2000</a>)</span>. En vez de una matriz utilizan curvas que describen cómo la sobrevivencia, el crecimiento y la reproducción cambian de manera continua con el tamaño. Estas curvas se estiman con regresiones a partir de los datos de cada individuo, y el resultado se analiza igual que una matriz: tiene un <span class="math inline">\(\lambda\)</span>, una distribución estable, un valor reproductivo y elasticidades <span class="citation" data-cites="Merow2014">(<a href="#ref-Merow2014" role="doc-biblioref">Merow et&nbsp;al. 2014</a>)</span>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Crouse1987" class="csl-entry" role="listitem">
+Crouse, Deborah T., Larry B. Crowder, y Hal Caswell. 1987. <span>«A stage-based population model for loggerhead sea turtles and implications for conservation»</span>. <em>Ecology</em> 68: 1412-23. <a href="https://doi.org/10.2307/1939225">https://doi.org/10.2307/1939225</a>.
+</div>
+<div id="ref-Crowder1994" class="csl-entry" role="listitem">
+Crowder, Larry B., Deborah T. Crouse, Selina S. Heppell, y Thomas H. Martin. 1994. <span>«Predicting the impact of turtle excluder devices on loggerhead sea turtle populations»</span>. <em>Ecological Applications</em> 4: 437-45. <a href="https://doi.org/10.2307/1941948">https://doi.org/10.2307/1941948</a>.
+</div>
+<div id="ref-deKroon1986" class="csl-entry" role="listitem">
+<span class="nocase">de Kroon, Hans, Anton Plaisier, Jan van Groenendael, y Hal Caswell</span>. 1986. <span>«Elasticity: the relative contribution of demographic parameters to population growth rate»</span>. <em>Ecology</em> 67: 1427-31. <a href="https://doi.org/10.2307/1938700">https://doi.org/10.2307/1938700</a>.
+</div>
+<div id="ref-Easterling2000" class="csl-entry" role="listitem">
+Easterling, Michael R., Stephen P. Ellner, y Philip M. Dixon. 2000. <span>«Size-specific sensitivity: applying a new structured population model»</span>. <em>Ecology</em> 81: 694-708.
+</div>
+<div id="ref-Kendall2019" class="csl-entry" role="listitem">
+Kendall, Bruce E., Masami Fujiwara, Jasmin Diaz-Lopez, Sandra Schneider, Jakob Voigt, y Sören Wiesner. 2019. <span>«Persistent problems in the construction of matrix population models»</span>. <em>Ecological Modelling</em> 406: 33-43. <a href="https://doi.org/10.1016/j.ecolmodel.2019.03.011">https://doi.org/10.1016/j.ecolmodel.2019.03.011</a>.
+</div>
+<div id="ref-Keyfitz1971" class="csl-entry" role="listitem">
+Keyfitz, Nathan. 1971. <span>«On the momentum of population growth»</span>. <em>Demography</em> 8: 71-80. <a href="https://doi.org/10.2307/2060339">https://doi.org/10.2307/2060339</a>.
+</div>
+<div id="ref-Lefkovitch1965" class="csl-entry" role="listitem">
+Lefkovitch, L. P. 1965. <span>«The study of population growth in organisms grouped by stages»</span>. <em>Biometrics</em> 21: 1-18. <a href="https://doi.org/10.2307/2528348">https://doi.org/10.2307/2528348</a>.
+</div>
+<div id="ref-Leslie1945" class="csl-entry" role="listitem">
+Leslie, P. H. 1945. <span>«On the use of matrices in certain population mathematics»</span>. <em>Biometrika</em> 33: 183-212. <a href="https://doi.org/10.1093/biomet/33.3.183">https://doi.org/10.1093/biomet/33.3.183</a>.
+</div>
+<div id="ref-McDonald2016" class="csl-entry" role="listitem">
+McDonald, Jenni L., Iain Stott, Stuart Townley, y Dave J. Hodgson. 2016. <span>«Transients drive the demographic dynamics of plant populations in variable environments»</span>. <em>Journal of Ecology</em> 104: 306-14. <a href="https://doi.org/10.1111/1365-2745.12528">https://doi.org/10.1111/1365-2745.12528</a>.
+</div>
+<div id="ref-Merow2014" class="csl-entry" role="listitem">
+Merow, Cory, Johan P. Dahlgren, C. Jessica E. Metcalf, et&nbsp;al. 2014. <span>«Advancing population ecology with integral projection models: a practical guide»</span>. <em>Methods in Ecology and Evolution</em> 5: 99-110. <a href="https://doi.org/10.1111/2041-210X.12146">https://doi.org/10.1111/2041-210X.12146</a>.
+</div>
+<div id="ref-NMFS2023" class="csl-entry" role="listitem">
+National Marine Fisheries Service, y U.S. Fish and Wildlife Service. 2023. <em>Loggerhead Sea Turtle (<em>Caretta caretta</em>) <span>Northwest</span> <span>Atlantic</span> <span>Ocean</span> <span>DPS</span> 5-Year Review: Summary and Evaluation</em>. NOAA Fisheries. <a href="https://www.fisheries.noaa.gov/s3//2023-03/Signed_5YrReview_NWAtlantic_Loggerhead.pdf">https://www.fisheries.noaa.gov/s3//2023-03/Signed_5YrReview_NWAtlantic_Loggerhead.pdf</a>.
+</div>
+<div id="ref-Stott2011" class="csl-entry" role="listitem">
+Stott, Iain, Stuart Townley, y David J. Hodgson. 2011. <span>«A framework for studying transient dynamics of population projection matrix models»</span>. <em>Ecology Letters</em> 14: 959-70. <a href="https://doi.org/10.1111/j.1461-0248.2011.01659.x">https://doi.org/10.1111/j.1461-0248.2011.01659.x</a>.
+</div>
+<div id="ref-UN2024" class="csl-entry" role="listitem">
+United Nations. 2024. <em>World Population Prospects 2024: Summary of Results</em>. Department of Economic; Social Affairs, Population Division. <a href="https://population.un.org/wpp/">https://population.un.org/wpp/</a>.
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
+<!-- Simulaciones de los capítulos 3, 4 y 5. No dependen de ninguna librería externa. -->
+<style>
+.csl-entry a { overflow-wrap: anywhere; }
+.math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.sim{--azul:#257de0;--naranja:#f47230;--gris:#666;--linea:#999;--rejilla:#ececec;--fondo:#fff;--tinta:#222;
+  background:var(--fondo);color:var(--tinta);border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0 4px;font-size:15px}
+.sim .controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-bottom:12px}
+.sim label{display:block;font-weight:600}
+.sim label output{float:right;font-weight:400;font-variant-numeric:tabular-nums}
+.sim input[type=range]{width:100%;height:28px;accent-color:var(--azul)}
+.sim fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.sim fieldset label{font-weight:400;min-height:32px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.sim .graficas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.sim .graficas{grid-template-columns:minmax(0,1fr)}}
+.sim figure{margin:0;position:relative}
+.sim figcaption{font-weight:600;font-size:14px;margin-bottom:2px;color:var(--tinta)}
+.sim svg{display:block;width:100%;height:260px;overflow:visible}
+.sim svg text{font-size:12px;fill:var(--gris)}
+.sim .leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;min-height:22px;color:var(--gris)}
+.sim .leyenda i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.sim .leyenda i.raya{border-top-style:dashed}
+.sim .resultado{margin:12px 0 0;padding:9px 12px;background:#f3f6fa;border-radius:6px;line-height:1.45}
+.sim .nota{position:absolute;pointer-events:none;background:#fff;border:1px solid #ccc;border-radius:5px;padding:4px 8px;font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:0 1px 5px #0002;z-index:3}
+.sim button{font:inherit;font-size:14px;padding:5px 12px;min-height:34px;border:1px solid #bbb;border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer;margin-top:10px}
+.sim button:hover{background:#f3f6fa}
+.sim table{border-collapse:collapse;margin:0 0 6px;font-variant-numeric:tabular-nums;width:100%;max-width:520px}
+.sim .tabla{overflow-x:auto;margin-bottom:10px}
+.sim th,.sim td{padding:3px 6px;text-align:right;border-bottom:1px solid #e3e3e3}
+.sim th:first-child,.sim td:first-child{text-align:center}
+.sim input[type=number]{font:inherit;width:4.8em;max-width:100%;min-height:34px;padding:2px 5px;text-align:right;border:1px solid #bbb;border-radius:5px;background:#fff;color:var(--tinta)}
+@media(max-width:480px){.sim th,.sim td{padding:3px 2px;font-size:14px}.sim input[type=number]{width:4em}}
+.sim button+button{margin-left:8px}
+</style>
+<script>
+{
+const AZUL='#257de0', NARANJA='#f47230', GRIS='#666', VERDE='#00b894', MORADO='#8e44ad';
+const num=(x,d=0)=>{ if(!isFinite(x))return '∞';
+  const [e,f]=Math.abs(x).toFixed(d).split('.');
+  const s=e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e;
+  return (x<0&&+x.toFixed(d)!==0?'−':'')+s+(f?'.'+f:''); };
+
+// Escoge marcas "redondas" para un eje
+function marcas(a,b,n){ const paso0=(b-a)/n, p=10**Math.floor(Math.log10(paso0));
+  const paso=[1,2,5,10].map(k=>k*p).find(k=>k>=paso0*0.99), m=[];
+  for(let v=Math.ceil(a/paso-1e-9)*paso;v<=b+paso*1e-6;v+=paso)m.push(Math.abs(v)<paso*1e-6?0:v);
+  return {m,d:Math.max(0,-Math.floor(Math.log10(paso)+1e-9))}; }
+
+// Una gráfica: figura con título, leyenda, svg y recuadro al pasar el cursor
+function grafica(cont,titulo){
+  const fig=document.createElement('figure');
+  fig.innerHTML='<figcaption></figcaption><div class="leyenda"></div><svg role="img"></svg><div class="nota" hidden></div>';
+  fig.firstChild.textContent=titulo; cont.append(fig);
+  const svg=fig.querySelector('svg'), ley=fig.querySelector('.leyenda'), nota=fig.querySelector('.nota');
+  svg.setAttribute('aria-label',titulo);
+  const M={i:52,d:12,s:8,b:40}; let o=null, ex, ey, inv, guia;
+  function dibujar(op){ if(op)o=op; if(!o)return;
+    const W=svg.clientWidth, H=260; if(!W)return;
+    const [x0,x1]=o.x,[y0,y1]=o.y;
+    ex=v=>M.i+(v-x0)/(x1-x0)*(W-M.i-M.d); ey=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.b-M.s);
+    inv=p=>x0+(p-M.i)/(W-M.i-M.d)*(x1-x0);
+    let h='';
+    const mx=marcas(x0,x1,W<330?4:5), my=marcas(y0,y1,5);
+    for(const v of my.m)h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${M.i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,my.d)}</text>`;
+    for(const v of mx.m)h+=`<text x="${ex(v)}" y="${H-M.b+16}" text-anchor="middle">${num(v,mx.d)}</text>`;
+    h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(Math.max(y0,0))}" y2="${ey(Math.max(y0,0))}" stroke="#999"/><line x1="${M.i}" x2="${M.i}" y1="${M.s}" y2="${H-M.b}" stroke="#999"/>`;
+    h+=`<text x="${(M.i+W-M.d)/2}" y="${H-5}" text-anchor="middle">${o.ejex}</text><text transform="translate(11 ${(H-M.b+M.s)/2}) rotate(-90)" text-anchor="middle">${o.ejey}</text>`;
+    const id='c'+Math.random().toString(36).slice(2);
+    h+=`<clipPath id="${id}"><rect x="${M.i}" y="${M.s}" width="${W-M.i-M.d}" height="${H-M.b-M.s}"/></clipPath><g clip-path="url(#${id})">`;
+    if(o.nube)h+=`<path d="${o.nube.map(([a,b])=>`M${ex(a).toFixed(1)} ${ey(b).toFixed(1)}h1`).join('')}" stroke="${AZUL}" stroke-opacity=".5" fill="none"/>`;
+    if(o.banda)h+=`<path d="${o.banda.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(b).toFixed(1)).join('')}Z" fill="#ddd" fill-opacity=".7"/>`;
+    for(const v of o.malla||[])h+=`<path d="M${ex(v)} ${ey(y0)}V${ey(y1)}M${ex(x0)} ${ey(v)}H${ex(x1)}" stroke="#bbb" stroke-width=".8"/>`;
+    if(o.disp)h+=o.disp.map(([a,b])=>`<circle cx="${ex(a).toFixed(1)}" cy="${ey(b).toFixed(1)}" r="2" fill="${AZUL}"/>`).join('');
+    for(const v of o.vert||[])h+=`<line x1="${ex(v.x)}" x2="${ex(v.x)}" y1="${M.s}" y2="${H-M.b}" stroke="${v.c||GRIS}" stroke-width="${v.w||1}" ${v.raya?'stroke-dasharray="4 4"':''}/>`;
+    for(const v of o.horiz||[])h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="${GRIS}" stroke-dasharray="4 4"/>`;
+    for(const s of o.series||[]){
+      h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(y0-9*(y1-y0),Math.min(y1+9*(y1-y0),b))).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
+      if(s.puntos)h+=s.p.map(([a,b])=>`<circle cx="${ex(a)}" cy="${ey(b)}" r="2.3" fill="${s.c}"/>`).join(''); }
+    h+='</g>';
+    for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.lleno?'#222':'#fff'}" stroke="#222" stroke-width="1.8"/>`;
+    svg.innerHTML=h+`<line class="guia" y1="${M.s}" y2="${H-M.b}" stroke="#aaa" visibility="hidden"/>`;
+    guia=svg.querySelector('.guia');
+    ley.innerHTML=(o.leyenda||[]).map(l=>`<span><i style="border-color:${l.c}" class="${l.raya?'raya':''}"></i>${l.t}</span>`).join('');
+  }
+  svg.addEventListener('pointermove',e=>{ if(!o||!o.info)return;
+    const r=svg.getBoundingClientRect(), px=e.clientX-r.left; let v=inv(px);
+    if(v<o.x[0]||v>o.x[1]){nota.hidden=true;guia.setAttribute('visibility','hidden');return;}
+    if(o.entero)v=Math.round(v);
+    nota.innerHTML=o.info(v); nota.hidden=false;
+    guia.setAttribute('x1',ex(v));guia.setAttribute('x2',ex(v));guia.setAttribute('visibility','visible');
+    const izq=ex(v)+12+nota.offsetWidth>r.width?ex(v)-12-nota.offsetWidth:ex(v)+12;
+    nota.style.left=Math.max(0,izq)+'px'; nota.style.top=(svg.offsetTop+14)+'px'; });
+  svg.addEventListener('pointerleave',()=>{nota.hidden=true;guia&&guia.setAttribute('visibility','hidden')});
+  new ResizeObserver(()=>dibujar()).observe(svg);
+  return {dibujar,svg,valorX:e=>inv(e.clientX-svg.getBoundingClientRect().left)};
+}
+
+// Controles deslizantes. Devuelve los valores y avisa cuando cambian
+function controles(cont,lista,alCambiar){
+  const caja=document.createElement('div'); caja.className='controles'; cont.append(caja);
+  const v={}, el={};
+  for(const c of lista){
+    const d=document.createElement('div'), id=cont.id+'-'+c.id;
+    d.innerHTML=`<label for="${id}">${c.t}<output for="${id}"></output></label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.paso}" value="${c.ini}">`;
+    caja.append(d); const i=d.querySelector('input'), o=d.querySelector('output');
+    const leer=()=>{v[c.id]=c.f?c.f(+i.value):+i.value; o.textContent=c.ver?c.ver(v[c.id]):num(v[c.id],c.dec||0);
+      i.setAttribute('aria-valuetext',o.textContent)};
+    i.addEventListener('input',()=>{leer();alCambiar()}); leer(); el[c.id]={caja:d,poner:x=>{i.value=x;leer()}};
+  }
+  return {v,el,reiniciar(){for(const c of lista)el[c.id].poner(c.ini);alCambiar()}};
+}
+function armar(id){ const s=document.getElementById(id); if(!s)return null;
+  const g=document.createElement('div'), r=document.createElement('p'); g.className='graficas'; r.className='resultado'; r.setAttribute('aria-live','polite');
+  return {s,g,r,fin(rein){const b=document.createElement('button');b.type='button';b.textContent='Reiniciar';b.onclick=rein;s.append(g,r,b)}}; }
+
+/* ---------- Capítulo 3, simulación 1: tabla de vida ---------- */
+{ const a=armar('sim-tabla');
+  if(a){ const EJ={
+      caracoles:{t:'Caracoles',s:[.8,.1,0,0,0],m:[0,2.5,3,0,0,0]},
+      larga:{t:'Vida larga, pocos bebés',s:[.6,.9,.9,.9,.5],m:[0,0,.6,.6,.6,.6]},
+      muchos:{t:'Muchos bebés, pocos sobreviven',s:[.01,.5,.5,.5,.5],m:[0,100,150,150,150,150]}};
+    let ej='caracoles';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="tabla" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    caja.innerHTML='<table><thead><tr><th>Edad (x)</th><th>s<sub>x</sub></th><th>m<sub>x</sub></th><th>l<sub>x</sub></th><th>l<sub>x</sub>m<sub>x</sub></th></tr></thead><tbody>'
+      +[0,1,2,3,4,5].map(x=>`<tr><td>${x}</td><td>${x<5?`<input type="number" id="sim-tabla-s${x}" min="0" max="1" step="0.05" aria-label="Sobrevivencia de la edad ${x} a la ${x+1}">`:'0'}</td><td>${x?`<input type="number" id="sim-tabla-m${x}" min="0" step="0.1" aria-label="Bebés por individuo de edad ${x}">`:'0'}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Curva de sobrevivencia'), g2=grafica(a.g,'Crecimiento de la población');
+    const S=[0,1,2,3,4].map(x=>caja.querySelector('#sim-tabla-s'+x)), M=[1,2,3,4,5].map(x=>caja.querySelector('#sim-tabla-m'+x)), filas=caja.querySelectorAll('tbody tr');
+    const lim=(v,b)=>Math.min(b,Math.max(0,isFinite(v)?v:0));
+    const pinta=()=>{ const s=S.map(i=>lim(+i.value,1)), m=[0,...M.map(i=>lim(+i.value,1e6))], l=[1];
+      s.forEach((v,x)=>l.push(l[x]*v));
+      const lm=l.map((v,x)=>v*m[x]), R0=lm.reduce((p,q)=>p+q,0), T=15;
+      filas.forEach((f,x)=>{f.cells[3].textContent=num(l[x],l[x]&&l[x]<.01?4:3);f.cells[4].textContent=num(lm[x],3)});
+      const vivos=l.map((v,x)=>[x,v*1000]).filter(p=>p[1]>0).map(([x,v])=>[x,Math.log10(v)]);
+      g1.dibujar({x:[0,5],y:[Math.min(0,Math.floor(vivos[vivos.length-1][1])),3],ejex:'Edad',ejey:'log₁₀ (sobrevivientes)',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:vivos}],
+        info:x=>`Edad ${x}<br>De 1 000 quedan ${num(l[x]*1000,l[x]&&l[x]*1000<10?1:0)}`});
+      // Proyección: cada año todos envejecen (o mueren) y luego se reproducen
+      let n=[100,0,0,0,0,0]; const suma=()=>n.reduce((p,q)=>p+q,0), P=[[0,100]];
+      for(let t=1;t<=T;t++){ n=[0,...s.map((v,x)=>v*n[x])]; n[0]=n.reduce((p,q,x)=>p+q*m[x],0); P.push([t,suma()]); }
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.map(p=>p[1]))*1.1],ejex:'Años',ejey:'N',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:P}],info:t=>`Año ${t}<br>N = ${num(P[t][1],P[t][1]<10?1:0)}`});
+      if(R0<=0){a.r.textContent='R₀ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const G=lm.reduce((p,q,x)=>p+x*q,0)/R0, ra=Math.log(R0)/G;
+      let lo=-60,hi=60; for(let i=0;i<200;i++){const r=(lo+hi)/2; lm.reduce((p,q,x)=>p+q*Math.exp(-r*x),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, que=Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.';
+      a.r.innerHTML=`R₀ = ${num(R0,2)} &nbsp; G = ${num(G,2)} años<br>r aproximado = ${num(ra,3)} &nbsp; r exacto = ${num(r,3)} &nbsp; λ = ${num(Math.exp(r),2)}<br>${que}`; };
+    const cargar=()=>{EJ[ej].s.forEach((v,i)=>S[i].value=v);EJ[ej].m.slice(1).forEach((v,i)=>M[i].value=v);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 3, simulación 2: tamaño de las parcelas ---------- */
+{ const a=armar('sim-parcelas');
+  if(a){ const L=100, NI=400, LADOS=[2,4,5,10,20,25]; let c, tipo='Agregada', P=[], I=[];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=['Azarosa','Regular','Agregada'].map(t=>`<label><input type="radio" name="parcelas" value="${t}" ${t===tipo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Mapa de los individuos'), g2=grafica(a.g,'Varianza / promedio');
+    const U=Math.random, normal=()=>Math.sqrt(-2*Math.log(1-U()))*Math.cos(2*Math.PI*U()), dar=v=>((v%L)+L)%L;
+    const cociente=d=>{ const k=L/d, n=new Array(k*k).fill(0); for(const [x,y] of P)n[Math.floor(x/d)*k+Math.floor(y/d)]++;
+      const m=NI/n.length; return n.reduce((s,v)=>s+(v-m)**2,0)/(n.length-1)/m; };
+    const margen=d=>2*Math.sqrt(2/((L/d)**2-1));
+    const pinta=()=>{ const d=c.v.d, q=I[LADOS.indexOf(d)], e=margen(d);
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'Metros',ejey:'Metros',disp:P,malla:Array.from({length:L/d+1},(_,i)=>i*d)});
+      g2.dibujar({x:[0,26],y:[0,Math.max(2.5,...I)*1.1],ejex:'Lado de la parcela (m)',ejey:'σ² / promedio',horiz:[1],
+        banda:[...LADOS.map(v=>[v,1+margen(v)]),...[...LADOS].reverse().map(v=>[v,Math.max(0,1-margen(v))])],
+        series:[{c:AZUL,puntos:1,p:LADOS.map((v,i)=>[v,I[i]])}],marcas:[{x:d,y:q,lleno:1}]});
+      const que=q>1+e?'La distribución parece agregada.':q<1-e?'La distribución parece regular.':'El resultado es compatible con una distribución azarosa.';
+      a.r.textContent=`Con ${(L/d)**2} parcelas de ${d} × ${d} m hay en promedio ${num(NI*d*d/L/L,2)} individuos por parcela y la varianza es ${num(q*NI*d*d/L/L,2)}. Varianza / promedio = ${num(q,2)}. ${que}`; };
+    const nueva=()=>{ if(tipo==='Azarosa')P=Array.from({length:NI},()=>[U()*L,U()*L]);
+      else if(tipo==='Regular'){ // cada individuo nuevo se ubica, entre 15 sitios al azar, en el más alejado de los demás
+        const w=v=>{v=Math.abs(v);return Math.min(v,L-v)}; P=[];
+        while(P.length<NI){ let mejor=null, dm=-1;
+          for(let k=0;k<15;k++){ const q=[U()*L,U()*L]; let m=1e9; for(const p of P){const e=w(p[0]-q[0])**2+w(p[1]-q[1])**2; if(e<m)m=e}
+            if(m>dm){dm=m;mejor=q} } P.push(mejor); } }
+      else { const g=Array.from({length:20},()=>[U()*L,U()*L]); P=Array.from({length:NI},(_,i)=>[dar(g[i%20][0]+4*normal()),dar(g[i%20][1]+4*normal())]); }
+      I=LADOS.map(cociente); pinta(); };
+    c=controles(a.s,[{id:'d',t:'Lado de la parcela',min:0,max:5,paso:1,ini:3,f:i=>LADOS[i],ver:d=>d+' m'}],()=>pinta());
+    fs.addEventListener('change',e=>{tipo=e.target.value;nueva()});
+    a.fin(()=>c.reiniciar());
+    const b=document.createElement('button'); b.type='button'; b.textContent='Nueva muestra'; b.onclick=nueva; a.s.append(b);
+    nueva(); } }
+
+/* ---------- Capítulo 4, simulación 1: exponencial y logístico ---------- */
+{ const a=armar('sim-crecimiento');
+  if(a){ const T=50; let c;
+    const g1=grafica(a.g,'Tamaño de la población'), g2=grafica(a.g,'Crecimiento por individuo');
+    const pinta=()=>{ const {r,K,N0}=c.v;
+      const E=t=>N0*Math.exp(r*t), L=t=>K/(1+(K/N0-1)*Math.exp(-r*t));
+      const ts=Array.from({length:251},(_,i)=>i*T/250), ymax=Math.max(K,N0)*1.3;
+      const ley=[{c:NARANJA,t:'Exponencial'},{c:AZUL,t:'Logístico'}];
+      g1.dibujar({x:[0,T],y:[0,ymax],ejex:'Tiempo',ejey:'N',horiz:[K],
+        leyenda:[...ley,{c:GRIS,raya:1,t:'K'}],
+        series:[{c:NARANJA,p:ts.map(t=>[t,E(t)])},{c:AZUL,w:2.5,p:ts.map(t=>[t,L(t)])}],
+        info:t=>`Tiempo ${num(t,1)}<br>Exponencial: ${num(E(t))}<br>Logístico: ${num(L(t))}`});
+      const lo=Math.min(0,r*(1-ymax/K),r)*1.1, hi=Math.max(0,r,r*(1-ymax/K))*1.25||0.1;
+      g2.dibujar({x:[0,ymax],y:[lo,hi],ejex:'N',ejey:'(dN/dt) / N',leyenda:ley,vert:[{x:K,raya:1}],
+        series:[{c:NARANJA,p:[[0,r],[ymax,r]]},{c:AZUL,w:2.5,p:[[0,r],[ymax,r*(1-ymax/K)]]}],
+        info:n=>`N = ${num(n)}<br>Exponencial: ${num(r,3)}<br>Logístico: ${num(r*(1-n/K),3)}`});
+      a.r.textContent=`Tiempo de duplicación del modelo exponencial: ${num(Math.LN2/r,1)} unidades de tiempo. El crecimiento máximo del modelo logístico es de ${num(r*K/4,1)} individuos por unidad de tiempo, cuando N = ${num(K/2)}.`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.02,max:.6,paso:.01,ini:.24,dec:2},
+      {id:'K',t:'Capacidad de carga (K)',min:50,max:500,paso:10,ini:200},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:600,paso:1,ini:5}],pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 2: caos ---------- */
+{ const a=armar('sim-caos');
+  if(a){ const K=100, paso=(n,r)=>n+r*n*(1-n/K); let c;
+    const g1=grafica(a.g,'Dos poblaciones casi iguales'), g2=grafica(a.g,'Valores de N a largo plazo');
+    const nube=[]; for(let i=0;i<=340;i++){ const r=1.5+1.5*i/340; let n=37;
+      for(let k=0;k<600;k++)n=paso(n,r); const ya=new Set();
+      for(let k=0;k<70;k++){n=paso(n,r);const y=Math.round(n*2)/2;if(!ya.has(y)){ya.add(y);nube.push([r,n])}} }
+    // Comportamiento a largo plazo: exponente de Lyapunov y periodo del ciclo
+    const largo=r=>{ let n=37,L=0; for(let i=0;i<20000;i++)n=paso(n,r);
+      const n0=n; for(let i=0;i<4000;i++){L+=Math.log(Math.abs(1+r-2*r*n/K)+1e-300);n=paso(n,r)}
+      if(L/4000>0.005)return 'caos';
+      n=n0; for(let p=1;p<=64;p++){n=paso(n,r);if(Math.abs(n-n0)<1e-2)return p} return 'ciclo largo'; };
+    const pinta=()=>{ const {r,N0,dif}=c.v, T=50, A=[N0],B=[N0+dif];
+      for(let t=1;t<=T;t++){A.push(paso(A[t-1],r));B.push(paso(B[t-1],r))}
+      g1.dibujar({x:[0,T],y:[0,140],ejex:'Tiempo',ejey:'N',entero:1,
+        leyenda:[{c:NARANJA,t:`N₀ = ${N0+dif}`},{c:AZUL,t:`N₀ = ${N0}`}],
+        series:[{c:NARANJA,w:1.5,puntos:1,p:B.map((n,t)=>[t,n])},{c:AZUL,w:1.5,puntos:1,p:A.map((n,t)=>[t,n])}],
+        info:t=>`Tiempo ${t}<br>N₀ = ${N0+dif}: ${num(B[t],1)}<br>N₀ = ${N0}: ${num(A[t],1)}`});
+      g2.dibujar({x:[1.5,3],y:[0,140],ejex:'r',ejey:'N',nube,vert:r>=1.5?[{x:r,c:NARANJA,w:2}]:[],
+        leyenda:[{c:NARANJA,t:'valor actual de r'}],info:v=>`r = ${num(v,2)}<br>clic para escoger`});
+      const p=largo(r), sep=A.findIndex((n,t)=>Math.abs(n-B[t])>10);
+      const que=p==='caos'?'Hay caos: la población nunca se repite.':p===1?(r>1?'La población oscila cada vez menos y se estabiliza en K.':'La población se estabiliza en K sin oscilar.')
+        :p==='ciclo largo'?'La población entra en un ciclo de muchos valores.':`La población entra en un ciclo que se repite cada ${p} unidades de tiempo.`;
+      a.r.textContent=`${que} ${p!=='caos'?'':sep<0?`Las dos poblaciones no se separan en más de 10 individuos en estas ${T} unidades de tiempo.`:`Las dos poblaciones se diferencian en más de 10 individuos por primera vez en el tiempo ${sep}.`}`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.1,max:3,paso:.01,ini:2.8,dec:2},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:90,paso:1,ini:10},
+      {id:'dif',t:'Diferencia inicial',min:-6,max:0,paso:1,ini:-2,f:x=>10**x,ver:x=>String(+x.toFixed(6))}],pinta);
+    g2.svg.style.cursor='pointer';
+    g2.svg.addEventListener('click',e=>{const v=g2.valorX(e);if(v>=1.5&&v<=3){c.el.r.poner(v);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 3: cosecha ---------- */
+{ const a=armar('sim-cosecha');
+  if(a){ const K=1000, T=100, INI=10, MAL=40; let c, modo='cuota';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="cosecha" value="cuota" checked> Cuota fija</label><label><input type="radio" name="cosecha" value="esfuerzo"> Esfuerzo constante</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Productividad y cosecha'), g2=grafica(a.g,'Tamaño de la población');
+    const pinta=()=>{ const {r,H,E,mal}=c.v, cuota=modo==='cuota', max=r*K/4;
+      c.el.H.caja.hidden=!cuota; c.el.E.caja.hidden=cuota;
+      const G=n=>r*n*(1-n/K), C=n=>cuota?H:E*n;
+      const eq=[]; if(cuota){const D=1-H/max; if(H===0)eq.push({x:K,lleno:1}); else if(D>1e-9)eq.push({x:K/2*(1-Math.sqrt(D))},{x:K/2*(1+Math.sqrt(D)),lleno:1}); else if(D>-1e-9)eq.push({x:K/2});}
+      else if(E<r)eq.push({x:K*(1-E/r),lleno:1});
+      for(const q of eq)q.y=C(q.x);
+      const ns=Array.from({length:101},(_,i)=>i*K/100), tope=max*1.35;
+      g1.dibujar({x:[0,K],y:[0,tope],ejex:'N',ejey:'Individuos por año',marcas:eq.filter(q=>q.y<=tope),
+        leyenda:[{c:AZUL,t:'Productividad'},{c:NARANJA,t:'Cosecha'}],
+        series:[{c:AZUL,w:2.5,p:ns.map(n=>[n,G(n)])},{c:NARANJA,p:[[0,C(0)],[K,C(K)]]}],
+        info:n=>`N = ${num(n)}<br>Productividad: ${num(G(n))}<br>Cosecha: ${num(C(n))}`});
+      const dt=.05, P=[[0,K]]; let n=K, ext=null, total=0;
+      for(let i=1;i<=T/dt;i++){ const t=i*dt, cos=t>INI, f=x=>x<=0?0:G(x)-(cos?C(x):0);
+        const k1=f(n),k2=f(n+dt*k1/2),k3=f(n+dt*k2/2),k4=f(n+dt*k3); if(cos&&n>0)total+=C(n)*dt;
+        n=Math.max(0,n+dt*(k1+2*k2+2*k3+k4)/6);
+        if(Math.abs(t-MAL)<dt/2)n*=1-mal/100;
+        if(n<1&&ext===null){ext=t;n=0} if(ext!==null)n=0; P.push([t,n]); }
+      g2.dibujar({x:[0,T],y:[0,K*1.1],ejex:'Años',ejey:'N',leyenda:[{c:AZUL,t:'Población'},{c:GRIS,raya:1,t:'comienza la cosecha'+(mal?' / mal año':'')}],
+        vert:[{x:INI,raya:1},...(mal?[{x:MAL,raya:1}]:[])],series:[{c:AZUL,w:2.5,p:P}],
+        info:t=>`Año ${num(t)}<br>N = ${num(P[Math.round(t/dt)][1])}`});
+      const fin=P[P.length-1][1], y=C(fin);
+      const baja=ext===null&&P[P.length-1][1]<P[P.length-201][1]-1;
+      a.r.textContent=(ext!==null?`La población se extingue en el año ${num(ext)}.`
+        :`En el año ${T} quedan ${num(fin)} individuos y se cosechan ${num(y)} por año${baja?', pero la población sigue disminuyendo':''}.`)
+        +` La cosecha máxima sostenible de esta población es de ${num(max)} individuos por año. Cosecha total: ${num(total)}.`; };
+    c=controles(a.s,[{id:'H',t:'Cuota (individuos por año)',min:0,max:160,paso:1,ini:90},
+      {id:'E',t:'Esfuerzo (fracción cosechada por año)',min:0,max:.6,paso:.01,ini:.18,dec:2},
+      {id:'r',t:'Tasa de crecimiento (r)',min:.1,max:.6,paso:.02,ini:.4,dec:2},
+      {id:'mal',t:'Mortalidad en el mal año',min:0,max:80,paso:5,ini:0,ver:x=>x+'%'}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+/* ---------- Capítulo 5, simulación 1: matriz de Leslie ---------- */
+{ const a=armar('sim-leslie');
+  if(a){ const EJ={
+      texto:{t:'Ejemplo del texto',F:[1.6,1.5,.25,0],P:[.8,.5,.25],N:[200,0,0,0]},
+      una:{t:'Una sola reproducción',F:[0,3,0,0],P:[.4,0,0],N:[200,0,0,0]},
+      baja:{t:'Población que disminuye',F:[0,0,.9,.9],P:[.6,.85,.9],N:[200,200,200,200]}};
+    const COL=[AZUL,NARANJA,VERDE,MORADO], K=[0,1,2,3], T=20; let ej='texto';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="leslie" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    const campo=(id,i,max,paso,que)=>`<input type="number" id="sim-leslie-${id}${i+1}" min="0" ${max?`max="${max}"`:''} step="${paso}" aria-label="${que} ${i+1}">`;
+    caja.innerHTML='<table><thead><tr><th>Clase</th><th>F<sub>i</sub></th><th>P<sub>i</sub></th><th>N<sub>i</sub>(0)</th><th>n<sub>i</sub></th><th>v<sub>i</sub></th></tr></thead><tbody>'
+      +K.map(i=>`<tr><td>${i+1}</td><td>${campo('F',i,0,.1,'Fertilidad de la clase')}</td><td>${i<3?campo('P',i,1,.05,'Probabilidad de pasar a la siguiente clase desde la clase'):'0'}</td><td>${campo('N',i,0,50,'Número inicial de individuos de la clase')}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Individuos de cada clase'), g2=grafica(a.g,'Proporción de cada clase');
+    const E=(id,n)=>K.slice(0,n).map(i=>caja.querySelector(`#sim-leslie-${id}${i+1}`)), EF=E('F',4), EP=E('P',3), EN=E('N',4), filas=caja.querySelectorAll('tbody tr');
+    const lee=(i,b)=>Math.min(b,Math.max(0,+i.value||0));
+    const pinta=()=>{ const F=EF.map(i=>lee(i,1e4)), P=[...EP.map(i=>lee(i,1)),0], N0=EN.map(i=>lee(i,1e6));
+      const l=[1,P[0],P[0]*P[1],P[0]*P[1]*P[2]], fl=F.map((f,i)=>f*l[i]), R0=fl.reduce((p,q)=>p+q,0);
+      // Autovalor dominante con la ecuación de Euler-Lotka: suma de F_i l_i / λ^i = 1
+      let lo=-40,hi=40; if(R0>0)for(let k=0;k<200;k++){const r=(lo+hi)/2; fl.reduce((p,q,i)=>p+q*Math.exp(-r*(i+1)),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, L=R0>0?Math.exp(r):0;
+      let w=null,v=null;
+      if(R0>0){ w=l.map((x,i)=>x/L**i); const s=w.reduce((p,q)=>p+q,0); w=w.map(x=>x/s);
+        v=[0,0,0,0]; v[3]=F[3]/L; for(let i=2;i>=0;i--)v[i]=(F[i]+P[i]*v[i+1])/L; }
+      filas.forEach((f,i)=>{f.cells[4].textContent=w?num(w[i]*100,1)+'%':'–';f.cells[5].textContent=v?num(v[i],2):'–'});
+      const X=[N0]; for(let t=1;t<=T;t++){const n=X[t-1];X.push([F.reduce((p,f,i)=>p+f*n[i],0),P[0]*n[0],P[1]*n[1],P[2]*n[2]])}
+      const tot=X.map(n=>n.reduce((p,q)=>p+q,0)), logs=X.flat().filter(x=>x>0).map(Math.log10);
+      const y0=Math.max(-3,Math.min(0,Math.floor(Math.min(0,...logs)))), y1=Math.max(1,Math.ceil(Math.max(0,...logs)));
+      const ley=K.map(i=>({c:COL[i],t:'Clase '+(i+1)}));
+      g1.dibujar({x:[0,T],y:[y0,y1],ejex:'Tiempo',ejey:'log₁₀ (individuos)',entero:1,leyenda:ley,
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,n[i]]).filter(q=>q[1]>0).map(([t,n])=>[t,Math.log10(n)])})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+K.map(i=>`Clase ${i+1}: ${num(X[t][i],X[t][i]<10?1:0)}`).join('<br>')});
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Tiempo',ejey:'Proporción',entero:1,leyenda:[...ley,{c:GRIS,raya:1,t:'Estable'}],horiz:w?w.filter(x=>x>0):[],
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,tot[t]>0?n[i]/tot[t]:NaN]).filter(q=>isFinite(q[1]))})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+(tot[t]>0?K.map(i=>`Clase ${i+1}: ${num(X[t][i]/tot[t]*100,1)}%`).join('<br>'):'No quedan individuos')});
+      if(R0<=0){a.r.textContent='λ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const mcd=(p,q)=>q?mcd(q,p%q):p, per=fl.reduce((p,q,i)=>q>0?mcd(i+1,p):p,0);
+      const extinta=tot[T]<=0, que=extinta?'Los individuos iniciales ya no van a tener más crías, así que esta población se extingue aunque λ no sea cero.'
+        :(Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.')
+        +(per>1?` La estructura de edades no se estabiliza: oscila cada ${per} unidades de tiempo.`:'');
+      a.r.innerHTML=`λ = ${num(L,2)} &nbsp; r = ${num(r,2)} &nbsp; R₀ = ${num(R0,2)} &nbsp; Total en el tiempo ${T}: ${num(tot[T],tot[T]>0&&tot[T]<10?1:0)}<br>${que}`; };
+    const cargar=()=>{const e=EJ[ej];e.F.forEach((x,i)=>EF[i].value=x);e.P.forEach((x,i)=>EP[i].value=x);e.N.forEach((x,i)=>EN[i].value=x);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 5, simulación 2: tortugas (datos de Crouse y colaboradores, 1987) ---------- */
+{ const a=armar('sim-tortugas');
+  if(a){ const S=[.6747,.7857,.6758,.7425,.8091,.8091,.8091], D=[1,7,8,6,1,1,32], H=[0,0,0,0,127,4,80], T=60;
+    const GR=[{id:'h',t:'Huevos y recién nacidos',e:[0],c:NARANJA},{id:'p',t:'Juveniles pequeños',e:[1],c:VERDE},{id:'g',t:'Juveniles grandes',e:[2],c:AZUL},{id:'s',t:'Subadultos',e:[3],c:MORADO},{id:'a',t:'Hembras adultas',e:[4,5,6],c:'#333333'}];
+    // red[i] = fracción de la mortalidad del estado i que se evita
+    const matriz=red=>{ const M=H.map(()=>Array(7).fill(0)); M[0]=[...H];
+      S.forEach((s,i)=>{ const p=1-(1-s)*(1-red[i]), d=D[i], pasa=d===1?p:p>1-1e-9?1/d:p**d*(1-p)/(1-p**d);
+        M[i][i]+=p-pasa; if(i<6)M[i+1][i]=pasa; }); return M; };
+    const por=(M,n)=>M.map(f=>f.reduce((p,q,j)=>p+q*n[j],0));
+    const dom=M=>{ let n=Array(7).fill(1),L=1; for(let k=0;k<3000;k++){n=por(M,n);const s=n.reduce((p,q)=>p+q,0);n=n.map(x=>x/s);if(k>50&&Math.abs(s-L)<1e-12){L=s;break}L=s;} return {L,n}; };
+    const red=f=>{const x=Array(7).fill(0);GR.forEach(g=>g.e.forEach(i=>x[i]=f(g)));return x};
+    const base=dom(matriz(red(()=>0))), ad=n=>n[4]+n[5]+n[6], ini=base.n.map(x=>x*1000/ad(base.n)), M0=matriz(red(()=>0));
+    const XS=Array.from({length:21},(_,i)=>i*5), CUR=GR.map(g=>XS.map(x=>dom(matriz(red(q=>q===g?x/100:0))).L));
+    let c; const g1=grafica(a.g,'Hembras adultas'), g2=grafica(a.g,'λ si se protege un solo estado');
+    const pinta=()=>{ const M=matriz(red(g=>c.v[g.id]/100)), {L}=dom(M); let n=ini,m=ini; const A=[ad(n)],B=[ad(m)];
+      for(let t=1;t<=T;t++){n=por(M,n);m=por(M0,m);A.push(ad(n));B.push(ad(m))}
+      g1.dibujar({x:[0,T],y:[0,Math.min(1e4,Math.max(1100,...A)*1.05)],ejex:'Años',ejey:'Hembras adultas',entero:1,
+        leyenda:[{c:AZUL,t:'Con protección'},{c:GRIS,raya:1,t:'Sin cambios'}],
+        series:[{c:GRIS,raya:1,p:B.map((v,t)=>[t,v])},{c:AZUL,w:2.5,p:A.map((v,t)=>[t,v])}],
+        info:t=>`Año ${t}<br>Con protección: ${num(A[t])}<br>Sin cambios: ${num(B[t])}`});
+      g2.dibujar({x:[0,100],y:[.9,Math.ceil(Math.max(...CUR.flat())*20)/20],ejex:'Reducción de la mortalidad (%)',ejey:'λ',horiz:[1],
+        leyenda:GR.map(g=>({c:g.c,t:g.t})),series:GR.map((g,k)=>({c:g.c,p:XS.map((x,i)=>[x,CUR[k][i]])})),
+        info:x=>{const i=Math.round(x/5);return `Reducción de ${XS[i]}%<br>`+GR.map((g,k)=>`${g.t}: ${num(CUR[k][i],3)}`).join('<br>')}});
+      const cambio=(L-1)*100;
+      a.r.innerHTML=`λ = ${num(L,3)}. A largo plazo la población ${Math.abs(cambio)<.05?'se mantiene casi constante':`${cambio>0?'aumenta':'disminuye'} ${num(Math.abs(cambio),1)}% por año`}.<br>`
+        +`En el año ${T} hay ${num(A[T])} hembras adultas`+'.'; };
+    c=controles(a.s,GR.map(g=>({id:g.id,t:g.t,min:0,max:100,paso:5,ini:0,ver:x=>`−${x}% (sobrevive ${num(1-(1-S[g.e[0]])*(1-x/100),2)})`.replace('−0%','0%')})),pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+}
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
