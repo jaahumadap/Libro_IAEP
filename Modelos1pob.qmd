@@ -33,7 +33,7 @@ theme_set(
 
 ## Crecimiento exponencial
 
-Examinemos ahora el modelo más sencillo de crecimiento de una población. Partiendo de la ecuación 3.1 e ignorando por ahora emigración e inmigración, podemos reescribir esta ecuación de la siguiente manera:
+Examinemos ahora el modelo más sencillo de crecimiento de una población. Partiendo de la @eq-general e ignorando por ahora emigración e inmigración, podemos reescribir esta ecuación de la siguiente manera:
 
 $$
 \frac{\Delta N}{\Delta t} = B - M
@@ -60,7 +60,7 @@ $$
 \frac{dN}{dt} = (b-m)N
 $$
 
-El término $(b-m)$ es el mismo $r$ de la ecuación 3.5, pues es el número de bebés neto producido por un individuo por unidad de tiempo:
+El término $(b-m)$ es el mismo $r$ de la @eq-r, pues es el número de bebés neto producido por un individuo por unidad de tiempo:
 
 $$
 \frac{dN}{dt} = rN
@@ -87,11 +87,11 @@ $$ {#eq-expsol}
 
 Este modelo se denomina generalmente el modelo exponencial. Es un modelo **denso-independiente** porque $b$ y $m$ son independientes de la densidad. Entre más individuos hay más nacimientos y más muertes; si $b > m$ la población crece monótonamente hasta llegar al infinito. El modelo tiene varios supuestos:
 
--   No hay inmigración ni emigración
--   $b$ y $m$ son constantes
--   La población no tiene estructura genética
--   No hay variación en $r$ por edad o tamaño de los individuos
--   El crecimiento es continuo, sin retrasos de tiempo
+- No hay inmigración ni emigración
+- $b$ y $m$ son constantes
+- La población no tiene estructura genética
+- No hay variación en $r$ por edad o tamaño de los individuos
+- El crecimiento es continuo, sin retrasos de tiempo
 
 Rara vez se cumplen todos estos supuestos en una población natural. ¿Para qué entonces nos sirve este modelo tan sencillo? Hay dos razones: 1) el modelo representa el crecimiento potencial de una población bajo condiciones ideales y 2) sí existen algunos casos donde se dan las condiciones para el crecimiento exponencial.
 
@@ -349,11 +349,11 @@ patchwork::wrap_plots(ga, gb)
 
 Esta ecuación tiene la propiedad de tener un crecimiento máximo cuando $N = K/2$. Esta propiedad es de gran utilidad en modelos de cosecha tratados más adelante. La ecuación logística tiene los siguientes supuestos:
 
--   Tanto $K$ como $r$ se asumen constantes
--   La denso-dependencia se siente inmediatamente en la población
--   De nuevo se asume que no hay variaciones individuales y que la población es genéticamente homogénea
+- Tanto $K$ como $r$ se asumen constantes
+- La denso-dependencia se siente inmediatamente en la población
+- De nuevo se asume que no hay variaciones individuales y que la población es genéticamente homogénea
 
-::: {.content-visible when-format="html"}
+:::: {.content-visible when-format="html"}
 ::: {.callout-tip icon="false"}
 ## Simulación 1: ¿exponencial o logístico?
 
@@ -367,7 +367,7 @@ Las dos poblaciones comienzan con el mismo número de individuos y tienen el mis
 <div class="sim" id="sim-crecimiento"></div>
 ```
 :::
-:::
+::::
 
 ### Variaciones del modelo logístico
 
@@ -545,7 +545,7 @@ ggplot(d, aes(t, N, colour = tipo)) +
 
 Nótese cómo el trayecto de las dos poblaciones es muy similar al principio, pero va divergiendo a medida que pasa el tiempo. Este tema es supremamente importante en el análisis de las fluctuaciones de una población a lo largo del tiempo. Existe la posibilidad de que una población que aparentemente posea fluctuaciones erráticas esté determinada por una ecuación como la @eq-logdisc (caótica).
 
-::: {.content-visible when-format="html"}
+:::: {.content-visible when-format="html"}
 ::: {.callout-tip icon="false"}
 ## Simulación 2: el camino hacia el caos
 
@@ -559,7 +559,7 @@ La gráfica de la izquierda muestra dos poblaciones que solamente se diferencian
 <div class="sim" id="sim-caos"></div>
 ```
 :::
-:::
+::::
 
 #### ¿Existe el caos en la naturaleza?
 
@@ -621,8 +621,8 @@ El efecto Allee es muy importante en conservación. En una población pequeña s
 
 Una de las aplicaciones más interesantes del modelo logístico son los modelos de cosecha de poblaciones naturales (o en cautividad). El problema de cuánto cosechar de una población se traduce en dos aspectos:
 
--   Evitar la sobreexplotación de la población para poder cosechar de manera sostenible
--   Maximizar las ganancias económicas
+- Evitar la sobreexplotación de la población para poder cosechar de manera sostenible
+- Maximizar las ganancias económicas
 
 Si la población se sobreexplota existe la posibilidad de acabar por completo con el recurso. Si saco muy pocos individuos para evitar este problema, los costos de la cosecha pueden ser muy altos para las ganancias obtenidas y cosechar no sería rentable. Desde el punto de vista económico tiene sentido maximizar los ingresos netos. Pero ¿qué hay de los aspectos biológicos del problema? ¿Qué sucede al cosechar una población?
 
@@ -690,7 +690,7 @@ ggplot(prod, aes(n, y)) +
 
 En esta figura la tasa máxima de cosecha sostenible también se alcanza en el máximo de la productividad de la población (b), pero a diferencia del modelo de cuota fija, el punto de corte de la tasa de cosecha con la productividad máxima es un punto estable. Esto es porque al bajar la densidad de la población se cosecha **menos** (y no lo mismo como en el modelo de cuota fija) y al subir la densidad se cosecha **más**. Aumentar el esfuerzo de cosecha (a) puede llevar a la población a la extinción y un esfuerzo muy bajo (c) produce pocos rendimientos.
 
-::: {.content-visible when-format="html"}
+:::: {.content-visible when-format="html"}
 ::: {.callout-tip icon="false"}
 ## Simulación 3: ¿cuánto se puede cosechar?
 
@@ -704,6 +704,6 @@ La cosecha comienza en el año 10, cuando la población está en su capacidad de
 <div class="sim" id="sim-cosecha"></div>
 ```
 :::
-:::
+::::
 
 Esta alternativa es mucho más viable pero tiene algunos problemas logísticos. Es necesario tener una buena idea del tamaño de la población antes de cosechar, y calcular la tasa óptima de cosecha implica un buen conocimiento de la dinámica de la población. Sin embargo, pequeñas desviaciones en la estimación de la productividad máxima no tienen efectos tan catastróficos como en el modelo de cuota fija. Aunque a largo plazo este régimen produce mejores resultados, desde el punto de vista económico no maximiza los rendimientos a corto plazo, que es lo que más interesa a los explotadores de los recursos biológicos.
