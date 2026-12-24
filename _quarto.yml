@@ -6,7 +6,8 @@ project:
 book:
   title: "Introducción a la Ecología de Poblaciones"
   author: "Jorge A. Ahumada"
-  logo: owl_head.png
+  sidebar:
+    logo: owl_head.png
   repo-url: https://github.com/jaahumadap/Libro_IAEP
   chapters:
     - index.qmd

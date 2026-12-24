@@ -1,1 +1,709 @@
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
 # Modelos demográficos de una sola población
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+verde   <- "#00b894"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          strip.text       = element_text(hjust = 0, face = "bold"),
+          legend.position  = "top",
+          legend.title     = element_blank())
+)
+```
+
+## Crecimiento exponencial
+
+Examinemos ahora el modelo más sencillo de crecimiento de una población. Partiendo de la ecuación 3.1 e ignorando por ahora emigración e inmigración, podemos reescribir esta ecuación de la siguiente manera:
+
+$$
+\frac{\Delta N}{\Delta t} = B - M
+$$ {#eq-delta}
+
+La expresión de la izquierda simplemente resulta de reagrupar las $N$ y expresarlas como un cambio en el tamaño de la población en una unidad de tiempo $t$. Si hacemos $\Delta t$ muy pequeño terminamos con una ecuación diferencial:
+
+$$
+\frac{dN}{dt} = B - M
+$$
+
+Ahora examinemos cómo serían las formas funcionales de $B$ y $M$. Ambas cosas (tanto el número de nacimientos como el de muertes) deben depender del tamaño de la población. Para hacer las cosas lo más sencillas posible vamos a asumir que ambas son directamente proporcionales al tamaño de la población $N$:
+
+$$
+\begin{aligned}
+B &= bN \\
+M &= mN
+\end{aligned}
+$$
+
+donde $b$ y $m$ son el número de nacimientos por individuo por unidad de tiempo y el número de muertes por individuo por unidad de tiempo, respectivamente. Reemplazando estos términos en la ecuación anterior,
+
+$$
+\frac{dN}{dt} = (b-m)N
+$$
+
+El término $(b-m)$ es el mismo $r$ de la ecuación 3.5, pues es el número de bebés neto producido por un individuo por unidad de tiempo:
+
+$$
+\frac{dN}{dt} = rN
+$$ {#eq-exp}
+
+Este es el modelo más sencillo de crecimiento poblacional que podemos construir. El cambio en el número de individuos por unidad de tiempo es directamente proporcional al número de individuos en la población multiplicado por la tasa intrínseca de crecimiento natural ($r$). Cuando $r > 0$ la población crece y cuando $r < 0$ la población se extingue. Cuando $r = 0$ la población no crece ni decrece; se mantiene constante. Esta es una ecuación diferencial; en realidad no nos muestra cómo cambia $N$ a través del tiempo. Para lograr esta expresión integramos a ambos lados:
+
+$$
+\int_{N(0)}^{N(t)}\frac{dN}{N} = \int_0^t r\,dt \;\Rightarrow\; \ln N(t) - \ln N(0) = rt
+$$
+
+Pasando los términos constantes a un lado y sacando exponencial a ambos lados, tenemos
+
+$$
+\begin{aligned}
+\ln N(t) &= rt + \ln N(0) \\
+e^{\ln N(t)} &= e^{rt}\, e^{\ln N(0)}
+\end{aligned}
+$$
+
+$$
+N(t) = N(0)e^{rt}
+$$ {#eq-expsol}
+
+Este modelo se denomina generalmente el modelo exponencial. Es un modelo **denso-independiente** porque $b$ y $m$ son independientes de la densidad. Entre más individuos hay más nacimientos y más muertes; si $b > m$ la población crece monótonamente hasta llegar al infinito. El modelo tiene varios supuestos:
+
+-   No hay inmigración ni emigración
+-   $b$ y $m$ son constantes
+-   La población no tiene estructura genética
+-   No hay variación en $r$ por edad o tamaño de los individuos
+-   El crecimiento es continuo, sin retrasos de tiempo
+
+Rara vez se cumplen todos estos supuestos en una población natural. ¿Para qué entonces nos sirve este modelo tan sencillo? Hay dos razones: 1) el modelo representa el crecimiento potencial de una población bajo condiciones ideales y 2) sí existen algunos casos donde se dan las condiciones para el crecimiento exponencial.
+
+Algunas poblaciones que invaden islas crecen de manera exponencial. Esto se debe a que cuando hay una baja densidad de individuos y bastantes recursos la población puede exhibir su "potencial" de crecimiento. Durante buena parte de los siglos XIX y XX las poblaciones humanas también tuvieron condiciones para un crecimiento de este tipo: a nivel global no hay emigración ni inmigración de humanos, y la masificación de la agricultura nos dio recursos casi ilimitados. Pero $r$ no se mantuvo constante. La tasa de crecimiento de la población mundial llegó a su máximo en 1963, con más del 2% anual, y para 2020 ya era menor del 1% [@OWID2026]. Naciones Unidas estima que en 2024 éramos 8 200 millones de personas y proyecta un máximo de cerca de 10 300 millones hacia mediados de la década de 2080 [@UN2024]. Es decir, seguimos creciendo, pero ya no de manera exponencial.
+
+Una cantidad que es interesante calcular es el tiempo de duplicación de la población, es decir, cuando $N(t) = 2N(0)$:
+
+$$
+2N(0) = N(0)e^{rt}
+$$
+
+Cancelando términos similares y despejando $t$,
+
+$$
+\begin{aligned}
+2 &= e^{rt} \\
+t_d &= \frac{\ln(2)}{r}
+\end{aligned}
+$$ {#eq-dup}
+
+Por ejemplo, una población que crece al 2% anual ($r = 0.02$) se duplica en cerca de 35 años.
+
+### Variaciones del modelo exponencial
+
+#### Modelo discreto
+
+Cuando las poblaciones crecen en intervalos de tiempo discretos es necesario expresar el crecimiento como una ecuación de diferencia. La siguiente es la ecuación de diferencia equivalente al modelo exponencial:
+
+$$
+N_{t+1} = \lambda N_t
+$$
+
+Siguiendo la recurrencia de esta ecuación resulta en la ecuación,
+
+$$
+N_t = \lambda^t N_0
+$$ {#eq-disc}
+
+Esta ecuación es muy similar a una ecuación que obtuvimos anteriormente calculando la tasa de crecimiento a partir de información contenida en las tablas de vida. ¡De hecho es la misma! Se puede convertir del modelo discreto al modelo continuo reconociendo que $\lambda = e^r$.
+
+#### Estocasticidad ambiental
+
+El mundo es variable por naturaleza y esto debe ser tenido en cuenta a la hora de hacer más realistas los modelos. El modelo exponencial asume que $r$ es constante, pero ¿qué tal si $r$ variara de año a año? Es decir, factores ambientales pueden subir o bajar el valor de $r$. ¿Cómo podemos meter esta variabilidad dentro del modelo?
+
+Supongamos que $r$ varía estocásticamente (al azar). Ya no tendríamos un solo valor de $r$ sino una distribución de frecuencias de $r$ con media $\bar{r}$ y varianza $\sigma_r^2$. Nuestro modelo exponencial de la @eq-expsol se volvería:
+
+$$
+\overline{N(t)} = N(0)e^{\bar{r}t}
+$$ {#eq-estoc}
+
+donde $\overline{N(t)}$ es el tamaño promedio de la población en el tiempo $t$. Es posible demostrar utilizando teoría de probabilidades que la varianza en el tamaño de la población es,
+
+$$
+\sigma_N^2 = N(0)^2 e^{2\bar{r}t}\left(e^{\sigma_r^2 t} - 1\right)
+$$ {#eq-varn}
+
+Esta expresión nos muestra que a medida que pasa el tiempo la población presenta una varianza mayor en su tamaño. Esto se debe a que cada vez hay más individuos, por lo que los cambios en $r$ la hacen fluctuar de manera violenta (@fig-estocastico).
+
+```{r}
+#| label: fig-estocastico
+#| fig-cap: "Veinte simulaciones de una población que crece exponencialmente con variaciones estocásticas en $r$. Todas comienzan con 100 individuos y tienen los mismos parámetros ($\\bar{r} = 0.05$, $\\sigma_r^2 = 0.0625$). La línea gruesa es el tamaño promedio esperado. Nótese la escala logarítmica."
+#| fig-width: 7
+#| fig-height: 4
+#| warning: false
+
+set.seed(1996)
+rm <- 0.05; s2 <- 0.0625; N0 <- 100; tmax <- 50; nsim <- 20
+
+sim <- do.call(rbind, lapply(1:nsim, function(i) {
+  cambios <- rnorm(tmax, mean = rm - s2 / 2, sd = sqrt(s2))
+  data.frame(t = 0:tmax, N = N0 * exp(cumsum(c(0, cambios))), i = i)
+}))
+promedio <- data.frame(t = 0:tmax, N = N0 * exp(rm * 0:tmax))
+
+ggplot(sim, aes(t, N)) +
+  geom_line(aes(group = i), colour = azul, alpha = 0.45, linewidth = 0.5) +
+  geom_line(data = promedio, colour = naranja, linewidth = 1.4) +
+  scale_y_log10(labels = function(x) format(x, big.mark = " ", scientific = FALSE, trim = TRUE)) +
+  labs(x = "Tiempo", y = "Número de individuos")
+```
+
+¡Esta situación hace que la población sea más susceptible de extinción, así esté creciendo de manera exponencial! De hecho, si la variación es suficientemente grande ($\sigma_r^2 > 2\bar{r}$), la mayoría de las poblaciones terminan disminuyendo aunque el promedio siga creciendo: unas pocas poblaciones con mucha suerte son las que suben el promedio [@Lande1993].
+
+#### Estocasticidad demográfica
+
+Otro tipo de estocasticidad que puede afectar a una población se debe a un bajo número de individuos, causando un efecto parecido al de la deriva genética. En un mundo perfecto, el número de nacimientos (B) y el de muertes (M) estarían distribuidos homogéneamente en el tiempo:
+
+::: {style="text-align: center;"}
+B B M B B M B B M
+:::
+
+En esta serie el número de nacimientos es el doble del número de muertes y la población crece, pero la distribución de nacimientos y muertes es perfectamente simétrica en el tiempo. El mundo real puede ser más complicado,
+
+::: {style="text-align: center;"}
+B B B M B M M B B
+:::
+
+Si esto ocurre en poblaciones muy pequeñas la probabilidad de extinción es alta si la población agarra una fila de muertes. La probabilidad de que ocurra un nacimiento y una muerte son respectivamente:
+
+$$
+P(b) = \frac{b}{b+m} \qquad\qquad P(m) = \frac{m}{b+m}
+$$
+
+Una población que crece ($b > m$) y que está compuesta por $N_0$ individuos se puede extinguir de muchas maneras: con una sola fila de muertes, o con varias rachas malas interrumpidas por algunos nacimientos. Sumando todas estas posibilidades, la probabilidad de extinción estaría dada por:
+
+$$
+P(ext) = \left(\frac{m}{b}\right)^{N_0}
+$$ {#eq-ext}
+
+Supongamos dos poblaciones de primates en dos fragmentos de tamaño diferente. En un fragmento hay 40 individuos y en el otro solamente hay 20. Ambas poblaciones están creciendo con $b = 3.2$ y $m = 3.1$ ($r = 0.1$). La probabilidad de que se extinga la población del fragmento grande por estocasticidad demográfica es:
+
+$$
+P(ext) = \left(\frac{3.1}{3.2}\right)^{40} = 0.28
+$$
+
+mientras que la probabilidad de que se extinga la población pequeña es:
+
+$$
+P(ext) = \left(\frac{3.1}{3.2}\right)^{20} = 0.53
+$$
+
+¡Es decir, casi el doble! La población pequeña tiene más chance de extinguirse que de persistir, a pesar de que en promedio está creciendo.
+
+## Crecimiento logístico
+
+Las poblaciones naturales rara vez crecen de manera exponencial. Si esto fuera así ya nos habríamos ahogado en bichos hace muchísimo tiempo. Tiene que haber mecanismos que mantengan el tamaño de las poblaciones a niveles bajos. Estos mecanismos pueden ser de muchos tipos, pero empezaremos explorando los que dependen de los individuos mismos de la población. En general existen dos tipos de mecanismos que pueden reducir o aumentar el número de individuos en una población: mecanismos **denso-dependientes** y mecanismos **denso-independientes**. Los primeros son aquellos en los que **aumentos en la densidad ocasionan un aumento en la tasa de mortalidad y una disminución en la tasa de natalidad**. El modelo exponencial no tiene ningún mecanismo de denso-dependencia, pues las tasas de natalidad y mortalidad por individuo ($b$ y $m$) no cambian con la densidad. La @fig-densodep ilustra varias posibilidades de denso-dependencia:
+
+```{r}
+#| label: fig-densodep
+#| fig-cap: "Natalidad (líneas sólidas) y mortalidad (líneas punteadas) por individuo a diferentes densidades. El punto marca la densidad donde las dos son iguales."
+#| fig-width: 7
+#| fig-height: 5
+
+N <- seq(0, 100, length.out = 401)
+formas <- list(
+  "(a)" = list(b = 0.90 - 0.007 * N,                 m = 0.20 + 0.005 * N),
+  "(b)" = list(b = 0.30 + 0.0230 * N - 0.00023 * N^2, m = 0.20 + 0.005 * N),
+  "(c)" = list(b = 0.80 - 0.7 * (N / 100)^8,          m = 0.20 + 0.5 * (N / 100)^8),
+  "(d)" = list(b = 0.90 - 0.006 * N,                 m = 0.20 + 0.5 * (N / 100)^8)
+)
+curvas <- do.call(rbind, lapply(names(formas), function(p) {
+  f <- formas[[p]]
+  rbind(data.frame(p, N, tasa = f$b, tipo = "Natalidad (b)"),
+        data.frame(p, N, tasa = f$m, tipo = "Mortalidad (m)"))
+}))
+cortes <- do.call(rbind, lapply(names(formas), function(p) {
+  f <- formas[[p]]; i <- which.min(abs(f$b - f$m)); data.frame(p, N = N[i], tasa = f$b[i])
+}))
+curvas$tipo <- factor(curvas$tipo, levels = c("Natalidad (b)", "Mortalidad (m)"))
+
+ggplot(curvas, aes(N, tasa)) +
+  geom_line(aes(colour = tipo, linetype = tipo), linewidth = 0.9) +
+  geom_point(data = cortes, size = 2.6) +
+  facet_wrap(~p) +
+  scale_colour_manual(values = c(azul, naranja)) +
+  scale_linetype_manual(values = c("solid", "22")) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL, limits = c(0, 1)) +
+  labs(x = "Densidad", y = "Tasa por individuo")
+```
+
+Todas estas figuras representan diferentes formas funcionales que pueden adquirir las curvas de natalidad y mortalidad con la densidad de los individuos. En todas estas situaciones hay una densidad para la cual la natalidad es igual a la mortalidad (donde las curvas se cruzan). A la derecha de este punto la mortalidad es mayor que la natalidad, moviendo la población hacia el valor del corte (decrece). Hacia la izquierda del punto la natalidad es mayor que la mortalidad, moviendo la población hacia la derecha (crece). Este punto ($N^*$) es estable y representa un valor por encima del cual la población decrece y por debajo del cual la población crece (@fig-regulacion).
+
+```{r}
+#| label: fig-regulacion
+#| fig-cap: "Relación entre mortalidad (línea punteada) y natalidad (línea sólida) denso-dependientes para determinar la regulación de una población. Las flechas muestran hacia dónde se mueve la población a cada lado de $N^*$."
+#| fig-width: 6.5
+#| fig-height: 3.8
+
+f <- formas[["(b)"]]
+d <- rbind(data.frame(N, tasa = f$b, tipo = "Natalidad (b)"),
+           data.frame(N, tasa = f$m, tipo = "Mortalidad (m)"))
+d$tipo <- factor(d$tipo, levels = c("Natalidad (b)", "Mortalidad (m)"))
+Neq <- N[which.min(abs(f$b - f$m))]
+flecha <- arrow(length = unit(0.22, "cm"), type = "closed")
+
+ggplot(d, aes(N, tasa)) +
+  geom_segment(x = Neq, xend = Neq, y = 0, yend = f$m[N == Neq], colour = gris, linewidth = 0.4) +
+  geom_line(aes(colour = tipo, linetype = tipo), linewidth = 1) +
+  geom_point(x = Neq, y = f$m[N == Neq], size = 3) +
+  annotate("segment", x = Neq - 38, xend = Neq - 3, y = 0.06, yend = 0.06, arrow = flecha) +
+  annotate("segment", x = Neq + 15, xend = Neq + 3, y = 0.06, yend = 0.06, arrow = flecha) +
+  annotate("text", x = Neq - 20, y = 0.12, label = "crece", colour = gris) +
+  annotate("text", x = Neq + 10, y = 0.12, label = "decrece", colour = gris) +
+  scale_colour_manual(values = c(azul, naranja)) +
+  scale_linetype_manual(values = c("solid", "22")) +
+  scale_x_continuous(breaks = Neq, labels = expression(N^"*")) +
+  scale_y_continuous(breaks = NULL, limits = c(0, 1)) +
+  labs(x = "Densidad", y = "Tasa por individuo")
+```
+
+Esto nos introduce un nuevo término: **regulación**. Esta es la **capacidad de una población de disminuir en número a densidades por encima de un punto de equilibrio o de crecer a densidades por debajo de este punto**. Las poblaciones solamente pueden ser reguladas cuando existe por lo menos un factor denso-dependiente (puede ser la mortalidad o la natalidad o ambas). **No puede haber regulación cuando ambos factores son denso-independientes**.
+
+Veamos ahora el modelo más sencillo de una población que se regula por natalidad y mortalidad denso-dependientes. La @eq-exp representa el modelo de crecimiento más simple:
+
+$$
+\frac{dN}{dt} = rN
+$$
+
+En esta ecuación $r = (b-m)$, donde $b$ y $m$ son constantes. Para hacer un modelo denso-dependiente $b$ y $m$ deben ser funciones de $N$. Las funciones más sencillas que podemos escribir son (ver @fig-densodep a):
+
+$$
+\begin{aligned}
+b &= b_0 - aN \\
+m &= m_0 + cN
+\end{aligned}
+$$
+
+donde $b_0$ y $m_0$ son la tasa de natalidad y mortalidad a densidades muy bajas de la población, y $a$ y $c$ miden qué tanto cambian estas tasas con cada individuo adicional. Reemplazando estas expresiones en la @eq-exp resulta en:
+
+$$
+\frac{dN}{dt} = \left[(b_0 - aN) - (m_0 + cN)\right]N
+$$
+
+Agrupando los términos que tienen $N$ y multiplicando todo por $\frac{b_0 - m_0}{b_0 - m_0}$,
+
+$$
+\frac{dN}{dt} = \frac{b_0-m_0}{b_0-m_0}\left[(b_0-m_0)-(a+c)N\right]N
+$$
+
+Reemplazando $(b_0 - m_0)$ por $r$ y $\frac{b_0-m_0}{a+c}$ por la constante $K$ resulta en la ecuación:
+
+$$
+\frac{dN}{dt} = rN\left[1-\frac{N}{K}\right]
+$$ {#eq-log}
+
+Los parámetros de esta ecuación son $r$ (la tasa de crecimiento cuando la población es pequeña) y $K$ (la capacidad de carga, el tamaño en el que la población se estabiliza). Esta es la llamada ecuación logística, propuesta por P. F. Verhulst en 1838 [@Verhulst1838] y redescubierta y popularizada por R. Pearl y L. Reed a partir de 1920 [@PearlReed1920]. La forma de la ecuación es muy similar a la del modelo exponencial pero con un término adicional: $\left[1-\frac{N}{K}\right]$. Nótese que cuando $N$ es muy pequeño el término entre paréntesis es cercano a 1 y la población crece exponencialmente. A medida que $N$ se va haciendo más grande la tasa de crecimiento de la población empieza a desacelerar, y cuando $N = K$ la población no crece más. Integrando la ecuación a ambos lados para obtener $N(t)$ resulta en,
+
+$$
+N(t) = \frac{K}{1+\left[\frac{K}{N_0}-1\right]e^{-rt}}
+$$ {#eq-logsol}
+
+```{r}
+#| label: fig-logistica
+#| fig-cap: "Forma de la ecuación logística. (a) Tamaño de la población en el tiempo. (b) Crecimiento de la población a diferentes densidades, con un máximo en $K/2$. En este modelo en particular $r = 0.24$, $K = 200$ y $N_0 = 1$."
+#| fig-width: 7.5
+#| fig-height: 3.6
+
+r <- 0.24; K <- 200; N0 <- 1
+a <- data.frame(p = "(a)", x = 0:60, y = K / (1 + (K / N0 - 1) * exp(-r * 0:60)))
+n <- seq(0, K, length.out = 200)
+b <- data.frame(p = "(b)", x = n, y = r * n * (1 - n / K))
+
+ga <- ggplot(a, aes(x, y)) +
+  geom_hline(yintercept = K, linetype = "22", colour = gris) +
+  geom_line(colour = azul, linewidth = 1.1) +
+  annotate("text", x = 2, y = K * 1.05, label = "K", fontface = "italic") +
+  labs(title = "(a)", x = "Tiempo (t)", y = "Número de individuos (N)")
+gb <- ggplot(b, aes(x, y)) +
+  geom_vline(xintercept = K / 2, linetype = "22", colour = gris) +
+  geom_line(colour = azul, linewidth = 1.1) +
+  scale_x_continuous(breaks = c(0, K / 2, K), labels = c("0", "K/2", "K")) +
+  labs(title = "(b)", x = "Número de individuos (N)", y = "Crecimiento (dN/dt)")
+patchwork::wrap_plots(ga, gb)
+```
+
+Esta ecuación tiene la propiedad de tener un crecimiento máximo cuando $N = K/2$. Esta propiedad es de gran utilidad en modelos de cosecha tratados más adelante. La ecuación logística tiene los siguientes supuestos:
+
+-   Tanto $K$ como $r$ se asumen constantes
+-   La denso-dependencia se siente inmediatamente en la población
+-   De nuevo se asume que no hay variaciones individuales y que la población es genéticamente homogénea
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 1: ¿exponencial o logístico?
+
+Las dos poblaciones comienzan con el mismo número de individuos y tienen el mismo $r$. La única diferencia es que una de ellas tiene denso-dependencia. Mueva los controles y observe:
+
+1.  ¿Durante cuánto tiempo son casi iguales las dos curvas? ¿Qué pasa si cambia $K$?
+2.  ¿Qué sucede con la población logística si comienza por encima de $K$?
+3.  ¿Por qué la línea exponencial de la gráfica de la derecha es horizontal?
+
+```{=html}
+<div class="sim" id="sim-crecimiento"></div>
+```
+:::
+:::
+
+### Variaciones del modelo logístico
+
+#### Ecuación logística con retrasos de tiempo
+
+Uno de los problemas con la ecuación logística es que asume que la denso-dependencia se siente instantáneamente en la población. Esto, en realidad, no es cierto en muchos casos, pues el aumento en la mortalidad y la disminución en la natalidad se pueden sentir años después de un incremento en la población. Por ejemplo, una población de aves que anide en una isla solamente va a sentir la denso-dependencia cuando los adultos y sus crías (ahora adultos) vuelvan al año siguiente a la isla a reproducirse. Para resolver este problema G. E. Hutchinson propuso una ecuación logística que contiene un retraso de tiempo [@Hutchinson1948], cuyo comportamiento fue popularizado después por Robert May:
+
+$$
+\frac{dN}{dt} = rN\left[1-\frac{N_{t-\tau}}{K}\right]
+$$ {#eq-retraso}
+
+donde $N_{t-\tau}$ representa el tamaño de la población con un retraso de tiempo $\tau$. Este retraso de tiempo combinado con el valor de $r$ le da un comportamiento complejo a la ecuación. Si $\tau r$ se encuentra entre 0 y 0.368 la población llega a $K$ suavemente, como en una ecuación logística normal. Si $\tau r$ está entre 0.368 y 1.570 la ecuación presenta unos ciclos que se apagan y eventualmente el sistema se estabiliza en $K$. Si $\tau r$ es mayor a 1.57 la población converge a ciclos estables. Intuitivamente, este comportamiento tiene sentido si se tiene en cuenta que entre más se demore la población en "darse cuenta" de que creció (más grande $\tau$), combinado con un crecimiento rápido ($r$ grande), más se va a pasar de su capacidad de carga antes de reaccionar, y esto la llevará eventualmente a ciclos. Una analogía útil es con un termostato descompuesto. El termostato no se "dará cuenta" de que la temperatura subió sino después de cierto tiempo. Esto resultará en ciclos estables para quien esté mirando la variación de la temperatura en el tiempo.
+
+#### Variación estocástica en $K$
+
+Uno de los supuestos más importantes del modelo logístico es que la capacidad de carga de la población ($K$) y la tasa natural de crecimiento ($r$) son constantes. Vamos a relajar una de estas suposiciones, asumiendo que $K$ varía al azar (de manera estocástica). Es fácil entonces pensar que el tamaño promedio de la población ($\overline{N}$) en un modelo así fuera igual a la capacidad de carga promedio de la población ($\overline{K}$). Sin embargo, cuando una población está por encima de su capacidad de carga retorna más rápidamente a ella que cuando está por debajo de ella. Esto se puede ver gráficamente en la @fig-retorno.
+
+```{r}
+#| label: fig-retorno
+#| fig-cap: "Una población retorna más rápidamente a su capacidad de carga cuando está por encima de ella que cuando está por debajo de la misma. Las dos poblaciones comienzan a la misma distancia de $K$ (150 individuos). $r = 0.24$, $K = 200$."
+#| fig-width: 6.5
+#| fig-height: 3.8
+
+r <- 0.24; K <- 200; t <- seq(0, 25, 0.1)
+logis <- function(N0) K / (1 + (K / N0 - 1) * exp(-r * t))
+d <- rbind(data.frame(t, N = logis(350), tipo = "Comienza por encima de K"),
+           data.frame(t, N = logis(50),  tipo = "Comienza por debajo de K"))
+
+ggplot(d, aes(t, N, colour = tipo)) +
+  geom_hline(yintercept = K, linetype = "22", colour = gris) +
+  geom_line(linewidth = 1.1) +
+  annotate("text", x = 24.8, y = K + 14, label = "K", fontface = "italic") +
+  scale_colour_manual(values = c(naranja, azul)) +
+  scale_y_continuous(limits = c(0, 360)) +
+  labs(x = "Tiempo", y = "Número de individuos")
+```
+
+Esto hace que si la capacidad de carga de una población está oscilando, el tamaño promedio de la población siempre sea menor que el promedio de la capacidad de carga
+
+$$
+\overline{N} < \overline{K}
+$$
+
+porque la población se demora más en recuperarse cuando está por debajo de la capacidad de carga que cuando está por encima. Es posible demostrar que, si la población crece lentamente en comparación con los cambios en $K$, el tamaño promedio de la población es
+
+$$
+\overline{N} \approx \overline{K} - \frac{\sigma_K^2}{\overline{K}}
+$$ {#eq-nprom}
+
+::: {.callout-note collapse="true"}
+## ¿De dónde sale esta ecuación?
+
+Dividiendo la @eq-log por $N$ tenemos el cambio en el logaritmo de la población:
+
+$$
+\frac{d\ln N}{dt} = r\left[1 - \frac{N}{K_t}\right]
+$$
+
+Si la población ni crece ni disminuye a largo plazo, el promedio del término entre paréntesis debe ser cero. Cuando $N$ cambia muy lentamente la podemos tratar como una constante, y entonces
+
+$$
+\overline{N} \approx \frac{1}{\overline{(1/K)}}
+$$
+
+Este es el **promedio armónico** de $K$, que siempre es menor que el promedio aritmético. Cuando las variaciones en $K$ no son demasiado grandes, el promedio armónico es aproximadamente $\overline{K} - \sigma_K^2/\overline{K}$.
+:::
+
+Es decir, entre más variable el ambiente ($\sigma_K^2$), más pequeño el tamaño de la población en promedio. Sin embargo, la manera en que la población "sienta" estos cambios va a depender de la tasa natural de crecimiento ($r$). Una población que crezca rápidamente va a ser sensible a los cambios en $K$, mientras que una población que crezca lentamente va a tender a promediar estos cambios (ver @fig-kvariable).
+
+```{r}
+#| label: fig-kvariable
+#| fig-cap: "Variaciones en el número de individuos de dos poblaciones con diferentes tasas de crecimiento cuando la capacidad de carga cambia al azar (escalones grises). La población con mayor $r$ es capaz de seguir las fluctuaciones en la capacidad de carga con mayor rapidez que la población con menor crecimiento."
+#| fig-width: 7
+#| fig-height: 4
+
+set.seed(7)
+Kt <- runif(30, 150, 450); dt <- 0.05
+simular <- function(r, N = 300) {
+  sal <- numeric(0)
+  for (k in Kt) for (j in 1:(1 / dt)) {
+    N <- k / (1 + (k / N - 1) * exp(-r * dt)); sal <- c(sal, N)
+  }
+  sal
+}
+t <- seq(dt, 30, dt)
+d <- rbind(data.frame(t, N = simular(0.9), tipo = "r = 0.9"),
+           data.frame(t, N = simular(0.1), tipo = "r = 0.1"))
+d$tipo <- factor(d$tipo, levels = c("r = 0.9", "r = 0.1"))
+
+ggplot(d, aes(t, N)) +
+  geom_step(data = data.frame(t = 0:30, N = c(Kt, Kt[30])), colour = "#bdbdbd", linewidth = 0.6) +
+  geom_line(aes(colour = tipo), linewidth = 1.1) +
+  scale_colour_manual(values = c(azul, naranja)) +
+  labs(x = "Tiempo", y = "Número de individuos")
+```
+
+#### Variación periódica en $K$
+
+En muchos casos la capacidad de carga de una población puede tener variaciones cíclicas. Esto se da en muchos ambientes estacionales donde los recursos críticos para soportar una población varían cíclicamente. Es fácil escribir una ecuación que describa estos ciclos. Solamente basta con incluir una función trigonométrica dentro de la expresión:
+
+$$
+K_t = k_0 + k_1\left[\cos\left(\frac{2\pi t}{c}\right)\right]
+$$ {#eq-kper}
+
+donde $K_t$ es la capacidad de carga de la población en el tiempo $t$, $k_0$ es la capacidad de carga promedio, $k_1$ es la amplitud del ciclo y $c$ es la longitud del ciclo. De nuevo, las fluctuaciones en el tamaño de la población van a depender de qué tan rápido crezca la población ($r$). De manera adicional, el periodo de los ciclos ($c$) también va a afectar el tamaño de la población, pues va a actuar como una especie de retraso de tiempo. Si los ciclos son largos, la población alcanza a "sentir" los cambios y los sigue. Si los ciclos son cortos la población va a "promediar" el cambio en $K$. En realidad, la manera como la población sienta estos cambios va a depender de la interacción de estos 2 factores. Si $rc \ll 1.0$ la población tiende a promediar las fluctuaciones y su tamaño promedio estaría dado por:
+
+$$
+\overline{N} \approx \sqrt{k_0^2 - k_1^2}
+$$ {#eq-kcorto}
+
+Si por el contrario $rc \gg 1.0$ la población tiende a seguir de cerca las fluctuaciones ambientales y su tamaño en el tiempo $t$ sería:
+
+$$
+N_t \approx k_0 + k_1\left[\cos\left(\frac{2\pi t}{c}\right)\right]
+$$ {#eq-klargo}
+
+el cual se parece a las variaciones cíclicas de $K$.
+
+#### Versión discreta de la ecuación logística
+
+En muchos casos es conveniente describir el crecimiento de una población utilizando ecuaciones de **diferencia** en vez de ecuaciones diferenciales. Cuando los eventos de natalidad y mortalidad están concentrados en periodos concretos en el tiempo, es necesario utilizar este tipo de ecuaciones. Dos posibles versiones discretas de la ecuación de crecimiento logístico son:
+
+$$
+N_{t+1} = N_t\, e^{r\left(1-\frac{N_t}{K}\right)}
+$$ {#eq-ricker}
+
+$$
+N_{t+1} = N_t + rN_t\left[1-\frac{N_t}{K}\right]
+$$ {#eq-logdisc}
+
+Este tipo de ecuaciones no se pueden resolver para encontrar soluciones generales como en la @eq-logsol. Es decir, no puedo encontrar una expresión para conocer el valor de $N_t$ a partir de un $N_0$ inicial. Esto hace que tenga que **iterar** la ecuación para conocer su comportamiento. La iteración consiste en comenzar con un valor inicial, calcular el valor en el siguiente periodo de tiempo, colocar este valor como el inicial en el siguiente periodo de tiempo, etc. Nótese que esta ecuación tiene un retraso de tiempo inherente, así que su comportamiento va a ser similar al del modelo continuo con retrasos de tiempo. Como el retraso de tiempo ya está incorporado en el modelo (porque es discreto) el comportamiento de la ecuación va a depender solamente de $r$. La @fig-discreta muestra el comportamiento cualitativo de la @eq-logdisc a diferentes valores de $r$.
+
+```{r}
+#| label: fig-discreta
+#| fig-cap: "Comportamiento de la @eq-logdisc a diferentes valores de $r$. (a) $r = 0.5$, (b) $r = 1.9$, (c) $r = 2.4$, (d) $r = 2.8$. En todos los casos $K = 100$ y $N_0 = 1$. Ver explicación en el texto."
+#| fig-width: 7.5
+#| fig-height: 5
+
+iterar <- function(r, N0 = 1, K = 100, tmax = 40) {
+  N <- numeric(tmax + 1); N[1] <- N0
+  for (i in 1:tmax) N[i + 1] <- N[i] + r * N[i] * (1 - N[i] / K)
+  data.frame(t = 0:tmax, N)
+}
+rs <- c("(a) r = 0.5" = 0.5, "(b) r = 1.9" = 1.9, "(c) r = 2.4" = 2.4, "(d) r = 2.8" = 2.8)
+d <- do.call(rbind, lapply(names(rs), function(p) cbind(iterar(rs[[p]]), p = p)))
+
+ggplot(d, aes(t, N)) +
+  geom_hline(yintercept = 100, linetype = "22", colour = gris, linewidth = 0.4) +
+  geom_line(colour = azul, linewidth = 0.5) +
+  geom_point(colour = azul, size = 1.3) +
+  facet_wrap(~p) +
+  labs(x = "Tiempo", y = "Número de individuos (N)")
+```
+
+A valores pequeños de $r$ el sistema se comporta como en el modelo continuo; la población crece de manera exponencial a bajas densidades y se estabiliza en $K$. Al aumentar $r$ a 1.9 el sistema llega a un valor máximo y empieza a oscilar con ciclos cada vez menos amplios hasta que se estabiliza. Después de cierto valor de $r$ (2.0) el sistema se estabiliza en ciclos estables que alternan entre 2 valores, después entre 4, entre 8 y así sucesivamente con valores más grandes de $r$. Después de $r = 2.57$ el sistema se comporta **caóticamente**, es decir, fluctúa sin repetirse y sin ningún patrón aparente [@May1974; @May1976].
+
+Es importante distinguir este comportamiento de uno puramente estocástico. El caos es **completamente determinístico**. Dadas las condiciones iniciales, puedo predecir exactamente el valor en un intervalo de tiempo siguiente. Por el contrario, un proceso estocástico está determinado por variables que se comportan azarosamente y es imposible determinar qué va a suceder en el siguiente intervalo de tiempo.
+
+Aunque el caos es completamente determinístico es altamente sensible a las condiciones iniciales (el valor inicial de la población). Esto se ilustra en la @fig-sensible:
+
+```{r}
+#| label: fig-sensible
+#| fig-cap: "Dependencia de un proceso caótico de las condiciones iniciales del sistema. La figura muestra el comportamiento de la @eq-logdisc con $r = 2.8$ y $K = 100$ a diferentes condiciones iniciales: $N_0 = 1$ y $N_0 = 1.01$. Nótese cómo diverge la trayectoria de los dos sistemas."
+#| fig-width: 7
+#| fig-height: 3.8
+
+d <- rbind(cbind(iterar(2.8, 1,    tmax = 30), tipo = "N₀ = 1"),
+           cbind(iterar(2.8, 1.01, tmax = 30), tipo = "N₀ = 1.01"))
+
+ggplot(d, aes(t, N, colour = tipo)) +
+  geom_line(linewidth = 0.8) + geom_point(size = 1.4) +
+  scale_colour_manual(values = c(azul, naranja)) +
+  labs(x = "Tiempo", y = "Número de individuos")
+```
+
+Nótese cómo el trayecto de las dos poblaciones es muy similar al principio, pero va divergiendo a medida que pasa el tiempo. Este tema es supremamente importante en el análisis de las fluctuaciones de una población a lo largo del tiempo. Existe la posibilidad de que una población que aparentemente posea fluctuaciones erráticas esté determinada por una ecuación como la @eq-logdisc (caótica).
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 2: el camino hacia el caos
+
+La gráfica de la izquierda muestra dos poblaciones que solamente se diferencian en su valor inicial. La de la derecha resume lo que pasa a largo plazo con cada valor de $r$: donde hay un solo punto la población se estabiliza, donde hay dos alterna entre dos valores, y donde hay una nube de puntos hay caos. Haga clic sobre ella para escoger un valor de $r$.
+
+1.  Aumente $r$ lentamente desde 1.5. ¿En qué valor aparecen los primeros ciclos? ¿Cuándo pasan de 2 a 4 valores?
+2.  Con $r = 2.8$, reduzca la diferencia inicial entre las dos poblaciones. ¿Cuánto tiempo más se demoran en separarse?
+3.  Pruebe $r = 2.83$. ¿Qué pasó con el caos?
+
+```{=html}
+<div class="sim" id="sim-caos"></div>
+```
+:::
+:::
+
+#### ¿Existe el caos en la naturaleza?
+
+Los ecólogos han discutido mucho sobre la existencia del caos en las poblaciones naturales y se han desarrollado técnicas matemáticas para distinguir entre procesos caóticos y estocásticos. Los resultados de estos trabajos indican que el problema es mucho más complejo: muchas veces hay una combinación de factores denso-dependientes y denso-independientes, junto con procesos estocásticos, que determinan las fluctuaciones poblacionales.
+
+La evidencia más clara vino primero del laboratorio. En poblaciones del escarabajo de la harina (*Tribolium*), al manipular el reclutamiento de adultos la población pasó de un equilibrio a ciclos y luego al caos, tal como lo predecía el modelo [@Costantino1997]. Años después se encontró caos en una comunidad de plancton del mar Báltico mantenida en el laboratorio por más de 2 300 días: a pesar de tener condiciones externas constantes, las abundancias de las especies solamente se podían predecir con 15 a 30 días de anticipación [@Beninca2008].
+
+En poblaciones naturales, por mucho tiempo se pensó que el caos era raro. Un análisis de 172 series de tiempo encontró evidencia de caos en más del 30% de ellas, sobre todo en plancton e insectos, y con menor frecuencia en aves y mamíferos [@Rogers2022]. Cuando los mismos autores utilizaron modelos de una sola dimensión, como los de este capítulo, menos del 10% de las series parecían caóticas. Es decir, parte de la razón por la que no veíamos el caos es que lo buscábamos con modelos demasiado sencillos. Esto tiene una consecuencia práctica: en algunas poblaciones hay un límite a qué tan lejos podemos predecir, sin importar qué tan buenos sean nuestros datos.
+
+## Cuando ser pocos es un problema: el efecto Allee
+
+En la ecuación logística la vida es más fácil entre menos individuos haya: la tasa de crecimiento por individuo es máxima cuando la población es muy pequeña. Pero en muchas especies ocurre lo contrario. A densidades muy bajas los individuos no encuentran pareja, las plantas no reciben suficiente polen o los grupos son demasiado pequeños para defenderse de los depredadores. Cuando la supervivencia o la reproducción de los individuos aumenta con la densidad hablamos de un **efecto Allee**, en honor al ecólogo estadounidense Warder C. Allee [@Courchamp1999].
+
+Ya vimos una situación parecida: en la @fig-densodep b la natalidad es baja cuando hay pocos individuos y aumenta con la densidad antes de disminuir. Si a densidades bajas la natalidad cae por debajo de la mortalidad, aparece un segundo punto de equilibrio. Una manera sencilla de escribir esto es agregarle un término a la ecuación logística:
+
+$$
+\frac{dN}{dt} = rN\left[1-\frac{N}{K}\right]\left[\frac{N}{A}-1\right]
+$$ {#eq-allee}
+
+donde $A$ es una densidad crítica, menor que $K$. Si $N$ es mayor que $A$ la población crece hasta $K$, como en el modelo logístico. Pero si $N$ es menor que $A$, el último término es negativo y la población disminuye hasta extinguirse (@fig-allee). El punto $K$ es estable, mientras que $A$ es inestable: es un umbral. Este caso se denomina efecto Allee **fuerte**. Si el crecimiento por individuo se reduce a densidades bajas pero nunca llega a ser negativo, no hay umbral y hablamos de un efecto Allee **débil**.
+
+```{r}
+#| label: fig-allee
+#| fig-cap: "El efecto Allee fuerte. (a) Tasa de crecimiento por individuo a diferentes densidades, comparada con el modelo logístico. Por debajo de $A$ la tasa es negativa. (b) Poblaciones con efecto Allee que comienzan con diferentes números de individuos: las que comienzan por debajo de $A$ se extinguen. $r = 0.2$, $K = 100$, $A = 30$."
+#| fig-width: 7.5
+#| fig-height: 3.9
+
+r <- 0.2; K <- 100; A <- 30
+n <- seq(0, 110, 0.5)
+pc <- rbind(data.frame(n, y = r * (1 - n / K),                tipo = "Logístico"),
+            data.frame(n, y = r * (1 - n / K) * (n / A - 1), tipo = "Efecto Allee"))
+pc$tipo <- factor(pc$tipo, levels = c("Efecto Allee", "Logístico"))
+ga <- ggplot(pc, aes(n, y, colour = tipo)) +
+  geom_hline(yintercept = 0, colour = gris, linewidth = 0.4) +
+  geom_line(linewidth = 1.1) +
+  scale_colour_manual(values = c(azul, naranja)) +
+  scale_x_continuous(breaks = c(0, A, K), labels = c("0", "A", "K")) +
+  labs(title = "(a)", x = "Número de individuos (N)", y = "Crecimiento por individuo")
+
+dt <- 0.02; pasos <- 40 / dt
+tray <- do.call(rbind, lapply(c(10, 20, 28, 32, 45, 70), function(N0) {
+  N <- numeric(pasos + 1); N[1] <- N0
+  for (i in 1:pasos) N[i + 1] <- N[i] + dt * r * N[i] * (1 - N[i] / K) * (N[i] / A - 1)
+  data.frame(t = (0:pasos) * dt, N, N0)
+}))
+gb <- ggplot(tray, aes(t, N, group = N0)) +
+  geom_hline(yintercept = A, linetype = "22", colour = gris) +
+  geom_line(colour = azul, linewidth = 0.9) +
+  scale_y_continuous(breaks = c(0, A, K), labels = c("0", "A", "K"), limits = c(0, 105)) +
+  labs(title = "(b)", x = "Tiempo", y = "Número de individuos (N)")
+patchwork::wrap_plots(ga, gb)
+```
+
+¿Qué tan común es este fenómeno? Una revisión de 91 estudios encontró ejemplos concluyentes en 59 especies de animales. La dificultad para encontrar pareja fue la causa más frecuente en invertebrados, y las interacciones con depredadores en vertebrados. Sin embargo, son pocas las poblaciones donde se ha demostrado que existe una densidad crítica [@Kramer2009]. Un ejemplo bien estudiado es el de la mariposa *Melitaea cinxia*: en las poblaciones con pocos individuos una menor proporción de hembras logra aparearse, y más individuos abandonan el parche [@Kuussaari1998].
+
+El efecto Allee es muy importante en conservación. En una población pequeña se suma a la estocasticidad demográfica que vimos anteriormente, y significa que proteger el hábitat puede no ser suficiente: una población que cayó por debajo de su umbral sigue disminuyendo así tenga recursos de sobra. También cambia la manera de pensar sobre la cosecha, que es el tema de la siguiente sección. En una población con efecto Allee, un error en la cuota puede empujarla por debajo de $A$, y suspender la cosecha en ese momento ya no la recupera.
+
+## Aplicación de la ecuación logística: modelos de cosecha
+
+Una de las aplicaciones más interesantes del modelo logístico son los modelos de cosecha de poblaciones naturales (o en cautividad). El problema de cuánto cosechar de una población se traduce en dos aspectos:
+
+-   Evitar la sobreexplotación de la población para poder cosechar de manera sostenible
+-   Maximizar las ganancias económicas
+
+Si la población se sobreexplota existe la posibilidad de acabar por completo con el recurso. Si saco muy pocos individuos para evitar este problema, los costos de la cosecha pueden ser muy altos para las ganancias obtenidas y cosechar no sería rentable. Desde el punto de vista económico tiene sentido maximizar los ingresos netos. Pero ¿qué hay de los aspectos biológicos del problema? ¿Qué sucede al cosechar una población?
+
+Básicamente cosechar es como una mortalidad artificial que se induce sobre la población. En general, un régimen de cosecha hace que las poblaciones disminuyan en tamaño, lo cual tiene efectos sobre la natalidad y mortalidad de los individuos. Al disminuir la densidad la natalidad aumenta (si es denso-dependiente) y la mortalidad disminuye. Esto hace que sea posible cosechar de una manera sostenible, pues la cosecha de cierta manera "ayuda" a la población a recuperarse por los efectos mencionados anteriormente.
+
+Vamos a discutir un par de modelos de cosecha frecuentemente utilizados por la industria pesquera: el modelo de cuota fija y el modelo de esfuerzo constante.
+
+### Cuota fija
+
+El modelo de cuota fija simplemente cosecha una cantidad fija de individuos de la población independientemente de la densidad de ésta:
+
+```{r}
+#| label: fig-cuota
+#| fig-cap: "Modelo de cosecha fija que ilustra la relación entre la productividad y la densidad de una población y tres cuotas de explotación a, b y c. Los círculos llenos son equilibrios estables y los vacíos son inestables."
+#| fig-width: 6.5
+#| fig-height: 4
+
+r <- 1; K <- 1; n <- seq(0, 1, 0.005)
+prod <- data.frame(n, y = r * n * (1 - n / K))
+hc <- 0.16; eq <- (1 + c(-1, 1) * sqrt(1 - 4 * hc)) / 2
+
+ggplot(prod, aes(n, y)) +
+  geom_hline(yintercept = c(0.30, 0.25, hc), colour = naranja, linewidth = 0.8) +
+  annotate("segment", x = eq, xend = eq, y = 0, yend = hc, linetype = "22", colour = gris) +
+  geom_line(colour = azul, linewidth = 1.1) +
+  annotate("point", x = c(eq[1], 0.5), y = c(hc, 0.25), shape = 21, fill = "white", size = 3.2, stroke = 1.1) +
+  annotate("point", x = eq[2], y = hc, size = 3.4) +
+  annotate("text", x = 1.03, y = c(0.30, 0.25, hc) + 0.012, label = c("a", "b", "c"), fontface = "bold") +
+  scale_x_continuous(breaks = eq, labels = expression(N^"*", N^"**"), limits = c(0, 1.04)) +
+  scale_y_continuous(breaks = NULL, limits = c(0, 0.33)) +
+  labs(x = "Densidad", y = "Productividad o cosecha")
+```
+
+Si la cuota fija es muy alta (a) la tasa de cosecha excede la productividad de la población. Esto eventualmente lleva a la población a la extinción. Si la tasa de cosecha está por debajo de la tasa de productividad máxima de la población (c) tenemos dos posibilidades. Una es el punto de equilibrio $N^*$, que es un punto inestable y que puede llevar a la población a la extinción o llevarla al siguiente punto de equilibrio ($N^{**}$). Este segundo punto es estable, pero la población se demora mucho para recuperarse de la cosecha pues su productividad está en la fase decreciente. Esto hace que la cosecha no sea económicamente rentable, pues hay que esperar un tiempo antes de volver a cosechar.
+
+La última posibilidad es cosechar en el punto de máxima productividad de la población (b). En este punto la población crece a su tasa máxima y esto minimiza el tiempo entre cosechas. El único problema es que este punto de equilibrio es altamente inestable y existe el peligro de sobreestimar la tasa máxima de productividad. Si esto llega a suceder la población puede ser llevada a la extinción.
+
+El modelo de cuota fija ha sido ampliamente utilizado en la industria pesquera y ballenera con resultados catastróficos. La captura de anchoveta en el Perú pasó de 12.3 millones de toneladas en 1970 a 1.5 millones en 1973, cuando la sobrepesca coincidió con el fenómeno de El Niño de 1972-73, y la población siguió siendo escasa por el resto de la década [@FAO1983]. Algo similar ocurrió con los balleneros. Durante el siglo XX se llevó prácticamente a la extinción a varias especies de ballenas por un mal cálculo en la productividad máxima de las poblaciones o por un aumento en la flota de barcos balleneros manteniendo la cuota para cada barco.
+
+### Esfuerzo constante
+
+Una alternativa a estos problemas es explotar la población de manera denso-dependiente. El modelo de esfuerzo constante tiene en cuenta el tamaño de la población en el momento de la cosecha haciendo la tasa de cosecha una función de la densidad:
+
+```{r}
+#| label: fig-esfuerzo
+#| fig-cap: "Modelo de cosecha con esfuerzo constante. La densidad de equilibrio se muestra para tres regímenes de manejo a, b y c. En este modelo los tres equilibrios son estables."
+#| fig-width: 6.5
+#| fig-height: 4
+
+E <- c(a = 0.80, b = 0.50, c = 0.20)
+Neq <- 1 - E
+lineas <- data.frame(x = 0, xend = pmin(0.30 / E, 1), E, id = names(E))
+lineas$yend <- lineas$E * lineas$xend
+
+ggplot(prod, aes(n, y)) +
+  geom_segment(data = lineas, aes(x = x, xend = xend, y = 0, yend = yend), colour = naranja, linewidth = 0.8) +
+  annotate("segment", x = Neq, xend = Neq, y = 0, yend = E * Neq, linetype = "22", colour = gris) +
+  geom_line(colour = azul, linewidth = 1.1) +
+  annotate("point", x = Neq, y = E * Neq, size = 3.2) +
+  geom_text(data = lineas, aes(x = xend + 0.02, y = yend + 0.012, label = id), fontface = "bold") +
+  scale_x_continuous(breaks = Neq, labels = expression(N[a], N[b], N[c]), limits = c(0, 1.04)) +
+  scale_y_continuous(breaks = NULL, limits = c(0, 0.33)) +
+  labs(x = "Densidad", y = "Productividad o cosecha")
+```
+
+En esta figura la tasa máxima de cosecha sostenible también se alcanza en el máximo de la productividad de la población (b), pero a diferencia del modelo de cuota fija, el punto de corte de la tasa de cosecha con la productividad máxima es un punto estable. Esto es porque al bajar la densidad de la población se cosecha **menos** (y no lo mismo como en el modelo de cuota fija) y al subir la densidad se cosecha **más**. Aumentar el esfuerzo de cosecha (a) puede llevar a la población a la extinción y un esfuerzo muy bajo (c) produce pocos rendimientos.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 3: ¿cuánto se puede cosechar?
+
+La cosecha comienza en el año 10, cuando la población está en su capacidad de carga ($K = 1000$). En el año 40 ocurre un mal año que mata a una parte de la población.
+
+1.  Con cuota fija, busque la cosecha más grande que la población aguanta sin el mal año. Ahora agregue un mal año que mate al 20%. ¿Qué pasa?
+2.  Repita lo mismo con esfuerzo constante. ¿Por qué es diferente el resultado?
+3.  ¿Qué tanto cambia el resultado con un error de 5% en la cuota? ¿Y con un error de 5% en el esfuerzo?
+
+```{=html}
+<div class="sim" id="sim-cosecha"></div>
+```
+:::
+:::
+
+Esta alternativa es mucho más viable pero tiene algunos problemas logísticos. Es necesario tener una buena idea del tamaño de la población antes de cosechar, y calcular la tasa óptima de cosecha implica un buen conocimiento de la dinámica de la población. Sin embargo, pequeñas desviaciones en la estimación de la productividad máxima no tienen efectos tan catastróficos como en el modelo de cuota fija. Aunque a largo plazo este régimen produce mejores resultados, desde el punto de vista económico no maximiza los rendimientos a corto plazo, que es lo que más interesa a los explotadores de los recursos biológicos.

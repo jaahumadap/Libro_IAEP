@@ -2,20 +2,85 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.0.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Introducción a la Ecología de Poblaciones - 4&nbsp; Modelos demográficos de una sola población</title>
+<title>4&nbsp; Modelos demográficos de una sola población – Introducción a la Ecología de Poblaciones</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-span.underline{text-decoration: underline;}
-div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
-</style>
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -27,47 +92,90 @@ ul.task-list{list-style: none;}
 <meta name="quarto:offset" content="./">
 <link href="./Poblacion_est_edades.html" rel="next">
 <link href="./Ind_Pob_Dist.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "start",
   "type": "textbox",
-  "limit": 20,
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
   "language": {
-    "search-no-results-text": "Sín resultados",
+    "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
-    "search-copy-link-title": "Copiar el enlace en la busqueda",
-    "search-hide-matches-text": "Esconder resultados adicionales",
-    "search-more-match-text": "hay más resultados en este documento",
-    "search-more-matches-text": "más resultados en este documento",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
     "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancelar",
-    "search-submit-button-title": "Eviar"
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-sidebar floating">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-    <div class="container-fluid d-flex justify-content-between">
-      <h1 class="quarto-secondary-nav-title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos demográficos de una sola población</span></h1>
-      <button type="button" class="quarto-btn-toggle btn" aria-label="Show secondary navigation">
-        <i class="bi bi-chevron-right"></i>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Modelos1pob.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos demográficos de una sola población</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
       </button>
     </div>
   </nav>
@@ -75,83 +183,113 @@ ul.task-list{list-style: none;}
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./" class="sidebar-logo-link">
-      <img src="./owl_head.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./owl_head.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./owl_head.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introducción a la Ecología de Poblaciones</a> 
         <div class="sidebar-tools-main">
-    <a href="https://github.com/jaahumadap/Libro_IAEP" title="Source Code" class="sidebar-tool px-1"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/jaahumadap/Libro_IAEP" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
 </div>
     </div>
       </div>
-      <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="Buscar"></div>
         </div>
-      </div>
+        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link">Bienvenidos</a>
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bienvenidos</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Prefacio.html" class="sidebar-item-text sidebar-link">Nota del autor</a>
+  <a href="./Prefacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nota del autor</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Introduccion.html" class="sidebar-item-text sidebar-link"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></a>
+  <a href="./Introduccion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Modelos.html" class="sidebar-item-text sidebar-link"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos en Ecología</span></a>
+  <a href="./Modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos en Ecología</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Ind_Pob_Dist.html" class="sidebar-item-text sidebar-link"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Individuos, Poblaciones, Ciclos de Vida y Distribución</span></a>
+  <a href="./Ind_Pob_Dist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Individuos, Poblaciones, Ciclos de Vida y Distribución</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Modelos1pob.html" class="sidebar-item-text sidebar-link active"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos demográficos de una sola población</span></a>
+  <a href="./Modelos1pob.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos demográficos de una sola población</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Poblacion_est_edades.html" class="sidebar-item-text sidebar-link"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modelos con estructura de edad</span></a>
+  <a href="./Poblacion_est_edades.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modelos con estructura de edad</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Modelos2pob.html" class="sidebar-item-text sidebar-link"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos demográficos de dos o más poblaciones</span></a>
+  <a href="./Modelos2pob.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos demográficos de dos o más poblaciones</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Metapoblaciones.html" class="sidebar-item-text sidebar-link"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></a>
+  <a href="./Metapoblaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></span></a>
   </div>
 </li>
     </ul>
     </div>
 </nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#crecimiento-exponencial" id="toc-crecimiento-exponencial" class="nav-link active" data-scroll-target="#crecimiento-exponencial"><span class="header-section-number">4.1</span> Crecimiento exponencial</a>
+  <ul class="collapse">
+  <li><a href="#variaciones-del-modelo-exponencial" id="toc-variaciones-del-modelo-exponencial" class="nav-link" data-scroll-target="#variaciones-del-modelo-exponencial"><span class="header-section-number">4.1.1</span> Variaciones del modelo exponencial</a></li>
+  </ul></li>
+  <li><a href="#crecimiento-logístico" id="toc-crecimiento-logístico" class="nav-link" data-scroll-target="#crecimiento-logístico"><span class="header-section-number">4.2</span> Crecimiento logístico</a>
+  <ul class="collapse">
+  <li><a href="#variaciones-del-modelo-logístico" id="toc-variaciones-del-modelo-logístico" class="nav-link" data-scroll-target="#variaciones-del-modelo-logístico"><span class="header-section-number">4.2.1</span> Variaciones del modelo logístico</a></li>
+  </ul></li>
+  <li><a href="#cuando-ser-pocos-es-un-problema-el-efecto-allee" id="toc-cuando-ser-pocos-es-un-problema-el-efecto-allee" class="nav-link" data-scroll-target="#cuando-ser-pocos-es-un-problema-el-efecto-allee"><span class="header-section-number">4.3</span> Cuando ser pocos es un problema: el efecto Allee</a></li>
+  <li><a href="#aplicación-de-la-ecuación-logística-modelos-de-cosecha" id="toc-aplicación-de-la-ecuación-logística-modelos-de-cosecha" class="nav-link" data-scroll-target="#aplicación-de-la-ecuación-logística-modelos-de-cosecha"><span class="header-section-number">4.4</span> Aplicación de la ecuación logística: modelos de cosecha</a>
+  <ul class="collapse">
+  <li><a href="#cuota-fija" id="toc-cuota-fija" class="nav-link" data-scroll-target="#cuota-fija"><span class="header-section-number">4.4.1</span> Cuota fija</a></li>
+  <li><a href="#esfuerzo-constante" id="toc-esfuerzo-constante" class="nav-link" data-scroll-target="#esfuerzo-constante"><span class="header-section-number">4.4.2</span> Esfuerzo constante</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos demográficos de una sola población</span></h1>
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos demográficos de una sola población</span></h1>
 </div>
 
 
@@ -159,126 +297,1378 @@ ul.task-list{list-style: none;}
 <div class="quarto-title-meta">
 
     
+  
     
   </div>
   
 
+
 </header>
 
 
+<section id="crecimiento-exponencial" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="crecimiento-exponencial"><span class="header-section-number">4.1</span> Crecimiento exponencial</h2>
+<p>Examinemos ahora el modelo más sencillo de crecimiento de una población. Partiendo de la ecuación 3.1 e ignorando por ahora emigración e inmigración, podemos reescribir esta ecuación de la siguiente manera:</p>
+<p><span id="eq-delta"><span class="math display">\[
+\frac{\Delta N}{\Delta t} = B - M
+\tag{4.1}\]</span></span></p>
+<p>La expresión de la izquierda simplemente resulta de reagrupar las <span class="math inline">\(N\)</span> y expresarlas como un cambio en el tamaño de la población en una unidad de tiempo <span class="math inline">\(t\)</span>. Si hacemos <span class="math inline">\(\Delta t\)</span> muy pequeño terminamos con una ecuación diferencial:</p>
+<p><span class="math display">\[
+\frac{dN}{dt} = B - M
+\]</span></p>
+<p>Ahora examinemos cómo serían las formas funcionales de <span class="math inline">\(B\)</span> y <span class="math inline">\(M\)</span>. Ambas cosas (tanto el número de nacimientos como el de muertes) deben depender del tamaño de la población. Para hacer las cosas lo más sencillas posible vamos a asumir que ambas son directamente proporcionales al tamaño de la población <span class="math inline">\(N\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+B &amp;= bN \\
+M &amp;= mN
+\end{aligned}
+\]</span></p>
+<p>donde <span class="math inline">\(b\)</span> y <span class="math inline">\(m\)</span> son el número de nacimientos por individuo por unidad de tiempo y el número de muertes por individuo por unidad de tiempo, respectivamente. Reemplazando estos términos en la ecuación anterior,</p>
+<p><span class="math display">\[
+\frac{dN}{dt} = (b-m)N
+\]</span></p>
+<p>El término <span class="math inline">\((b-m)\)</span> es el mismo <span class="math inline">\(r\)</span> de la ecuación 3.5, pues es el número de bebés neto producido por un individuo por unidad de tiempo:</p>
+<p><span id="eq-exp"><span class="math display">\[
+\frac{dN}{dt} = rN
+\tag{4.2}\]</span></span></p>
+<p>Este es el modelo más sencillo de crecimiento poblacional que podemos construir. El cambio en el número de individuos por unidad de tiempo es directamente proporcional al número de individuos en la población multiplicado por la tasa intrínseca de crecimiento natural (<span class="math inline">\(r\)</span>). Cuando <span class="math inline">\(r &gt; 0\)</span> la población crece y cuando <span class="math inline">\(r &lt; 0\)</span> la población se extingue. Cuando <span class="math inline">\(r = 0\)</span> la población no crece ni decrece; se mantiene constante. Esta es una ecuación diferencial; en realidad no nos muestra cómo cambia <span class="math inline">\(N\)</span> a través del tiempo. Para lograr esta expresión integramos a ambos lados:</p>
+<p><span class="math display">\[
+\int_{N(0)}^{N(t)}\frac{dN}{N} = \int_0^t r\,dt \;\Rightarrow\; \ln N(t) - \ln N(0) = rt
+\]</span></p>
+<p>Pasando los términos constantes a un lado y sacando exponencial a ambos lados, tenemos</p>
+<p><span class="math display">\[
+\begin{aligned}
+\ln N(t) &amp;= rt + \ln N(0) \\
+e^{\ln N(t)} &amp;= e^{rt}\, e^{\ln N(0)}
+\end{aligned}
+\]</span></p>
+<p><span id="eq-expsol"><span class="math display">\[
+N(t) = N(0)e^{rt}
+\tag{4.3}\]</span></span></p>
+<p>Este modelo se denomina generalmente el modelo exponencial. Es un modelo <strong>denso-independiente</strong> porque <span class="math inline">\(b\)</span> y <span class="math inline">\(m\)</span> son independientes de la densidad. Entre más individuos hay más nacimientos y más muertes; si <span class="math inline">\(b &gt; m\)</span> la población crece monótonamente hasta llegar al infinito. El modelo tiene varios supuestos:</p>
+<ul>
+<li>No hay inmigración ni emigración</li>
+<li><span class="math inline">\(b\)</span> y <span class="math inline">\(m\)</span> son constantes</li>
+<li>La población no tiene estructura genética</li>
+<li>No hay variación en <span class="math inline">\(r\)</span> por edad o tamaño de los individuos</li>
+<li>El crecimiento es continuo, sin retrasos de tiempo</li>
+</ul>
+<p>Rara vez se cumplen todos estos supuestos en una población natural. ¿Para qué entonces nos sirve este modelo tan sencillo? Hay dos razones: 1) el modelo representa el crecimiento potencial de una población bajo condiciones ideales y 2) sí existen algunos casos donde se dan las condiciones para el crecimiento exponencial.</p>
+<p>Algunas poblaciones que invaden islas crecen de manera exponencial. Esto se debe a que cuando hay una baja densidad de individuos y bastantes recursos la población puede exhibir su “potencial” de crecimiento. Durante buena parte de los siglos XIX y XX las poblaciones humanas también tuvieron condiciones para un crecimiento de este tipo: a nivel global no hay emigración ni inmigración de humanos, y la masificación de la agricultura nos dio recursos casi ilimitados. Pero <span class="math inline">\(r\)</span> no se mantuvo constante. La tasa de crecimiento de la población mundial llegó a su máximo en 1963, con más del 2% anual, y para 2020 ya era menor del 1% <span class="citation" data-cites="OWID2026">(<a href="#ref-OWID2026" role="doc-biblioref">Ortiz-Ospina y Arriagada 2026</a>)</span>. Naciones Unidas estima que en 2024 éramos 8 200 millones de personas y proyecta un máximo de cerca de 10 300 millones hacia mediados de la década de 2080 <span class="citation" data-cites="UN2024">(<a href="#ref-UN2024" role="doc-biblioref">United Nations 2024</a>)</span>. Es decir, seguimos creciendo, pero ya no de manera exponencial.</p>
+<p>Una cantidad que es interesante calcular es el tiempo de duplicación de la población, es decir, cuando <span class="math inline">\(N(t) = 2N(0)\)</span>:</p>
+<p><span class="math display">\[
+2N(0) = N(0)e^{rt}
+\]</span></p>
+<p>Cancelando términos similares y despejando <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-dup"><span class="math display">\[
+\begin{aligned}
+2 &amp;= e^{rt} \\
+t_d &amp;= \frac{\ln(2)}{r}
+\end{aligned}
+\tag{4.4}\]</span></span></p>
+<p>Por ejemplo, una población que crece al 2% anual (<span class="math inline">\(r = 0.02\)</span>) se duplica en cerca de 35 años.</p>
+<section id="variaciones-del-modelo-exponencial" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="variaciones-del-modelo-exponencial"><span class="header-section-number">4.1.1</span> Variaciones del modelo exponencial</h3>
+<section id="modelo-discreto" class="level4" data-number="4.1.1.1">
+<h4 data-number="4.1.1.1" class="anchored" data-anchor-id="modelo-discreto"><span class="header-section-number">4.1.1.1</span> Modelo discreto</h4>
+<p>Cuando las poblaciones crecen en intervalos de tiempo discretos es necesario expresar el crecimiento como una ecuación de diferencia. La siguiente es la ecuación de diferencia equivalente al modelo exponencial:</p>
+<p><span class="math display">\[
+N_{t+1} = \lambda N_t
+\]</span></p>
+<p>Siguiendo la recurrencia de esta ecuación resulta en la ecuación,</p>
+<p><span id="eq-disc"><span class="math display">\[
+N_t = \lambda^t N_0
+\tag{4.5}\]</span></span></p>
+<p>Esta ecuación es muy similar a una ecuación que obtuvimos anteriormente calculando la tasa de crecimiento a partir de información contenida en las tablas de vida. ¡De hecho es la misma! Se puede convertir del modelo discreto al modelo continuo reconociendo que <span class="math inline">\(\lambda = e^r\)</span>.</p>
+</section>
+<section id="estocasticidad-ambiental" class="level4" data-number="4.1.1.2">
+<h4 data-number="4.1.1.2" class="anchored" data-anchor-id="estocasticidad-ambiental"><span class="header-section-number">4.1.1.2</span> Estocasticidad ambiental</h4>
+<p>El mundo es variable por naturaleza y esto debe ser tenido en cuenta a la hora de hacer más realistas los modelos. El modelo exponencial asume que <span class="math inline">\(r\)</span> es constante, pero ¿qué tal si <span class="math inline">\(r\)</span> variara de año a año? Es decir, factores ambientales pueden subir o bajar el valor de <span class="math inline">\(r\)</span>. ¿Cómo podemos meter esta variabilidad dentro del modelo?</p>
+<p>Supongamos que <span class="math inline">\(r\)</span> varía estocásticamente (al azar). Ya no tendríamos un solo valor de <span class="math inline">\(r\)</span> sino una distribución de frecuencias de <span class="math inline">\(r\)</span> con media <span class="math inline">\(\bar{r}\)</span> y varianza <span class="math inline">\(\sigma_r^2\)</span>. Nuestro modelo exponencial de la <a href="#eq-expsol" class="quarto-xref">Ecuación&nbsp;<span>4.3</span></a> se volvería:</p>
+<p><span id="eq-estoc"><span class="math display">\[
+\overline{N(t)} = N(0)e^{\bar{r}t}
+\tag{4.6}\]</span></span></p>
+<p>donde <span class="math inline">\(\overline{N(t)}\)</span> es el tamaño promedio de la población en el tiempo <span class="math inline">\(t\)</span>. Es posible demostrar utilizando teoría de probabilidades que la varianza en el tamaño de la población es,</p>
+<p><span id="eq-varn"><span class="math display">\[
+\sigma_N^2 = N(0)^2 e^{2\bar{r}t}\left(e^{\sigma_r^2 t} - 1\right)
+\tag{4.7}\]</span></span></p>
+<p>Esta expresión nos muestra que a medida que pasa el tiempo la población presenta una varianza mayor en su tamaño. Esto se debe a que cada vez hay más individuos, por lo que los cambios en <span class="math inline">\(r\)</span> la hacen fluctuar de manera violenta (<a href="#fig-estocastico" class="quarto-xref">Figura&nbsp;<span>4.1</span></a>).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1996</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rm <span class="ot">&lt;-</span> <span class="fl">0.05</span>; s2 <span class="ot">&lt;-</span> <span class="fl">0.0625</span>; N0 <span class="ot">&lt;-</span> <span class="dv">100</span>; tmax <span class="ot">&lt;-</span> <span class="dv">50</span>; nsim <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>nsim, <span class="cf">function</span>(i) {</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  cambios <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(tmax, <span class="at">mean =</span> rm <span class="sc">-</span> s2 <span class="sc">/</span> <span class="dv">2</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span><span class="sc">:</span>tmax, <span class="at">N =</span> N0 <span class="sc">*</span> <span class="fu">exp</span>(<span class="fu">cumsum</span>(<span class="fu">c</span>(<span class="dv">0</span>, cambios))), <span class="at">i =</span> i)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>promedio <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span><span class="sc">:</span>tmax, <span class="at">N =</span> N0 <span class="sc">*</span> <span class="fu">exp</span>(rm <span class="sc">*</span> <span class="dv">0</span><span class="sc">:</span>tmax))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t, N)) <span class="sc">+</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">group =</span> i), <span class="at">colour =</span> azul, <span class="at">alpha =</span> <span class="fl">0.45</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> promedio, <span class="at">colour =</span> naranja, <span class="at">linewidth =</span> <span class="fl">1.4</span>) <span class="sc">+</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">labels =</span> <span class="cf">function</span>(x) <span class="fu">format</span>(x, <span class="at">big.mark =</span> <span class="st">" "</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)) <span class="sc">+</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"Número de individuos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-estocastico" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-estocastico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-estocastico-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-estocastico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.1: Veinte simulaciones de una población que crece exponencialmente con variaciones estocásticas en <span class="math inline">\(r\)</span>. Todas comienzan con 100 individuos y tienen los mismos parámetros (<span class="math inline">\(\bar{r} = 0.05\)</span>, <span class="math inline">\(\sigma_r^2 = 0.0625\)</span>). La línea gruesa es el tamaño promedio esperado. Nótese la escala logarítmica.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>¡Esta situación hace que la población sea más susceptible de extinción, así esté creciendo de manera exponencial! De hecho, si la variación es suficientemente grande (<span class="math inline">\(\sigma_r^2 &gt; 2\bar{r}\)</span>), la mayoría de las poblaciones terminan disminuyendo aunque el promedio siga creciendo: unas pocas poblaciones con mucha suerte son las que suben el promedio <span class="citation" data-cites="Lande1993">(<a href="#ref-Lande1993" role="doc-biblioref">Lande 1993</a>)</span>.</p>
+</section>
+<section id="estocasticidad-demográfica" class="level4" data-number="4.1.1.3">
+<h4 data-number="4.1.1.3" class="anchored" data-anchor-id="estocasticidad-demográfica"><span class="header-section-number">4.1.1.3</span> Estocasticidad demográfica</h4>
+<p>Otro tipo de estocasticidad que puede afectar a una población se debe a un bajo número de individuos, causando un efecto parecido al de la deriva genética. En un mundo perfecto, el número de nacimientos (B) y el de muertes (M) estarían distribuidos homogéneamente en el tiempo:</p>
+<div style="text-align: center;">
+<p>B B M B B M B B M</p>
+</div>
+<p>En esta serie el número de nacimientos es el doble del número de muertes y la población crece, pero la distribución de nacimientos y muertes es perfectamente simétrica en el tiempo. El mundo real puede ser más complicado,</p>
+<div style="text-align: center;">
+<p>B B B M B M M B B</p>
+</div>
+<p>Si esto ocurre en poblaciones muy pequeñas la probabilidad de extinción es alta si la población agarra una fila de muertes. La probabilidad de que ocurra un nacimiento y una muerte son respectivamente:</p>
+<p><span class="math display">\[
+P(b) = \frac{b}{b+m} \qquad\qquad P(m) = \frac{m}{b+m}
+\]</span></p>
+<p>Una población que crece (<span class="math inline">\(b &gt; m\)</span>) y que está compuesta por <span class="math inline">\(N_0\)</span> individuos se puede extinguir de muchas maneras: con una sola fila de muertes, o con varias rachas malas interrumpidas por algunos nacimientos. Sumando todas estas posibilidades, la probabilidad de extinción estaría dada por:</p>
+<p><span id="eq-ext"><span class="math display">\[
+P(ext) = \left(\frac{m}{b}\right)^{N_0}
+\tag{4.8}\]</span></span></p>
+<p>Supongamos dos poblaciones de primates en dos fragmentos de tamaño diferente. En un fragmento hay 40 individuos y en el otro solamente hay 20. Ambas poblaciones están creciendo con <span class="math inline">\(b = 3.2\)</span> y <span class="math inline">\(m = 3.1\)</span> (<span class="math inline">\(r = 0.1\)</span>). La probabilidad de que se extinga la población del fragmento grande por estocasticidad demográfica es:</p>
+<p><span class="math display">\[
+P(ext) = \left(\frac{3.1}{3.2}\right)^{40} = 0.28
+\]</span></p>
+<p>mientras que la probabilidad de que se extinga la población pequeña es:</p>
+<p><span class="math display">\[
+P(ext) = \left(\frac{3.1}{3.2}\right)^{20} = 0.53
+\]</span></p>
+<p>¡Es decir, casi el doble! La población pequeña tiene más chance de extinguirse que de persistir, a pesar de que en promedio está creciendo.</p>
+</section>
+</section>
+</section>
+<section id="crecimiento-logístico" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="crecimiento-logístico"><span class="header-section-number">4.2</span> Crecimiento logístico</h2>
+<p>Las poblaciones naturales rara vez crecen de manera exponencial. Si esto fuera así ya nos habríamos ahogado en bichos hace muchísimo tiempo. Tiene que haber mecanismos que mantengan el tamaño de las poblaciones a niveles bajos. Estos mecanismos pueden ser de muchos tipos, pero empezaremos explorando los que dependen de los individuos mismos de la población. En general existen dos tipos de mecanismos que pueden reducir o aumentar el número de individuos en una población: mecanismos <strong>denso-dependientes</strong> y mecanismos <strong>denso-independientes</strong>. Los primeros son aquellos en los que <strong>aumentos en la densidad ocasionan un aumento en la tasa de mortalidad y una disminución en la tasa de natalidad</strong>. El modelo exponencial no tiene ningún mecanismo de denso-dependencia, pues las tasas de natalidad y mortalidad por individuo (<span class="math inline">\(b\)</span> y <span class="math inline">\(m\)</span>) no cambian con la densidad. La <a href="#fig-densodep" class="quarto-xref">Figura&nbsp;<span>4.2</span></a> ilustra varias posibilidades de denso-dependencia:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>formas <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(a)"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">b =</span> <span class="fl">0.90</span> <span class="sc">-</span> <span class="fl">0.007</span> <span class="sc">*</span> N,                 <span class="at">m =</span> <span class="fl">0.20</span> <span class="sc">+</span> <span class="fl">0.005</span> <span class="sc">*</span> N),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(b)"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">b =</span> <span class="fl">0.30</span> <span class="sc">+</span> <span class="fl">0.0230</span> <span class="sc">*</span> N <span class="sc">-</span> <span class="fl">0.00023</span> <span class="sc">*</span> N<span class="sc">^</span><span class="dv">2</span>, <span class="at">m =</span> <span class="fl">0.20</span> <span class="sc">+</span> <span class="fl">0.005</span> <span class="sc">*</span> N),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(c)"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">b =</span> <span class="fl">0.80</span> <span class="sc">-</span> <span class="fl">0.7</span> <span class="sc">*</span> (N <span class="sc">/</span> <span class="dv">100</span>)<span class="sc">^</span><span class="dv">8</span>,          <span class="at">m =</span> <span class="fl">0.20</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> (N <span class="sc">/</span> <span class="dv">100</span>)<span class="sc">^</span><span class="dv">8</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(d)"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">b =</span> <span class="fl">0.90</span> <span class="sc">-</span> <span class="fl">0.006</span> <span class="sc">*</span> N,                 <span class="at">m =</span> <span class="fl">0.20</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> (N <span class="sc">/</span> <span class="dv">100</span>)<span class="sc">^</span><span class="dv">8</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>curvas <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(formas), <span class="cf">function</span>(p) {</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> formas[[p]]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rbind</span>(<span class="fu">data.frame</span>(p, N, <span class="at">tasa =</span> f<span class="sc">$</span>b, <span class="at">tipo =</span> <span class="st">"Natalidad (b)"</span>),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">data.frame</span>(p, N, <span class="at">tasa =</span> f<span class="sc">$</span>m, <span class="at">tipo =</span> <span class="st">"Mortalidad (m)"</span>))</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>cortes <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(formas), <span class="cf">function</span>(p) {</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> formas[[p]]; i <span class="ot">&lt;-</span> <span class="fu">which.min</span>(<span class="fu">abs</span>(f<span class="sc">$</span>b <span class="sc">-</span> f<span class="sc">$</span>m)); <span class="fu">data.frame</span>(p, <span class="at">N =</span> N[i], <span class="at">tasa =</span> f<span class="sc">$</span>b[i])</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>curvas<span class="sc">$</span>tipo <span class="ot">&lt;-</span> <span class="fu">factor</span>(curvas<span class="sc">$</span>tipo, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Natalidad (b)"</span>, <span class="st">"Mortalidad (m)"</span>))</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(curvas, <span class="fu">aes</span>(N, tasa)) <span class="sc">+</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">colour =</span> tipo, <span class="at">linetype =</span> tipo), <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> cortes, <span class="at">size =</span> <span class="fl">2.6</span>) <span class="sc">+</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>p) <span class="sc">+</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"22"</span>)) <span class="sc">+</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Densidad"</span>, <span class="at">y =</span> <span class="st">"Tasa por individuo"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-densodep" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-densodep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-densodep-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-densodep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.2: Natalidad (líneas sólidas) y mortalidad (líneas punteadas) por individuo a diferentes densidades. El punto marca la densidad donde las dos son iguales.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Todas estas figuras representan diferentes formas funcionales que pueden adquirir las curvas de natalidad y mortalidad con la densidad de los individuos. En todas estas situaciones hay una densidad para la cual la natalidad es igual a la mortalidad (donde las curvas se cruzan). A la derecha de este punto la mortalidad es mayor que la natalidad, moviendo la población hacia el valor del corte (decrece). Hacia la izquierda del punto la natalidad es mayor que la mortalidad, moviendo la población hacia la derecha (crece). Este punto (<span class="math inline">\(N^*\)</span>) es estable y representa un valor por encima del cual la población decrece y por debajo del cual la población crece (<a href="#fig-regulacion" class="quarto-xref">Figura&nbsp;<span>4.3</span></a>).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> formas[[<span class="st">"(b)"</span>]]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(N, <span class="at">tasa =</span> f<span class="sc">$</span>b, <span class="at">tipo =</span> <span class="st">"Natalidad (b)"</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>           <span class="fu">data.frame</span>(N, <span class="at">tasa =</span> f<span class="sc">$</span>m, <span class="at">tipo =</span> <span class="st">"Mortalidad (m)"</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>tipo <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>tipo, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Natalidad (b)"</span>, <span class="st">"Mortalidad (m)"</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>Neq <span class="ot">&lt;-</span> N[<span class="fu">which.min</span>(<span class="fu">abs</span>(f<span class="sc">$</span>b <span class="sc">-</span> f<span class="sc">$</span>m))]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>flecha <span class="ot">&lt;-</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.22</span>, <span class="st">"cm"</span>), <span class="at">type =</span> <span class="st">"closed"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(N, tasa)) <span class="sc">+</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="at">x =</span> Neq, <span class="at">xend =</span> Neq, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> f<span class="sc">$</span>m[N <span class="sc">==</span> Neq], <span class="at">colour =</span> gris, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">colour =</span> tipo, <span class="at">linetype =</span> tipo), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">x =</span> Neq, <span class="at">y =</span> f<span class="sc">$</span>m[N <span class="sc">==</span> Neq], <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> Neq <span class="sc">-</span> <span class="dv">38</span>, <span class="at">xend =</span> Neq <span class="sc">-</span> <span class="dv">3</span>, <span class="at">y =</span> <span class="fl">0.06</span>, <span class="at">yend =</span> <span class="fl">0.06</span>, <span class="at">arrow =</span> flecha) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> Neq <span class="sc">+</span> <span class="dv">15</span>, <span class="at">xend =</span> Neq <span class="sc">+</span> <span class="dv">3</span>, <span class="at">y =</span> <span class="fl">0.06</span>, <span class="at">yend =</span> <span class="fl">0.06</span>, <span class="at">arrow =</span> flecha) <span class="sc">+</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> Neq <span class="sc">-</span> <span class="dv">20</span>, <span class="at">y =</span> <span class="fl">0.12</span>, <span class="at">label =</span> <span class="st">"crece"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> Neq <span class="sc">+</span> <span class="dv">10</span>, <span class="at">y =</span> <span class="fl">0.12</span>, <span class="at">label =</span> <span class="st">"decrece"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"22"</span>)) <span class="sc">+</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> Neq, <span class="at">labels =</span> <span class="fu">expression</span>(N<span class="sc">^</span><span class="st">"*"</span>)) <span class="sc">+</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Densidad"</span>, <span class="at">y =</span> <span class="st">"Tasa por individuo"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-regulacion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-regulacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-regulacion-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-regulacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.3: Relación entre mortalidad (línea punteada) y natalidad (línea sólida) denso-dependientes para determinar la regulación de una población. Las flechas muestran hacia dónde se mueve la población a cada lado de <span class="math inline">\(N^*\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Esto nos introduce un nuevo término: <strong>regulación</strong>. Esta es la <strong>capacidad de una población de disminuir en número a densidades por encima de un punto de equilibrio o de crecer a densidades por debajo de este punto</strong>. Las poblaciones solamente pueden ser reguladas cuando existe por lo menos un factor denso-dependiente (puede ser la mortalidad o la natalidad o ambas). <strong>No puede haber regulación cuando ambos factores son denso-independientes</strong>.</p>
+<p>Veamos ahora el modelo más sencillo de una población que se regula por natalidad y mortalidad denso-dependientes. La <a href="#eq-exp" class="quarto-xref">Ecuación&nbsp;<span>4.2</span></a> representa el modelo de crecimiento más simple:</p>
+<p><span class="math display">\[
+\frac{dN}{dt} = rN
+\]</span></p>
+<p>En esta ecuación <span class="math inline">\(r = (b-m)\)</span>, donde <span class="math inline">\(b\)</span> y <span class="math inline">\(m\)</span> son constantes. Para hacer un modelo denso-dependiente <span class="math inline">\(b\)</span> y <span class="math inline">\(m\)</span> deben ser funciones de <span class="math inline">\(N\)</span>. Las funciones más sencillas que podemos escribir son (ver <a href="#fig-densodep" class="quarto-xref">Figura&nbsp;<span>4.2</span></a> a):</p>
+<p><span class="math display">\[
+\begin{aligned}
+b &amp;= b_0 - aN \\
+m &amp;= m_0 + cN
+\end{aligned}
+\]</span></p>
+<p>donde <span class="math inline">\(b_0\)</span> y <span class="math inline">\(m_0\)</span> son la tasa de natalidad y mortalidad a densidades muy bajas de la población, y <span class="math inline">\(a\)</span> y <span class="math inline">\(c\)</span> miden qué tanto cambian estas tasas con cada individuo adicional. Reemplazando estas expresiones en la <a href="#eq-exp" class="quarto-xref">Ecuación&nbsp;<span>4.2</span></a> resulta en:</p>
+<p><span class="math display">\[
+\frac{dN}{dt} = \left[(b_0 - aN) - (m_0 + cN)\right]N
+\]</span></p>
+<p>Agrupando los términos que tienen <span class="math inline">\(N\)</span> y multiplicando todo por <span class="math inline">\(\frac{b_0 - m_0}{b_0 - m_0}\)</span>,</p>
+<p><span class="math display">\[
+\frac{dN}{dt} = \frac{b_0-m_0}{b_0-m_0}\left[(b_0-m_0)-(a+c)N\right]N
+\]</span></p>
+<p>Reemplazando <span class="math inline">\((b_0 - m_0)\)</span> por <span class="math inline">\(r\)</span> y <span class="math inline">\(\frac{b_0-m_0}{a+c}\)</span> por la constante <span class="math inline">\(K\)</span> resulta en la ecuación:</p>
+<p><span id="eq-log"><span class="math display">\[
+\frac{dN}{dt} = rN\left[1-\frac{N}{K}\right]
+\tag{4.9}\]</span></span></p>
+<p>Los parámetros de esta ecuación son <span class="math inline">\(r\)</span> (la tasa de crecimiento cuando la población es pequeña) y <span class="math inline">\(K\)</span> (la capacidad de carga, el tamaño en el que la población se estabiliza). Esta es la llamada ecuación logística, propuesta por P. F. Verhulst en 1838 <span class="citation" data-cites="Verhulst1838">(<a href="#ref-Verhulst1838" role="doc-biblioref">Verhulst 1838</a>)</span> y redescubierta y popularizada por R. Pearl y L. Reed a partir de 1920 <span class="citation" data-cites="PearlReed1920">(<a href="#ref-PearlReed1920" role="doc-biblioref">Pearl y Reed 1920</a>)</span>. La forma de la ecuación es muy similar a la del modelo exponencial pero con un término adicional: <span class="math inline">\(\left[1-\frac{N}{K}\right]\)</span>. Nótese que cuando <span class="math inline">\(N\)</span> es muy pequeño el término entre paréntesis es cercano a 1 y la población crece exponencialmente. A medida que <span class="math inline">\(N\)</span> se va haciendo más grande la tasa de crecimiento de la población empieza a desacelerar, y cuando <span class="math inline">\(N = K\)</span> la población no crece más. Integrando la ecuación a ambos lados para obtener <span class="math inline">\(N(t)\)</span> resulta en,</p>
+<p><span id="eq-logsol"><span class="math display">\[
+N(t) = \frac{K}{1+\left[\frac{K}{N_0}-1\right]e^{-rt}}
+\tag{4.10}\]</span></span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fl">0.24</span>; K <span class="ot">&lt;-</span> <span class="dv">200</span>; N0 <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">p =</span> <span class="st">"(a)"</span>, <span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">60</span>, <span class="at">y =</span> K <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (K <span class="sc">/</span> N0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>r <span class="sc">*</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">60</span>)))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, K, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">p =</span> <span class="st">"(b)"</span>, <span class="at">x =</span> n, <span class="at">y =</span> r <span class="sc">*</span> n <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> n <span class="sc">/</span> K))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ga <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(a, <span class="fu">aes</span>(x, y)) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> K, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">2</span>, <span class="at">y =</span> K <span class="sc">*</span> <span class="fl">1.05</span>, <span class="at">label =</span> <span class="st">"K"</span>, <span class="at">fontface =</span> <span class="st">"italic"</span>) <span class="sc">+</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"(a)"</span>, <span class="at">x =</span> <span class="st">"Tiempo (t)"</span>, <span class="at">y =</span> <span class="st">"Número de individuos (N)"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>gb <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(b, <span class="fu">aes</span>(x, y)) <span class="sc">+</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> K <span class="sc">/</span> <span class="dv">2</span>, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, K <span class="sc">/</span> <span class="dv">2</span>, K), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"K/2"</span>, <span class="st">"K"</span>)) <span class="sc">+</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"(b)"</span>, <span class="at">x =</span> <span class="st">"Número de individuos (N)"</span>, <span class="at">y =</span> <span class="st">"Crecimiento (dN/dt)"</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(ga, gb)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-logistica" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-logistica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-logistica-1.png" class="img-fluid figure-img" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logistica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.4: Forma de la ecuación logística. (a) Tamaño de la población en el tiempo. (b) Crecimiento de la población a diferentes densidades, con un máximo en <span class="math inline">\(K/2\)</span>. En este modelo en particular <span class="math inline">\(r = 0.24\)</span>, <span class="math inline">\(K = 200\)</span> y <span class="math inline">\(N_0 = 1\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Esta ecuación tiene la propiedad de tener un crecimiento máximo cuando <span class="math inline">\(N = K/2\)</span>. Esta propiedad es de gran utilidad en modelos de cosecha tratados más adelante. La ecuación logística tiene los siguientes supuestos:</p>
+<ul>
+<li>Tanto <span class="math inline">\(K\)</span> como <span class="math inline">\(r\)</span> se asumen constantes</li>
+<li>La denso-dependencia se siente inmediatamente en la población</li>
+<li>De nuevo se asume que no hay variaciones individuales y que la población es genéticamente homogénea</li>
+</ul>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 1: ¿exponencial o logístico?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Las dos poblaciones comienzan con el mismo número de individuos y tienen el mismo <span class="math inline">\(r\)</span>. La única diferencia es que una de ellas tiene denso-dependencia. Mueva los controles y observe:</p>
+<ol type="1">
+<li>¿Durante cuánto tiempo son casi iguales las dos curvas? ¿Qué pasa si cambia <span class="math inline">\(K\)</span>?</li>
+<li>¿Qué sucede con la población logística si comienza por encima de <span class="math inline">\(K\)</span>?</li>
+<li>¿Por qué la línea exponencial de la gráfica de la derecha es horizontal?</li>
+</ol>
+<div class="sim" id="sim-crecimiento"></div>
+</div>
+</div>
+<section id="variaciones-del-modelo-logístico" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="variaciones-del-modelo-logístico"><span class="header-section-number">4.2.1</span> Variaciones del modelo logístico</h3>
+<section id="ecuación-logística-con-retrasos-de-tiempo" class="level4" data-number="4.2.1.1">
+<h4 data-number="4.2.1.1" class="anchored" data-anchor-id="ecuación-logística-con-retrasos-de-tiempo"><span class="header-section-number">4.2.1.1</span> Ecuación logística con retrasos de tiempo</h4>
+<p>Uno de los problemas con la ecuación logística es que asume que la denso-dependencia se siente instantáneamente en la población. Esto, en realidad, no es cierto en muchos casos, pues el aumento en la mortalidad y la disminución en la natalidad se pueden sentir años después de un incremento en la población. Por ejemplo, una población de aves que anide en una isla solamente va a sentir la denso-dependencia cuando los adultos y sus crías (ahora adultos) vuelvan al año siguiente a la isla a reproducirse. Para resolver este problema G. E. Hutchinson propuso una ecuación logística que contiene un retraso de tiempo <span class="citation" data-cites="Hutchinson1948">(<a href="#ref-Hutchinson1948" role="doc-biblioref">Hutchinson 1948</a>)</span>, cuyo comportamiento fue popularizado después por Robert May:</p>
+<p><span id="eq-retraso"><span class="math display">\[
+\frac{dN}{dt} = rN\left[1-\frac{N_{t-\tau}}{K}\right]
+\tag{4.11}\]</span></span></p>
+<p>donde <span class="math inline">\(N_{t-\tau}\)</span> representa el tamaño de la población con un retraso de tiempo <span class="math inline">\(\tau\)</span>. Este retraso de tiempo combinado con el valor de <span class="math inline">\(r\)</span> le da un comportamiento complejo a la ecuación. Si <span class="math inline">\(\tau r\)</span> se encuentra entre 0 y 0.368 la población llega a <span class="math inline">\(K\)</span> suavemente, como en una ecuación logística normal. Si <span class="math inline">\(\tau r\)</span> está entre 0.368 y 1.570 la ecuación presenta unos ciclos que se apagan y eventualmente el sistema se estabiliza en <span class="math inline">\(K\)</span>. Si <span class="math inline">\(\tau r\)</span> es mayor a 1.57 la población converge a ciclos estables. Intuitivamente, este comportamiento tiene sentido si se tiene en cuenta que entre más se demore la población en “darse cuenta” de que creció (más grande <span class="math inline">\(\tau\)</span>), combinado con un crecimiento rápido (<span class="math inline">\(r\)</span> grande), más se va a pasar de su capacidad de carga antes de reaccionar, y esto la llevará eventualmente a ciclos. Una analogía útil es con un termostato descompuesto. El termostato no se “dará cuenta” de que la temperatura subió sino después de cierto tiempo. Esto resultará en ciclos estables para quien esté mirando la variación de la temperatura en el tiempo.</p>
+</section>
+<section id="variación-estocástica-en-k" class="level4" data-number="4.2.1.2">
+<h4 data-number="4.2.1.2" class="anchored" data-anchor-id="variación-estocástica-en-k"><span class="header-section-number">4.2.1.2</span> Variación estocástica en <span class="math inline">\(K\)</span></h4>
+<p>Uno de los supuestos más importantes del modelo logístico es que la capacidad de carga de la población (<span class="math inline">\(K\)</span>) y la tasa natural de crecimiento (<span class="math inline">\(r\)</span>) son constantes. Vamos a relajar una de estas suposiciones, asumiendo que <span class="math inline">\(K\)</span> varía al azar (de manera estocástica). Es fácil entonces pensar que el tamaño promedio de la población (<span class="math inline">\(\overline{N}\)</span>) en un modelo así fuera igual a la capacidad de carga promedio de la población (<span class="math inline">\(\overline{K}\)</span>). Sin embargo, cuando una población está por encima de su capacidad de carga retorna más rápidamente a ella que cuando está por debajo de ella. Esto se puede ver gráficamente en la <a href="#fig-retorno" class="quarto-xref">Figura&nbsp;<span>4.5</span></a>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fl">0.24</span>; K <span class="ot">&lt;-</span> <span class="dv">200</span>; t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">25</span>, <span class="fl">0.1</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>logis <span class="ot">&lt;-</span> <span class="cf">function</span>(N0) K <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (K <span class="sc">/</span> N0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>r <span class="sc">*</span> t))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(t, <span class="at">N =</span> <span class="fu">logis</span>(<span class="dv">350</span>), <span class="at">tipo =</span> <span class="st">"Comienza por encima de K"</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>           <span class="fu">data.frame</span>(t, <span class="at">N =</span> <span class="fu">logis</span>(<span class="dv">50</span>),  <span class="at">tipo =</span> <span class="st">"Comienza por debajo de K"</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(t, N, <span class="at">colour =</span> tipo)) <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> K, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">24.8</span>, <span class="at">y =</span> K <span class="sc">+</span> <span class="dv">14</span>, <span class="at">label =</span> <span class="st">"K"</span>, <span class="at">fontface =</span> <span class="st">"italic"</span>) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(naranja, azul)) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">360</span>)) <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"Número de individuos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-retorno" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-retorno-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-retorno-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-retorno-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.5: Una población retorna más rápidamente a su capacidad de carga cuando está por encima de ella que cuando está por debajo de la misma. Las dos poblaciones comienzan a la misma distancia de <span class="math inline">\(K\)</span> (150 individuos). <span class="math inline">\(r = 0.24\)</span>, <span class="math inline">\(K = 200\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Esto hace que si la capacidad de carga de una población está oscilando, el tamaño promedio de la población siempre sea menor que el promedio de la capacidad de carga</p>
+<p><span class="math display">\[
+\overline{N} &lt; \overline{K}
+\]</span></p>
+<p>porque la población se demora más en recuperarse cuando está por debajo de la capacidad de carga que cuando está por encima. Es posible demostrar que, si la población crece lentamente en comparación con los cambios en <span class="math inline">\(K\)</span>, el tamaño promedio de la población es</p>
+<p><span id="eq-nprom"><span class="math display">\[
+\overline{N} \approx \overline{K} - \frac{\sigma_K^2}{\overline{K}}
+\tag{4.12}\]</span></span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>¿De dónde sale esta ecuación?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dividiendo la <a href="#eq-log" class="quarto-xref">Ecuación&nbsp;<span>4.9</span></a> por <span class="math inline">\(N\)</span> tenemos el cambio en el logaritmo de la población:</p>
+<p><span class="math display">\[
+\frac{d\ln N}{dt} = r\left[1 - \frac{N}{K_t}\right]
+\]</span></p>
+<p>Si la población ni crece ni disminuye a largo plazo, el promedio del término entre paréntesis debe ser cero. Cuando <span class="math inline">\(N\)</span> cambia muy lentamente la podemos tratar como una constante, y entonces</p>
+<p><span class="math display">\[
+\overline{N} \approx \frac{1}{\overline{(1/K)}}
+\]</span></p>
+<p>Este es el <strong>promedio armónico</strong> de <span class="math inline">\(K\)</span>, que siempre es menor que el promedio aritmético. Cuando las variaciones en <span class="math inline">\(K\)</span> no son demasiado grandes, el promedio armónico es aproximadamente <span class="math inline">\(\overline{K} - \sigma_K^2/\overline{K}\)</span>.</p>
+</div>
+</div>
+</div>
+<p>Es decir, entre más variable el ambiente (<span class="math inline">\(\sigma_K^2\)</span>), más pequeño el tamaño de la población en promedio. Sin embargo, la manera en que la población “sienta” estos cambios va a depender de la tasa natural de crecimiento (<span class="math inline">\(r\)</span>). Una población que crezca rápidamente va a ser sensible a los cambios en <span class="math inline">\(K\)</span>, mientras que una población que crezca lentamente va a tender a promediar estos cambios (ver <a href="#fig-kvariable" class="quarto-xref">Figura&nbsp;<span>4.6</span></a>).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Kt <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">30</span>, <span class="dv">150</span>, <span class="dv">450</span>); dt <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>simular <span class="ot">&lt;-</span> <span class="cf">function</span>(r, <span class="at">N =</span> <span class="dv">300</span>) {</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  sal <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">0</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> Kt) <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(<span class="dv">1</span> <span class="sc">/</span> dt)) {</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    N <span class="ot">&lt;-</span> k <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (k <span class="sc">/</span> N <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>r <span class="sc">*</span> dt)); sal <span class="ot">&lt;-</span> <span class="fu">c</span>(sal, N)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  sal</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">seq</span>(dt, <span class="dv">30</span>, dt)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(t, <span class="at">N =</span> <span class="fu">simular</span>(<span class="fl">0.9</span>), <span class="at">tipo =</span> <span class="st">"r = 0.9"</span>),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>           <span class="fu">data.frame</span>(t, <span class="at">N =</span> <span class="fu">simular</span>(<span class="fl">0.1</span>), <span class="at">tipo =</span> <span class="st">"r = 0.1"</span>))</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>tipo <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>tipo, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"r = 0.9"</span>, <span class="st">"r = 0.1"</span>))</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(t, N)) <span class="sc">+</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_step</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">N =</span> <span class="fu">c</span>(Kt, Kt[<span class="dv">30</span>])), <span class="at">colour =</span> <span class="st">"#bdbdbd"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">colour =</span> tipo), <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"Número de individuos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-kvariable" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kvariable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-kvariable-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kvariable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.6: Variaciones en el número de individuos de dos poblaciones con diferentes tasas de crecimiento cuando la capacidad de carga cambia al azar (escalones grises). La población con mayor <span class="math inline">\(r\)</span> es capaz de seguir las fluctuaciones en la capacidad de carga con mayor rapidez que la población con menor crecimiento.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="variación-periódica-en-k" class="level4" data-number="4.2.1.3">
+<h4 data-number="4.2.1.3" class="anchored" data-anchor-id="variación-periódica-en-k"><span class="header-section-number">4.2.1.3</span> Variación periódica en <span class="math inline">\(K\)</span></h4>
+<p>En muchos casos la capacidad de carga de una población puede tener variaciones cíclicas. Esto se da en muchos ambientes estacionales donde los recursos críticos para soportar una población varían cíclicamente. Es fácil escribir una ecuación que describa estos ciclos. Solamente basta con incluir una función trigonométrica dentro de la expresión:</p>
+<p><span id="eq-kper"><span class="math display">\[
+K_t = k_0 + k_1\left[\cos\left(\frac{2\pi t}{c}\right)\right]
+\tag{4.13}\]</span></span></p>
+<p>donde <span class="math inline">\(K_t\)</span> es la capacidad de carga de la población en el tiempo <span class="math inline">\(t\)</span>, <span class="math inline">\(k_0\)</span> es la capacidad de carga promedio, <span class="math inline">\(k_1\)</span> es la amplitud del ciclo y <span class="math inline">\(c\)</span> es la longitud del ciclo. De nuevo, las fluctuaciones en el tamaño de la población van a depender de qué tan rápido crezca la población (<span class="math inline">\(r\)</span>). De manera adicional, el periodo de los ciclos (<span class="math inline">\(c\)</span>) también va a afectar el tamaño de la población, pues va a actuar como una especie de retraso de tiempo. Si los ciclos son largos, la población alcanza a “sentir” los cambios y los sigue. Si los ciclos son cortos la población va a “promediar” el cambio en <span class="math inline">\(K\)</span>. En realidad, la manera como la población sienta estos cambios va a depender de la interacción de estos 2 factores. Si <span class="math inline">\(rc \ll 1.0\)</span> la población tiende a promediar las fluctuaciones y su tamaño promedio estaría dado por:</p>
+<p><span id="eq-kcorto"><span class="math display">\[
+\overline{N} \approx \sqrt{k_0^2 - k_1^2}
+\tag{4.14}\]</span></span></p>
+<p>Si por el contrario <span class="math inline">\(rc \gg 1.0\)</span> la población tiende a seguir de cerca las fluctuaciones ambientales y su tamaño en el tiempo <span class="math inline">\(t\)</span> sería:</p>
+<p><span id="eq-klargo"><span class="math display">\[
+N_t \approx k_0 + k_1\left[\cos\left(\frac{2\pi t}{c}\right)\right]
+\tag{4.15}\]</span></span></p>
+<p>el cual se parece a las variaciones cíclicas de <span class="math inline">\(K\)</span>.</p>
+</section>
+<section id="versión-discreta-de-la-ecuación-logística" class="level4" data-number="4.2.1.4">
+<h4 data-number="4.2.1.4" class="anchored" data-anchor-id="versión-discreta-de-la-ecuación-logística"><span class="header-section-number">4.2.1.4</span> Versión discreta de la ecuación logística</h4>
+<p>En muchos casos es conveniente describir el crecimiento de una población utilizando ecuaciones de <strong>diferencia</strong> en vez de ecuaciones diferenciales. Cuando los eventos de natalidad y mortalidad están concentrados en periodos concretos en el tiempo, es necesario utilizar este tipo de ecuaciones. Dos posibles versiones discretas de la ecuación de crecimiento logístico son:</p>
+<p><span id="eq-ricker"><span class="math display">\[
+N_{t+1} = N_t\, e^{r\left(1-\frac{N_t}{K}\right)}
+\tag{4.16}\]</span></span></p>
+<p><span id="eq-logdisc"><span class="math display">\[
+N_{t+1} = N_t + rN_t\left[1-\frac{N_t}{K}\right]
+\tag{4.17}\]</span></span></p>
+<p>Este tipo de ecuaciones no se pueden resolver para encontrar soluciones generales como en la <a href="#eq-logsol" class="quarto-xref">Ecuación&nbsp;<span>4.10</span></a>. Es decir, no puedo encontrar una expresión para conocer el valor de <span class="math inline">\(N_t\)</span> a partir de un <span class="math inline">\(N_0\)</span> inicial. Esto hace que tenga que <strong>iterar</strong> la ecuación para conocer su comportamiento. La iteración consiste en comenzar con un valor inicial, calcular el valor en el siguiente periodo de tiempo, colocar este valor como el inicial en el siguiente periodo de tiempo, etc. Nótese que esta ecuación tiene un retraso de tiempo inherente, así que su comportamiento va a ser similar al del modelo continuo con retrasos de tiempo. Como el retraso de tiempo ya está incorporado en el modelo (porque es discreto) el comportamiento de la ecuación va a depender solamente de <span class="math inline">\(r\)</span>. La <a href="#fig-discreta" class="quarto-xref">Figura&nbsp;<span>4.7</span></a> muestra el comportamiento cualitativo de la <a href="#eq-logdisc" class="quarto-xref">Ecuación&nbsp;<span>4.17</span></a> a diferentes valores de <span class="math inline">\(r\)</span>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>iterar <span class="ot">&lt;-</span> <span class="cf">function</span>(r, <span class="at">N0 =</span> <span class="dv">1</span>, <span class="at">K =</span> <span class="dv">100</span>, <span class="at">tmax =</span> <span class="dv">40</span>) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  N <span class="ot">&lt;-</span> <span class="fu">numeric</span>(tmax <span class="sc">+</span> <span class="dv">1</span>); N[<span class="dv">1</span>] <span class="ot">&lt;-</span> N0</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>tmax) N[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> N[i] <span class="sc">+</span> r <span class="sc">*</span> N[i] <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> N[i] <span class="sc">/</span> K)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span><span class="sc">:</span>tmax, N)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>rs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"(a) r = 0.5"</span> <span class="ot">=</span> <span class="fl">0.5</span>, <span class="st">"(b) r = 1.9"</span> <span class="ot">=</span> <span class="fl">1.9</span>, <span class="st">"(c) r = 2.4"</span> <span class="ot">=</span> <span class="fl">2.4</span>, <span class="st">"(d) r = 2.8"</span> <span class="ot">=</span> <span class="fl">2.8</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(rs), <span class="cf">function</span>(p) <span class="fu">cbind</span>(<span class="fu">iterar</span>(rs[[p]]), <span class="at">p =</span> p)))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(t, N)) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">100</span>, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> gris, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> azul, <span class="at">size =</span> <span class="fl">1.3</span>) <span class="sc">+</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>p) <span class="sc">+</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"Número de individuos (N)"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-discreta" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-discreta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-discreta-1.png" class="img-fluid figure-img" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-discreta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.7: Comportamiento de la <a href="#eq-logdisc" class="quarto-xref">Ecuación&nbsp;<span>4.17</span></a> a diferentes valores de <span class="math inline">\(r\)</span>. (a) <span class="math inline">\(r = 0.5\)</span>, (b) <span class="math inline">\(r = 1.9\)</span>, (c) <span class="math inline">\(r = 2.4\)</span>, (d) <span class="math inline">\(r = 2.8\)</span>. En todos los casos <span class="math inline">\(K = 100\)</span> y <span class="math inline">\(N_0 = 1\)</span>. Ver explicación en el texto.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>A valores pequeños de <span class="math inline">\(r\)</span> el sistema se comporta como en el modelo continuo; la población crece de manera exponencial a bajas densidades y se estabiliza en <span class="math inline">\(K\)</span>. Al aumentar <span class="math inline">\(r\)</span> a 1.9 el sistema llega a un valor máximo y empieza a oscilar con ciclos cada vez menos amplios hasta que se estabiliza. Después de cierto valor de <span class="math inline">\(r\)</span> (2.0) el sistema se estabiliza en ciclos estables que alternan entre 2 valores, después entre 4, entre 8 y así sucesivamente con valores más grandes de <span class="math inline">\(r\)</span>. Después de <span class="math inline">\(r = 2.57\)</span> el sistema se comporta <strong>caóticamente</strong>, es decir, fluctúa sin repetirse y sin ningún patrón aparente <span class="citation" data-cites="May1974 May1976">(<a href="#ref-May1974" role="doc-biblioref">May 1974</a>, <a href="#ref-May1976" role="doc-biblioref">1976</a>)</span>.</p>
+<p>Es importante distinguir este comportamiento de uno puramente estocástico. El caos es <strong>completamente determinístico</strong>. Dadas las condiciones iniciales, puedo predecir exactamente el valor en un intervalo de tiempo siguiente. Por el contrario, un proceso estocástico está determinado por variables que se comportan azarosamente y es imposible determinar qué va a suceder en el siguiente intervalo de tiempo.</p>
+<p>Aunque el caos es completamente determinístico es altamente sensible a las condiciones iniciales (el valor inicial de la población). Esto se ilustra en la <a href="#fig-sensible" class="quarto-xref">Figura&nbsp;<span>4.8</span></a>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">cbind</span>(<span class="fu">iterar</span>(<span class="fl">2.8</span>, <span class="dv">1</span>,    <span class="at">tmax =</span> <span class="dv">30</span>), <span class="at">tipo =</span> <span class="st">"N₀ = 1"</span>),</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>           <span class="fu">cbind</span>(<span class="fu">iterar</span>(<span class="fl">2.8</span>, <span class="fl">1.01</span>, <span class="at">tmax =</span> <span class="dv">30</span>), <span class="at">tipo =</span> <span class="st">"N₀ = 1.01"</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(t, N, <span class="at">colour =</span> tipo)) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.4</span>) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"Número de individuos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-sensible" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sensible-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-sensible-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sensible-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.8: Dependencia de un proceso caótico de las condiciones iniciales del sistema. La figura muestra el comportamiento de la <a href="#eq-logdisc" class="quarto-xref">Ecuación&nbsp;<span>4.17</span></a> con <span class="math inline">\(r = 2.8\)</span> y <span class="math inline">\(K = 100\)</span> a diferentes condiciones iniciales: <span class="math inline">\(N_0 = 1\)</span> y <span class="math inline">\(N_0 = 1.01\)</span>. Nótese cómo diverge la trayectoria de los dos sistemas.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Nótese cómo el trayecto de las dos poblaciones es muy similar al principio, pero va divergiendo a medida que pasa el tiempo. Este tema es supremamente importante en el análisis de las fluctuaciones de una población a lo largo del tiempo. Existe la posibilidad de que una población que aparentemente posea fluctuaciones erráticas esté determinada por una ecuación como la <a href="#eq-logdisc" class="quarto-xref">Ecuación&nbsp;<span>4.17</span></a> (caótica).</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 2: el camino hacia el caos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La gráfica de la izquierda muestra dos poblaciones que solamente se diferencian en su valor inicial. La de la derecha resume lo que pasa a largo plazo con cada valor de <span class="math inline">\(r\)</span>: donde hay un solo punto la población se estabiliza, donde hay dos alterna entre dos valores, y donde hay una nube de puntos hay caos. Haga clic sobre ella para escoger un valor de <span class="math inline">\(r\)</span>.</p>
+<ol type="1">
+<li>Aumente <span class="math inline">\(r\)</span> lentamente desde 1.5. ¿En qué valor aparecen los primeros ciclos? ¿Cuándo pasan de 2 a 4 valores?</li>
+<li>Con <span class="math inline">\(r = 2.8\)</span>, reduzca la diferencia inicial entre las dos poblaciones. ¿Cuánto tiempo más se demoran en separarse?</li>
+<li>Pruebe <span class="math inline">\(r = 2.83\)</span>. ¿Qué pasó con el caos?</li>
+</ol>
+<div class="sim" id="sim-caos"></div>
+</div>
+</div>
+</section>
+<section id="existe-el-caos-en-la-naturaleza" class="level4" data-number="4.2.1.5">
+<h4 data-number="4.2.1.5" class="anchored" data-anchor-id="existe-el-caos-en-la-naturaleza"><span class="header-section-number">4.2.1.5</span> ¿Existe el caos en la naturaleza?</h4>
+<p>Los ecólogos han discutido mucho sobre la existencia del caos en las poblaciones naturales y se han desarrollado técnicas matemáticas para distinguir entre procesos caóticos y estocásticos. Los resultados de estos trabajos indican que el problema es mucho más complejo: muchas veces hay una combinación de factores denso-dependientes y denso-independientes, junto con procesos estocásticos, que determinan las fluctuaciones poblacionales.</p>
+<p>La evidencia más clara vino primero del laboratorio. En poblaciones del escarabajo de la harina (<em>Tribolium</em>), al manipular el reclutamiento de adultos la población pasó de un equilibrio a ciclos y luego al caos, tal como lo predecía el modelo <span class="citation" data-cites="Costantino1997">(<a href="#ref-Costantino1997" role="doc-biblioref">Costantino et&nbsp;al. 1997</a>)</span>. Años después se encontró caos en una comunidad de plancton del mar Báltico mantenida en el laboratorio por más de 2 300 días: a pesar de tener condiciones externas constantes, las abundancias de las especies solamente se podían predecir con 15 a 30 días de anticipación <span class="citation" data-cites="Beninca2008">(<a href="#ref-Beninca2008" role="doc-biblioref">Benincà et&nbsp;al. 2008</a>)</span>.</p>
+<p>En poblaciones naturales, por mucho tiempo se pensó que el caos era raro. Un análisis de 172 series de tiempo encontró evidencia de caos en más del 30% de ellas, sobre todo en plancton e insectos, y con menor frecuencia en aves y mamíferos <span class="citation" data-cites="Rogers2022">(<a href="#ref-Rogers2022" role="doc-biblioref">Rogers et&nbsp;al. 2022</a>)</span>. Cuando los mismos autores utilizaron modelos de una sola dimensión, como los de este capítulo, menos del 10% de las series parecían caóticas. Es decir, parte de la razón por la que no veíamos el caos es que lo buscábamos con modelos demasiado sencillos. Esto tiene una consecuencia práctica: en algunas poblaciones hay un límite a qué tan lejos podemos predecir, sin importar qué tan buenos sean nuestros datos.</p>
+</section>
+</section>
+</section>
+<section id="cuando-ser-pocos-es-un-problema-el-efecto-allee" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="cuando-ser-pocos-es-un-problema-el-efecto-allee"><span class="header-section-number">4.3</span> Cuando ser pocos es un problema: el efecto Allee</h2>
+<p>En la ecuación logística la vida es más fácil entre menos individuos haya: la tasa de crecimiento por individuo es máxima cuando la población es muy pequeña. Pero en muchas especies ocurre lo contrario. A densidades muy bajas los individuos no encuentran pareja, las plantas no reciben suficiente polen o los grupos son demasiado pequeños para defenderse de los depredadores. Cuando la supervivencia o la reproducción de los individuos aumenta con la densidad hablamos de un <strong>efecto Allee</strong>, en honor al ecólogo estadounidense Warder C. Allee <span class="citation" data-cites="Courchamp1999">(<a href="#ref-Courchamp1999" role="doc-biblioref">Courchamp et&nbsp;al. 1999</a>)</span>.</p>
+<p>Ya vimos una situación parecida: en la <a href="#fig-densodep" class="quarto-xref">Figura&nbsp;<span>4.2</span></a> b la natalidad es baja cuando hay pocos individuos y aumenta con la densidad antes de disminuir. Si a densidades bajas la natalidad cae por debajo de la mortalidad, aparece un segundo punto de equilibrio. Una manera sencilla de escribir esto es agregarle un término a la ecuación logística:</p>
+<p><span id="eq-allee"><span class="math display">\[
+\frac{dN}{dt} = rN\left[1-\frac{N}{K}\right]\left[\frac{N}{A}-1\right]
+\tag{4.18}\]</span></span></p>
+<p>donde <span class="math inline">\(A\)</span> es una densidad crítica, menor que <span class="math inline">\(K\)</span>. Si <span class="math inline">\(N\)</span> es mayor que <span class="math inline">\(A\)</span> la población crece hasta <span class="math inline">\(K\)</span>, como en el modelo logístico. Pero si <span class="math inline">\(N\)</span> es menor que <span class="math inline">\(A\)</span>, el último término es negativo y la población disminuye hasta extinguirse (<a href="#fig-allee" class="quarto-xref">Figura&nbsp;<span>4.9</span></a>). El punto <span class="math inline">\(K\)</span> es estable, mientras que <span class="math inline">\(A\)</span> es inestable: es un umbral. Este caso se denomina efecto Allee <strong>fuerte</strong>. Si el crecimiento por individuo se reduce a densidades bajas pero nunca llega a ser negativo, no hay umbral y hablamos de un efecto Allee <strong>débil</strong>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fl">0.2</span>; K <span class="ot">&lt;-</span> <span class="dv">100</span>; A <span class="ot">&lt;-</span> <span class="dv">30</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">110</span>, <span class="fl">0.5</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>pc <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(n, <span class="at">y =</span> r <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> n <span class="sc">/</span> K),                <span class="at">tipo =</span> <span class="st">"Logístico"</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>            <span class="fu">data.frame</span>(n, <span class="at">y =</span> r <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> n <span class="sc">/</span> K) <span class="sc">*</span> (n <span class="sc">/</span> A <span class="sc">-</span> <span class="dv">1</span>), <span class="at">tipo =</span> <span class="st">"Efecto Allee"</span>))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>pc<span class="sc">$</span>tipo <span class="ot">&lt;-</span> <span class="fu">factor</span>(pc<span class="sc">$</span>tipo, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Efecto Allee"</span>, <span class="st">"Logístico"</span>))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>ga <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pc, <span class="fu">aes</span>(n, y, <span class="at">colour =</span> tipo)) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> gris, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, A, K), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"A"</span>, <span class="st">"K"</span>)) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"(a)"</span>, <span class="at">x =</span> <span class="st">"Número de individuos (N)"</span>, <span class="at">y =</span> <span class="st">"Crecimiento por individuo"</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>dt <span class="ot">&lt;-</span> <span class="fl">0.02</span>; pasos <span class="ot">&lt;-</span> <span class="dv">40</span> <span class="sc">/</span> dt</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>tray <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">28</span>, <span class="dv">32</span>, <span class="dv">45</span>, <span class="dv">70</span>), <span class="cf">function</span>(N0) {</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  N <span class="ot">&lt;-</span> <span class="fu">numeric</span>(pasos <span class="sc">+</span> <span class="dv">1</span>); N[<span class="dv">1</span>] <span class="ot">&lt;-</span> N0</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>pasos) N[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> N[i] <span class="sc">+</span> dt <span class="sc">*</span> r <span class="sc">*</span> N[i] <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> N[i] <span class="sc">/</span> K) <span class="sc">*</span> (N[i] <span class="sc">/</span> A <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> (<span class="dv">0</span><span class="sc">:</span>pasos) <span class="sc">*</span> dt, N, N0)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>gb <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(tray, <span class="fu">aes</span>(t, N, <span class="at">group =</span> N0)) <span class="sc">+</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> A, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, A, K), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"A"</span>, <span class="st">"K"</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">105</span>)) <span class="sc">+</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"(b)"</span>, <span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"Número de individuos (N)"</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(ga, gb)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-allee" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-allee-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-allee-1.png" class="img-fluid figure-img" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allee-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.9: El efecto Allee fuerte. (a) Tasa de crecimiento por individuo a diferentes densidades, comparada con el modelo logístico. Por debajo de <span class="math inline">\(A\)</span> la tasa es negativa. (b) Poblaciones con efecto Allee que comienzan con diferentes números de individuos: las que comienzan por debajo de <span class="math inline">\(A\)</span> se extinguen. <span class="math inline">\(r = 0.2\)</span>, <span class="math inline">\(K = 100\)</span>, <span class="math inline">\(A = 30\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>¿Qué tan común es este fenómeno? Una revisión de 91 estudios encontró ejemplos concluyentes en 59 especies de animales. La dificultad para encontrar pareja fue la causa más frecuente en invertebrados, y las interacciones con depredadores en vertebrados. Sin embargo, son pocas las poblaciones donde se ha demostrado que existe una densidad crítica <span class="citation" data-cites="Kramer2009">(<a href="#ref-Kramer2009" role="doc-biblioref">Kramer et&nbsp;al. 2009</a>)</span>. Un ejemplo bien estudiado es el de la mariposa <em>Melitaea cinxia</em>: en las poblaciones con pocos individuos una menor proporción de hembras logra aparearse, y más individuos abandonan el parche <span class="citation" data-cites="Kuussaari1998">(<a href="#ref-Kuussaari1998" role="doc-biblioref">Kuussaari et&nbsp;al. 1998</a>)</span>.</p>
+<p>El efecto Allee es muy importante en conservación. En una población pequeña se suma a la estocasticidad demográfica que vimos anteriormente, y significa que proteger el hábitat puede no ser suficiente: una población que cayó por debajo de su umbral sigue disminuyendo así tenga recursos de sobra. También cambia la manera de pensar sobre la cosecha, que es el tema de la siguiente sección. En una población con efecto Allee, un error en la cuota puede empujarla por debajo de <span class="math inline">\(A\)</span>, y suspender la cosecha en ese momento ya no la recupera.</p>
+</section>
+<section id="aplicación-de-la-ecuación-logística-modelos-de-cosecha" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="aplicación-de-la-ecuación-logística-modelos-de-cosecha"><span class="header-section-number">4.4</span> Aplicación de la ecuación logística: modelos de cosecha</h2>
+<p>Una de las aplicaciones más interesantes del modelo logístico son los modelos de cosecha de poblaciones naturales (o en cautividad). El problema de cuánto cosechar de una población se traduce en dos aspectos:</p>
+<ul>
+<li>Evitar la sobreexplotación de la población para poder cosechar de manera sostenible</li>
+<li>Maximizar las ganancias económicas</li>
+</ul>
+<p>Si la población se sobreexplota existe la posibilidad de acabar por completo con el recurso. Si saco muy pocos individuos para evitar este problema, los costos de la cosecha pueden ser muy altos para las ganancias obtenidas y cosechar no sería rentable. Desde el punto de vista económico tiene sentido maximizar los ingresos netos. Pero ¿qué hay de los aspectos biológicos del problema? ¿Qué sucede al cosechar una población?</p>
+<p>Básicamente cosechar es como una mortalidad artificial que se induce sobre la población. En general, un régimen de cosecha hace que las poblaciones disminuyan en tamaño, lo cual tiene efectos sobre la natalidad y mortalidad de los individuos. Al disminuir la densidad la natalidad aumenta (si es denso-dependiente) y la mortalidad disminuye. Esto hace que sea posible cosechar de una manera sostenible, pues la cosecha de cierta manera “ayuda” a la población a recuperarse por los efectos mencionados anteriormente.</p>
+<p>Vamos a discutir un par de modelos de cosecha frecuentemente utilizados por la industria pesquera: el modelo de cuota fija y el modelo de esfuerzo constante.</p>
+<section id="cuota-fija" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="cuota-fija"><span class="header-section-number">4.4.1</span> Cuota fija</h3>
+<p>El modelo de cuota fija simplemente cosecha una cantidad fija de individuos de la población independientemente de la densidad de ésta:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="dv">1</span>; K <span class="ot">&lt;-</span> <span class="dv">1</span>; n <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.005</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>prod <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(n, <span class="at">y =</span> r <span class="sc">*</span> n <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> n <span class="sc">/</span> K))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>hc <span class="ot">&lt;-</span> <span class="fl">0.16</span>; eq <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> hc)) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(prod, <span class="fu">aes</span>(n, y)) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fu">c</span>(<span class="fl">0.30</span>, <span class="fl">0.25</span>, hc), <span class="at">colour =</span> naranja, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> eq, <span class="at">xend =</span> eq, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> hc, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="fu">c</span>(eq[<span class="dv">1</span>], <span class="fl">0.5</span>), <span class="at">y =</span> <span class="fu">c</span>(hc, <span class="fl">0.25</span>), <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">stroke =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> eq[<span class="dv">2</span>], <span class="at">y =</span> hc, <span class="at">size =</span> <span class="fl">3.4</span>) <span class="sc">+</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">1.03</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">0.30</span>, <span class="fl">0.25</span>, hc) <span class="sc">+</span> <span class="fl">0.012</span>, <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>), <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> eq, <span class="at">labels =</span> <span class="fu">expression</span>(N<span class="sc">^</span><span class="st">"*"</span>, N<span class="sc">^</span><span class="st">"**"</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.04</span>)) <span class="sc">+</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.33</span>)) <span class="sc">+</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Densidad"</span>, <span class="at">y =</span> <span class="st">"Productividad o cosecha"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-cuota" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cuota-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-cuota-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cuota-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.10: Modelo de cosecha fija que ilustra la relación entre la productividad y la densidad de una población y tres cuotas de explotación a, b y c.&nbsp;Los círculos llenos son equilibrios estables y los vacíos son inestables.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Si la cuota fija es muy alta (a) la tasa de cosecha excede la productividad de la población. Esto eventualmente lleva a la población a la extinción. Si la tasa de cosecha está por debajo de la tasa de productividad máxima de la población (c) tenemos dos posibilidades. Una es el punto de equilibrio <span class="math inline">\(N^*\)</span>, que es un punto inestable y que puede llevar a la población a la extinción o llevarla al siguiente punto de equilibrio (<span class="math inline">\(N^{**}\)</span>). Este segundo punto es estable, pero la población se demora mucho para recuperarse de la cosecha pues su productividad está en la fase decreciente. Esto hace que la cosecha no sea económicamente rentable, pues hay que esperar un tiempo antes de volver a cosechar.</p>
+<p>La última posibilidad es cosechar en el punto de máxima productividad de la población (b). En este punto la población crece a su tasa máxima y esto minimiza el tiempo entre cosechas. El único problema es que este punto de equilibrio es altamente inestable y existe el peligro de sobreestimar la tasa máxima de productividad. Si esto llega a suceder la población puede ser llevada a la extinción.</p>
+<p>El modelo de cuota fija ha sido ampliamente utilizado en la industria pesquera y ballenera con resultados catastróficos. La captura de anchoveta en el Perú pasó de 12.3 millones de toneladas en 1970 a 1.5 millones en 1973, cuando la sobrepesca coincidió con el fenómeno de El Niño de 1972-73, y la población siguió siendo escasa por el resto de la década <span class="citation" data-cites="FAO1983">(<a href="#ref-FAO1983" role="doc-biblioref">FAO 1983</a>)</span>. Algo similar ocurrió con los balleneros. Durante el siglo XX se llevó prácticamente a la extinción a varias especies de ballenas por un mal cálculo en la productividad máxima de las poblaciones o por un aumento en la flota de barcos balleneros manteniendo la cuota para cada barco.</p>
+</section>
+<section id="esfuerzo-constante" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="esfuerzo-constante"><span class="header-section-number">4.4.2</span> Esfuerzo constante</h3>
+<p>Una alternativa a estos problemas es explotar la población de manera denso-dependiente. El modelo de esfuerzo constante tiene en cuenta el tamaño de la población en el momento de la cosecha haciendo la tasa de cosecha una función de la densidad:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>E <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="fl">0.80</span>, <span class="at">b =</span> <span class="fl">0.50</span>, <span class="at">c =</span> <span class="fl">0.20</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>Neq <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> E</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>lineas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> <span class="fu">pmin</span>(<span class="fl">0.30</span> <span class="sc">/</span> E, <span class="dv">1</span>), E, <span class="at">id =</span> <span class="fu">names</span>(E))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>lineas<span class="sc">$</span>yend <span class="ot">&lt;-</span> lineas<span class="sc">$</span>E <span class="sc">*</span> lineas<span class="sc">$</span>xend</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(prod, <span class="fu">aes</span>(n, y)) <span class="sc">+</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="at">data =</span> lineas, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">xend =</span> xend, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> yend), <span class="at">colour =</span> naranja, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> Neq, <span class="at">xend =</span> Neq, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> E <span class="sc">*</span> Neq, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> Neq, <span class="at">y =</span> E <span class="sc">*</span> Neq, <span class="at">size =</span> <span class="fl">3.2</span>) <span class="sc">+</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> lineas, <span class="fu">aes</span>(<span class="at">x =</span> xend <span class="sc">+</span> <span class="fl">0.02</span>, <span class="at">y =</span> yend <span class="sc">+</span> <span class="fl">0.012</span>, <span class="at">label =</span> id), <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> Neq, <span class="at">labels =</span> <span class="fu">expression</span>(N[a], N[b], N[c]), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.04</span>)) <span class="sc">+</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.33</span>)) <span class="sc">+</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Densidad"</span>, <span class="at">y =</span> <span class="st">"Productividad o cosecha"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-esfuerzo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-esfuerzo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos1pob_files/figure-html/fig-esfuerzo-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-esfuerzo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.11: Modelo de cosecha con esfuerzo constante. La densidad de equilibrio se muestra para tres regímenes de manejo a, b y c.&nbsp;En este modelo los tres equilibrios son estables.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En esta figura la tasa máxima de cosecha sostenible también se alcanza en el máximo de la productividad de la población (b), pero a diferencia del modelo de cuota fija, el punto de corte de la tasa de cosecha con la productividad máxima es un punto estable. Esto es porque al bajar la densidad de la población se cosecha <strong>menos</strong> (y no lo mismo como en el modelo de cuota fija) y al subir la densidad se cosecha <strong>más</strong>. Aumentar el esfuerzo de cosecha (a) puede llevar a la población a la extinción y un esfuerzo muy bajo (c) produce pocos rendimientos.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 3: ¿cuánto se puede cosechar?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La cosecha comienza en el año 10, cuando la población está en su capacidad de carga (<span class="math inline">\(K = 1000\)</span>). En el año 40 ocurre un mal año que mata a una parte de la población.</p>
+<ol type="1">
+<li>Con cuota fija, busque la cosecha más grande que la población aguanta sin el mal año. Ahora agregue un mal año que mate al 20%. ¿Qué pasa?</li>
+<li>Repita lo mismo con esfuerzo constante. ¿Por qué es diferente el resultado?</li>
+<li>¿Qué tanto cambia el resultado con un error de 5% en la cuota? ¿Y con un error de 5% en el esfuerzo?</li>
+</ol>
+<div class="sim" id="sim-cosecha"></div>
+</div>
+</div>
+<p>Esta alternativa es mucho más viable pero tiene algunos problemas logísticos. Es necesario tener una buena idea del tamaño de la población antes de cosechar, y calcular la tasa óptima de cosecha implica un buen conocimiento de la dinámica de la población. Sin embargo, pequeñas desviaciones en la estimación de la productividad máxima no tienen efectos tan catastróficos como en el modelo de cuota fija. Aunque a largo plazo este régimen produce mejores resultados, desde el punto de vista económico no maximiza los rendimientos a corto plazo, que es lo que más interesa a los explotadores de los recursos biológicos.</p>
 
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Beninca2008" class="csl-entry" role="listitem">
+Benincà, Elisa, Jef Huisman, Reinhard Heerkloss, et&nbsp;al. 2008. <span>«Chaos in a long-term experiment with a plankton community»</span>. <em>Nature</em> 451: 822-25. <a href="https://doi.org/10.1038/nature06512">https://doi.org/10.1038/nature06512</a>.
+</div>
+<div id="ref-Costantino1997" class="csl-entry" role="listitem">
+Costantino, R. F., R. A. Desharnais, J. M. Cushing, y B. Dennis. 1997. <span>«Chaotic dynamics in an insect population»</span>. <em>Science</em> 275: 389-91. <a href="https://doi.org/10.1126/science.275.5298.389">https://doi.org/10.1126/science.275.5298.389</a>.
+</div>
+<div id="ref-Courchamp1999" class="csl-entry" role="listitem">
+Courchamp, Franck, Tim Clutton-Brock, y Bryan Grenfell. 1999. <span>«Inverse density dependence and the <span>Allee</span> effect»</span>. <em>Trends in Ecology &amp; Evolution</em> 14: 405-10. <a href="https://doi.org/10.1016/S0169-5347(99)01683-3">https://doi.org/10.1016/S0169-5347(99)01683-3</a>.
+</div>
+<div id="ref-FAO1983" class="csl-entry" role="listitem">
+FAO. 1983. <em>Proceedings of the Expert Consultation to Examine Changes in Abundance and Species Composition of Neritic Fish Resources, San Jos<span>é</span>, Costa Rica, 18–29 April 1983</em>. Food; Agriculture Organization of the United Nations. <a href="https://www.fao.org/4/X6851B/X6851B11.htm">https://www.fao.org/4/X6851B/X6851B11.htm</a>.
+</div>
+<div id="ref-Hutchinson1948" class="csl-entry" role="listitem">
+Hutchinson, G. Evelyn. 1948. <span>«Circular causal systems in ecology»</span>. <em>Annals of the New York Academy of Sciences</em> 50: 221-46.
+</div>
+<div id="ref-Kramer2009" class="csl-entry" role="listitem">
+Kramer, Andrew M., Brian Dennis, Andrew M. Liebhold, y John M. Drake. 2009. <span>«The evidence for <span>Allee</span> effects»</span>. <em>Population Ecology</em> 51: 341-54. <a href="https://doi.org/10.1007/s10144-009-0152-6">https://doi.org/10.1007/s10144-009-0152-6</a>.
+</div>
+<div id="ref-Kuussaari1998" class="csl-entry" role="listitem">
+Kuussaari, Mikko, Ilik Saccheri, Mark Camara, y Ilkka Hanski. 1998. <span>«<span>Allee</span> effect and population dynamics in the <span>Glanville</span> fritillary butterfly»</span>. <em>Oikos</em> 82: 384-92.
+</div>
+<div id="ref-Lande1993" class="csl-entry" role="listitem">
+Lande, Russell. 1993. <span>«Risks of population extinction from demographic and environmental stochasticity and random catastrophes»</span>. <em>The American Naturalist</em> 142: 911-27. <a href="https://doi.org/10.1086/285580">https://doi.org/10.1086/285580</a>.
+</div>
+<div id="ref-May1974" class="csl-entry" role="listitem">
+May, Robert M. 1974. <span>«Biological populations with nonoverlapping generations: stable points, stable cycles, and chaos»</span>. <em>Science</em> 186: 645-47. <a href="https://doi.org/10.1126/science.186.4164.645">https://doi.org/10.1126/science.186.4164.645</a>.
+</div>
+<div id="ref-May1976" class="csl-entry" role="listitem">
+May, Robert M. 1976. <span>«Simple mathematical models with very complicated dynamics»</span>. <em>Nature</em> 261: 459-67.
+</div>
+<div id="ref-OWID2026" class="csl-entry" role="listitem">
+Ortiz-Ospina, Esteban, y Pablo Arriagada. 2026. <em>Global population growth peaked six decades ago</em>. Our World in Data. <a href="https://ourworldindata.org/data-insights/global-population-growth-peaked-six-decades-ago">https://ourworldindata.org/data-insights/global-population-growth-peaked-six-decades-ago</a>.
+</div>
+<div id="ref-PearlReed1920" class="csl-entry" role="listitem">
+Pearl, Raymond, y Lowell J. Reed. 1920. <span>«On the rate of growth of the population of the <span>United States</span> since 1790 and its mathematical representation»</span>. <em>Proceedings of the National Academy of Sciences</em> 6: 275-88.
+</div>
+<div id="ref-Rogers2022" class="csl-entry" role="listitem">
+Rogers, Tanya L., Bethany J. Johnson, y Stephan B. Munch. 2022. <span>«Chaos is not rare in natural ecosystems»</span>. <em>Nature Ecology &amp; Evolution</em> 6: 1105-11. <a href="https://doi.org/10.1038/s41559-022-01787-y">https://doi.org/10.1038/s41559-022-01787-y</a>.
+</div>
+<div id="ref-UN2024" class="csl-entry" role="listitem">
+United Nations. 2024. <em>World Population Prospects 2024: Summary of Results</em>. Department of Economic; Social Affairs, Population Division. <a href="https://population.un.org/wpp/">https://population.un.org/wpp/</a>.
+</div>
+<div id="ref-Verhulst1838" class="csl-entry" role="listitem">
+Verhulst, Pierre-François. 1838. <span>«Notice sur la loi que la population suit dans son accroissement»</span>. <em>Correspondance math<span class="nocase">é</span>matique et physique</em> 10: 113-21.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
+<!-- Simulaciones del capítulo 4. No dependen de ninguna librería externa. -->
+<style>
+.csl-entry a { overflow-wrap: anywhere; }
+.math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.sim{--azul:#257de0;--naranja:#f47230;--gris:#666;--linea:#999;--rejilla:#ececec;--fondo:#fff;--tinta:#222;
+  background:var(--fondo);color:var(--tinta);border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0 4px;font-size:15px}
+.sim .controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-bottom:12px}
+.sim label{display:block;font-weight:600}
+.sim label output{float:right;font-weight:400;font-variant-numeric:tabular-nums}
+.sim input[type=range]{width:100%;height:28px;accent-color:var(--azul)}
+.sim fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.sim fieldset label{font-weight:400;min-height:32px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.sim .graficas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.sim .graficas{grid-template-columns:minmax(0,1fr)}}
+.sim figure{margin:0;position:relative}
+.sim figcaption{font-weight:600;font-size:14px;margin-bottom:2px;color:var(--tinta)}
+.sim svg{display:block;width:100%;height:260px;overflow:visible}
+.sim svg text{font-size:12px;fill:var(--gris)}
+.sim .leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;min-height:22px;color:var(--gris)}
+.sim .leyenda i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.sim .leyenda i.raya{border-top-style:dashed}
+.sim .resultado{margin:12px 0 0;padding:9px 12px;background:#f3f6fa;border-radius:6px;line-height:1.45}
+.sim .nota{position:absolute;pointer-events:none;background:#fff;border:1px solid #ccc;border-radius:5px;padding:4px 8px;font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:0 1px 5px #0002;z-index:3}
+.sim button{font:inherit;font-size:14px;padding:5px 12px;min-height:34px;border:1px solid #bbb;border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer;margin-top:10px}
+.sim button:hover{background:#f3f6fa}
+</style>
+<script>
+{
+const AZUL='#257de0', NARANJA='#f47230', GRIS='#666';
+const num=(x,d=0)=>{ if(!isFinite(x))return '∞';
+  const [e,f]=Math.abs(x).toFixed(d).split('.');
+  const s=e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e;
+  return (x<0&&+x.toFixed(d)!==0?'−':'')+s+(f?'.'+f:''); };
+
+// Escoge marcas "redondas" para un eje
+function marcas(a,b,n){ const paso0=(b-a)/n, p=10**Math.floor(Math.log10(paso0));
+  const paso=[1,2,5,10].map(k=>k*p).find(k=>k>=paso0*0.99), m=[];
+  for(let v=Math.ceil(a/paso-1e-9)*paso;v<=b+paso*1e-6;v+=paso)m.push(Math.abs(v)<paso*1e-6?0:v);
+  return {m,d:Math.max(0,-Math.floor(Math.log10(paso)+1e-9))}; }
+
+// Una gráfica: figura con título, leyenda, svg y recuadro al pasar el cursor
+function grafica(cont,titulo){
+  const fig=document.createElement('figure');
+  fig.innerHTML='<figcaption></figcaption><div class="leyenda"></div><svg role="img"></svg><div class="nota" hidden></div>';
+  fig.firstChild.textContent=titulo; cont.append(fig);
+  const svg=fig.querySelector('svg'), ley=fig.querySelector('.leyenda'), nota=fig.querySelector('.nota');
+  svg.setAttribute('aria-label',titulo);
+  const M={i:52,d:12,s:8,b:40}; let o=null, ex, ey, inv, guia;
+  function dibujar(op){ if(op)o=op; if(!o)return;
+    const W=svg.clientWidth, H=260; if(!W)return;
+    const [x0,x1]=o.x,[y0,y1]=o.y;
+    ex=v=>M.i+(v-x0)/(x1-x0)*(W-M.i-M.d); ey=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.b-M.s);
+    inv=p=>x0+(p-M.i)/(W-M.i-M.d)*(x1-x0);
+    let h='';
+    const mx=marcas(x0,x1,W<330?4:5), my=marcas(y0,y1,5);
+    for(const v of my.m)h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${M.i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,my.d)}</text>`;
+    for(const v of mx.m)h+=`<text x="${ex(v)}" y="${H-M.b+16}" text-anchor="middle">${num(v,mx.d)}</text>`;
+    h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(Math.max(y0,0))}" y2="${ey(Math.max(y0,0))}" stroke="#999"/><line x1="${M.i}" x2="${M.i}" y1="${M.s}" y2="${H-M.b}" stroke="#999"/>`;
+    h+=`<text x="${(M.i+W-M.d)/2}" y="${H-5}" text-anchor="middle">${o.ejex}</text><text transform="translate(11 ${(H-M.b+M.s)/2}) rotate(-90)" text-anchor="middle">${o.ejey}</text>`;
+    const id='c'+Math.random().toString(36).slice(2);
+    h+=`<clipPath id="${id}"><rect x="${M.i}" y="${M.s}" width="${W-M.i-M.d}" height="${H-M.b-M.s}"/></clipPath><g clip-path="url(#${id})">`;
+    if(o.nube)h+=`<path d="${o.nube.map(([a,b])=>`M${ex(a).toFixed(1)} ${ey(b).toFixed(1)}h1`).join('')}" stroke="${AZUL}" stroke-opacity=".5" fill="none"/>`;
+    for(const v of o.vert||[])h+=`<line x1="${ex(v.x)}" x2="${ex(v.x)}" y1="${M.s}" y2="${H-M.b}" stroke="${v.c||GRIS}" stroke-width="${v.w||1}" ${v.raya?'stroke-dasharray="4 4"':''}/>`;
+    for(const v of o.horiz||[])h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="${GRIS}" stroke-dasharray="4 4"/>`;
+    for(const s of o.series||[]){
+      h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(-1e5,Math.min(1e5,b))).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
+      if(s.puntos)h+=s.p.map(([a,b])=>`<circle cx="${ex(a)}" cy="${ey(b)}" r="2.3" fill="${s.c}"/>`).join(''); }
+    h+='</g>';
+    for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.lleno?'#222':'#fff'}" stroke="#222" stroke-width="1.8"/>`;
+    svg.innerHTML=h+`<line class="guia" y1="${M.s}" y2="${H-M.b}" stroke="#aaa" visibility="hidden"/>`;
+    guia=svg.querySelector('.guia');
+    ley.innerHTML=(o.leyenda||[]).map(l=>`<span><i style="border-color:${l.c}" class="${l.raya?'raya':''}"></i>${l.t}</span>`).join('');
   }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
+  svg.addEventListener('pointermove',e=>{ if(!o||!o.info)return;
+    const r=svg.getBoundingClientRect(), px=e.clientX-r.left; let v=inv(px);
+    if(v<o.x[0]||v>o.x[1]){nota.hidden=true;guia.setAttribute('visibility','hidden');return;}
+    if(o.entero)v=Math.round(v);
+    nota.innerHTML=o.info(v); nota.hidden=false;
+    guia.setAttribute('x1',ex(v));guia.setAttribute('x2',ex(v));guia.setAttribute('visibility','visible');
+    const izq=ex(v)+12+nota.offsetWidth>r.width?ex(v)-12-nota.offsetWidth:ex(v)+12;
+    nota.style.left=Math.max(0,izq)+'px'; nota.style.top=(svg.offsetTop+14)+'px'; });
+  svg.addEventListener('pointerleave',()=>{nota.hidden=true;guia&&guia.setAttribute('visibility','hidden')});
+  new ResizeObserver(()=>dibujar()).observe(svg);
+  return {dibujar,svg,valorX:e=>inv(e.clientX-svg.getBoundingClientRect().left)};
+}
+
+// Controles deslizantes. Devuelve los valores y avisa cuando cambian
+function controles(cont,lista,alCambiar){
+  const caja=document.createElement('div'); caja.className='controles'; cont.append(caja);
+  const v={}, el={};
+  for(const c of lista){
+    const d=document.createElement('div'), id=cont.id+'-'+c.id;
+    d.innerHTML=`<label for="${id}">${c.t}<output for="${id}"></output></label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.paso}" value="${c.ini}">`;
+    caja.append(d); const i=d.querySelector('input'), o=d.querySelector('output');
+    const leer=()=>{v[c.id]=c.f?c.f(+i.value):+i.value; o.textContent=c.ver?c.ver(v[c.id]):num(v[c.id],c.dec||0);
+      i.setAttribute('aria-valuetext',o.textContent)};
+    i.addEventListener('input',()=>{leer();alCambiar()}); leer(); el[c.id]={caja:d,poner:x=>{i.value=x;leer()}};
   }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    target: function(trigger) {
-      return trigger.previousElementSibling;
-    }
-  });
-  clipboard.on('success', function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copiada");
-    setTimeout(function() {
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  });
-  function tippyHover(el, contentFn) {
-    const config = {
-      allowHTML: true,
-      content: contentFn,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start'
-    };
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      let href = ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      return note.innerHTML;
-    });
-  }
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const cites = ref.parentNode.getAttribute('data-cites').split(' ');
-    tippyHover(ref, function() {
-      var popup = window.document.createElement('div');
-      cites.forEach(function(cite) {
-        var citeDiv = window.document.createElement('div');
-        citeDiv.classList.add('hanging-indent');
-        citeDiv.classList.add('csl-entry');
-        var biblioDiv = window.document.getElementById('ref-' + cite);
-        if (biblioDiv) {
-          citeDiv.innerHTML = biblioDiv.innerHTML;
-        }
-        popup.appendChild(citeDiv);
-      });
-      return popup.innerHTML;
-    });
-  }
-});
+  return {v,el,reiniciar(){for(const c of lista)el[c.id].poner(c.ini);alCambiar()}};
+}
+function armar(id){ const s=document.getElementById(id); if(!s)return null;
+  const g=document.createElement('div'), r=document.createElement('p'); g.className='graficas'; r.className='resultado'; r.setAttribute('aria-live','polite');
+  return {s,g,r,fin(rein){const b=document.createElement('button');b.type='button';b.textContent='Reiniciar';b.onclick=rein;s.append(g,r,b)}}; }
+
+/* ---------- Simulación 1: exponencial y logístico ---------- */
+{ const a=armar('sim-crecimiento');
+  if(a){ const T=50; let c;
+    const g1=grafica(a.g,'Tamaño de la población'), g2=grafica(a.g,'Crecimiento por individuo');
+    const pinta=()=>{ const {r,K,N0}=c.v;
+      const E=t=>N0*Math.exp(r*t), L=t=>K/(1+(K/N0-1)*Math.exp(-r*t));
+      const ts=Array.from({length:251},(_,i)=>i*T/250), ymax=Math.max(K,N0)*1.3;
+      const ley=[{c:NARANJA,t:'Exponencial'},{c:AZUL,t:'Logístico'}];
+      g1.dibujar({x:[0,T],y:[0,ymax],ejex:'Tiempo',ejey:'N',horiz:[K],
+        leyenda:[...ley,{c:GRIS,raya:1,t:'K'}],
+        series:[{c:NARANJA,p:ts.map(t=>[t,E(t)])},{c:AZUL,w:2.5,p:ts.map(t=>[t,L(t)])}],
+        info:t=>`Tiempo ${num(t,1)}<br>Exponencial: ${num(E(t))}<br>Logístico: ${num(L(t))}`});
+      const lo=Math.min(0,r*(1-ymax/K),r)*1.1, hi=Math.max(0,r,r*(1-ymax/K))*1.25||0.1;
+      g2.dibujar({x:[0,ymax],y:[lo,hi],ejex:'N',ejey:'(dN/dt) / N',leyenda:ley,vert:[{x:K,raya:1}],
+        series:[{c:NARANJA,p:[[0,r],[ymax,r]]},{c:AZUL,w:2.5,p:[[0,r],[ymax,r*(1-ymax/K)]]}],
+        info:n=>`N = ${num(n)}<br>Exponencial: ${num(r,3)}<br>Logístico: ${num(r*(1-n/K),3)}`});
+      a.r.textContent=`Tiempo de duplicación del modelo exponencial: ${num(Math.LN2/r,1)} unidades de tiempo. El crecimiento máximo del modelo logístico es de ${num(r*K/4,1)} individuos por unidad de tiempo, cuando N = ${num(K/2)}.`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.02,max:.6,paso:.01,ini:.24,dec:2},
+      {id:'K',t:'Capacidad de carga (K)',min:50,max:500,paso:10,ini:200},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:600,paso:1,ini:5}],pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Simulación 2: caos ---------- */
+{ const a=armar('sim-caos');
+  if(a){ const K=100, paso=(n,r)=>n+r*n*(1-n/K); let c;
+    const g1=grafica(a.g,'Dos poblaciones casi iguales'), g2=grafica(a.g,'Valores de N a largo plazo');
+    const nube=[]; for(let i=0;i<=340;i++){ const r=1.5+1.5*i/340; let n=37;
+      for(let k=0;k<600;k++)n=paso(n,r); const ya=new Set();
+      for(let k=0;k<70;k++){n=paso(n,r);const y=Math.round(n*2)/2;if(!ya.has(y)){ya.add(y);nube.push([r,n])}} }
+    // Comportamiento a largo plazo: exponente de Lyapunov y periodo del ciclo
+    const largo=r=>{ let n=37,L=0; for(let i=0;i<20000;i++)n=paso(n,r);
+      const n0=n; for(let i=0;i<4000;i++){L+=Math.log(Math.abs(1+r-2*r*n/K)+1e-300);n=paso(n,r)}
+      if(L/4000>0.005)return 'caos';
+      n=n0; for(let p=1;p<=64;p++){n=paso(n,r);if(Math.abs(n-n0)<1e-2)return p} return 'ciclo largo'; };
+    const pinta=()=>{ const {r,N0,dif}=c.v, T=50, A=[N0],B=[N0+dif];
+      for(let t=1;t<=T;t++){A.push(paso(A[t-1],r));B.push(paso(B[t-1],r))}
+      g1.dibujar({x:[0,T],y:[0,140],ejex:'Tiempo',ejey:'N',entero:1,
+        leyenda:[{c:NARANJA,t:`N₀ = ${N0+dif}`},{c:AZUL,t:`N₀ = ${N0}`}],
+        series:[{c:NARANJA,w:1.5,puntos:1,p:B.map((n,t)=>[t,n])},{c:AZUL,w:1.5,puntos:1,p:A.map((n,t)=>[t,n])}],
+        info:t=>`Tiempo ${t}<br>N₀ = ${N0+dif}: ${num(B[t],1)}<br>N₀ = ${N0}: ${num(A[t],1)}`});
+      g2.dibujar({x:[1.5,3],y:[0,140],ejex:'r',ejey:'N',nube,vert:r>=1.5?[{x:r,c:NARANJA,w:2}]:[],
+        leyenda:[{c:NARANJA,t:'valor actual de r'}],info:v=>`r = ${num(v,2)}<br>clic para escoger`});
+      const p=largo(r), sep=A.findIndex((n,t)=>Math.abs(n-B[t])>10);
+      const que=p==='caos'?'Hay caos: la población nunca se repite.':p===1?(r>1?'La población oscila cada vez menos y se estabiliza en K.':'La población se estabiliza en K sin oscilar.')
+        :p==='ciclo largo'?'La población entra en un ciclo de muchos valores.':`La población entra en un ciclo que se repite cada ${p} unidades de tiempo.`;
+      a.r.textContent=`${que} ${p!=='caos'?'':sep<0?`Las dos poblaciones no se separan en más de 10 individuos en estas ${T} unidades de tiempo.`:`Las dos poblaciones se diferencian en más de 10 individuos por primera vez en el tiempo ${sep}.`}`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.1,max:3,paso:.01,ini:2.8,dec:2},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:90,paso:1,ini:10},
+      {id:'dif',t:'Diferencia inicial',min:-6,max:0,paso:1,ini:-2,f:x=>10**x,ver:x=>String(+x.toFixed(6))}],pinta);
+    g2.svg.style.cursor='pointer';
+    g2.svg.addEventListener('click',e=>{const v=g2.valorX(e);if(v>=1.5&&v<=3){c.el.r.poner(v);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Simulación 3: cosecha ---------- */
+{ const a=armar('sim-cosecha');
+  if(a){ const K=1000, T=100, INI=10, MAL=40; let c, modo='cuota';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="cosecha" value="cuota" checked> Cuota fija</label><label><input type="radio" name="cosecha" value="esfuerzo"> Esfuerzo constante</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Productividad y cosecha'), g2=grafica(a.g,'Tamaño de la población');
+    const pinta=()=>{ const {r,H,E,mal}=c.v, cuota=modo==='cuota', max=r*K/4;
+      c.el.H.caja.hidden=!cuota; c.el.E.caja.hidden=cuota;
+      const G=n=>r*n*(1-n/K), C=n=>cuota?H:E*n;
+      const eq=[]; if(cuota){const D=1-H/max; if(H===0)eq.push({x:K,lleno:1}); else if(D>1e-9)eq.push({x:K/2*(1-Math.sqrt(D))},{x:K/2*(1+Math.sqrt(D)),lleno:1}); else if(D>-1e-9)eq.push({x:K/2});}
+      else if(E<r)eq.push({x:K*(1-E/r),lleno:1});
+      for(const q of eq)q.y=C(q.x);
+      const ns=Array.from({length:101},(_,i)=>i*K/100), tope=max*1.35;
+      g1.dibujar({x:[0,K],y:[0,tope],ejex:'N',ejey:'Individuos por año',marcas:eq.filter(q=>q.y<=tope),
+        leyenda:[{c:AZUL,t:'Productividad'},{c:NARANJA,t:'Cosecha'}],
+        series:[{c:AZUL,w:2.5,p:ns.map(n=>[n,G(n)])},{c:NARANJA,p:[[0,C(0)],[K,C(K)]]}],
+        info:n=>`N = ${num(n)}<br>Productividad: ${num(G(n))}<br>Cosecha: ${num(C(n))}`});
+      const dt=.05, P=[[0,K]]; let n=K, ext=null, total=0;
+      for(let i=1;i<=T/dt;i++){ const t=i*dt, cos=t>INI, f=x=>x<=0?0:G(x)-(cos?C(x):0);
+        const k1=f(n),k2=f(n+dt*k1/2),k3=f(n+dt*k2/2),k4=f(n+dt*k3); if(cos&&n>0)total+=C(n)*dt;
+        n=Math.max(0,n+dt*(k1+2*k2+2*k3+k4)/6);
+        if(Math.abs(t-MAL)<dt/2)n*=1-mal/100;
+        if(n<1&&ext===null){ext=t;n=0} if(ext!==null)n=0; P.push([t,n]); }
+      g2.dibujar({x:[0,T],y:[0,K*1.1],ejex:'Años',ejey:'N',leyenda:[{c:AZUL,t:'Población'},{c:GRIS,raya:1,t:'comienza la cosecha'+(mal?' / mal año':'')}],
+        vert:[{x:INI,raya:1},...(mal?[{x:MAL,raya:1}]:[])],series:[{c:AZUL,w:2.5,p:P}],
+        info:t=>`Año ${num(t)}<br>N = ${num(P[Math.round(t/dt)][1])}`});
+      const fin=P[P.length-1][1], y=C(fin);
+      const baja=ext===null&&P[P.length-1][1]<P[P.length-201][1]-1;
+      a.r.textContent=(ext!==null?`La población se extingue en el año ${num(ext)}.`
+        :`En el año ${T} quedan ${num(fin)} individuos y se cosechan ${num(y)} por año${baja?', pero la población sigue disminuyendo':''}.`)
+        +` La cosecha máxima sostenible de esta población es de ${num(max)} individuos por año. Cosecha total: ${num(total)}.`; };
+    c=controles(a.s,[{id:'H',t:'Cuota (individuos por año)',min:0,max:160,paso:1,ini:90},
+      {id:'E',t:'Esfuerzo (fracción cosechada por año)',min:0,max:.6,paso:.01,ini:.18,dec:2},
+      {id:'r',t:'Tasa de crecimiento (r)',min:.1,max:.6,paso:.02,ini:.4,dec:2},
+      {id:'mal',t:'Mortalidad en el mal año',min:0,max:80,paso:5,ini:0,ver:x=>x+'%'}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+}
 </script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./Ind_Pob_Dist.html" class="pagination-link">
+      <a href="./Ind_Pob_Dist.html" class="pagination-link" aria-label="Individuos, Poblaciones, Ciclos de Vida y Distribución">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Individuos, Poblaciones, Ciclos de Vida y Distribución</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./Poblacion_est_edades.html" class="pagination-link">
+      <a href="./Poblacion_est_edades.html" class="pagination-link" aria-label="Modelos con estructura de edad">
         <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modelos con estructura de edad</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+
 
 
 

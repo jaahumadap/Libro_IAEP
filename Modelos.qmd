@@ -1,15 +1,39 @@
 # Modelos en Ecología
 
-## Qué es un modelo matemático?
+> "Todo debe hacerse tan simple como sea posible, pero no más simple."
+
+> -- <cite>Albert Einstein (Físico, 1879-1955)</cite>
+
+Un concepto central en la ecología moderna es la utilización de modelos para tratar de entender los procesos que explican los fenómenos y patrones que vemos en la naturaleza. Los modelos son una herramienta general de la ciencia y han venido siendo usados desde su origen mismo. Ciencias como la física y la química están basados casi en su totalidad en modelos conceptuales de cómo funciona la naturaleza.
+
+Uno de los ejemplos clásicos de un modelo científico lo constituyen las leyes de Newton. Para explicar cómo se mueven los cuerpos, el famoso matemático y Filósofo Isaac Newton (1642- 1727) postuló las famosas leyes de la mecánica clásica. Estas leyes están constituidas por una serie de ecuaciones matemáticas que describen la relación entre la masa de un objeto, su velocidad y aceleración y la relación de éstas con el tiempo. Los modelos son pues, construcciones mentales que tratan de simular el comportamiento de los fenómenos naturales que observamos a nuestro alrededor.
+
+Generalmente, asociamos un modelo con una seré de ecuaciones matemáticas complicadas, poco atractivas y que poco o nada tienen que ver con el mundo natural que nos rodea. Esto es cierto de muchos modelos, pero en biología existen modelos que son netamente verbales. Uno de estos es el mecanismo de la evolución por medio de la selección natural propuesto por Charles Darwin (1809-1882) [@Darwin1859]. Para tratar de explicar como una especie podía dar origen a otra diferente, Darwin propuso un mecanismo de cambio en dos fases. Primero, la presencia de variabilidad fenotípica dentro de los individuos de una especie donde varios fenotipos están representados en diferentes proporciones en la población. Segundo, la presencia de un factor medio-ambiental que hace que individuos portadores de un fenotipo particular se reproduzcan más que individuos poseedores de otros fenotipos(reproducción diferencial). Esto pues, representa un modelo mecanístico de como evolucionan las especies. El modelo, de selección natural de Darwin, aunque completamente verbal, fue determinarte en la concepción actual de la biología moderna y constituye uno de sus pivotes centrales.
+
+## ¿Qué es un modelo matemático?
+
+Un modelo matemático difiere de un modelo conceptual en el lenguaje utilizado para expresar el proceso a explicar. Normalmente las ecuaciones matemáticas simplifican ideas que son complejas de expresar en palabras. Algunos modelos matemáticos tienen la ventaja de poder predecir numéricamente el valor de la variable de interés bajo ciertas condiciones. Este tipo de modelos son de particular importancia en ecología de poblaciones donde normalmente estamos interesados en cómo cambia el número de individuos de una población hacia el futuro. Algunos autores consideran que los modelos matemáticos son una manera más explícita de formular hipótesis [@Hilborn1997].
+
+Utilicemos por ahora como ejemplo, un modelo no ecológico por su sencillez. Existe una relación funcional sencilla entre la temperatura ambiental a la que está expuesto un organismo ectotérmico y la cantidad de oxígeno que consume @fig-ecto)
 
 ```{r}
-#| echo: false  
+#| label: fig-ecto
+#| echo: false
+#| fig-cap-location: bottom
+#| fig-cap: "Relación entre la temperatura ambiental y el consumo de oxígeno del escarabajo del Colorado (*Leptinotarsa decemlineata*). Modificado de Marzucsch [-@Marzusch52]. Tomado de Begon [-@Begon86]."
+#| fig-align: center
+
 library(ggplot2)
 data <- data.frame(x = c(7,10.5,15,20,25,29),
                    y = c(53,99,146,199,300,380)
                    )
+#| echo: false
 ggplot(data, aes(x = x, y = y)) +
-  geom_point()
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_bw() +
+  ylab("Consumo de oxígeno") +
+  xlab("Temperatura (°C)")
 
 ```
 
