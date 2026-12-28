@@ -1,0 +1,544 @@
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Parásitos y epidemias
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+library(patchwork)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+verde   <- "#00b894"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          strip.text       = element_text(hjust = 0, face = "bold"),
+          legend.position  = "top",
+          legend.title     = element_blank())
+)
+
+punta <- arrow(length = unit(0.18, "cm"), type = "closed")
+
+# Un esquema sin cuadrícula ni números en los ejes
+esquema <- function(xmax, ymax, x, y) list(
+  coord_cartesian(xlim = c(0, xmax), ylim = c(0, ymax), expand = FALSE, clip = "off"),
+  labs(x = x, y = y),
+  theme(panel.grid.major = element_blank(), legend.position = "none",
+        axis.text = element_text(size = 11, colour = "#333333"), plot.margin = margin(8, 14, 4, 4)))
+
+flecha <- function(x, y, xend, yend, col = "#333333", ancho = 0.7)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linewidth = ancho, arrow = punta)
+
+recta <- function(x, y, xend, yend, col, tipo = "solid", ancho = 1.1)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linetype = tipo, linewidth = ancho)
+
+# Resuelve un sistema de ecuaciones diferenciales (Runge-Kutta de cuarto orden)
+resuelve <- function(f, y, tiempo, dt = 0.01, cada = 10) {
+  pasos <- round(tiempo / dt); m <- matrix(y, pasos + 1, length(y), byrow = TRUE)
+  for (i in seq_len(pasos)) {
+    k1 <- f(y); k2 <- f(y + dt / 2 * k1); k3 <- f(y + dt / 2 * k2); k4 <- f(y + dt * k3)
+    y <- y + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4); m[i + 1, ] <- y
+  }
+  i <- seq(1, pasos + 1, by = cada)
+  data.frame(t = (i - 1) * dt, m[i, , drop = FALSE])
+}
+
+# Modelo SIR. gam: pérdida de la inmunidad; m: nacimientos y muertes
+sir <- function(b, v, y, tiempo, gam = 0, m = 0, ...) {
+  N <- sum(y)
+  d <- resuelve(function(y) c(m * N - b * y[1] * y[2] + gam * y[3] - m * y[1],
+                              b * y[1] * y[2] - v * y[2] - m * y[2],
+                              v * y[2] - gam * y[3] - m * y[3]), y, tiempo, ...)
+  setNames(d, c("t", "S", "I", "R"))
+}
+largo <- function(d) {
+  l <- stack(d[c("S", "I", "R")]); l$t <- d$t
+  l$ind <- factor(l$ind, c("S", "I", "R"), c("Susceptibles (S)", "Infectados (I)", "Recuperados (R)")); l
+}
+color_sir <- list(scale_colour_manual(values = c(azul, naranja, verde)),
+                  scale_linetype_manual(values = c("solid", "42", "dotdash")))
+
+# Cajas para los diagramas de flujo
+caja <- function(x, y, t, col = "#333333", w = 0.9, h = 0.6) list(
+  annotate("rect", xmin = x - w, xmax = x + w, ymin = y - h, ymax = y + h, fill = "white", colour = col, linewidth = 0.9),
+  annotate("text", x = x, y = y, label = t, size = 6, colour = "#222222"))
+letra <- function(x, y, t) annotate("text", x = x, y = y, label = t, size = 5, colour = "#333333", parse = TRUE)
+diagrama <- function(x, y) list(coord_equal(xlim = x, ylim = y, expand = FALSE, clip = "off"), theme_void())
+```
+
+Una de las interacciones que menos atención recibió durante mucho tiempo por parte de los ecólogos es el parasitismo. Como vimos en la tabla de interacciones del capítulo sobre competencia, el parasitismo es una interacción entre dos organismos donde uno de ellos (el **parásito**) se beneficia de vivir dentro o encima del otro (el **hospedero**), al que perjudica. Muchas interacciones que aparentemente se consideran parasitarias son más bien mutualismos o comensalismos, pues no perjudican mayormente al hospedero (como muchas de las bacterias gastrointestinales que habitan en el tracto digestivo de varios mamíferos). Solo consideraremos aquellas interacciones donde el parásito causa una disminución en la tasa de crecimiento poblacional del hospedero, ya sea disminuyendo su natalidad o aumentando su mortalidad.
+
+Una gran parte de las especies de este planeta son parásitos de algún tipo u otro, y muchos de ellos ni siquiera han sido nombrados. Solamente los helmintos (gusanos) que viven en los vertebrados podrían ser entre 75 000 y 300 000 especies [@Dobson2008]. Millones de personas al año mueren por enfermedades infecciosas en todo el mundo, sin contar los daños económicos que los patógenos causan a cultivos y animales domésticos. Una sola de ellas, la tuberculosis, mató a 1.13 millones de personas en 2025 [@WHO2026]. El crecimiento poblacional de los humanos en el último siglo ha creado condiciones ideales para el establecimiento de muchas enfermedades, tales como altas densidades y hacinamiento en urbes. La pandemia de COVID-19 nos lo recordó a todos. Las poblaciones naturales de plantas y animales también tienen parásitos, y su papel en la dinámica poblacional es a veces tan importante como el de los depredadores.
+
+La epidemiología no era muy popular entre los ecólogos por varias razones, incluyendo la aparente complejidad matemática de la teoría. Sus bases son antiguas: Kermack y McKendrick [-@KermackMcKendrick1927] publicaron el modelo central de este capítulo en 1927. Pero fueron Roy Anderson y Robert May quienes, a partir de 1978, la convirtieron en parte de la ecología de poblaciones [@AndersonMay1979; @MayAnderson1979] y mostraron su importancia en las políticas de vacunación de diversas enfermedades humanas [@AndersonMay1982]. Hoy en día es una de las áreas más activas y fascinantes de la ecología de poblaciones.
+
+## Tipos de parásitos
+
+Consideraremos dos tipos principales de parásitos: **macroparásitos** y **microparásitos**. Las diferencias generales entre ellos se ilustran en la siguiente tabla:
+
+::: {#tbl-parasitos}
+
+| Macroparásitos | Microparásitos |
+|:---------------------------------------|:---------------------------------------|
+| Platelmintos, nemátodos, acantocéfalos, ácaros, otros artrópodos | Virus, bacterias, protozoos, hongos |
+| No se puede adquirir inmunidad fácilmente | Se puede adquirir inmunidad en muchos casos |
+| Raramente matan al hospedero | Algunos matan al hospedero con frecuencia |
+| Es fácil contar el número de parásitos por hospedero | Es difícil contar el número de parásitos por hospedero |
+| Generación larga | Generación corta |
+| Infección larga | Infección corta con respecto a la vida del hospedero, aunque hay excepciones |
+
+Comparación entre macroparásitos y microparásitos.
+:::
+
+A diferencia de los macroparásitos, varios de los microparásitos pueden ser mortales para sus hospederos. Esto es aparentemente paradójico, pues con la muerte del hospedero muere el parásito también. Sin embargo, las especies de parásitos que causan la muerte generalmente abandonan antes el hospedero, por ejemplo a través de un vector (malaria, chagas, peste bubónica, fiebre amarilla), o tienen un período muy largo sin síntomas, dándole la oportunidad al mismo hospedero de transmitir la enfermedad (sida, sífilis). Volveremos a esta paradoja más adelante.
+
+Además de estas diferencias, el tratamiento matemático que se da a macro y microparásitos es diferente. Mientras que en los macroparásitos se consideran explícitamente la población de parásitos y la de hospederos por separado, los modelos de microparásitos solamente consideran la población de hospederos (la cantidad individual de microparásitos como virus y bacterias puede ser incalculable). Veamos algunos ejemplos.
+
+## Modelo general para un macroparásito
+
+Los macroparásitos tienen generalmente dos formas: una que vive dentro del hospedero y una forma libre que se encuentra fuera de él. Normalmente la forma libre es ingerida por el hospedero directa o indirectamente (a través de otra especie), donde se establece y reproduce. Los huevos o larvas del macroparásito salen del hospedero, normalmente a través de las heces, para regenerar la forma libre. La @fig-macro ilustra un ciclo de vida típico de un macroparásito.
+
+```{r}
+#| label: fig-macro
+#| fig-cap: "Modelo gráfico de un macroparásito. $H$: hospederos; $P$: parásitos dentro de los hospederos; $W$: forma libre del parásito."
+#| fig-width: 7
+#| fig-height: 3.6
+
+ggplot() + diagrama(c(-2, 11), c(-3, 4)) +
+  annotate("rect", xmin = 5, xmax = 9, ymin = -1.6, ymax = 2.4, fill = "#eef5fd", colour = azul, linewidth = 0.9) +
+  annotate("text", x = 5.5, y = 1.8, label = "H", size = 6, colour = "#222222") +
+  caja(0, 0, "W", naranja) + caja(7, 0, "P", naranja) +
+  annotate("path", x = c(0, 0, 4.9), y = c(0.6, 1.8, 1.8), colour = "#333333", linewidth = 0.7, arrow = punta) + letra(2.5, 2.25, "beta") +
+  flecha(6.1, 0, 1, 0) + letra(2.5, 0.4, "lambda") +
+  flecha(0, -0.6, 0, -2) + letra(0.4, -1.6, "w") +
+  flecha(7, -0.6, 7, -2.4) + letra(7.4, -2.1, "mu") +
+  flecha(6.4, 2.4, 6.4, 3.5) + letra(6.1, 3.2, "b") +
+  flecha(7.6, 2.4, 7.6, 3.5) + letra(7.95, 3.2, "alpha") +
+  annotate("path", x = c(8.4, 8.4, 10.2, 10.2, 9.1), y = c(2.4, 3.2, 3.2, 1.4, 1.4), colour = "#333333", linewidth = 0.7, arrow = punta) + letra(10.6, 2.3, "a")
+```
+
+En esta figura, $H$, $P$ y $W$ son las poblaciones del hospedero, la forma interna del parásito y la forma libre del mismo; $b$ y $a$ son la mortalidad y la natalidad naturales del hospedero; $\alpha$ es la mortalidad del hospedero inducida por cada parásito; $\mu$ es la mortalidad natural de la forma interna del parásito; $\lambda$ es la tasa a la que cada parásito produce formas libres y $w$ es la mortalidad de éstas; y $\beta$ es la tasa de transmisión de la forma libre al hospedero. Este sistema se puede escribir como tres ecuaciones diferenciales que describen el cambio en el número de individuos por unidad de tiempo en el hospedero, la forma interna y la forma libre del parásito [@AndersonMay1978]:
+
+$$
+\begin{aligned}
+\frac{dH}{dt} &= (a-b)H-\alpha P \\
+\frac{dP}{dt} &= \beta WH-(\mu+b+\alpha)P-\alpha\left[\frac{k+1}{k}\right]\frac{P^2}{H} \\
+\frac{dW}{dt} &= \lambda P-wW-\beta WH
+\end{aligned}
+$$ {#eq-macro}
+
+Los hospederos están naciendo ($aH$) o pueden morir por causas naturales ($bH$) o inducidos por el parásito ($\alpha P$): entre más parásitos haya, más hospederos mueren. La forma interna del parásito infecta a los hospederos a partir de la forma libre a una tasa $\beta$, muere por causas naturales ($\mu P$) o muere debido a la muerte del hospedero (los demás términos). La forma libre se origina a partir de la forma interna a una tasa $\lambda$, es transformada en forma interna al contacto con el hospedero ($\beta WH$) o muere por causas naturales ($wW$). El último término de la segunda ecuación parece complicado, y para entenderlo hay que saber cómo se reparten los parásitos.
+
+### Pocos hospederos, muchos parásitos
+
+Cuando un hospedero muere, mueren con él todos sus parásitos. Y los hospederos que tienen más probabilidad de morir son precisamente los que tienen más parásitos. Por eso no basta con saber cuántos parásitos hay en promedio: hay que saber cómo están distribuidos.
+
+Si los parásitos se repartieran al azar, casi todos los hospederos tendrían un número parecido. Esto casi nunca sucede. En la naturaleza la mayoría de los hospederos tienen pocos parásitos o ninguno, y unos pocos tienen muchísimos (@fig-agregacion). Esta distribución **agregada** se describe con un parámetro $k$: entre menor sea $k$, más agregados están los parásitos. En 43 de 49 estudios de animales silvestres, $k$ fue menor que 1 [@Shaw1998].
+
+```{r}
+#| label: fig-agregacion
+#| fig-cap: "Distribución teórica de los parásitos entre los hospederos. En los dos casos hay 10 parásitos por hospedero en promedio. Izquierda: distribución al azar (Poisson). Derecha: distribución agregada (binomial negativa con $k = 0.5$), en la que el 20% de los hospederos tiene dos terceras partes de los parásitos."
+#| fig-width: 8
+#| fig-height: 3.4
+
+n <- 0:40
+d <- rbind(data.frame(n, f = dpois(n, 10), caso = "Al azar"), data.frame(n, f = dnbinom(n, size = 0.5, mu = 10), caso = "Agregados"))
+d$caso <- factor(d$caso, c("Al azar", "Agregados"))
+ggplot(d, aes(n, 100 * f)) + geom_col(fill = naranja, width = 0.8) + facet_wrap(~caso) +
+  labs(x = "Parásitos en un hospedero", y = "Hospederos (%)")
+```
+
+La agregación tiene dos consecuencias. La primera es práctica: tratando a unos pocos hospederos se puede eliminar a la mayoría de los parásitos. La segunda es dinámica. Si los parásitos están concentrados en pocos hospederos, cada muerte de un hospedero se lleva a muchos parásitos. Este es el último término de la segunda ecuación, que aumenta entre menor sea $k$, y actúa como una denso-dependencia sobre el parásito que **estabiliza** la relación. Es la misma lección que nos dejaron los parasitoides en el capítulo anterior.
+
+### ¿Cuándo puede establecerse el parásito?
+
+Es interesante conocer las condiciones bajo las cuales el parásito puede establecerse en la población de hospederos. Para esto es necesario calcular la **tasa básica de reproducción**, $R_0$. Este número sería simplemente el número total de "bebés" producidos por un parásito que sobreviven para infectar a un hospedero, cuando todavía hay muy pocos parásitos. (Tiene el mismo símbolo que la tasa reproductiva neta de las tablas de vida, y la idea es la misma: por cuántos individuos se reemplaza cada uno.) Por lo tanto, dependerá de $\lambda$ (la tasa de natalidad), $\beta$ (la tasa de infección) y $H$ (la densidad de hospederos). Sin embargo, hay que considerar que tanto la forma interna como la forma libre del parásito tienen varias causas de pérdida ($\mu$, $b$, $\alpha$ en la forma interna y $w$, $\beta H$ en la forma libre). Por lo tanto es necesario multiplicar las tasas de natalidad e infección por la expectativa de vida (inverso de las pérdidas) de cada una de las formas del parásito para obtener una expresión correcta de $R_0$:
+
+$$
+R_0=\frac{\lambda\beta H}{(\beta H+w)(\mu+b+\alpha)}
+$$ {#eq-r0macro}
+
+Nótese que este número debe ser mayor a 1 para que la población de parásitos pueda crecer. Esto nos permite encontrar una expresión para el número mínimo de hospederos que debe haber para que la población de parásitos crezca. Igualando la @eq-r0macro a 1 y despejando $H$ nos da:
+
+$$
+H_u=\frac{w(\mu+b+\alpha)}{\beta(\lambda-\mu-b-\alpha)}
+$$ {#eq-umbral}
+
+El parásito es capaz de establecerse en pequeñas poblaciones de hospederos si induce poco daño a su hospedero ($\alpha$ pequeño) o cuando la producción de huevos y las tasas de transmisión son muy altas ($\lambda$ y $\beta$ altos).
+
+### Un ave y su gusano
+
+El lagópodo escocés (*Lagopus lagopus scotica*) es un ave de caza de los páramos británicos. Sus poblaciones suben y bajan en ciclos de varios años, y tienen un gusano intestinal, el nemátodo *Trichostrongylus tenuis*. Este parásito mata a algunas aves, pero sobre todo hace que las hembras produzcan menos polluelos. Esto se puede incluir en la primera ecuación con una tasa $\delta$, junto con la denso-dependencia del hospedero ($c$):
+
+$$
+\frac{dH}{dt}=(a-b)H-cH^2-(\alpha+\delta)P
+$$ {#eq-lagopodo}
+
+La reducción en la reproducción tiene el efecto contrario al de la agregación: **desestabiliza** [@MayAnderson1978]. Los hospederos con muchos parásitos siguen vivos, produciendo larvas, aunque ya casi no se reproduzcan. El efecto sobre la población llega tarde, y ya sabemos que los retardos producen ciclos. El modelo predice entonces que habrá ciclos cuando los parásitos están poco agregados y afectan más la reproducción que la sobrevivencia [@DobsonHudson1992].
+
+Peter Hudson, Andrew Dobson y David Newborn pusieron a prueba esta idea con uno de los mejores experimentos de la ecología de poblaciones. En seis poblaciones del norte de Inglaterra, capturaron de noche entre 1000 y 3000 aves por población y les dieron un remedio contra los gusanos. Dos poblaciones se trataron dos veces, dos una sola vez y dos se dejaron sin tratar. El tratamiento redujo las caídas de la población, y las variaciones fueron mucho menores donde se trató dos veces [@Hudson1998]. El modelo se comporta de la misma manera (@fig-lagopodo).
+
+```{r}
+#| label: fig-lagopodo
+#| fig-cap: "Modelo del lagópodo escocés y su nemátodo, con y sin un tratamiento que aumenta la mortalidad de los gusanos. Parámetros por año, cercanos a los estimados para esta especie: $a = 1.8$, $b = 1.05$, $c = 0.004$, $\\alpha = 0.0003$, $\\delta = 0.0005$, $\\lambda = 11$, $\\beta = 0.11$, $w = 15$, $k = 1$, $\\mu = 1$ (sin tratamiento) y $\\mu = 2.5$ (con tratamiento)."
+#| fig-width: 8
+#| fig-height: 3.6
+
+lagopodo <- function(mu, caso, a = 1.8, b = 1.05, c = 0.004, al = 0.0003, de = 0.0005, la = 11, be = 0.11, w = 15, k = 1) {
+  d <- resuelve(function(y) {
+    H <- y[1]; P <- y[2]; W <- y[3]
+    c((a - b) * H - c * H^2 - (al + de) * P,
+      be * W * H - (mu + b + al) * P - al * (k + 1) / k * P^2 / H,
+      la * P - w * W - be * W * H)
+  }, c(60, 15000, 8000), 130, dt = 0.005, cada = 10)
+  data.frame(t = d$t - 100, H = d$X1, g = d$X2 / d$X1, caso = caso)
+}
+d <- subset(rbind(lagopodo(1, "Sin tratamiento"), lagopodo(2.5, "Con tratamiento")), t >= 0)
+d$caso <- factor(d$caso, c("Sin tratamiento", "Con tratamiento"))
+p <- function(v, y) ggplot(d, aes(t, .data[[v]], linetype = caso, colour = caso)) + geom_line(linewidth = 0.9) +
+  scale_colour_manual(values = c(naranja, azul)) + scale_linetype_manual(values = c("42", "solid")) +
+  labs(x = "Años", y = y) + coord_cartesian(ylim = c(0, NA))
+p("H", "Aves por kilómetro cuadrado") + p("g", "Gusanos por ave") + plot_layout(guides = "collect") & theme(legend.position = "top")
+```
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 1: el ave y el gusano
+
+Mueva los controles para ver cómo cambian las dos poblaciones. La simulación usa el modelo del lagópodo escocés.
+
+1.  Aumente la agregación (disminuya $k$). ¿Qué sucede con los ciclos? ¿Por qué?
+2.  Vuelva a $k$ = 1 y disminuya el efecto sobre la reproducción ($\delta$). ¿Todavía hay ciclos?
+3.  Reinicie y aumente el tratamiento poco a poco. ¿Cuánto se necesita para que los ciclos desaparezcan? ¿Y para eliminar el parásito?
+
+```{=html}
+<div class="sim" id="sim-gusanos"></div>
+```
+:::
+:::
+
+## Modelo general para un microparásito
+
+A diferencia de los macroparásitos, en donde se consideran por separado las poblaciones de parásito y hospedero, en los modelos de microparásitos únicamente se considera la población de hospederos en diferentes estados de infección. Un hospedero puede estar sano y ser **susceptible** a la enfermedad ($S$), **infectado** con ella y capaz de transmitirla ($I$) o **recuperado** completamente ($R$). Esto lo podemos visualizar en el siguiente diagrama:
+
+```{r}
+#| label: fig-diagrama-sir
+#| fig-cap: "Modelo gráfico de un hospedero infectado por un microparásito."
+#| fig-width: 6
+#| fig-height: 1.3
+
+ggplot() + diagrama(c(-1, 9), c(-0.8, 1)) + caja(0, 0, "S", azul) + caja(4, 0, "I", naranja) + caja(8, 0, "R", verde) +
+  flecha(0.95, 0, 3.05, 0) + letra(2, 0.4, "beta") + flecha(4.95, 0, 7.05, 0) + letra(6, 0.4, "nu")
+```
+
+donde $\beta$ es la tasa de infección y $\nu$ es la tasa de recuperación de los individuos enfermos. En este modelo la población no crece; por lo tanto, el número total de individuos está dado por
+
+$$
+N=S+I+R
+$$ {#eq-n}
+
+Se asume que la población de hospederos es constante (no hay nacimientos ni muertes) y que la enfermedad no causa mortalidad en el hospedero. Normalmente este tipo de modelos se denominan **SIR**, por las siglas de cada uno de los tipos de hospederos. Como en el caso de los macroparásitos, podemos escribir tres ecuaciones diferenciales, una para cada tipo de hospedero:
+
+$$
+\begin{aligned}
+\frac{dS}{dt} &= -\beta IS \\
+\frac{dI}{dt} &= \beta IS-\nu I \\
+\frac{dR}{dt} &= \nu I
+\end{aligned}
+$$ {#eq-sir}
+
+Los susceptibles ($S$) se están infectando a una tasa $\beta IS$. Los infectados ($I$) aparecen a esa misma tasa $\beta IS$, pero se recuperan a una tasa $\nu I$. Los individuos recuperados aumentan pues a una tasa $\nu I$. Si un individuo se recupera a una tasa $\nu$, la infección dura en promedio $1/\nu$.
+
+### La tasa básica de reproducción de una enfermedad
+
+¿Cuándo hay una epidemia? Cuando el número de infectados aumenta, es decir, cuando $dI/dt>0$. De la segunda ecuación, esto sucede cuando $\beta S>\nu$. Al comienzo casi todos son susceptibles ($S \approx N$), y entonces hay epidemia solamente si
+
+$$
+R_0=\frac{\beta N}{\nu}>1
+$$ {#eq-r0}
+
+$R_0$ es el número de personas o animales que contagia, en promedio, un individuo infectado cuando todos los demás son susceptibles: infecta a $\beta N$ por unidad de tiempo durante un tiempo $1/\nu$. Para la gripa estacional la mediana de las estimaciones es de 1.3, y para la pandemia de 1918 fue de 1.8 [@Biggerstaff2014]. Para el sarampión, una de las enfermedades más contagiosas que existen, se cita con frecuencia un valor entre 12 y 18, aunque varía mucho de un lugar a otro [@Guerra2017].
+
+La @fig-sir muestra una epidemia. El número de infectados aumenta mientras haya más de $\nu/\beta$ susceptibles, llega a su máximo cuando $S$ pasa por ese valor, y de ahí en adelante cada infectado contagia a menos de uno.
+
+```{r}
+#| label: fig-sir
+#| fig-cap: "Izquierda: una epidemia en una población de 1000 individuos con $R_0 = 2.5$ y una infección que dura 5 días en promedio. La línea punteada es $\\nu/\\beta$. Derecha: fracción de la población que se infecta durante la epidemia para diferentes valores de $R_0$."
+#| fig-width: 8.4
+#| fig-height: 3.8
+
+d <- sir(0.0005, 0.2, c(999, 1, 0), 60)
+a <- ggplot(largo(d), aes(t, values, colour = ind, linetype = ind)) + geom_hline(yintercept = 400, linetype = "dotted", colour = gris) +
+  geom_line(linewidth = 1) + color_sir + labs(x = "Días", y = "Individuos") + guides(colour = guide_legend(nrow = 2))
+R0 <- seq(1.002, 5, length.out = 200)
+z <- sapply(R0, function(R) uniroot(function(z) z - 1 + exp(-R * z), c(1e-4, 1))$root)
+b <- ggplot(data.frame(R0 = c(0, 1, R0), z = c(0, 0, z)), aes(R0, 100 * z)) + geom_line(colour = naranja, linewidth = 1.1) +
+  labs(x = expression(R[0]), y = "Se infectan (%)") + ylim(0, 100)
+a + b + plot_layout(widths = c(1.3, 1))
+```
+
+Fíjese en algo importante: la epidemia no termina porque se acaben los susceptibles, sino porque se vuelven demasiado escasos para que la cadena de contagios continúe. Siempre quedan algunos que nunca se infectan. Si llamamos $z$ a la fracción que se infecta, el modelo predice que
+
+$$
+1-z=e^{-R_0z}
+$$ {#eq-tamano}
+
+Con $R_0=1.5$ se infecta el 58% de la población, y con $R_0=2.5$ el 89%.
+
+### Una epidemia en un internado
+
+En enero de 1978 hubo una epidemia de gripa en un internado inglés con 763 niños [@BMJ1978]. En la @fig-internado se comparan los niños en cama cada día con el modelo SIR.
+
+```{r}
+#| label: fig-internado
+#| fig-cap: "Epidemia de gripa en un internado inglés en 1978. Puntos: niños en cama. Línea: infectados según el modelo SIR, con $\\beta = 0.0022$ por día y $\\nu = 0.45$ por día ($R_0 = 3.8$). Los datos fueron leídos de una gráfica y son aproximados."
+#| fig-width: 6.4
+#| fig-height: 3.6
+
+cama <- data.frame(dia = as.Date("1978-01-22") + 0:13, n = c(3, 8, 26, 76, 225, 298, 258, 233, 189, 128, 68, 29, 14, 4))
+d <- sir(1.7 / 763, 0.45, c(760, 3, 0), 13)
+ggplot() + geom_line(data = d, aes(t, I), colour = naranja, linewidth = 1.1) +
+  geom_point(data = cama, aes(0:13, n), size = 2.6, colour = "#333333") +
+  scale_x_continuous(breaks = c(0, 3, 6, 9, 12), labels = c("22 ene", "25 ene", "28 ene", "31 ene", "3 feb")) +
+  labs(x = NULL, y = "Niños")
+```
+
+El ajuste es muy bueno para un modelo con solo dos parámetros, y por eso este ejemplo aparece en muchos libros. Pero también es una advertencia. Con esos parámetros, el modelo predice que se debió infectar casi el 98% de los niños, y solamente se enfermaron 512 (67%). Además, un niño en cama está aislado y no es lo mismo que un niño contagioso. Para explicar las dos cosas a la vez se necesita un modelo más detallado, que da un $R_0$ bastante más alto [@Avilov2024]. Que una curva pase por los puntos no quiere decir que el modelo sea el correcto.
+
+### Cuando la inmunidad se pierde
+
+En el modelo SIR asumimos que los individuos que se recuperan jamás contraerán de nuevo la enfermedad, lo cual sucede en muchas enfermedades infantiles (sarampión, paperas, rubéola). Pero en muchas enfermedades los individuos recuperados pueden volver a ser susceptibles después de cierto tiempo, ya sea porque la inmunidad disminuye o porque el patógeno cambia (gripa, resfriados, COVID-19). Modificando el diagrama de flujo de la @fig-diagrama-sir resulta en:
+
+```{r}
+#| label: fig-diagrama-sirs
+#| fig-cap: "Modelo gráfico de un hospedero infectado por un microparásito en el que los individuos recuperados pueden volver a ser susceptibles."
+#| fig-width: 6
+#| fig-height: 1.9
+
+ggplot() + diagrama(c(-1, 9), c(-2.1, 1)) + caja(0, 0, "S", azul) + caja(4, 0, "I", naranja) + caja(8, 0, "R", verde) +
+  flecha(0.95, 0, 3.05, 0) + letra(2, 0.4, "beta") + flecha(4.95, 0, 7.05, 0) + letra(6, 0.4, "nu") +
+  annotate("path", x = c(8, 8, 0, 0), y = c(-0.6, -1.5, -1.5, -0.65), colour = "#333333", linewidth = 0.7, arrow = punta) + letra(4, -1.15, "gamma")
+```
+
+Estos modelos se denominan normalmente **SIRS**, pues los individuos recuperados pueden volver a ser susceptibles a una tasa $\gamma$. Las ecuaciones se modifican así:
+
+$$
+\begin{aligned}
+\frac{dS}{dt} &= -\beta IS+\gamma R \\
+\frac{dI}{dt} &= \beta IS-\nu I \\
+\frac{dR}{dt} &= \nu I-\gamma R
+\end{aligned}
+$$ {#eq-sirs}
+
+Nótese que en la ecuación de los susceptibles hemos agregado un término que corresponde a aquellos recuperados que se vuelven susceptibles ($+\gamma R$). La ecuación de los infectados no cambia, pero en la de los recuperados hay que restar aquellos que abandonan esta fase para volverse susceptibles ($-\gamma R$). Igualando estas tres ecuaciones a cero y hallando los valores de equilibrio no triviales (diferentes de cero en las tres clases) resulta en:
+
+$$
+\hat{S}=\frac{\nu}{\beta} \qquad\qquad \hat{I}=\frac{\gamma(N-\hat{S})}{\nu+\gamma} \qquad\qquad \hat{R}=\frac{\nu\hat{I}}{\gamma}
+$$ {#eq-equilibrio}
+
+La enfermedad ya no desaparece después de la epidemia. Se vuelve **endémica**: siempre hay algunos infectados (@fig-sirs).
+
+```{r}
+#| label: fig-sirs
+#| fig-cap: "La misma epidemia de la @fig-sir cuando la inmunidad dura 60 días en promedio. La enfermedad se mantiene en la población. Las líneas punteadas son los valores de equilibrio."
+#| fig-width: 6.8
+#| fig-height: 3.9
+
+d <- sir(0.0005, 0.2, c(999, 1, 0), 300, gam = 1 / 60)
+I <- (1 / 60) * 600 / (0.2 + 1 / 60)
+ggplot(largo(d), aes(t, values, colour = ind, linetype = ind)) +
+  geom_hline(yintercept = c(400, I, 600 - I), linetype = "dotted", colour = gris) +
+  geom_line(linewidth = 1) + color_sir + labs(x = "Días", y = "Individuos")
+```
+
+Para que la infección se mantenga el número de infectados debe ser positivo. Es decir, $N>\hat{S}$. Esto nos lleva a que el número mínimo de individuos en la población para que la infección prospere es
+
+$$
+N_u=\frac{\nu}{\beta}
+$$ {#eq-nu}
+
+que es la misma condición de la @eq-r0. Al igual que en el caso de los macroparásitos, la infección puede persistir en poblaciones relativamente pequeñas si la tasa de infección ($\beta$) es muy alta o la tasa de recuperación de los individuos infectados ($\nu$) es muy pequeña.
+
+Una de las primeras cosas que se hace cuando surge una infección en una población humana es separar a las personas infectadas del resto de la población (**aislamiento**) y a las personas que estuvieron en contacto con ellas, por si se enferman (**cuarentena**). Un enfermo aislado deja de contagiar antes de recuperarse, que es lo mismo que aumentar $\nu$. Otras medidas, como cerrar las escuelas o usar tapabocas, disminuyen $\beta$. En los dos casos se busca lo mismo: que $\nu/\beta$ sea mayor que el número de susceptibles, y que cada enfermo contagie en promedio a menos de una persona.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 2: una epidemia
+
+Escoja si la inmunidad dura para siempre o se pierde, y mueva los controles.
+
+1.  ¿Con cuántos individuos en la población deja de haber una epidemia? Compare su resultado con $\nu/\beta$.
+2.  Disminuya poco a poco la tasa de infección, como cuando se cierran las escuelas. ¿Qué pasa con la altura del pico y con el día en que ocurre?
+3.  Reinicie y aumente el porcentaje de vacunados. ¿Hay que vacunar a todos para evitar la epidemia?
+4.  Escoja el modelo en el que la inmunidad se pierde. ¿Cómo es el camino en la gráfica de la derecha?
+
+```{=html}
+<div class="sim" id="sim-epidemia"></div>
+```
+:::
+:::
+
+## Vacunación
+
+La vacunación hace algo muy sencillo en el modelo: pasa individuos de la clase $S$ a la clase $R$ sin que se enfermen. Si vacunamos a una fracción $p$ de la población, quedan $(1-p)N$ susceptibles, y la enfermedad no puede prosperar si
+
+$$
+\frac{\beta(1-p)N}{\nu}=R_0(1-p)<1
+$$
+
+es decir, si se vacuna al menos a una fracción
+
+$$
+p_c=1-\frac{1}{R_0}
+$$ {#eq-vacuna}
+
+No es necesario vacunar a todo el mundo. Los que no están vacunados quedan protegidos por los demás, porque la enfermedad ya no circula. Esto se conoce como **inmunidad de grupo** o inmunidad de rebaño, y es muy importante para quienes no se pueden vacunar, como los recién nacidos. Entre más contagiosa sea la enfermedad, mayor es la fracción que hay que vacunar (@fig-vacuna).
+
+```{r}
+#| label: fig-vacuna
+#| fig-cap: "Fracción mínima de la población que se debe vacunar para evitar una epidemia, según la @eq-vacuna. Barras gruesas: valores de $R_0$ citados para tres enfermedades. Viruela: Gani y Leach (2001); sarampión: Guerra et al. (2017); gripa de 1918 (50% central de las estimaciones): Biggerstaff et al. (2014)."
+#| fig-width: 6.8
+#| fig-height: 3.8
+
+pc <- function(R) 100 * (1 - 1 / R)
+R <- seq(1, 20, length.out = 400)
+e <- data.frame(n = c("Gripa de 1918", "Viruela", "Sarampión"), a = c(1.47, 3.5, 12), b = c(2.27, 6, 18))
+g <- do.call(rbind, lapply(1:3, function(i) data.frame(n = e$n[i], R = seq(e$a[i], e$b[i], length.out = 50))))
+ggplot() + geom_line(aes(R, pc(R)), colour = gris, linewidth = 0.7) +
+  geom_line(data = g, aes(R, pc(R), group = n), colour = naranja, linewidth = 3) +
+  annotate("text", x = c(2.6, 6, 15), y = c(44, 74, 85), label = e$n, hjust = c(0, 0, 0.5), size = 4.2) +
+  annotate("text", x = c(12, 5), y = c(30, 97), label = c("La enfermedad se propaga", "No hay epidemia"), colour = gris, size = 4.2, fontface = "italic") +
+  labs(x = expression(R[0]), y = "Vacunados (%)") + ylim(0, 100)
+```
+
+Esto ayuda a entender por qué se logró erradicar la viruela en 1980 y todavía no el sarampión. Para la viruela, con un $R_0$ entre 3.5 y 6 [@GaniLeach2001], había que inmunizar a cerca del 80% de la población; para el sarampión, a más del 90%, y como ninguna vacuna es perfecta la cobertura real debe ser aún mayor. Hasta hoy solo se ha erradicado otra enfermedad, la peste bovina, en 2011.
+
+El modelo supone que todos los individuos se encuentran entre sí con la misma probabilidad. No es así. En muchas enfermedades cerca del 20% de los hospederos es responsable del 80% de la transmisión [@Woolhouse1997]. Si se sabe quiénes son, protegerlos a ellos es mucho más eficiente que vacunar al azar.
+
+## ¿Por qué regresan las epidemias?
+
+Antes de la vacuna, el sarampión regresaba cada dos o tres años, aunque la inmunidad dura toda la vida. ¿De dónde salían los nuevos susceptibles? De los nacimientos. Si agregamos nacimientos y muertes al modelo SIR a una tasa $m$, cada epidemia agota a los susceptibles, éstos aumentan lentamente a medida que nacen niños y, cuando son suficientes, viene otra epidemia (@fig-nacimientos).
+
+```{r}
+#| label: fig-nacimientos
+#| fig-cap: "Modelo SIR con nacimientos y muertes, con valores parecidos a los del sarampión: $R_0 = 15$, una infección de dos semanas y una vida promedio de 70 años. Línea punteada: $\\nu/\\beta$, aproximadamente."
+#| fig-width: 7
+#| fig-height: 4.4
+
+v <- 365 / 14
+d <- sir(15 * (v + 1 / 70) / 1e6, v, c(1e5, 100, 899900), 30, m = 1 / 70, dt = 0.0005, cada = 20)
+a <- ggplot(d, aes(t, S / 1e4)) + geom_hline(yintercept = 100 / 15, linetype = "dotted", colour = gris) +
+  geom_line(colour = azul, linewidth = 0.9) + labs(x = NULL, y = "Susceptibles (%)")
+b <- ggplot(d, aes(t, I / 1e4)) + geom_line(colour = naranja, linewidth = 0.9) + labs(x = "Años", y = "Infectados (%)")
+a / b
+```
+
+En el modelo las epidemias se van haciendo más pequeñas hasta llegar a un equilibrio. En la realidad se mantienen, porque la transmisión cambia con las estaciones y el calendario escolar. Note además que entre epidemias quedan muy pocos infectados. En una ciudad grande siempre queda alguno que reinicie el ciclo, pero en una población pequeña la enfermedad se extingue por azar y solo regresa si alguien la trae de afuera [@KeelingGrenfell1997]. Es el mismo problema de las poblaciones pequeñas que vimos con los modelos estocásticos, visto desde el lado del parásito.
+
+## ¿Densidad o frecuencia?
+
+Hasta ahora hemos supuesto que el número de contactos aumenta con la densidad de la población: en una población con el doble de individuos, cada infectado contagia al doble. Esto se llama transmisión **denso-dependiente**, y es razonable para enfermedades que se transmiten por el aire o por el agua. Pero no siempre es así. En una enfermedad de transmisión sexual, el número de parejas de un individuo no depende mucho de cuántos haya en la población. Lo que importa es qué fracción de ellos está infectada. En la transmisión **dependiente de la frecuencia** el término $\beta IS$ se reemplaza por $\beta' IS/N$ [@McCallum2001].
+
+La diferencia parece pequeña, pero cambia por completo las consecuencias. Con transmisión por frecuencia, $R_0=\beta'/\nu$ no depende de $N$. No hay un número mínimo de hospederos, y la enfermedad se puede seguir propagando aunque ya queden muy pocos.
+
+Supongamos ahora que la enfermedad es mortal (@fig-frecuencia). Si la transmisión depende de la densidad, el hospedero disminuye hasta que hay tan pocos que cada infectado apenas alcanza a reemplazarse, y allí se quedan los dos. El parásito **regula** a la población de su hospedero, como lo haría un depredador. Si la transmisión depende de la frecuencia, nada frena la enfermedad y el hospedero se puede extinguir.
+
+```{r}
+#| label: fig-frecuencia
+#| fig-cap: "Una enfermedad mortal en una población con denso-dependencia, cuando la transmisión depende de la densidad (línea azul) y cuando depende de la frecuencia (línea naranja). Las dos enfermedades se propagan igual de rápido al comienzo. Izquierda: $R_0$ para diferentes tamaños de la población. Derecha: hospederos a través del tiempo."
+#| fig-width: 8.2
+#| fig-height: 3.7
+
+mortal <- function(contagio, caso) {
+  d <- resuelve(function(y) {
+    N <- sum(y); z <- contagio(y[1], y[2], N)
+    c(N * (0.5 - 0.003 * N) - 0.2 * y[1] - z, z - (0.2 + 0.8) * y[2])
+  }, c(99, 1), 30)
+  data.frame(t = d$t, N = d$X1 + d$X2, caso = caso)
+}
+casos <- c("Densidad", "Frecuencia")
+d <- rbind(mortal(function(S, I, N) 0.03 * S * I, casos[1]), mortal(function(S, I, N) 3 * S * I / N, casos[2]))
+u <- data.frame(N = rep(c(0, 100), 2), R = c(0, 3, 3, 3), caso = rep(casos, each = 2))
+estilo <- list(geom_line(linewidth = 1.1), scale_colour_manual(values = c(azul, naranja)), scale_linetype_manual(values = c("solid", "42")))
+a <- ggplot(u, aes(N, R, colour = caso, linetype = caso)) + geom_hline(yintercept = 1, linetype = "dotted", colour = gris) + estilo +
+  labs(x = "Hospederos (N)", y = expression(R[0])) + ylim(0, 3.2)
+b <- ggplot(d, aes(t, N, colour = caso, linetype = caso)) + estilo + labs(x = "Años", y = "Hospederos (N)")
+a + b + plot_layout(guides = "collect") & theme(legend.position = "top")
+```
+
+El demonio de Tasmania (*Sarcophilus harrisii*) tiene un cáncer contagioso que se transmite por mordeduras, muchas de ellas durante el apareamiento. En un sitio donde la población había bajado hasta un 90%, más de la mitad de los animales de dos y tres años seguían enfermos, justo lo que se espera cuando la transmisión depende de la frecuencia. Por eso se temió que la especie se extinguiera [@McCallum2009]. Afortunadamente, análisis más recientes muestran que cada animal infectado pasó de contagiar a 3.5 a contagiar a cerca de uno, y que la enfermedad se está volviendo endémica [@Patton2020].
+
+## ¿Por qué los parásitos no son inofensivos?
+
+Volvamos a la paradoja del comienzo. Durante mucho tiempo se pensó que un parásito "bien adaptado" no le hace daño a su hospedero, y que las enfermedades graves son simplemente enfermedades nuevas. La teoría dice otra cosa. La selección natural no favorece al parásito más benigno sino al que deje más descendientes, es decir, al que tenga mayor $R_0$ [@AndersonMay1982b]. Si la enfermedad mata al hospedero a una tasa $\alpha$ (a esto se le llama **virulencia**) y éste muere por otras causas a una tasa $b$, entonces
+
+$$
+R_0=\frac{\beta(\alpha)N}{b+\nu+\alpha}
+$$ {#eq-virulencia}
+
+La virulencia tiene un costo, que es acortar la infección. Pero también puede tener una ventaja: un parásito que se reproduce más hace más daño y al mismo tiempo se transmite mejor, de manera que $\beta$ aumenta con $\alpha$. Si $\beta$ aumenta cada vez más despacio, el mayor $R_0$ se obtiene con una virulencia **intermedia** (@fig-virulencia).
+
+```{r}
+#| label: fig-virulencia
+#| fig-cap: "Virulencia óptima para el parásito. Izquierda: la transmisión aumenta con la virulencia, pero cada vez más despacio. La tangente que sale de $-(b+\\nu)$ toca la curva en el punto óptimo ($\\alpha$*). Derecha: $R_0$ para cada virulencia."
+#| fig-width: 8.2
+#| fig-height: 3.7
+
+be <- function(x) 6 * x / (0.6 + x); s <- 0.4; op <- sqrt(0.6 * s)
+x <- seq(0, 2.5, length.out = 200); m <- be(op) / (op + s)
+a <- ggplot() + geom_vline(xintercept = 0, colour = "#999999", linewidth = 0.4) +
+  geom_line(aes(x, be(x)), colour = azul, linewidth = 1.1) + recta(-s, 0, 0.95, m * (0.95 + s), naranja, "solid", 0.9) +
+  recta(op, 0, op, be(op), gris, "dotted", 0.6) + annotate("point", x = op, y = be(op), size = 2.8) +
+  scale_x_continuous(breaks = c(-s, op), labels = expression(-(b + nu), alpha * "*")) + scale_y_continuous(breaks = NULL) +
+  labs(x = "Virulencia", y = "Transmisión") + coord_cartesian(xlim = c(-0.5, 2.5), ylim = c(0, 6), expand = FALSE, clip = "off") + theme(panel.grid.major = element_blank())
+b <- ggplot() + geom_line(aes(x, be(x) / (x + s)), colour = naranja, linewidth = 1.1) + recta(op, 0, op, m, gris, "dotted", 0.6) +
+  annotate("point", x = op, y = m, size = 2.8) + scale_x_continuous(breaks = op, labels = expression(alpha * "*")) + scale_y_continuous(breaks = NULL) +
+  labs(x = "Virulencia", y = expression(R[0])) + coord_cartesian(xlim = c(0, 2.5), ylim = c(0, m * 1.15), expand = FALSE) + theme(panel.grid.major = element_blank())
+a + b
+```
+
+La gráfica de la izquierda debe parecerle familiar. Es la misma del teorema del valor marginal del capítulo anterior: para el parásito, el hospedero es un parche, y la virulencia es la rapidez con la que lo explota.
+
+El mejor ejemplo es el de la mixomatosis. En 1950 se introdujo este virus en Australia para controlar a los conejos europeos, que eran una plaga. La cepa original mataba al 99.8% de los conejos. En pocos años fue reemplazada por cepas algo más benignas, que mataban entre el 70 y el 95%. Los conejos infectados con ellas vivían más tiempo, y los mosquitos tenían más oportunidad de transmitirlas. Las cepas muy benignas nunca llegaron a dominar [@Kerr2019]. Al mismo tiempo, los conejos evolucionaron resistencia al virus [@Kerr2012].
+
+No todas las enfermedades siguen este patrón. En una revisión de 29 estudios se encontró que los parásitos que se reproducen más hacen más daño y se transmiten mejor, pero no hay suficientes datos para saber si la transmisión aumenta cada vez más despacio, que es lo que se necesita para que haya un óptimo [@Acevedo2019].
+
+## Enfermedades y conservación
+
+Según el modelo más sencillo, una enfermedad no debería extinguir a su hospedero: cuando éste es muy escaso, $R_0$ baja de 1 y la enfermedad desaparece primero. Ya vimos una excepción, la transmisión que depende de la frecuencia. Hay otras dos: que la población sea tan pequeña que el azar termine el trabajo, y que la enfermedad se mantenga en otra especie que la tolera, llamada **reservorio** [@deCastroBolker2005].
+
+Las consecuencias pueden ser enormes. La quitridiomicosis, causada por hongos que atacan la piel de los anfibios, ha contribuido a la disminución de al menos 501 especies, de las cuales 90 parecen haberse extinguido. Las más afectadas fueron ranas y sapos de climas húmedos de América y Australia [@Scheele2019]. Es la mayor pérdida de biodiversidad atribuida a una enfermedad.
+
+En la Mata Atlántica de Brasil, un brote de fiebre amarilla en 2016 y 2017 redujo las poblaciones de tres especies de primates entre un 40 y un 87% [@Possamai2022] (@fig-primates). Y en 2023 la gripa aviar H5N1, que se originó en aves de corral, llegó a los elefantes marinos de la Península Valdés, en Argentina, donde murieron más de 17 000 animales. En una de las colonias, para mediados de noviembre había muerto el 95% de las crías [@Uhart2024].
+
+```{r}
+#| label: fig-primates
+#| fig-cap: "Primates en una reserva de Caratinga, Brasil, antes (2015) y después (2017-2018) de un brote de fiebre amarilla. Para el tití se usó el valor más alto de los reportados después del brote (15 a 17). Datos de Possamai et al. (2022)."
+#| fig-width: 7
+#| fig-height: 3.6
+
+sp <- c("Mono aullador\n(Alouatta guariba)", "Mono capuchino\n(Sapajus nigritus)", "Tití\n(Callithrix flaviceps)")
+d <- data.frame(sp = factor(rep(sp, 2), sp), n = c(522, 377, 85, 70, 226, 17), e = rep(c("Antes", "Después"), each = 3))
+ggplot(d, aes(sp, n, fill = e)) + geom_col(position = position_dodge(0.75), width = 0.7) +
+  geom_text(aes(label = n), position = position_dodge(0.75), vjust = -0.5, size = 4, colour = "#333333") +
+  scale_fill_manual(values = c(azul, naranja)) + labs(x = NULL, y = "Individuos") +
+  scale_y_continuous(limits = c(0, 570)) + theme(panel.grid.major.x = element_blank())
+```
+
+El intercambio también funciona en la otra dirección. Entre 1940 y 2004 aparecieron 335 enfermedades infecciosas nuevas o reemergentes en humanos. El 60% provenía de otros animales, y casi tres cuartas partes de éstas, de animales silvestres [@Jones2008]. La salud de las personas, la de los animales domésticos y la de los ecosistemas están conectadas, y los modelos de este capítulo sirven para las tres.
+
+Un parásito con varios hospederos, un vector o un reservorio ya no es una interacción entre dos especies. En las redes que veremos en el capítulo sobre mutualismo y redes de interacciones, los parásitos participan en cerca del 75% de los enlaces entre especies [@Dobson2008].

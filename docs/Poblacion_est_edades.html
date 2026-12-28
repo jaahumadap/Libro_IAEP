@@ -259,8 +259,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./Parasitos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Parásitos y epidemias</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./Metapoblaciones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></span></a>
   </div>
 </li>
     </ul>
@@ -773,7 +779,7 @@ United Nations. 2024. <em>World Population Prospects 2024: Summary of Results</e
 </section>
 
 </main> <!-- /main -->
-<!-- Simulaciones de los capítulos 3 a 7. No dependen de ninguna librería externa. -->
+<!-- Simulaciones de los capítulos 3 a 8. No dependen de ninguna librería externa. -->
 <style>
 .quarto-float-tbl > div { overflow-x: auto; }
 .csl-entry a { overflow-wrap: anywhere; }
@@ -1281,6 +1287,60 @@ function armar(id){ const s=document.getElementById(id); if(!s)return null;
       {id:'G',t:'Energía en cada parche (calorías)',min:40,max:200,paso:10,ini:100},{id:'b',t:'Rapidez con la que se agota',min:.05,max:.5,paso:.01,ini:.18,dec:2}],pinta);
     g1.svg.style.cursor='pointer';
     g1.svg.addEventListener('click',e=>{const x=g1.valorX(e);if(x>=0&&x<=T){c.el.t.poner(x);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 8, simulación 1: el lagópodo y su nemátodo ---------- */
+{ const a=armar('sim-gusanos');
+  if(a){ const A=1.8,B=1.05,C=.004,AL=.0003,LA=11,BE=.11,W=15, T0=160, T=40, dt=.005, NI=T/.1; let c;
+    const g1=grafica(a.g,'Aves'), g2=grafica(a.g,'Gusanos por ave');
+    const pinta=()=>{ const k=c.v.k, de=c.v.de/1e4, mu=1+c.v.tr, q=AL*(k+1)/k;
+      const f=([H,P,L])=>H<1e-6?[0,0,0]:[(A-B)*H-C*H*H-(AL+de)*P, BE*L*H-(mu+B+AL)*P-q*P*P/H, LA*P-W*L-BE*L*H];
+      const mas=(y,d,s)=>y.map((v,i)=>v+s*d[i]);
+      const paso=y=>{const p=f(y),r=f(mas(y,p,dt/2)),s=f(mas(y,r,dt/2)),u=f(mas(y,s,dt));return y.map((v,i)=>Math.max(1e-9,v+dt*(p[i]+2*r[i]+2*s[i]+u[i])/6))};
+      let y=[60,15000,8000]; for(let i=0;i<T0/dt;i++)y=paso(y);
+      const Y=[y]; for(let i=0;i<NI;i++){for(let j=0;j<20;j++)y=paso(y);Y.push(y)}
+      const g=y=>y[1]/y[0], hs=Y.map(y=>y[0]), gs=Y.map(g), m=Math.min(...hs), M=Math.max(...hs), G=Math.max(...gs), Hu=W*(mu+B+AL)/(BE*(LA-mu-B-AL));
+      const info=(fn,t,d)=>x=>{const v=fn(Y[Math.max(0,Math.min(NI,Math.round(x*10)))]);return `Año ${num(x,1)}<br>${t}: ${num(v,v<10?1:d)}`};
+      g1.dibujar({x:[0,T],y:[0,Math.max(100,M*1.1)],ejex:'Años',ejey:'Aves por km²',series:[{c:AZUL,w:2.5,p:Y.map((y,i)=>[i/10,y[0]])}],info:info(y=>y[0],'Aves',0)});
+      g2.dibujar({x:[0,T],y:[0,Math.max(500,G*1.1)],ejex:'Años',ejey:'Gusanos por ave',series:[{c:NARANJA,w:2.5,p:Y.map((y,i)=>[i/10,g(y)])}],info:info(g,'Gusanos por ave',0)});
+      const n=x=>num(x,x<10?1:0);
+      a.r.innerHTML=(G<1?(Hu>0?`El parásito desaparece. Necesita al menos ${num(Hu)} aves por km² para mantenerse y el ambiente solo soporta ${num((A-B)/C)}.`:'El parásito desaparece: los gusanos mueren antes de poder reemplazarse, sin importar cuántas aves haya.')
+        :M-m>.05*M?`Hay ciclos: las aves varían entre ${n(m)} y ${n(M)}, y los gusanos entre ${n(Math.min(...gs))} y ${n(G)} por ave.${m<2?' Con tan pocas aves, en la naturaleza la población se podría extinguir.':''}`
+        :`Las dos poblaciones llegan a un equilibrio, con cerca de ${num((m+M)/2)} aves y ${num(gs.reduce((s,x)=>s+x)/gs.length)} gusanos por ave.`)
+        +`<br>Sin gusanos habría ${num((A-B)/C)} aves por kilómetro cuadrado.`; };
+    c=controles(a.s,[{id:'k',t:'Parámetro de agregación (k)',min:.2,max:1.2,paso:.05,ini:1,dec:2},{id:'de',t:'Efecto en la reproducción (δ × 10 000)',min:0,max:6,paso:.5,ini:5,dec:1},
+      {id:'tr',t:'Tratamiento (mortalidad adicional de los gusanos por año)',min:0,max:10,paso:.25,ini:0,dec:2}],()=>pinta());
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 8, simulación 2: una epidemia ---------- */
+{ const a=armar('sim-epidemia');
+  if(a){ const T=300, dt=.1; let c, modo='sir';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['sir','La inmunidad dura para siempre (SIR)'],['sirs','La inmunidad se pierde (SIRS)']].map(([k,t])=>`<label><input type="radio" name="epidemia" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'La epidemia en el tiempo'), g2=grafica(a.g,'Susceptibles e infectados');
+    const pinta=()=>{ const {N,D,V,L}=c.v, b=c.v.b/1e4, nu=1/D, sirs=modo==='sirs', ga=sirs?1/L:0; c.el.L.caja.hidden=!sirs;
+      const S0=(N-1)*(1-V/100), R0=b*N/nu, Re=b*S0/nu, u=nu/b;
+      const f=([S,I])=>[-b*S*I+ga*(N-S-I), b*S*I-nu*I], mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      let y=[S0,1]; const Y=[y]; let inf=0;
+      for(let i=1;i<=T/dt;i++){const p=f(y),q=f(mas(y,p,dt/2)),r=f(mas(y,q,dt/2)),s=f(mas(y,r,dt)),z=y;
+        y=[0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*r[j]+s[j])/6)); inf+=dt*b*(z[0]*z[1]+y[0]*y[1])/2; Y.push(y);}
+      const Q=Y.filter((_,i)=>i%5===0), t=i=>i*5*dt, pico=Y.reduce((m,y,i)=>y[1]>Y[m][1]?i:m,0), fin=Y[Y.length-1];
+      g1.dibujar({x:[0,T],y:[0,N*1.05],ejex:'Días',ejey:'Individuos',leyenda:[{c:AZUL,t:'Susceptibles'},{c:NARANJA,t:'Infectados'},{c:VERDE,t:'Recuperados o vacunados'}],
+        series:[{c:AZUL,p:Q.map((y,i)=>[t(i),y[0]])},{c:VERDE,p:Q.map((y,i)=>[t(i),N-y[0]-y[1]])},{c:NARANJA,w:2.5,p:Q.map((y,i)=>[t(i),y[1]])}],
+        info:x=>{const y=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(5*dt))))];return `Día ${num(x)}<br>Susceptibles: ${num(y[0])}<br>Infectados: ${num(y[1])}<br>Recuperados o vacunados: ${num(N-y[0]-y[1])}`}});
+      g2.dibujar({x:[0,N*1.05],y:[0,Math.max(10,Y[pico][1]*1.15)],ejex:'Susceptibles (S)',ejey:'Infectados (I)',leyenda:[{c:'#222',t:'Camino de la epidemia'},{c:GRIS,raya:1,t:'ν/β'}],
+        vert:u<=N*1.05?[{x:u,raya:1}]:[],marcas:[{x:S0,y:1,c:VERDE}],series:[{c:'#222',w:1.8,p:Y.filter((_,i)=>i%2===0)}]});
+      const pc=100*(1-1/R0), eq=sirs&&N>u?ga*(N-u)/(nu+ga):0;
+      a.r.innerHTML=`R₀ = ${num(R0,2)}, y ν/β = ${num(u)} susceptibles.${V>0?` Con los vacunados, cada infectado contagia al comienzo a ${num(Re,2)}.`:''}<br>`
+        +(Re<=1?(sirs&&N>u&&V>0?'Al comienzo no hay epidemia, pero cuando los vacunados pierden la inmunidad la enfermedad puede volver.':'No hay epidemia: cada infectado contagia en promedio a uno o menos.')
+          :`Hay epidemia. El pico es el día ${num(pico*dt)}, con ${num(Y[pico][1])} infectados.`+(sirs?` A la larga la enfermedad se mantiene con cerca de ${num(eq,eq<10?1:0)} infectados.`
+            :fin[1]>1?' A los 300 días la epidemia todavía no ha terminado.':` En total se infectan ${num(inf+1)} individuos y ${num(fin[0])} susceptibles nunca se enferman.`))
+        +(R0>1&&Re>1&&!sirs?` Para evitarla hay que vacunar al ${num(Math.ceil(pc-1e-9))}%.`:''); };
+    c=controles(a.s,[{id:'N',t:'Tamaño de la población (N)',min:50,max:2000,paso:50,ini:1000},{id:'b',t:'Tasa de infección (β × 10 000, por día)',min:1,max:20,paso:.5,ini:5,dec:1},
+      {id:'D',t:'Duración de la infección (1/ν, días)',min:2,max:20,paso:1,ini:5},{id:'V',t:'Vacunados antes de la epidemia (%)',min:0,max:95,paso:1,ini:0},
+      {id:'L',t:'Duración de la inmunidad (1/γ, días)',min:10,max:200,paso:10,ini:60}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
     a.fin(()=>c.reiniciar()); pinta(); } }
 }
 </script>
