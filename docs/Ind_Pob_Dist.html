@@ -248,7 +248,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Modelos2pob.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos demográficos de dos o más poblaciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacciones entre especies: competencia</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -837,8 +837,9 @@ Richards, O. W., y N. Waloff. 1954. <span>«Studies on the biology and populatio
 </section>
 
 </main> <!-- /main -->
-<!-- Simulaciones de los capítulos 3, 4 y 5. No dependen de ninguna librería externa. -->
+<!-- Simulaciones de los capítulos 3, 4, 5 y 6. No dependen de ninguna librería externa. -->
 <style>
+.quarto-float-tbl > div { overflow-x: auto; }
 .csl-entry a { overflow-wrap: anywhere; }
 .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .sim{--azul:#257de0;--naranja:#f47230;--gris:#666;--linea:#999;--rejilla:#ececec;--fondo:#fff;--tinta:#222;
@@ -891,12 +892,12 @@ function grafica(cont,titulo){
   fig.firstChild.textContent=titulo; cont.append(fig);
   const svg=fig.querySelector('svg'), ley=fig.querySelector('.leyenda'), nota=fig.querySelector('.nota');
   svg.setAttribute('aria-label',titulo);
-  const M={i:52,d:12,s:8,b:40}; let o=null, ex, ey, inv, guia;
+  const M={i:52,d:12,s:8,b:40}; let o=null, ex, ey, inv, invY, guia;
   function dibujar(op){ if(op)o=op; if(!o)return;
     const W=svg.clientWidth, H=260; if(!W)return;
     const [x0,x1]=o.x,[y0,y1]=o.y;
     ex=v=>M.i+(v-x0)/(x1-x0)*(W-M.i-M.d); ey=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.b-M.s);
-    inv=p=>x0+(p-M.i)/(W-M.i-M.d)*(x1-x0);
+    inv=p=>x0+(p-M.i)/(W-M.i-M.d)*(x1-x0); invY=p=>y0+(H-M.b-p)/(H-M.b-M.s)*(y1-y0);
     let h='';
     const mx=marcas(x0,x1,W<330?4:5), my=marcas(y0,y1,5);
     for(const v of my.m)h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${M.i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,my.d)}</text>`;
@@ -914,8 +915,10 @@ function grafica(cont,titulo){
     for(const s of o.series||[]){
       h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(y0-9*(y1-y0),Math.min(y1+9*(y1-y0),b))).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
       if(s.puntos)h+=s.p.map(([a,b])=>`<circle cx="${ex(a)}" cy="${ey(b)}" r="2.3" fill="${s.c}"/>`).join(''); }
+    for(const f of o.flechas||[]){ const X=ex(f.x+f.dx),Y=ey(f.y+f.dy),g=Math.atan2(Y-ey(f.y),X-ex(f.x))*180/Math.PI;
+      h+=`<path d="M${ex(f.x)} ${ey(f.y)}L${X} ${Y}" stroke="${f.c}" stroke-width="2.5"/><path d="M4 0L-5 -5V5Z" fill="${f.c}" transform="translate(${X} ${Y}) rotate(${g})"/>`; }
     h+='</g>';
-    for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.lleno?'#222':'#fff'}" stroke="#222" stroke-width="1.8"/>`;
+    for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.c||(q.lleno?'#222':'#fff')}" stroke="#222" stroke-width="1.8"/>`;
     svg.innerHTML=h+`<line class="guia" y1="${M.s}" y2="${H-M.b}" stroke="#aaa" visibility="hidden"/>`;
     guia=svg.querySelector('.guia');
     ley.innerHTML=(o.leyenda||[]).map(l=>`<span><i style="border-color:${l.c}" class="${l.raya?'raya':''}"></i>${l.t}</span>`).join('');
@@ -930,7 +933,7 @@ function grafica(cont,titulo){
     nota.style.left=Math.max(0,izq)+'px'; nota.style.top=(svg.offsetTop+14)+'px'; });
   svg.addEventListener('pointerleave',()=>{nota.hidden=true;guia&&guia.setAttribute('visibility','hidden')});
   new ResizeObserver(()=>dibujar()).observe(svg);
-  return {dibujar,svg,valorX:e=>inv(e.clientX-svg.getBoundingClientRect().left)};
+  return {dibujar,svg,valorX:e=>inv(e.clientX-svg.getBoundingClientRect().left),valorY:e=>invY(e.clientY-svg.getBoundingClientRect().top)};
 }
 
 // Controles deslizantes. Devuelve los valores y avisa cuando cambian
@@ -1187,6 +1190,90 @@ function armar(id){ const s=document.getElementById(id); if(!s)return null;
       a.r.innerHTML=`λ = ${num(L,3)}. A largo plazo la población ${Math.abs(cambio)<.05?'se mantiene casi constante':`${cambio>0?'aumenta':'disminuye'} ${num(Math.abs(cambio),1)}% por año`}.<br>`
         +`En el año ${T} hay ${num(A[T])} hembras adultas`+'.'; };
     c=controles(a.s,GR.map(g=>({id:g.id,t:g.t,min:0,max:100,paso:5,ini:0,ver:x=>`−${x}% (sobrevive ${num(1-(1-S[g.e[0]])*(1-x/100),2)})`.replace('−0%','0%')})),pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 1: competencia de Lotka-Volterra ---------- */
+{ const a=armar('sim-competencia');
+  if(a){ const R=.5, T=60, CASOS={ // K1, K2, α21 (efecto de 2 en 1), α12 (efecto de 1 en 2)
+      1:{t:'Caso 1: gana la especie 1',K1:200,K2:120,a21:.8,a12:.9}, 2:{t:'Caso 2: gana la especie 2',K1:120,K2:200,a21:.9,a12:.8},
+      3:{t:'Caso 3: coexisten',K1:150,K2:150,a21:.6,a12:.5}, 4:{t:'Caso 4: depende del comienzo',K1:150,K2:150,a21:1.6,a12:1.5}};
+    let c, caso='3';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(CASOS).map(([k,e])=>`<label><input type="radio" name="competencia" value="${k}" ${k===caso?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const {K1,K2,a21,a12,n1,n2}=c.v, dt=.1;
+      const f=(x,y)=>[R*x*(K1-x-a21*y)/K1,R*y*(K2-y-a12*x)/K2];
+      const paso=([x,y])=>{ const p=f(x,y),q=f(x+dt*p[0]/2,y+dt*p[1]/2),s=f(x+dt*q[0]/2,y+dt*q[1]/2),u=f(x+dt*s[0],y+dt*s[1]);
+        return [x+dt*(p[0]+2*q[0]+2*s[0]+u[0])/6,y+dt*(p[1]+2*q[1]+2*s[1]+u[1])/6].map(v=>Math.max(0,v)); };
+      const P=[[n1,n2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      const inv1=K1-a21*K2, inv2=K2-a12*K1, tope=3*Math.max(K1,K2), cero=1e-6;
+      const X=Math.min(tope,Math.max(K1,a12?K2/a12:0,n1))*1.08, Y=Math.min(tope,Math.max(K2,a21?K1/a21:0,n2))*1.08;
+      const eq=[{x:K1,y:0,lleno:inv2<-cero},{x:0,y:K2,lleno:inv1<-cero}];
+      if(inv1*inv2>cero){const D=1-a21*a12; eq.push({x:inv1/D,y:inv2/D,lleno:inv1>0});}
+      g1.dibujar({x:[0,X],y:[0,Y],ejex:'N₁',ejey:'N₂',marcas:[...eq,{x:n1,y:n2,c:VERDE}],
+        leyenda:[{c:AZUL,t:'Isoclina de 1'},{c:NARANJA,raya:1,t:'Isoclina de 2'},{c:'#222',t:'Camino'}],
+        series:[{c:AZUL,w:2.5,p:a21?[[0,K1/a21],[K1,0]]:[[K1,0],[K1,Y*1.1]]},{c:NARANJA,w:2.5,raya:1,p:a12?[[0,K2],[K2/a12,0]]:[[0,K2],[X*1.1,K2]]},{c:'#222',w:1.8,p:P}]});
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.flat())*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie 1'},{c:NARANJA,t:'Especie 2'}],
+        series:[{c:AZUL,w:2.5,p:P.map((v,i)=>[i*dt,v[0]])},{c:NARANJA,w:2.5,p:P.map((v,i)=>[i*dt,v[1]])}],
+        info:t=>{const v=P[Math.round(t/dt)];return `Tiempo ${num(t)}<br>Especie 1: ${num(v[0])}<br>Especie 2: ${num(v[1])}`}});
+      let que;
+      if(Math.abs(inv1)<=cero||Math.abs(inv2)<=cero)que='Los parámetros están justo en el límite entre dos casos.';
+      else if(inv1>0&&inv2>0)que=`Las dos especies coexisten. A largo plazo hay ${num(eq[2].x)} individuos de la especie 1 y ${num(eq[2].y)} de la especie 2.`;
+      else if(inv1>0)que='La especie 1 desplaza a la especie 2, sin importar cómo comiencen.';
+      else if(inv2>0)que='La especie 2 desplaza a la especie 1, sin importar cómo comiencen.';
+      else { let v=P[P.length-1]; for(let i=0;i<2e5&&v[0]>1&&v[1]>1;i++)v=paso(v);
+        que=v[0]>1&&v[1]>1?'El resultado depende de las condiciones iniciales, y aquí comienzan justo en la frontera.':`El resultado depende de las condiciones iniciales. Desde este punto gana la especie ${v[0]>v[1]?1:2}.`; }
+      const cmp=d=>Math.abs(d)<=cero?'=':d>0?'&gt;':'&lt;', rho=Math.sqrt(a21*a12);
+      a.r.innerHTML=`${que}<br>K₁ = ${K1} ${cmp(inv1)} α₂₁K₂ = ${num(a21*K2,1)} &nbsp; K₂ = ${K2} ${cmp(inv2)} α₁₂K₁ = ${num(a12*K1,1)}`
+        +(rho>0?`<br>Sobreposición de nichos ρ = ${num(rho,2)} &nbsp; κ₁/κ₂ = ${num(K1/K2*Math.sqrt(a12/a21),2)}`:''); };
+    const ini=CASOS[caso];
+    c=controles(a.s,[{id:'K1',t:'K₁',min:50,max:300,paso:10,ini:ini.K1},{id:'K2',t:'K₂',min:50,max:300,paso:10,ini:ini.K2},
+      {id:'a21',t:'α₂₁ (efecto de 2 en 1)',min:0,max:3,paso:.05,ini:ini.a21,dec:2},{id:'a12',t:'α₁₂ (efecto de 1 en 2)',min:0,max:3,paso:.05,ini:ini.a12,dec:2},
+      {id:'n1',t:'N₁ inicial',min:1,max:300,paso:1,ini:10},{id:'n2',t:'N₂ inicial',min:1,max:300,paso:1,ini:30}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.n1.poner(x);c.el.n2.poner(y);pinta()}});
+    const cargar=()=>{for(const k of ['K1','K2','a21','a12'])c.el[k].poner(CASOS[caso][k]);pinta()};
+    fs.addEventListener('change',e=>{caso=e.target.value;cargar()});
+    a.fin(()=>{c.el.n1.poner(10);c.el.n2.poner(30);cargar()}); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 2: competencia por dos recursos (Tilman, 1982) ---------- */
+{ const a=armar('sim-recursos');
+  if(a){ const r=1, m=.25, ab=.25, T=150, dt=.05, L=8, PEND=2.8;
+    const REQ=[[1,2],[2,1]], k=REQ.map(q=>q.map(x=>x*(r-m)/m)); // requerimientos mínimos R* de A y de B
+    const CONS={si:[[.1,.1*PEND],[.1*PEND,.1]],no:[[.1*PEND,.1],[.1,.1*PEND]]};
+    let c, modo='si';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="recursos" value="si" checked> Cada especie consume más del recurso que más la limita</label><label><input type="radio" name="recursos" value="no"> Consume más del recurso que limita a la otra</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Recursos'), g2=grafica(a.g,'Poblaciones');
+    const pinta=()=>{ const {S1,S2,nA,nB}=c.v, S=[S1,S2], C=CONS[modo];
+      const f=v=>{ const g=k.map(q=>r*Math.min(v[2]/(v[2]+q[0]),v[3]/(v[3]+q[1])));
+        return [v[0]*(g[0]-m),v[1]*(g[1]-m),...[0,1].map(j=>ab*(S[j]-v[2+j])-v[0]*C[0][j]*g[0]-v[1]*C[1][j]*g[1])]; };
+      const mas=(v,d,h)=>v.map((x,i)=>Math.max(0,x+h*d[i]));
+      const paso=v=>{ const p=f(v),q=f(mas(v,p,dt/2)),s=f(mas(v,q,dt/2)),u=f(mas(v,s,dt)); return mas(v,p.map((x,i)=>x+2*q[i]+2*s[i]+u[i]),dt/6); };
+      const P=[[nA,nB,S1,S2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      // Resultado a largo plazo: sigue hasta que algo se decide o ya no cambia
+      let v=P[P.length-1]; for(let i=0;i<4e4;i++)v=paso(v);
+      const igual=modo==='no'&&S1===S2&&nA===nB, entre=S2-2>(S1-2)/PEND&&S1-2>(S2-2)/PEND;
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'R₁',ejey:'R₂',marcas:[{x:S1,y:S2,c:VERDE},...(igual?[]:[{x:v[2],y:v[3],lleno:1}])],
+        leyenda:[{c:AZUL,t:'Isoclina de A'},{c:NARANJA,raya:1,t:'Isoclina de B'},{c:'#222',t:'Camino de los recursos'}],
+        series:[{c:'#bbb',w:1,p:[[2,2],[2+6/PEND,L]]},{c:'#bbb',w:1,p:[[2,2],[L,2+6/PEND]]},
+          {c:AZUL,w:2.5,p:[[1,L],[1,2],[L,2]]},{c:NARANJA,w:2.5,raya:1,p:[[2,L],[2,1],[L,1]]},{c:'#222',w:1.8,p:P.filter((_,i)=>i%4===0).map(q=>[q[2],q[3]])}],
+        flechas:[{x:1,y:2,dx:-C[0][0]*3.4,dy:-C[0][1]*3.4,c:AZUL},{x:2,y:1,dx:-C[1][0]*3.4,dy:-C[1][1]*3.4,c:NARANJA}]});
+      const Q=P.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,...Q.map(q=>Math.max(q[0],q[1])))*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie A'},{c:NARANJA,t:'Especie B'}],
+        series:[{c:AZUL,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:t=>{const q=Q[Math.round(t/(10*dt))];return `Tiempo ${num(t)}<br>Especie A: ${num(q[0],1)}<br>Especie B: ${num(q[1],1)}`}});
+      const A=v[0]>.05||igual&&entre, B=v[1]>.05||igual&&entre;
+      const que=A&&B?(modo==='si'||!entre?'Las dos especies coexisten.':'Comienzan justo en la frontera entre los dos resultados.')
+        :A||B?`${modo==='no'&&entre?'El resultado depende de las condiciones iniciales. Desde este punto g':'G'}ana la especie ${A?'A':'B'}.`:'Ninguna de las dos especies sobrevive.';
+      a.r.innerHTML=`${que}<br>Punto de abastecimiento: R₁ = ${num(S1,1)}, R₂ = ${num(S2,1)}. ${igual&&entre?'':`Los recursos terminan en R₁ = ${num(v[2],2)}, R₂ = ${num(v[3],2)}.`}`; };
+    c=controles(a.s,[{id:'S1',t:'Abastecimiento de R₁',min:0,max:L,paso:.1,ini:2,dec:1},{id:'S2',t:'Abastecimiento de R₂',min:0,max:L,paso:.1,ini:3,dec:1},
+      {id:'nA',t:'Población inicial de A',min:1,max:30,paso:1,ini:1},{id:'nB',t:'Población inicial de B',min:1,max:30,paso:1,ini:1}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&x<=L&&y>=0&&y<=L){c.el.S1.poner(x);c.el.S2.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
     a.fin(()=>c.reiniciar()); pinta(); } }
 }
 </script>

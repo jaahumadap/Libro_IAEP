@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Modelos demográficos de dos o más poblaciones – Introducción a la Ecología de Poblaciones</title>
+<title>6&nbsp; Interacciones entre especies: competencia – Introducción a la Ecología de Poblaciones</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,7 +26,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -76,6 +130,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -88,7 +171,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Modelos2pob.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos demográficos de dos o más poblaciones</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Modelos2pob.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacciones entre especies: competencia</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -165,7 +248,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Modelos2pob.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos demográficos de dos o más poblaciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacciones entre especies: competencia</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -179,15 +262,43 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#competencia-interespecífica" id="toc-competencia-interespecífica" class="nav-link active" data-scroll-target="#competencia-interespecífica"><span class="header-section-number">6.1</span> Competencia interespecífica</a>
+  <ul class="collapse">
+  <li><a href="#historia" id="toc-historia" class="nav-link" data-scroll-target="#historia"><span class="header-section-number">6.1.1</span> Historia</a></li>
+  <li><a href="#cuándo-podemos-hablar-de-competencia" id="toc-cuándo-podemos-hablar-de-competencia" class="nav-link" data-scroll-target="#cuándo-podemos-hablar-de-competencia"><span class="header-section-number">6.1.2</span> ¿Cuándo podemos hablar de competencia?</a></li>
+  </ul></li>
+  <li><a href="#el-modelo-de-lotka-volterra" id="toc-el-modelo-de-lotka-volterra" class="nav-link" data-scroll-target="#el-modelo-de-lotka-volterra"><span class="header-section-number">6.2</span> El modelo de Lotka-Volterra</a>
+  <ul class="collapse">
+  <li><a href="#casos-1-y-2-la-isoclina-de-una-de-las-especies-está-por-encima-de-la-otra" id="toc-casos-1-y-2-la-isoclina-de-una-de-las-especies-está-por-encima-de-la-otra" class="nav-link" data-scroll-target="#casos-1-y-2-la-isoclina-de-una-de-las-especies-está-por-encima-de-la-otra"><span class="header-section-number">6.2.1</span> Casos 1 y 2: la isoclina de una de las especies está por encima de la otra</a></li>
+  <li><a href="#caso-3-las-dos-especies-coexisten-establemente" id="toc-caso-3-las-dos-especies-coexisten-establemente" class="nav-link" data-scroll-target="#caso-3-las-dos-especies-coexisten-establemente"><span class="header-section-number">6.2.2</span> Caso 3: las dos especies coexisten establemente</a></li>
+  <li><a href="#caso-4-el-resultado-de-la-competencia-depende-de-las-condiciones-iniciales" id="toc-caso-4-el-resultado-de-la-competencia-depende-de-las-condiciones-iniciales" class="nav-link" data-scroll-target="#caso-4-el-resultado-de-la-competencia-depende-de-las-condiciones-iniciales"><span class="header-section-number">6.2.3</span> Caso 4: el resultado de la competencia depende de las condiciones iniciales</a></li>
+  <li><a href="#supuestos-del-modelo-de-lotka-volterra" id="toc-supuestos-del-modelo-de-lotka-volterra" class="nav-link" data-scroll-target="#supuestos-del-modelo-de-lotka-volterra"><span class="header-section-number">6.2.4</span> Supuestos del modelo de Lotka-Volterra</a></li>
+  </ul></li>
+  <li><a href="#el-concepto-de-similitud-limitante" id="toc-el-concepto-de-similitud-limitante" class="nav-link" data-scroll-target="#el-concepto-de-similitud-limitante"><span class="header-section-number">6.3</span> El concepto de similitud limitante</a></li>
+  <li><a href="#teoría-de-coexistencia-basada-en-recursos" id="toc-teoría-de-coexistencia-basada-en-recursos" class="nav-link" data-scroll-target="#teoría-de-coexistencia-basada-en-recursos"><span class="header-section-number">6.4</span> Teoría de coexistencia basada en recursos</a>
+  <ul class="collapse">
+  <li><a href="#recursos-esenciales-y-sustituibles" id="toc-recursos-esenciales-y-sustituibles" class="nav-link" data-scroll-target="#recursos-esenciales-y-sustituibles"><span class="header-section-number">6.4.1</span> Recursos esenciales y sustituibles</a></li>
+  <li><a href="#el-modelo-de-tilman" id="toc-el-modelo-de-tilman" class="nav-link" data-scroll-target="#el-modelo-de-tilman"><span class="header-section-number">6.4.2</span> El modelo de Tilman</a></li>
+  <li><a href="#qué-tan-bien-funciona-esta-teoría" id="toc-qué-tan-bien-funciona-esta-teoría" class="nav-link" data-scroll-target="#qué-tan-bien-funciona-esta-teoría"><span class="header-section-number">6.4.3</span> ¿Qué tan bien funciona esta teoría?</a></li>
+  </ul></li>
+  <li><a href="#por-qué-coexisten-tantas-especies" id="toc-por-qué-coexisten-tantas-especies" class="nav-link" data-scroll-target="#por-qué-coexisten-tantas-especies"><span class="header-section-number">6.5</span> ¿Por qué coexisten tantas especies?</a>
+  <ul class="collapse">
+  <li><a href="#y-si-todas-las-especies-fueran-iguales" id="toc-y-si-todas-las-especies-fueran-iguales" class="nav-link" data-scroll-target="#y-si-todas-las-especies-fueran-iguales"><span class="header-section-number">6.5.1</span> ¿Y si todas las especies fueran iguales?</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos demográficos de dos o más poblaciones</span></h1>
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacciones entre especies: competencia</span></h1>
 </div>
 
 
@@ -204,10 +315,1241 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Todos los modelos que hemos considerado hasta ahora conciernen lo que sucede dentro de una sola población. Sin embargo, la naturaleza está llena de interacciones entre poblaciones de diferentes especies cuyo resultado depende de la relación misma. Consideremos todas las posibles combinaciones de resultados para una interacción entre dos especies:</p>
+<div id="tbl-interacciones" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-interacciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;6.1: Todos los posibles resultados de la interacción entre dos poblaciones de dos especies diferentes, dependiendo de si la especie se beneficia de la interacción (+), se perjudica (−) o es neutral (0). Las casillas vacías son las mismas interacciones con las especies intercambiadas.
+</figcaption>
+<div aria-describedby="tbl-interacciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 42%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Especie 1 (+)</th>
+<th>Especie 1 (−)</th>
+<th>Especie 1 (0)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Especie 2 (+)</strong></td>
+<td>Mutualismo</td>
+<td>Depredación, herbivoría, parasitismo, parasitoidismo</td>
+<td>Comensalismo</td>
+</tr>
+<tr class="even">
+<td><strong>Especie 2 (−)</strong></td>
+<td></td>
+<td>Competencia</td>
+<td>Amensalismo, competencia asimétrica</td>
+</tr>
+<tr class="odd">
+<td><strong>Especie 2 (0)</strong></td>
+<td></td>
+<td></td>
+<td>Neutral</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Si ambas especies se benefician de la relación estamos hablando de un <strong>mutualismo</strong>. Los mutualismos son muy abundantes en la naturaleza, en especial en las interacciones entre plantas y animales. Por ejemplo, hormigas que protegen a plantas, peces que viven entre los tentáculos de anémonas, aves que se alimentan de los parásitos de la piel de mamíferos grandes, mamíferos que dispersan las semillas de plantas, etc.</p>
+<p>Si una de las especies se perjudica pero la otra se beneficia, la relación es claramente asimétrica. Tendríamos aquí interacciones como la depredación, herbivoría, parasitismo y parasitoidismo. De estas interacciones hablaremos con mayor detalle más adelante.</p>
+<p>Si una de las especies se beneficia, pero para la otra la interacción es neutral, hablamos de un <strong>comensalismo</strong>. De esto también hay múltiples ejemplos en la naturaleza, como las orquídeas y bromelias que viven sobre las ramas de los árboles, los balanos (crustáceos cirrípedos) que viven sobre las ballenas jorobadas, líquenes que viven sobre los troncos de los árboles, etc.</p>
+<p>Si una de las especies se perjudica de la interacción, mientras que para la otra la interacción es neutral, hablamos de <strong>amensalismo</strong>. Esta extraña interacción se entiende mejor cuando se considera como un caso de competencia altamente asimétrica. Es decir, donde una de las especies es tan dominante sobre otra que no “siente” la competencia con ella cuando ambas interactúan. Ejemplos de competencia asimétrica se dan en muchos insectos y entre los árboles del dosel de un bosque y aquellos en el sotobosque, por ejemplo.</p>
+<p>La última interacción que vamos a discutir es cuando ambas especies se perjudican de la interacción. Esto es la tan popular <strong>competencia interespecífica</strong>. Los ejemplos de competencia interespecífica son muchos, hasta tal punto que en una época se llegó a pensar que la competencia era la “fuerza” que estructuraba las comunidades naturales. De ella trata el resto de este capítulo.</p>
+<section id="competencia-interespecífica" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="competencia-interespecífica"><span class="header-section-number">6.1</span> Competencia interespecífica</h2>
+<p>Basados en la <a href="#tbl-interacciones" class="quarto-xref">Tabla&nbsp;<span>6.1</span></a> es fácil ver que la competencia entre dos poblaciones de diferentes especies da como resultado una disminución en la tasa de crecimiento de éstas. A menos que la interacción sea altamente asimétrica, ambas poblaciones van a crecer a una tasa menor cuando están juntas en comparación de cuando están separadas.</p>
+<section id="historia" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="historia"><span class="header-section-number">6.1.1</span> Historia</h3>
+<p>El estudio formal de la competencia interespecífica empezó con Vito Volterra (1860-1940), un matemático italiano que se interesó por problemas biológicos debido a la relación de su hija Luisa con un biólogo marino que trabajaba en las pesquerías del Adriático (Umberto D’Ancona). Aunque inicialmente Volterra se interesó en problemas de depredación, sus modelos se extendieron hacia la competencia y los mutualismos. Varios años más tarde un biólogo ruso, G.F. Gause (1910-1986), probó con datos algunas de las predicciones de los modelos de Volterra experimentando con poblaciones de paramecio en el laboratorio <span class="citation" data-cites="Gause1934">(<a href="#ref-Gause1934" role="doc-biblioref">Gause 1934</a>)</span>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dia <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">25</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>paramecios <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(dia, <span class="at">cultivo =</span> <span class="st">"Solas"</span>, <span class="at">especie =</span> <span class="st">"P. aurelia"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">n =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="cn">NA</span>, <span class="dv">14</span>, <span class="dv">34</span>, <span class="dv">56</span>, <span class="dv">94</span>, <span class="dv">189</span>, <span class="dv">266</span>, <span class="dv">330</span>, <span class="dv">416</span>, <span class="dv">507</span>, <span class="dv">580</span>, <span class="dv">610</span>, <span class="dv">513</span>, <span class="dv">593</span>, <span class="dv">557</span>, <span class="dv">560</span>, <span class="dv">522</span>, <span class="dv">565</span>, <span class="dv">517</span>, <span class="dv">500</span>, <span class="dv">585</span>, <span class="dv">500</span>, <span class="dv">495</span>, <span class="dv">525</span>, <span class="dv">510</span>)),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(dia, <span class="at">cultivo =</span> <span class="st">"Solas"</span>, <span class="at">especie =</span> <span class="st">"P. caudatum"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">n =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="cn">NA</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">21</span>, <span class="dv">56</span>, <span class="dv">104</span>, <span class="dv">137</span>, <span class="dv">165</span>, <span class="dv">194</span>, <span class="dv">217</span>, <span class="dv">199</span>, <span class="dv">201</span>, <span class="dv">182</span>, <span class="dv">192</span>, <span class="dv">179</span>, <span class="dv">190</span>, <span class="dv">206</span>, <span class="dv">209</span>, <span class="dv">196</span>, <span class="dv">195</span>, <span class="dv">234</span>, <span class="dv">210</span>, <span class="dv">210</span>, <span class="dv">180</span>)),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(dia, <span class="at">cultivo =</span> <span class="st">"Juntas"</span>, <span class="at">especie =</span> <span class="st">"P. aurelia"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">n =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="cn">NA</span>, <span class="dv">10</span>, <span class="dv">21</span>, <span class="dv">58</span>, <span class="dv">92</span>, <span class="dv">202</span>, <span class="dv">163</span>, <span class="dv">221</span>, <span class="dv">293</span>, <span class="dv">236</span>, <span class="dv">303</span>, <span class="dv">302</span>, <span class="dv">340</span>, <span class="dv">387</span>, <span class="dv">335</span>, <span class="dv">363</span>, <span class="dv">323</span>, <span class="dv">358</span>, <span class="dv">308</span>, <span class="dv">350</span>, <span class="dv">330</span>, <span class="dv">350</span>, <span class="dv">350</span>, <span class="dv">330</span>, <span class="dv">350</span>)),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(dia, <span class="at">cultivo =</span> <span class="st">"Juntas"</span>, <span class="at">especie =</span> <span class="st">"P. caudatum"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">n =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="cn">NA</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">29</span>, <span class="dv">50</span>, <span class="dv">88</span>, <span class="dv">102</span>, <span class="dv">124</span>, <span class="dv">93</span>, <span class="dv">80</span>, <span class="dv">66</span>, <span class="dv">83</span>, <span class="dv">55</span>, <span class="dv">67</span>, <span class="dv">52</span>, <span class="dv">55</span>, <span class="dv">40</span>, <span class="dv">48</span>, <span class="dv">47</span>, <span class="dv">50</span>, <span class="dv">40</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">35</span>, <span class="dv">20</span>)))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>paramecios<span class="sc">$</span>cultivo <span class="ot">&lt;-</span> <span class="fu">factor</span>(paramecios<span class="sc">$</span>cultivo, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Solas"</span>, <span class="st">"Juntas"</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">na.omit</span>(paramecios), <span class="fu">aes</span>(dia, n, <span class="at">colour =</span> especie, <span class="at">shape =</span> especie)) <span class="sc">+</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>cultivo) <span class="sc">+</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Días"</span>, <span class="at">y =</span> <span class="st">"Individuos por muestra (0.5 cm³)"</span>) <span class="sc">+</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"italic"</span>), <span class="at">panel.spacing =</span> <span class="fu">unit</span>(<span class="fl">0.7</span>, <span class="st">"cm"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-gause" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gause-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-gause-1.png" class="img-fluid figure-img" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gause-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.1: Los experimentos de Gause con dos especies de paramecio, creciendo solas y juntas. Cada punto es el promedio de tres cultivos. Datos del apéndice de Gause <span class="citation" data-cites="Gause1934">(<a href="#ref-Gause1934" role="doc-biblioref">1934</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Cuando crecen solas, las dos especies aumentan hasta alcanzar su capacidad de carga. Cuando crecen juntas, a <em>Paramecium caudatum</em> le va bien durante la primera semana pero después comienza a desaparecer, y <em>P. aurelia</em> tampoco alcanza la densidad que tenía cuando estaba sola. De sus experimentos salió el <strong>principio de exclusión competitiva</strong> o principio de Gause: “Dos especies no pueden coexistir si tienen exactamente los mismos requerimientos”.</p>
+<p>Este principio se extendió y popularizó en la ecología de comunidades y por mucho tiempo fue el paradigma de la ecología. Robert MacArthur (1930-1972) mostró analíticamente cómo la competencia puede estructurar comunidades enteras y afectar la distribución y abundancia presente de organismos. Sin embargo, los modelos de Volterra y MacArthur eran difíciles de probar pues medir los parámetros en el campo o en el laboratorio no es fácil.</p>
+<p>Hacia principios de los años 80 surgió una nueva corriente encabezada por David Tilman (un ecólogo vegetal) donde se proponían modelos de competencia interespecífica basados en la dinámica de los recursos importantes para las plantas. Esto originó la teoría de competencia basada en recursos que predice muchos patrones en las comunidades de plantas. Desde el año 2000 ha tomado fuerza una tercera corriente, que en vez de preguntar quién gana pregunta qué permite que tantas especies vivan juntas. La veremos al final del capítulo.</p>
+</section>
+<section id="cuándo-podemos-hablar-de-competencia" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="cuándo-podemos-hablar-de-competencia"><span class="header-section-number">6.1.2</span> ¿Cuándo podemos hablar de competencia?</h3>
+<p>Antes de entrar a ver los modelos de competencia en detalle, es importante mencionar las condiciones bajo las cuales se puede dar. Este término ha sido altamente abusado por ecólogos y conservacionistas y por el público general en populares series de televisión. Sin embargo, la competencia es un fenómeno difícil de demostrar en la naturaleza y muchas veces su presencia se intuye en el pasado, por patrones que vemos en la naturaleza hoy en día.</p>
+<p>La definición de competencia es muy clara e inambigua: <strong>es una interacción entre dos poblaciones que tiene como resultado una reducción en la natalidad y/o un aumento en la mortalidad de ambas poblaciones</strong>. La interacción misma se debe a que ambas poblaciones necesitan y utilizan un recurso común que es <strong>limitante</strong> en el ambiente. Si el recurso no es limitante las dos poblaciones no tienen por qué competir pues “hay suficiente para todos”.</p>
+<p>Es importante distinguir entre competencia que ocurre en este momento en la naturaleza y lo que se denomina como “el fantasma de la competencia en el pasado” <span class="citation" data-cites="Connell1980">(<a href="#ref-Connell1980" role="doc-biblioref">Connell 1980</a>)</span>. La mejor manera de probar que existe competencia entre dos organismos es realizando experimentos controlados. Si existe competencia, al remover una de las especies la otra debe disminuir su mortalidad o aumentar su natalidad, y por lo tanto debe aumentar su número. Existen varios experimentos que han demostrado esto. En el desierto de Chihuahua, en Arizona, se excluyó desde 1977 a las ratas canguro (<em>Dipodomys</em>) de varias parcelas cercadas, y los roedores pequeños que también comen semillas se volvieron más abundantes <span class="citation" data-cites="Heske1994 Ernest2008">(<a href="#ref-Heske1994" role="doc-biblioref">Heske et&nbsp;al. 1994</a>; <a href="#ref-Ernest2008" role="doc-biblioref">Ernest et&nbsp;al. 2008</a>)</span>. Sin embargo, durante casi veinte años éstos utilizaron en promedio apenas el 14% de la energía que las ratas canguro habían dejado libre. Solo cuando llegó al sitio otra especie, <em>Chaetodipus baileyi</em>, se utilizó casi toda <span class="citation" data-cites="Ernest2008">(<a href="#ref-Ernest2008" role="doc-biblioref">Ernest et&nbsp;al. 2008</a>)</span>. Es decir, las especies sí compiten, pero no son intercambiables.</p>
+<p>Por otro lado, cuando se observa que dos especies similares están separadas en su nicho, normalmente se intuye que ha ocurrido competencia en el pasado y que el resultado de ésta es la separación del nicho por el principio de Gause. Sin embargo, esto es tan solo una de las posibilidades. Las especies pudieron haber separado su nicho mucho antes de su encuentro en el mismo hábitat o de hecho desde que se formaron como especies nuevas. Echarle la culpa a la competencia de todo lo que se ve en la naturaleza es un poco apresurado y muchas veces erróneo.</p>
+<p>Por último, es interesante distinguir entre dos tipos de competencia: competencia por explotación y competencia por interferencia. La <strong>competencia por explotación</strong> es una interacción competitiva entre dos especies sin necesidad de que haya desplazamiento activo o físico de una especie por la otra. Por ejemplo, dos especies de aves que comen en el mismo árbol pueden competir activamente si 1) la cantidad de frutos en el árbol es limitante y 2) una de las especies come más rápido que la otra. Aunque no se observe agresión entre ellas, las especies pueden estar compitiendo activamente por explotación. Plantas compitiendo por nutrientes en el suelo, o haciendo sombra a otras especies que también necesitan luz, también son buenos ejemplos de competencia por explotación. La competencia por explotación es activa pero invisible y sutil.</p>
+<p>La <strong>competencia por interferencia</strong> implica una interacción física entre dos especies que inmediatamente sugiere que hay competencia entre ellas. Este es el tipo de competencia más popular en los programas de televisión sobre la naturaleza: leones desplazando a guepardos de un cadáver, monos lanudos atacando a monos araña en un árbol con frutos, diferentes especies de escarabajos estercoleros peleando por lo que queda de un mojón, etc.</p>
+<p>Hay que tener cuidado con una interacción que parece competencia y no lo es. Supongamos que dos especies de presa no comparten ningún recurso, pero sí un depredador. Si aumenta la primera presa, aumenta el depredador, y entonces disminuye la segunda presa. En los datos se vería como si las dos presas compitieran. A esto se le llama <strong>competencia aparente</strong> <span class="citation" data-cites="Holt1977">(<a href="#ref-Holt1977" role="doc-biblioref">Holt 1977</a>)</span>, y es otra razón para hacer experimentos en vez de confiar solamente en los patrones.</p>
+</section>
+</section>
+<section id="el-modelo-de-lotka-volterra" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="el-modelo-de-lotka-volterra"><span class="header-section-number">6.2</span> El modelo de Lotka-Volterra</h2>
+<p>El estadounidense A.J. Lotka (1880-1949) y el matemático italiano V. Volterra, trabajando independientemente, lograron sentar las bases del análisis teórico de la competencia entre dos o más especies. Sus ideas parten de la ecuación logística, pero la idea general es describir el crecimiento de cada una de las especies en función de su propia densidad y de la de las otras especies. En el caso de dos especies que compiten entre sí, podemos escribir las siguientes ecuaciones generales:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{dN_1}{dt} &amp;= f_1(N_1, N_2) \\
+\frac{dN_2}{dt} &amp;= f_2(N_1, N_2)
+\end{aligned}
+\]</span></p>
+<p>donde <span class="math inline">\(f_1\)</span> y <span class="math inline">\(f_2\)</span> son funciones que pueden tomar cualquier forma y <span class="math inline">\(N_1\)</span> y <span class="math inline">\(N_2\)</span> son las densidades de las especies 1 y 2 respectivamente. El modelo de Lotka-Volterra asume que las especies crecen de acuerdo a la ecuación logística a la que se le añade un término que disminuye el crecimiento de la población de una especie por la presencia de individuos de la otra especie:</p>
+<p><span id="eq-lv1"><span class="math display">\[
+\frac{dN_1}{dt} = r_1 N_1 \left( \frac{K_1 - N_1 - \alpha_{21} N_2}{K_1} \right)
+\tag{6.1}\]</span></span></p>
+<p><span id="eq-lv2"><span class="math display">\[
+\frac{dN_2}{dt} = r_2 N_2 \left( \frac{K_2 - N_2 - \alpha_{12} N_1}{K_2} \right)
+\tag{6.2}\]</span></span></p>
+<p>donde <span class="math inline">\(\alpha_{21}\)</span> es el efecto de la especie 2 en la especie 1 y <span class="math inline">\(\alpha_{12}\)</span> es el efecto de la especie 1 en la 2. (En muchos libros los subíndices están en el orden contrario, así que siempre hay que revisar cómo los define el autor.) Para entender mejor el significado de <span class="math inline">\(\alpha\)</span> (que se denomina normalmente como el <strong>coeficiente de competencia</strong>) consideremos la siguiente figura:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="dv">0</span>, <span class="at">xmax =</span> <span class="dv">9</span>, <span class="at">ymin =</span> <span class="dv">0</span>, <span class="at">ymax =</span> <span class="dv">5</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="fl">1.6</span>, <span class="at">xmax =</span> <span class="fl">2.6</span>, <span class="at">ymin =</span> <span class="fl">0.8</span>, <span class="at">ymax =</span> <span class="fl">1.8</span>, <span class="at">fill =</span> <span class="st">"#d6e6fa"</span>, <span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="fl">4.4</span>, <span class="at">xmax =</span> <span class="fl">6.4</span>, <span class="at">ymin =</span> <span class="fl">0.8</span>, <span class="at">ymax =</span> <span class="fl">2.8</span>, <span class="at">fill =</span> <span class="st">"#fde0d0"</span>, <span class="at">colour =</span> naranja, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">2.1</span>, <span class="fl">5.4</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">2.2</span>, <span class="fl">3.2</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Especie 1"</span>, <span class="st">"Especie 2"</span>), <span class="at">size =</span> <span class="fl">4.4</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.6</span>, <span class="at">y =</span> <span class="fl">4.4</span>, <span class="at">label =</span> <span class="st">"K[1]"</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="fl">5.5</span>) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>() <span class="sc">+</span> <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-alfa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-alfa-1.png" class="img-fluid figure-img" width="499">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.2: Diagrama que ilustra el concepto de <span class="math inline">\(\alpha\)</span>. El rectángulo exterior representa la capacidad de carga de la especie 1. El cuadrado pequeño es la cantidad de recursos que consume un individuo de la especie 1 por unidad de tiempo. El cuadrado grande representa la cantidad que consume uno de la especie 2. La especie 2 tiene un cuadrado 4 veces más grande que la especie 1; por lo tanto <span class="math inline">\(\alpha_{21} = 4\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La <a href="#fig-alfa" class="quarto-xref">Figura&nbsp;<span>6.2</span></a> ilustra el concepto de <span class="math inline">\(\alpha\)</span> claramente. Es simplemente el equivalente de individuos de una especie en términos de otra especie. Si <span class="math inline">\(\alpha_{21} = 1\)</span> un individuo de la especie 2 es equivalente a un individuo de la especie 1. Si <span class="math inline">\(\alpha_{21} = 0\)</span> y <span class="math inline">\(\alpha_{12} = 0\)</span> las dos especies no interactúan y volvemos al modelo logístico de una sola población.</p>
+<p>¿Cómo podemos analizar este modelo? ¿Cuáles son las condiciones bajo las cuales se da coexistencia entre las dos especies? En este caso es útil (y muchas veces rutinario) igualar las ecuaciones <a href="#eq-lv1" class="quarto-xref"><span>6.1</span></a> y <a href="#eq-lv2" class="quarto-xref"><span>6.2</span></a> a 0 para hallar las condiciones bajo las cuales ninguna de las dos especies crece:</p>
+<p><span class="math display">\[
+\begin{aligned}
+0 &amp;= r_1 N_1 \left( \frac{K_1 - N_1 - \alpha_{21} N_2}{K_1} \right) \\
+0 &amp;= r_2 N_2 \left( \frac{K_2 - N_2 - \alpha_{12} N_1}{K_2} \right)
+\end{aligned}
+\]</span></p>
+<p>Tomando únicamente la primera tenemos:</p>
+<p><span class="math display">\[
+0 = r_1 N_1 (K_1 - N_1 - \alpha_{21} N_2)
+\]</span></p>
+<p>Aquí hay dos posibilidades: <span class="math inline">\(r_1 N_1 = 0\)</span> o el término entre paréntesis es igual a cero. La primera no es interesante pues implica que <span class="math inline">\(r_1\)</span> o <span class="math inline">\(N_1\)</span> son iguales a 0. Considerando el segundo caso tenemos que:</p>
+<p><span id="eq-iso1"><span class="math display">\[
+N_1 = K_1 - \alpha_{21} N_2
+\tag{6.3}\]</span></span></p>
+<p>Si hacemos una gráfica de la densidad de la especie 1 contra la densidad de la especie 2 podemos dibujar una <strong>isoclina</strong> de crecimiento, es decir, las combinaciones de <span class="math inline">\(N_1\)</span> y <span class="math inline">\(N_2\)</span> donde la población de la especie 1 no crece:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">0</span>, azul) <span class="sc">+</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">0.8</span>, <span class="fl">2.6</span>, <span class="fl">2.4</span>, <span class="fl">2.6</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">6.4</span>, <span class="fl">2.6</span>, <span class="fl">4.8</span>, <span class="fl">2.6</span>) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">7</span>, <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">1</span>])) <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">1</span>] <span class="sc">/</span> alpha[<span class="dv">21</span>])) <span class="sc">+</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="dv">9</span>, <span class="dv">8</span>, <span class="fu">expression</span>(N[<span class="dv">1</span>]), <span class="fu">expression</span>(N[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-isoclina1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-isoclina1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-isoclina1-1.png" class="img-fluid figure-img" width="422">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-isoclina1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.3: Isoclina de crecimiento de la especie 1. Por debajo de la isoclina la población de la especie 1 crece y por encima de ella decrece. También se muestran los puntos de corte con los dos ejes.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Si hacemos lo mismo para la especie 2 obtenemos:</p>
+<p><span id="eq-iso2"><span class="math display">\[
+N_2 = K_2 - \alpha_{12} N_1
+\tag{6.4}\]</span></span></p>
+<p>con la siguiente isoclina de crecimiento:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">0</span>, naranja, <span class="st">"42"</span>) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">2.6</span>, <span class="fl">0.7</span>, <span class="fl">2.6</span>, <span class="fl">2.3</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">2.6</span>, <span class="fl">6.8</span>, <span class="fl">2.6</span>, <span class="fl">5.2</span>) <span class="sc">+</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">7</span>, <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">2</span>] <span class="sc">/</span> alpha[<span class="dv">12</span>])) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">2</span>])) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="dv">9</span>, <span class="dv">8</span>, <span class="fu">expression</span>(N[<span class="dv">1</span>]), <span class="fu">expression</span>(N[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-isoclina2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-isoclina2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-isoclina2-1.png" class="img-fluid figure-img" width="422">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-isoclina2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.4: Isoclina de crecimiento de la especie 2. Por debajo de la isoclina la población de la especie 2 crece y por encima de ella decrece. También se muestran los puntos de corte con los dos ejes.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Las flechas de la especie 1 son horizontales y las de la especie 2 son verticales, porque cada especie solamente se puede mover a lo largo de su propio eje. ¿Qué pasa cuando colocamos las dos isoclinas en la misma gráfica? Existen cuatro maneras diferentes de colocar las isoclinas. Las examinaremos una por una.</p>
+<section id="casos-1-y-2-la-isoclina-de-una-de-las-especies-está-por-encima-de-la-otra" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="casos-1-y-2-la-isoclina-de-una-de-las-especies-está-por-encima-de-la-otra"><span class="header-section-number">6.2.1</span> Casos 1 y 2: la isoclina de una de las especies está por encima de la otra</h3>
+<p>En este caso es fácil ver que la especie que tiene su isoclina por encima siempre gana en competencia:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">0</span>, azul) <span class="sc">+</span> <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">0</span>, naranja, <span class="st">"42"</span>) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">0.9</span>, <span class="dv">1</span>, <span class="fl">1.9</span>, <span class="dv">1</span>, azul) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">0.9</span>, <span class="dv">1</span>, <span class="fl">0.9</span>, <span class="dv">2</span>, naranja) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">2.4</span>, <span class="fl">3.4</span>, <span class="fl">3.4</span>, <span class="fl">3.4</span>, azul) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">2.4</span>, <span class="fl">3.4</span>, <span class="fl">2.4</span>, <span class="fl">2.4</span>, naranja) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">6.6</span>, <span class="fl">4.6</span>, <span class="fl">5.6</span>, <span class="fl">4.6</span>, azul) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">6.6</span>, <span class="fl">4.6</span>, <span class="fl">6.6</span>, <span class="fl">3.6</span>, naranja) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">0.45</span>, <span class="fl">1.5</span>, <span class="fl">7.4</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">4.1</span>, <span class="fl">5.2</span>), <span class="at">label =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="dv">8</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>), <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">2</span>] <span class="sc">/</span> alpha[<span class="dv">12</span>], K[<span class="dv">1</span>])) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">7</span>), <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">2</span>], K[<span class="dv">1</span>] <span class="sc">/</span> alpha[<span class="dv">21</span>])) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="fl">9.5</span>, <span class="dv">8</span>, <span class="fu">expression</span>(N[<span class="dv">1</span>]), <span class="fu">expression</span>(N[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-caso1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-caso1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-caso1-1.png" class="img-fluid figure-img" width="480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-caso1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.5: Resultado de la competencia entre dos especies cuando la isoclina de la especie 1 (línea azul) está por encima de la de la especie 2 (línea naranja punteada). El sistema tiende a <span class="math inline">\(K_1\)</span> (punto negro).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La <a href="#fig-caso1" class="quarto-xref">Figura&nbsp;<span>6.5</span></a> está dividida en 3 regiones. En la región 1 ambas especies crecen pues están por debajo de sus respectivas isoclinas. Sin embargo, al entrar a la región 2, la especie 2 empieza a decrecer pues está por encima de su isoclina mientras que la especie 1 sigue creciendo pues está por debajo de su isoclina. En esta región la especie 2 disminuye hasta desaparecer y la especie 1 se fija en <span class="math inline">\(K_1\)</span>. En la región 3 ambas especies decrecen hasta que entran a la región 2, donde sucede lo mismo. En conclusión, sin importar las condiciones iniciales, la especie 1 siempre desplazará a la especie 2. Si la isoclina de la especie 2 está por encima de la de la especie 1 se dará el caso contrario: la especie 2 siempre ganará.</p>
+</section>
+<section id="caso-3-las-dos-especies-coexisten-establemente" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="caso-3-las-dos-especies-coexisten-establemente"><span class="header-section-number">6.2.2</span> Caso 3: las dos especies coexisten establemente</h3>
+<p>En términos intuitivos, es fácil entender que <strong>para que haya coexistencia cada especie tiene que competir más contra individuos de su propia especie que contra individuos de la otra especie</strong>. Si ambas especies están haciendo esto van a coexistir de manera estable. En términos gráficos esto se daría de la siguiente manera:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">0</span>, azul) <span class="sc">+</span> <span class="fu">recta</span>(<span class="dv">0</span>, <span class="fl">4.4</span>, <span class="dv">8</span>, <span class="dv">0</span>, naranja, <span class="st">"42"</span>) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">0.8</span>, <span class="fl">0.9</span>, <span class="fl">1.9</span>, <span class="fl">1.8</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="dv">6</span>, <span class="fl">5.6</span>, <span class="fl">4.4</span>, <span class="fl">4.2</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">0.7</span>, <span class="fl">5.1</span>, <span class="fl">1.7</span>, <span class="dv">4</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">5.9</span>, <span class="fl">0.45</span>, <span class="fl">4.7</span>, <span class="fl">1.25</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="fl">3.06</span>, <span class="at">y =</span> <span class="fl">2.71</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>), <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">1</span>], K[<span class="dv">2</span>] <span class="sc">/</span> alpha[<span class="dv">12</span>])) <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">4.4</span>, <span class="dv">7</span>), <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">2</span>], K[<span class="dv">1</span>] <span class="sc">/</span> alpha[<span class="dv">21</span>])) <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="fl">9.5</span>, <span class="dv">8</span>, <span class="fu">expression</span>(N[<span class="dv">1</span>]), <span class="fu">expression</span>(N[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-caso3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-caso3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-caso3-1.png" class="img-fluid figure-img" width="480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-caso3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.6: Posición de las isoclinas donde la coexistencia de las dos especies es estable. Línea azul: isoclina de la especie 1; línea naranja punteada: isoclina de la especie 2. El punto negro es el equilibrio.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Si se dan estas condiciones, ambas especies pueden coexistir de manera estable. ¿Cuáles son estas condiciones? Nótese que en la <a href="#fig-caso3" class="quarto-xref">Figura&nbsp;<span>6.6</span></a>,</p>
+<p><span id="eq-coexistencia"><span class="math display">\[
+\begin{aligned}
+K_1 &amp;&gt; \alpha_{21} K_2 \\
+K_2 &amp;&gt; \alpha_{12} K_1
+\end{aligned}
+\tag{6.5}\]</span></span></p>
+<p>Esto en términos biológicos significa que para la especie 1 el efecto de la competencia intraespecífica (<span class="math inline">\(K_1\)</span>) es mayor que el efecto que pueda tener la competencia máxima con la otra especie (<span class="math inline">\(\alpha_{21} K_2\)</span>). Para la otra especie (2) también se da la misma condición: el efecto de la competencia intraespecífica (<span class="math inline">\(K_2\)</span>) es mayor que el efecto máximo que puede tener la competencia interespecífica con la especie 1 (<span class="math inline">\(\alpha_{12} K_1\)</span>).</p>
+<p>Hay otra manera de leer estas condiciones que será útil más adelante. Supongamos que la especie 2 está sola en su capacidad de carga y llegan unos pocos individuos de la especie 1. Si <span class="math inline">\(K_1 &gt; \alpha_{21} K_2\)</span>, los residentes no alcanzan a ocupar todo el espacio de la especie 1 y los recién llegados pueden aumentar. <strong>Dos especies coexisten cuando cada una puede invadir a la otra.</strong></p>
+<p>En general, tiene sentido que habrá coexistencia cuando cada especie está compitiendo más con individuos de su propia especie que con individuos de otras especies.</p>
+</section>
+<section id="caso-4-el-resultado-de-la-competencia-depende-de-las-condiciones-iniciales" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="caso-4-el-resultado-de-la-competencia-depende-de-las-condiciones-iniciales"><span class="header-section-number">6.2.3</span> Caso 4: el resultado de la competencia depende de las condiciones iniciales</h3>
+<p>Cuando las isoclinas de las dos especies se cruzan de manera inversa a lo mostrado en la <a href="#fig-caso3" class="quarto-xref">Figura&nbsp;<span>6.6</span></a> las condiciones de coexistencia estable no se dan pues,</p>
+<p><span class="math display">\[
+\begin{aligned}
+K_1 &amp;&lt; \alpha_{21} K_2 \\
+K_2 &amp;&lt; \alpha_{12} K_1
+\end{aligned}
+\]</span></p>
+<p>En este caso cualquiera de las dos especies puede ganar dependiendo de las condiciones iniciales:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">0</span>, <span class="fl">4.4</span>, <span class="dv">8</span>, <span class="dv">0</span>, azul) <span class="sc">+</span> <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">0</span>, naranja, <span class="st">"42"</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="fl">1.9</span>, <span class="fl">1.7</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="dv">6</span>, <span class="fl">5.4</span>, <span class="fl">4.5</span>, <span class="fl">4.1</span>) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">2.3</span>, <span class="fl">3.6</span>, <span class="fl">1.1</span>, <span class="fl">4.8</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">3.7</span>, <span class="fl">2.15</span>, <span class="fl">5.1</span>, <span class="fl">1.3</span>) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="fl">3.06</span>, <span class="at">y =</span> <span class="fl">2.71</span>, <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">stroke =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">0</span>), <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>), <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">2</span>] <span class="sc">/</span> alpha[<span class="dv">12</span>], K[<span class="dv">1</span>])) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">4.4</span>, <span class="dv">7</span>), <span class="at">labels =</span> <span class="fu">expression</span>(K[<span class="dv">1</span>] <span class="sc">/</span> alpha[<span class="dv">21</span>], K[<span class="dv">2</span>])) <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="fl">9.5</span>, <span class="dv">8</span>, <span class="fu">expression</span>(N[<span class="dv">1</span>]), <span class="fu">expression</span>(N[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-caso4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-caso4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-caso4-1.png" class="img-fluid figure-img" width="480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-caso4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.7: Posiciones de las isoclinas donde cualquiera de las dos especies puede ganar dependiendo de las condiciones iniciales. Línea azul: isoclina de la especie 1; línea naranja punteada: isoclina de la especie 2. El punto blanco es un equilibrio inestable y los puntos negros son los dos resultados posibles.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 1: dos especies que compiten
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mueva los controles, o haga clic en la gráfica de la izquierda para escoger el número inicial de individuos de cada especie. La línea negra es el camino que siguen las dos poblaciones.</p>
+<ol type="1">
+<li>Comience con el caso 3. Aumente <span class="math inline">\(\alpha_{21}\)</span> poco a poco. ¿En qué valor deja de haber coexistencia? Compruébelo con la <a href="#eq-coexistencia" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a>.</li>
+<li>Escoja el caso 4 y haga clic en varios puntos de la gráfica. ¿Dónde está la frontera entre los puntos donde gana la especie 1 y los puntos donde gana la especie 2?</li>
+<li>En el caso 1, ¿es posible salvar a la especie 2 comenzando con muchos individuos? ¿Qué parámetros habría que cambiar?</li>
+</ol>
+<div class="sim" id="sim-competencia"></div>
+</div>
+</div>
+</section>
+<section id="supuestos-del-modelo-de-lotka-volterra" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="supuestos-del-modelo-de-lotka-volterra"><span class="header-section-number">6.2.4</span> Supuestos del modelo de Lotka-Volterra</h3>
+<p>El modelo de Lotka-Volterra es una aproximación útil al entendimiento de los factores que pueden afectar la coexistencia de dos especies. Sin embargo, tiene varios supuestos importantes:</p>
+<ul>
+<li>Los recursos se encuentran en cantidad limitada.</li>
+<li>Los coeficientes de competencia (<span class="math inline">\(\alpha\)</span>) y las capacidades de carga (<span class="math inline">\(K_1\)</span> y <span class="math inline">\(K_2\)</span>) son constantes.</li>
+<li>La denso-dependencia es lineal.</li>
+</ul>
+<p>El modelo de Lotka-Volterra presenta graves problemas al tratar de aplicarlo a situaciones naturales. Es muy difícil medir los coeficientes de competencia en condiciones naturales o artificiales. El mismo problema se presenta al tratar de medir las capacidades de carga de una especie. Estos dos parámetros pueden fluctuar en condiciones naturales y de hecho afectar el resultado de la competencia entre dos especies.</p>
+<p>Estos problemas repercutieron directamente para que los ecólogos empezaran a pensar en modelos alternativos de competencia, sin demeritar el alto valor del modelo de Lotka-Volterra. De hecho, surgió una nueva corriente de modelos basados en la dinámica de recursos que utilizan teoría general de forrajeo y básicamente llegan a las mismas conclusiones que el modelo clásico. Estos modelos los discutiremos en una sección más adelante.</p>
+</section>
+</section>
+<section id="el-concepto-de-similitud-limitante" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="el-concepto-de-similitud-limitante"><span class="header-section-number">6.3</span> El concepto de similitud limitante</h2>
+<p>En un esfuerzo para tratar de aplicar el modelo de Lotka-Volterra a situaciones naturales y estimar los valores de <span class="math inline">\(\alpha\)</span>, R. MacArthur y R. May igualaron el nicho de una especie a una distribución de probabilidad de uso del recurso. La idea es encontrar el máximo de similitud entre dos especies para que puedan coexistir:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>nichos <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(x, <span class="at">y =</span> <span class="fu">dnorm</span>(x, <span class="fl">3.8</span>, <span class="dv">1</span>), <span class="at">sp =</span> <span class="st">"1"</span>), <span class="fu">data.frame</span>(x, <span class="at">y =</span> <span class="fu">dnorm</span>(x, <span class="fl">6.2</span>, <span class="dv">1</span>), <span class="at">sp =</span> <span class="st">"2"</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>dos <span class="ot">&lt;-</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.16</span>, <span class="st">"cm"</span>), <span class="at">ends =</span> <span class="st">"both"</span>, <span class="at">type =</span> <span class="st">"closed"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(nichos, <span class="fu">aes</span>(x, y, <span class="at">colour =</span> sp, <span class="at">linetype =</span> sp)) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span> <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"42"</span>)) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">3.8</span>, <span class="fl">6.2</span>), <span class="at">xend =</span> <span class="fu">c</span>(<span class="fl">3.8</span>, <span class="fl">6.2</span>), <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="fl">0.44</span>, <span class="at">colour =</span> <span class="st">"#999999"</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> <span class="fl">3.8</span>, <span class="at">xend =</span> <span class="fl">6.2</span>, <span class="at">y =</span> <span class="fl">0.44</span>, <span class="at">yend =</span> <span class="fl">0.44</span>, <span class="at">arrow =</span> dos) <span class="sc">+</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">5</span>, <span class="at">y =</span> <span class="fl">0.47</span>, <span class="at">label =</span> <span class="st">"d"</span>, <span class="at">fontface =</span> <span class="st">"italic"</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> <span class="fl">6.2</span>, <span class="at">xend =</span> <span class="fl">7.2</span>, <span class="at">y =</span> <span class="fl">0.242</span>, <span class="at">yend =</span> <span class="fl">0.242</span>, <span class="at">arrow =</span> dos) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">6.7</span>, <span class="at">y =</span> <span class="fl">0.27</span>, <span class="at">label =</span> <span class="st">"w"</span>, <span class="at">fontface =</span> <span class="st">"italic"</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="dv">10</span>, <span class="fl">0.5</span>, <span class="st">"Recurso"</span>, <span class="st">"Frecuencia de uso"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-nicho" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nicho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-nicho-1.png" class="img-fluid figure-img" width="537">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nicho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.8: Distribución de probabilidad de uso de un recurso por dos especies diferentes, donde <span class="math inline">\(d\)</span> es la distancia entre los promedios y <span class="math inline">\(w\)</span> es la desviación estándar de cada distribución. El recurso puede ser, por ejemplo, el tamaño de las semillas.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>donde <span class="math inline">\(d\)</span> es la distancia entre los promedios de uso de dos especies y <span class="math inline">\(w\)</span> es la desviación estándar de la distribución. Si las distribuciones son normales, la sobreposición entre las dos curvas (<span class="math inline">\(\alpha\)</span>) es igual a:</p>
+<p><span class="math display">\[
+\alpha = e^{-d^2 / 4w^2}
+\]</span></p>
+<p>Como en este caso las dos especies tienen el mismo efecto una sobre otra (<span class="math inline">\(\alpha_{12} = \alpha_{21} = \alpha\)</span>), las condiciones de la <a href="#eq-coexistencia" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a> se reducen a que el cociente <span class="math inline">\(K_1/K_2\)</span> esté entre <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(1/\alpha\)</span>. La siguiente figura ilustra esto claramente:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>dw    <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>alfa  <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>dw<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">4</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(dw, alfa), <span class="fu">aes</span>(dw)) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> alfa, <span class="at">ymax =</span> <span class="dv">1</span> <span class="sc">/</span> alfa), <span class="at">fill =</span> <span class="st">"#d6e6fa"</span>) <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> alfa), <span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="dv">1</span> <span class="sc">/</span> alfa), <span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">colour =</span> gris) <span class="sc">+</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">2.3</span>, <span class="fl">1.1</span>, <span class="fl">1.1</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="fl">0.2</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Coexisten"</span>, <span class="st">"Gana la especie 1"</span>, <span class="st">"Gana la especie 2"</span>),</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">size =</span> <span class="fl">4.4</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">10</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0.1"</span>, <span class="st">"0.5"</span>, <span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"10"</span>)) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="dv">10</span>), <span class="at">expand =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(<span class="fu">italic</span>(d <span class="sc">/</span> w)), <span class="at">y =</span> <span class="fu">expression</span>(K[<span class="dv">1</span>] <span class="sc">/</span> K[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-similitud" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-similitud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-similitud-1.png" class="img-fluid figure-img" width="537">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-similitud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.9: Condiciones de estabilidad e inestabilidad en la coexistencia de dos especies a diferentes valores de <span class="math inline">\(d/w\)</span>. El eje vertical está en escala logarítmica.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Es decir, entre más separados los nichos de dos especies, más probable es la coexistencia estable entre ellas. Cuando <span class="math inline">\(d/w = 2\)</span> las especies coexisten aunque la capacidad de carga de una sea más del doble que la de la otra. Cuando <span class="math inline">\(d/w = 0.5\)</span> solamente coexisten si sus capacidades de carga se diferencian en menos de 7%, algo muy poco probable. En un ambiente constante no hay entonces un límite absoluto: dos especies muy parecidas pueden coexistir, pero en un rango de condiciones cada vez más estrecho <span class="citation" data-cites="Meszena2006">(<a href="#ref-Meszena2006" role="doc-biblioref">Meszéna et&nbsp;al. 2006</a>)</span>. El límite aparece cuando el ambiente varía al azar. En este caso May y MacArthur encontraron que la coexistencia requiere que <span class="math inline">\(d/w\)</span> sea aproximadamente 1 o mayor <span class="citation" data-cites="MayMacArthur1972">(<a href="#ref-MayMacArthur1972" role="doc-biblioref">May y MacArthur 1972</a>)</span>.</p>
+<p>Sin embargo, el problema más substancial de este modelo consiste en medir el nicho de una especie y a partir de él calcular <span class="math inline">\(\alpha\)</span>. En términos prácticos, el nicho es casi imposible de medir en la naturaleza y aunque se pudiera medir, calcular <span class="math inline">\(\alpha\)</span> como la sobreposición de los nichos de dos especies no es una medida directa del efecto de una especie sobre la otra. Sin embargo, es importante mencionar estos modelos simplemente para ilustrar el hecho de que la teoría en ecología a veces va más adelante que la práctica y simplemente no hemos resuelto muchos de los problemas prácticos inherentes a probar algunos modelos.</p>
+</section>
+<section id="teoría-de-coexistencia-basada-en-recursos" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="teoría-de-coexistencia-basada-en-recursos"><span class="header-section-number">6.4</span> Teoría de coexistencia basada en recursos</h2>
+<p>Hacia principios de los años 80 una corriente de ecólogos encabezada por David Tilman comenzó a desarrollar una teoría alterna para encontrar las condiciones bajo las cuales dos especies podrían coexistir. Los problemas inherentes a la medición de las capacidades de carga y los coeficientes de competencia llevaron a esta corriente a pensar en medir el consumo de los recursos importantes para dos especies. Pensando más que todo en plantas, Tilman desarrolló una teoría basada en la dinámica de recursos normalmente consumidos por las plantas en el suelo <span class="citation" data-cites="Tilman1982">(<a href="#ref-Tilman1982" role="doc-biblioref">Tilman 1982</a>)</span>. Antes de hablar de la teoría en detalle, es necesario hablar sobre los diferentes tipos de recursos.</p>
+<section id="recursos-esenciales-y-sustituibles" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="recursos-esenciales-y-sustituibles"><span class="header-section-number">6.4.1</span> Recursos esenciales y sustituibles</h3>
+<p>Desde el punto de vista de una planta existen dos tipos principales de recursos: esenciales y sustituibles. <strong>Recursos esenciales</strong> son aquellos que la planta necesita en cierta concentración para crecer. Si hacemos una gráfica de las isoclinas de crecimiento de una población a diferentes concentraciones de dos recursos, para un recurso esencial éstas se verían así:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Isoclina en forma de L para una especie que necesita al menos r1 y r2</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ele <span class="ot">&lt;-</span> <span class="cf">function</span>(r1, r2, col, <span class="at">tipo =</span> <span class="st">"solid"</span>, <span class="at">hasta =</span> <span class="dv">8</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"path"</span>, <span class="at">x =</span> <span class="fu">c</span>(r1, r1, hasta), <span class="at">y =</span> <span class="fu">c</span>(hasta, r2, r2), <span class="at">colour =</span> col, <span class="at">linetype =</span> tipo, <span class="at">linewidth =</span> <span class="fl">1.1</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ele</span>(<span class="fl">1.8</span>, <span class="fl">1.8</span>, azul) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">4.8</span>, <span class="fl">4.8</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">4.8</span>, <span class="fl">0.9</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"La población crece"</span>, <span class="st">"La población decrece"</span>), <span class="at">size =</span> <span class="fl">4.4</span>) <span class="sc">+</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fl">1.8</span>, <span class="at">labels =</span> <span class="fu">expression</span>(R[<span class="dv">1</span>]<span class="sc">^</span><span class="st">"*"</span>)) <span class="sc">+</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fl">1.8</span>, <span class="at">labels =</span> <span class="fu">expression</span>(R[<span class="dv">2</span>]<span class="sc">^</span><span class="st">"*"</span>)) <span class="sc">+</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="dv">8</span>, <span class="dv">8</span>, <span class="fu">expression</span>(R[<span class="dv">1</span>]), <span class="fu">expression</span>(R[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-esenciales" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-esenciales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-esenciales-1.png" class="img-fluid figure-img" width="441">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-esenciales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.10: Isoclina de crecimiento de una población cuando los recursos <span class="math inline">\(R_1\)</span> y <span class="math inline">\(R_2\)</span> son perfectamente esenciales. La concentración mínima de <span class="math inline">\(R_1\)</span> es <span class="math inline">\(R_1^*\)</span> y la de <span class="math inline">\(R_2\)</span> es <span class="math inline">\(R_2^*\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Por debajo de cierta concentración de <span class="math inline">\(R_2\)</span> (debajo de la línea horizontal), la población no va a crecer sin importar cuánto aumente la concentración de <span class="math inline">\(R_1\)</span>. Cada recurso se necesita en una concentración mínima (<span class="math inline">\(R_1^*\)</span> y <span class="math inline">\(R_2^*\)</span> en la <a href="#fig-esenciales" class="quarto-xref">Figura&nbsp;<span>6.10</span></a>) para que la población crezca. Por ello, los recursos se denominan esenciales. Por encima de la isoclina de crecimiento la población crece; por debajo de ella decrece. Ejemplos de recursos esenciales para una planta son el nitrógeno y el fósforo en el suelo. Debido a que cada uno sirve para construir diferentes tipos de moléculas, aumentar uno a expensas del otro no es una opción viable para la planta.</p>
+<p>Por otro lado, existen recursos que son intercambiables entre sí; estos son los denominados <strong>recursos sustituibles</strong>. La isoclina de crecimiento para una población que depende de dos recursos sustituibles se vería así:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">0</span>, <span class="fl">4.5</span>, <span class="fl">4.5</span>, <span class="dv">0</span>, azul) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="fl">1.45</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">4.8</span>, <span class="fl">1.2</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"La población crece"</span>, <span class="st">"Decrece"</span>), <span class="at">size =</span> <span class="fl">4.4</span>) <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="dv">8</span>, <span class="dv">8</span>, <span class="fu">expression</span>(R[<span class="dv">1</span>]), <span class="fu">expression</span>(R[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-sustituibles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sustituibles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-sustituibles-1.png" class="img-fluid figure-img" width="441">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sustituibles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.11: Isoclina de crecimiento para una población que crece de acuerdo a dos recursos sustituibles.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En este caso, una disminución en la cantidad de uno de los recursos (por ejemplo <span class="math inline">\(R_1\)</span>) se puede compensar con un aumento en la cantidad del otro (<span class="math inline">\(R_2\)</span>). Un ejemplo de recursos sustituibles son dos tipos de semillas para un ave granívora: cuando escasea una puede comer más de la otra. En su gran mayoría, las plantas dependen más de recursos esenciales (agua, luz, diferentes nutrientes), mientras que los animales tienden a depender más de recursos sustituibles (aunque hay algunos esenciales, como los denominados aminoácidos esenciales).</p>
+</section>
+<section id="el-modelo-de-tilman" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="el-modelo-de-tilman"><span class="header-section-number">6.4.2</span> El modelo de Tilman</h3>
+<p>Entremos ahora sí de lleno a la teoría de competencia por recursos. Para ello es necesario reconocer un elemento más: la dinámica del punto de abastecimiento de dos recursos esenciales. Si queremos hallar las condiciones bajo las cuales una población de una planta está en equilibrio (no crece) son necesarias dos cosas:</p>
+<ul>
+<li>Que ese punto esté sobre la isoclina de crecimiento.</li>
+<li>Que el consumo de cada uno de los dos recursos por la planta sea igual a su renovación en el medio ambiente.</li>
+</ul>
+<p>Esto se ilustra gráficamente en la <a href="#fig-abastecimiento" class="quarto-xref">Figura&nbsp;<span>6.12</span></a>. El <strong>punto de abastecimiento</strong> indica la cantidad de cada uno de los recursos <span class="math inline">\(R_1\)</span> y <span class="math inline">\(R_2\)</span> que ofrece inicialmente el hábitat. Nuestra población consume una determinada cantidad de <span class="math inline">\(R_1\)</span> (flecha horizontal hacia la izquierda) y de <span class="math inline">\(R_2\)</span> (flecha vertical hacia abajo) resultando en un vector total de consumo, la suma de los anteriores (vector diagonal hacia abajo). En este caso nuestra población depende más de <span class="math inline">\(R_2\)</span> que de <span class="math inline">\(R_1\)</span> pues necesita mayor cantidad de <span class="math inline">\(R_2\)</span> para sobrevivir (nótese que consume más de ese recurso).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>verde <span class="ot">&lt;-</span> <span class="st">"#00a383"</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ele</span>(<span class="fl">1.2</span>, <span class="fl">1.5</span>, azul) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">5.5</span>, <span class="fl">6.5</span>, <span class="st">"#bbbbbb"</span>, <span class="st">"dotted"</span>, <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">5.5</span>, <span class="fl">6.5</span>, <span class="fl">4.7</span>, <span class="fl">6.5</span>, naranja) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">5.5</span>, <span class="fl">6.5</span>, <span class="fl">5.5</span>, <span class="fl">4.9</span>, naranja) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">5.5</span>, <span class="fl">6.5</span>, <span class="fl">4.7</span>, <span class="fl">4.9</span>, naranja, <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">2.45</span>, <span class="fl">0.4</span>, naranja, <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="dv">3</span>, <span class="fl">1.5</span>, <span class="fl">3.55</span>, <span class="fl">2.6</span>, verde, <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">5.5</span>, <span class="dv">3</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">6.5</span>, <span class="fl">1.5</span>), <span class="at">size =</span> <span class="fl">3.2</span>) <span class="sc">+</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">5.75</span>, <span class="fl">3.3</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">6.75</span>, <span class="fl">1.1</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"b"</span>), <span class="at">fontface =</span> <span class="st">"italic"</span>, <span class="at">size =</span> <span class="fl">5.2</span>) <span class="sc">+</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">6.05</span>, <span class="fl">4.0</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">6.2</span>, <span class="fl">2.25</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Punto de</span><span class="sc">\n</span><span class="st">abastecimiento"</span>, <span class="st">"Punto de equilibrio"</span>), <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">vjust =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.5</span>), <span class="at">size =</span> <span class="fl">4.1</span>, <span class="at">lineheight =</span> <span class="fl">0.95</span>) <span class="sc">+</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="dv">8</span>, <span class="dv">8</span>, <span class="fu">expression</span>(R[<span class="dv">1</span>]), <span class="fu">expression</span>(R[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-abastecimiento" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-abastecimiento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-abastecimiento-1.png" class="img-fluid figure-img" width="537">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-abastecimiento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.12: Punto de abastecimiento de los recursos (<span class="math inline">\(a\)</span>) y punto donde la población y los recursos están en equilibrio (<span class="math inline">\(b\)</span>). Las flechas naranjas son el consumo y las verdes la renovación de los recursos. Ver texto para una explicación más detallada.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Ahora bien, para que la cantidad de recurso se encuentre en el equilibrio, la tasa de consumo del recurso debe ser igual a su tasa de renovación (vector diagonal apuntando hacia arriba). Sin embargo, una población que esté en equilibrio (esta es la condición que queremos) debe consumir combinaciones de <span class="math inline">\(R_1\)</span> y <span class="math inline">\(R_2\)</span> que se encuentran sobre la isoclina (allí es donde la población no crece). Esta condición y la anterior (que la tasa de consumo y de renovación del recurso sean iguales) solo se dan en el punto <span class="math inline">\(b\)</span> sobre la isoclina. Por lo tanto, para cada punto de abastecimiento de recursos en el hábitat existe <strong>un solo punto</strong> sobre la isoclina de una especie donde la <strong>población y el recurso están en equilibrio</strong>.</p>
+<p>Compliquemos un poco más el problema: consideremos las isoclinas de dos especies con sus respectivos vectores de consumo:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ele</span>(<span class="fl">1.2</span>, <span class="fl">1.2</span>, azul) <span class="sc">+</span> <span class="fu">ele</span>(<span class="fl">2.6</span>, <span class="fl">2.6</span>, naranja, <span class="st">"42"</span>) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">1.2</span>, <span class="fl">1.2</span>, <span class="fl">0.85</span>, <span class="fl">0.2</span>, azul, <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">2.6</span>, <span class="fl">2.6</span>, <span class="fl">1.6</span>, <span class="fl">2.25</span>, naranja, <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">7.6</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">1.55</span>, <span class="fl">2.95</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>), <span class="at">colour =</span> <span class="fu">c</span>(azul, naranja), <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="dv">8</span>, <span class="dv">8</span>, <span class="fu">expression</span>(R[<span class="dv">1</span>]), <span class="fu">expression</span>(R[<span class="dv">2</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-gana-a" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gana-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-gana-a-1.png" class="img-fluid figure-img" width="460">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gana-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.13: Isoclinas de crecimiento de dos especies, A (línea azul) y B (línea naranja punteada), con sus respectivos vectores de consumo. La especie B consume más <span class="math inline">\(R_1\)</span> que <span class="math inline">\(R_2\)</span> mientras que la especie A consume más de <span class="math inline">\(R_2\)</span> que de <span class="math inline">\(R_1\)</span>. Sin embargo, la especie A necesita menor concentración de ambos recursos para sobrevivir, por lo tanto siempre desplaza a la especie B.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La <a href="#fig-gana-a" class="quarto-xref">Figura&nbsp;<span>6.13</span></a> muestra el caso cuando la isoclina de una especie está completamente por encima de la isoclina de la otra. En este caso, e <strong>independientemente de los vectores de consumo de las dos especies</strong>, siempre ganará la especie que menos recurso necesita de las dos. En este caso la especie A necesita menores concentraciones de <span class="math inline">\(R_1\)</span> y <span class="math inline">\(R_2\)</span> para sobrevivir. Por lo tanto siempre desplazará a la especie B: consume los recursos hasta una concentración en la que B ya no puede crecer.</p>
+<p>¿Qué pasa si las isoclinas se cruzan? Esto se ilustra en la <a href="#fig-zonas" class="quarto-xref">Figura&nbsp;<span>6.14</span></a>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Isoclinas que se cruzan en (2, 2): A necesita menos R1 y B necesita menos R2</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>cruce <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">list</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ele</span>(<span class="dv">1</span>, <span class="dv">2</span>, azul), <span class="fu">ele</span>(<span class="dv">2</span>, <span class="dv">1</span>, naranja, <span class="st">"42"</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">/</span> <span class="fl">2.8</span>, <span class="dv">8</span>, <span class="st">"#999999"</span>, <span class="st">"solid"</span>, <span class="fl">0.6</span>), <span class="fu">recta</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">2</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">/</span> <span class="fl">2.8</span>, <span class="st">"#999999"</span>, <span class="st">"solid"</span>, <span class="fl">0.6</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">expression</span>(R[<span class="st">"1A"</span>]<span class="sc">^</span><span class="st">"*"</span>, R[<span class="st">"1B"</span>]<span class="sc">^</span><span class="st">"*"</span>)),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">expression</span>(R[<span class="st">"2B"</span>]<span class="sc">^</span><span class="st">"*"</span>, R[<span class="st">"2A"</span>]<span class="sc">^</span><span class="st">"*"</span>)),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esquema</span>(<span class="dv">8</span>, <span class="dv">8</span>, <span class="fu">expression</span>(R[<span class="dv">1</span>]), <span class="fu">expression</span>(R[<span class="dv">2</span>])))</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>numeros <span class="ot">&lt;-</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">0.45</span>, <span class="fl">1.5</span>, <span class="fl">2.75</span>, <span class="fl">5.4</span>, <span class="fl">6.6</span>, <span class="fl">6.6</span>, <span class="fl">6.6</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">7.4</span>, <span class="fl">7.4</span>, <span class="fl">7.4</span>, <span class="fl">5.8</span>, <span class="fl">2.75</span>, <span class="fl">1.5</span>, <span class="fl">0.45</span>),</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>                    <span class="at">label =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">1</span>), <span class="at">size =</span> <span class="dv">5</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">colour =</span> gris)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">cruce</span>() <span class="sc">+</span> numeros <span class="sc">+</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">3.2</span>, <span class="dv">2</span>, <span class="fl">2.8</span>, <span class="fl">0.88</span>, azul, <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="dv">2</span>, <span class="fl">3.2</span>, <span class="fl">0.88</span>, <span class="fl">2.8</span>, naranja, <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-zonas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-zonas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-zonas-1.png" class="img-fluid figure-img" width="499">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zonas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.14: Posiciones de las isoclinas de dos especies, A (línea azul) y B (línea naranja punteada), con sus respectivos vectores de consumo. Ver explicación en el texto.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Este caso es un poco más complicado que el anterior. Aquí tenemos seis zonas diferentes en la gráfica; examinemos las zonas más sencillas primero. En la zona 1 (por debajo de las isoclinas de ambas especies) ninguna de las dos especies sobrevive. En la zona 2 la especie que sobrevive con la menor cantidad de <span class="math inline">\(R_1\)</span> (que es el que está en menor concentración en esta zona) es la que ganará (en este caso la especie A). Lo mismo sucede en la zona 6 pero al revés. Aquí el recurso limitante es <span class="math inline">\(R_2\)</span> y la especie que sobreviva a menor concentración de ese recurso ganará en competencia (en este caso la especie B).</p>
+<p>Las zonas 3, 4 y 5 son un poco más complicadas. Examinemos la zona 4 primero. Para todos los puntos de abastecimiento en esta zona, los puntos de equilibrio para cada especie (localizados sobre sus respectivas isoclinas) estarán en zonas donde cada especie está limitada por el recurso que limita más su crecimiento. Por ejemplo, la especie B está más limitada por <span class="math inline">\(R_1\)</span> que por <span class="math inline">\(R_2\)</span>, pues necesita una concentración mayor de <span class="math inline">\(R_1\)</span>, y es también el recurso que más consume, como se ve claramente en su vector de consumo. Ahora bien, para cualquier punto de abastecimiento en la zona, la condición de equilibrio lleva a esta especie a una zona de baja concentración de <span class="math inline">\(R_1\)</span>. Por lo tanto la especie B está compitiendo más con individuos de su propia especie (pues todos están limitados por <span class="math inline">\(R_1\)</span>) que con individuos de la otra especie (que está en el equilibrio en una zona de baja concentración de <span class="math inline">\(R_2\)</span>, el recurso que la limita más). Debido a que para todos los puntos de abastecimiento en la zona 4 cada especie está limitada por el recurso que más limita su crecimiento, ambas pueden coexistir de manera estable. ¿Qué pasa en las zonas 3 y 5? La siguiente figura ilustra el problema:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">cruce</span>() <span class="sc">+</span> numeros <span class="sc">+</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">2.5</span>, <span class="fl">6.4</span>, <span class="fl">1.03</span>, <span class="fl">2.28</span>, azul) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">2.5</span>, <span class="fl">6.4</span>, <span class="fl">2.03</span>, <span class="fl">6.23</span>, naranja) <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">7.3</span>, <span class="fl">2.5</span>, <span class="fl">7.13</span>, <span class="fl">2.03</span>, azul) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">7.3</span>, <span class="fl">2.5</span>, <span class="fl">3.18</span>, <span class="fl">1.03</span>, naranja) <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">7.3</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">6.4</span>, <span class="fl">2.5</span>), <span class="at">size =</span> <span class="fl">3.2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-zonas35" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-zonas35-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-zonas35-1.png" class="img-fluid figure-img" width="499">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zonas35-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.15: Resultado de la competencia entre dos especies para los puntos de abastecimiento (puntos negros) en las zonas 3 y 5. Las líneas delgadas muestran hacia dónde llevaría cada especie los recursos si estuviera sola. Ver explicación en el texto.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En la zona 3 (baja concentración de <span class="math inline">\(R_1\)</span>) ambas especies están limitadas por el mismo recurso, <span class="math inline">\(R_1\)</span>. En este caso la especie que esté menos limitada en su crecimiento por <span class="math inline">\(R_1\)</span> ganará en competencia con la otra. La especie A sobrevive con una concentración menor de <span class="math inline">\(R_1\)</span> y por lo tanto, para todos los puntos en la zona 3, ganará en competencia con la especie B. En la zona 5 se da la situación contraria: ambas especies están limitadas por <span class="math inline">\(R_2\)</span> y la especie que esté menos limitada en su crecimiento por este recurso ganará en competencia. En la zona 5, la especie B ganará. Todos estos resultados los podemos resumir en la siguiente figura:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>zonas <span class="ot">&lt;-</span> <span class="cf">function</span>(medio) <span class="fu">list</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"polygon"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">/</span> <span class="fl">2.8</span>, <span class="dv">1</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">8</span>), <span class="at">fill =</span> <span class="st">"#d6e6fa"</span>),</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"polygon"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">8</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">/</span> <span class="fl">2.8</span>, <span class="dv">1</span>), <span class="at">fill =</span> <span class="st">"#fde0d0"</span>),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"polygon"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">/</span> <span class="fl">2.8</span>, <span class="dv">8</span>, <span class="dv">8</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">2</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">/</span> <span class="fl">2.8</span>), <span class="at">fill =</span> <span class="st">"#e9e9e9"</span>),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">2.68</span>, <span class="fl">6.4</span>, <span class="fl">5.6</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">7.2</span>, <span class="fl">2.55</span>, <span class="fl">5.6</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Gana</span><span class="sc">\n</span><span class="st">A"</span>, <span class="st">"Gana B"</span>, medio), <span class="at">size =</span> <span class="fl">4.3</span>, <span class="at">lineheight =</span> <span class="fl">0.95</span>))</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">zonas</span>(<span class="st">"Ambas</span><span class="sc">\n</span><span class="st">coexisten"</span>) <span class="sc">+</span> <span class="fu">cruce</span>() <span class="sc">+</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">0.6</span>, <span class="fl">0.88</span>, azul, <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="fl">0.88</span>, <span class="fl">0.6</span>, naranja, <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-resumen" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-resumen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-resumen-1.png" class="img-fluid figure-img" width="499">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resumen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.16: Zonas de coexistencia y desplazamiento dados los vectores de consumo de cada especie.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Sin embargo, existe un caso más: cuando los vectores de consumo de cada especie están invertidos. En la zona 4 cada especie sigue limitada por el mismo recurso, pero ahora consume más del recurso que más limita a la otra. En este caso cada especie “forrajea” de manera no óptima, perjudica más a la otra especie que a sí misma, y el resultado de la competencia depende de las condiciones iniciales:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">zonas</span>(<span class="st">"Gana cualquiera,</span><span class="sc">\n</span><span class="st">según las condiciones</span><span class="sc">\n</span><span class="st">iniciales"</span>) <span class="sc">+</span> <span class="fu">cruce</span>() <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">0.05</span>, <span class="fl">1.66</span>, azul, <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="fl">1.66</span>, <span class="fl">0.05</span>, naranja, <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-no-optimo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-no-optimo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-no-optimo-1.png" class="img-fluid figure-img" width="499">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-no-optimo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.17: Resultado de la competencia cuando las especies forrajean de manera no óptima (cada una consume más del recurso que más limita a la otra especie).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Nótese que son los mismos cuatro casos del modelo de Lotka-Volterra: gana una especie, gana la otra, coexisten, o depende de las condiciones iniciales. La diferencia es que ahora sabemos por qué: el resultado depende de lo que cada especie necesita, de lo que consume y de lo que ofrece el hábitat.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 2: competencia por dos recursos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Son las mismas dos especies de la <a href="#fig-zonas" class="quarto-xref">Figura&nbsp;<span>6.14</span></a>. Mueva los controles, o haga clic en la gráfica de la izquierda para cambiar el punto de abastecimiento. La línea negra muestra cómo cambian los recursos a medida que las plantas los consumen.</p>
+<ol type="1">
+<li>Aumente <span class="math inline">\(R_1\)</span> sin cambiar <span class="math inline">\(R_2\)</span>, como si se fertilizara el suelo con un solo nutriente. ¿Qué especies ganan a medida que <span class="math inline">\(R_1\)</span> aumenta?</li>
+<li>Escoja un punto donde las dos especies coexistan. ¿Dónde terminan los recursos? Cambie un poco el punto. ¿Cambia el lugar donde terminan?</li>
+<li>Con ese mismo punto, haga que cada especie consuma más del recurso que limita a la otra. ¿Qué especie gana? ¿Y si la otra comienza con más individuos?</li>
+</ol>
+<div class="sim" id="sim-recursos"></div>
+</div>
+</div>
+</section>
+<section id="qué-tan-bien-funciona-esta-teoría" class="level3" data-number="6.4.3">
+<h3 data-number="6.4.3" class="anchored" data-anchor-id="qué-tan-bien-funciona-esta-teoría"><span class="header-section-number">6.4.3</span> ¿Qué tan bien funciona esta teoría?</h3>
+<p>La teoría de competencia por recursos tiene varias ventajas sobre la teoría clásica. Todos los parámetros son medibles y es relativamente fácil establecer las isoclinas de crecimiento para cada especie. Sobre todo para plantas, generalmente el número de recursos esenciales es limitado, facilitando una comprensión integral de los factores que afectan la competencia en plantas. Esta teoría se ha utilizado para explicar patrones a nivel de comunidades tales como la relación entre productividad y diversidad <span class="citation" data-cites="TilmanPacala1993">(<a href="#ref-TilmanPacala1993" role="doc-biblioref">Tilman y Pacala 1993</a>)</span>.</p>
+<p>¿Se cumplen sus predicciones? Una revisión de más de 1300 artículos que citaban la teoría encontró que solamente 26 la habían puesto a prueba con un buen diseño. En ellos las predicciones se cumplieron el 75% de las veces, y la más importante, que la especie dominante cambia cuando cambia la proporción entre los recursos, en 13 de 16 pruebas <span class="citation" data-cites="Miller2005">(<a href="#ref-Miller2005" role="doc-biblioref">Miller et&nbsp;al. 2005</a>)</span>. El problema es que la mayoría se hizo en el laboratorio o en microcosmos con organismos de agua dulce, y todavía hay pocas pruebas en condiciones naturales.</p>
+<p>Todo el análisis que hemos hecho de la teoría de competencia por recursos hasta ahora ha sido gráfico. Sin embargo, toda la teoría se puede analizar a partir de ecuaciones diferenciales para recursos y especies. Las ecuaciones se muestran de manera informal y son del tipo:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{dN_i}{N_i\,dt} &amp;= \min_{j=1,2} \left[ \frac{r_i R_j}{R_j + k_{ij}} - m_i \right] \\
+\frac{dR_j}{dt} &amp;= a(S_j - R_j) - \sum_{i=1}^{n} N_i\, c_{ij} \left( \frac{dN_i}{N_i\,dt} + m_i \right)
+\end{aligned}
+\]</span></p>
+<p>donde <span class="math inline">\(i\)</span> identifica a la especie (hay <span class="math inline">\(n\)</span> especies), <span class="math inline">\(j\)</span> identifica al recurso limitante (en este caso hay 2), <span class="math inline">\(N_i\)</span> es la densidad poblacional de la especie <span class="math inline">\(i\)</span>, <span class="math inline">\(R_j\)</span> es la concentración del recurso <span class="math inline">\(j\)</span>, <span class="math inline">\(r_i\)</span> es la tasa máxima de crecimiento de la especie <span class="math inline">\(i\)</span>, <span class="math inline">\(k_{ij}\)</span> es la concentración del recurso <span class="math inline">\(j\)</span> a la cual la especie <span class="math inline">\(i\)</span> alcanza la mitad de su máxima tasa de crecimiento, <span class="math inline">\(m_i\)</span> es la tasa de mortalidad de la especie <span class="math inline">\(i\)</span>, <span class="math inline">\(S_j\)</span> es el punto de abastecimiento del recurso <span class="math inline">\(j\)</span> en el hábitat, <span class="math inline">\(a\)</span> es una constante que determina la tasa de conversión del recurso de su forma inutilizable a la utilizable por la planta y <span class="math inline">\(c_{ij}\)</span> es una función que describe la tasa de consumo del recurso <span class="math inline">\(j\)</span> por la especie <span class="math inline">\(i\)</span>.</p>
+<p>Aunque este modelo se ve poco amigable en comparación con el modelo de Lotka-Volterra, todos los parámetros son medibles en condiciones naturales y/o experimentales y su tratamiento analítico es menos complicado de lo que parece. Para más detalles sobre el modelo de competencia por recursos ver Tilman <span class="citation" data-cites="Tilman1982">(<a href="#ref-Tilman1982" role="doc-biblioref">1982</a>)</span>.</p>
+</section>
+</section>
+<section id="por-qué-coexisten-tantas-especies" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="por-qué-coexisten-tantas-especies"><span class="header-section-number">6.5</span> ¿Por qué coexisten tantas especies?</h2>
+<p>En una hectárea de selva amazónica puede haber cientos de especies de árboles, y todas necesitan luz, agua y los mismos nutrientes. Si el principio de exclusión competitiva es cierto, ¿por qué no ha ganado una sola? La <strong>teoría moderna de la coexistencia</strong> aborda esta pregunta separando dos cosas que en el modelo de Lotka-Volterra están mezcladas <span class="citation" data-cites="Chesson2000">(<a href="#ref-Chesson2000" role="doc-biblioref">Chesson 2000</a>)</span>:</p>
+<ul>
+<li>Las <strong>diferencias de nicho</strong> hacen que cada especie compita más consigo misma que con las demás. Pueden ser diferencias en los recursos que utilizan, en los sitios o las épocas en que crecen, o en los enemigos naturales que las atacan. Cuando una especie se vuelve escasa se libera de su principal competidor, que es ella misma, y puede volver a aumentar. Por eso estas diferencias <strong>estabilizan</strong> la coexistencia.</li>
+<li>Las <strong>diferencias de aptitud competitiva</strong> son las que hacen que una especie sea mejor competidora que otra en promedio. Estas favorecen la exclusión. Entre más parecidas sean las especies en este sentido, menos diferencias de nicho se necesitan para que coexistan.</li>
+</ul>
+<p>Podemos calcular las dos cantidades a partir del modelo de Lotka-Volterra <span class="citation" data-cites="ChessonKuang2008">(<a href="#ref-ChessonKuang2008" role="doc-biblioref">Chesson y Kuang 2008</a>)</span>. La sobreposición de nichos (<span class="math inline">\(\rho\)</span>) y el cociente entre las aptitudes competitivas de las dos especies (<span class="math inline">\(\kappa_1/\kappa_2\)</span>) son:</p>
+<p><span id="eq-rho"><span class="math display">\[
+\rho = \sqrt{\alpha_{12}\,\alpha_{21}} \qquad\qquad \frac{\kappa_1}{\kappa_2} = \frac{K_1}{K_2}\sqrt{\frac{\alpha_{12}}{\alpha_{21}}}
+\tag{6.6}\]</span></span></p>
+<p>y las dos especies coexisten cuando</p>
+<p><span id="eq-chesson"><span class="math display">\[
+\rho &lt; \frac{\kappa_1}{\kappa_2} &lt; \frac{1}{\rho}
+\tag{6.7}\]</span></span></p>
+<p>Esta expresión no es una condición nueva. Es la misma <a href="#eq-coexistencia" class="quarto-xref">Ecuación&nbsp;<span>6.5</span></a> escrita de otra manera, pero nos permite poner los cuatro casos en una sola figura:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>dif <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">0.9</span>, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> dif</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(dif, <span class="at">abajo =</span> <span class="fu">pmin</span>(rho, <span class="dv">1</span> <span class="sc">/</span> rho), <span class="at">arriba =</span> <span class="fu">pmax</span>(rho, <span class="dv">1</span> <span class="sc">/</span> rho), <span class="at">lado =</span> <span class="fu">ifelse</span>(dif <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="st">"4"</span>, <span class="st">"3"</span>))</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(dif)) <span class="sc">+</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> abajo, <span class="at">ymax =</span> arriba, <span class="at">fill =</span> lado)) <span class="sc">+</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> rho), <span class="at">colour =</span> <span class="st">"#777777"</span>) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="dv">1</span> <span class="sc">/</span> rho), <span class="at">colour =</span> <span class="st">"#777777"</span>) <span class="sc">+</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">3.2</span>) <span class="sc">+</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">0.56</span>, <span class="sc">-</span><span class="fl">0.66</span>, <span class="sc">-</span><span class="fl">0.05</span>, <span class="sc">-</span><span class="fl">0.05</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="fl">0.33</span>), <span class="at">size =</span> <span class="fl">4.2</span>, <span class="at">lineheight =</span> <span class="fl">0.95</span>,</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Coexisten</span><span class="sc">\n</span><span class="st">(caso 3)"</span>, <span class="st">"Depende de las</span><span class="sc">\n</span><span class="st">condiciones iniciales</span><span class="sc">\n</span><span class="st">(caso 4)"</span>, <span class="st">"Gana la especie 1 (caso 1)"</span>, <span class="st">"Gana la especie 2 (caso 2)"</span>)) <span class="sc">+</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"3"</span> <span class="ot">=</span> <span class="st">"#d6e6fa"</span>, <span class="st">"4"</span> <span class="ot">=</span> <span class="st">"#e9e9e9"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"\u22121"</span>, <span class="st">"\u22120.5"</span>, <span class="st">"0"</span>, <span class="st">"0.5"</span>)) <span class="sc">+</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0.25"</span>, <span class="st">"0.5"</span>, <span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"4"</span>)) <span class="sc">+</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">0.85</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.22</span>, <span class="fl">4.6</span>), <span class="at">expand =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Diferencia de nicho (1 - "</span> <span class="sc">*</span> rho <span class="sc">*</span> <span class="st">")"</span>), <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Aptitud competitiva ("</span> <span class="sc">*</span> kappa[<span class="dv">1</span>] <span class="sc">/</span> kappa[<span class="dv">2</span>] <span class="sc">*</span> <span class="st">")"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-coexistencia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-coexistencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos2pob_files/figure-html/fig-coexistencia-1.png" class="img-fluid figure-img" width="595">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-coexistencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.18: Los cuatro casos de la competencia entre dos especies según su diferencia de nicho (<span class="math inline">\(1 - \rho\)</span>) y el cociente entre sus aptitudes competitivas (<span class="math inline">\(\kappa_1/\kappa_2\)</span>, en escala logarítmica). El punto negro son dos especies idénticas.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Compárese el lado derecho con la <a href="#fig-similitud" class="quarto-xref">Figura&nbsp;<span>6.9</span></a>: es el mismo embudo de MacArthur y May, con la diferencia de que ahora no hay que medir el nicho. Basta con medir cómo le va a cada especie a diferentes densidades de sí misma y de la otra. Esto se puede hacer con un experimento de campo o con censos de varios años, y es lo que ha cambiado desde que se escribió la primera versión de este libro.</p>
+<p>¿Qué han mostrado estos estudios? En una comunidad de plantas anuales se eliminó experimentalmente el efecto de las diferencias de nicho. Después de dos generaciones, la diversidad de las parcelas que conservaban estas diferencias era más de 50% mayor que la de aquellas donde se habían eliminado <span class="citation" data-cites="Levine2009">(<a href="#ref-Levine2009" role="doc-biblioref">Levine y HilleRisLambers 2009</a>)</span>. Y al reunir los datos de 39 estudios de plantas terrestres se encontró que, en los pares de especies que compiten, la competencia intraespecífica es en promedio entre cuatro y cinco veces más fuerte que la interespecífica <span class="citation" data-cites="Adler2018">(<a href="#ref-Adler2018" role="doc-biblioref">Adler et&nbsp;al. 2018</a>)</span>. Es justamente lo que se necesita para el caso 3. La teoría de recursos de Tilman también se puede expresar en estos términos, así que las dos corrientes no son rivales <span class="citation" data-cites="Letten2017">(<a href="#ref-Letten2017" role="doc-biblioref">Letten et&nbsp;al. 2017</a>)</span>.</p>
+<section id="y-si-todas-las-especies-fueran-iguales" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="y-si-todas-las-especies-fueran-iguales"><span class="header-section-number">6.5.1</span> ¿Y si todas las especies fueran iguales?</h3>
+<p>Hay otra respuesta posible. En su <strong>teoría neutral</strong>, Stephen Hubbell propuso que los árboles de una selva son, en la práctica, competidores idénticos <span class="citation" data-cites="Hubbell2001">(<a href="#ref-Hubbell2001" role="doc-biblioref">Hubbell 2001</a>)</span>. Es el punto negro de la <a href="#fig-coexistencia" class="quarto-xref">Figura&nbsp;<span>6.18</span></a>. Ninguna especie tiene ventaja sobre otra, y sus abundancias suben y bajan al azar. Las especies terminan por desaparecer, pero tan lentamente que alcanzan a ser reemplazadas por especies nuevas que se originan o que llegan de otros sitios.</p>
+<p>La idea fue muy polémica, y pocos ecólogos creen que las especies sean realmente idénticas. Pero ha sido muy útil como punto de comparación: antes de decir que un patrón se debe a la competencia o al nicho, hay que mostrar que no se puede explicar por puro azar. Es la misma precaución que vimos con el fantasma de la competencia en el pasado.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Adler2018" class="csl-entry" role="listitem">
+Adler, Peter B., Danielle Smull, Karen H. Beard, et&nbsp;al. 2018. <span>«Competition and coexistence in plant communities: intraspecific competition is stronger than interspecific competition»</span>. <em>Ecology Letters</em> 21: 1319-29. <a href="https://doi.org/10.1111/ele.13098">https://doi.org/10.1111/ele.13098</a>.
+</div>
+<div id="ref-Chesson2000" class="csl-entry" role="listitem">
+Chesson, Peter. 2000. <span>«Mechanisms of maintenance of species diversity»</span>. <em>Annual Review of Ecology and Systematics</em> 31: 343-66. <a href="https://doi.org/10.1146/annurev.ecolsys.31.1.343">https://doi.org/10.1146/annurev.ecolsys.31.1.343</a>.
+</div>
+<div id="ref-ChessonKuang2008" class="csl-entry" role="listitem">
+Chesson, Peter, y Jessica J. Kuang. 2008. <span>«The interaction between predation and competition»</span>. <em>Nature</em> 456: 235-38. <a href="https://doi.org/10.1038/nature07248">https://doi.org/10.1038/nature07248</a>.
+</div>
+<div id="ref-Connell1980" class="csl-entry" role="listitem">
+Connell, Joseph H. 1980. <span>«Diversity and the coevolution of competitors, or the ghost of competition past»</span>. <em>Oikos</em> 35: 131-38.
+</div>
+<div id="ref-Ernest2008" class="csl-entry" role="listitem">
+Ernest, S. K. Morgan, James H. Brown, Katherine M. Thibault, Ethan P. White, y Jacob R. Goheen. 2008. <span>«Zero sum, the niche, and metacommunities: long-term dynamics of community assembly»</span>. <em>The American Naturalist</em> 172: E257-69. <a href="https://doi.org/10.1086/592402">https://doi.org/10.1086/592402</a>.
+</div>
+<div id="ref-Gause1934" class="csl-entry" role="listitem">
+Gause, G. F. 1934. <em>The Struggle for Existence</em>. Williams &amp; Wilkins.
+</div>
+<div id="ref-Heske1994" class="csl-entry" role="listitem">
+Heske, Edward J., James H. Brown, y Shahroukh Mistry. 1994. <span>«Long-term experimental study of a <span>Chihuahuan</span> <span>Desert</span> rodent community: 13 years of competition»</span>. <em>Ecology</em> 75: 438-45.
+</div>
+<div id="ref-Holt1977" class="csl-entry" role="listitem">
+Holt, Robert D. 1977. <span>«Predation, apparent competition, and the structure of prey communities»</span>. <em>Theoretical Population Biology</em> 12: 197-229.
+</div>
+<div id="ref-Hubbell2001" class="csl-entry" role="listitem">
+Hubbell, Stephen P. 2001. <em>The Unified Neutral Theory of Biodiversity and Biogeography</em>. Princeton University Press.
+</div>
+<div id="ref-Letten2017" class="csl-entry" role="listitem">
+Letten, Andrew D., Po-Ju Ke, y Tadashi Fukami. 2017. <span>«Linking modern coexistence theory and contemporary niche theory»</span>. <em>Ecological Monographs</em> 87: 161-77. <a href="https://doi.org/10.1002/ecm.1242">https://doi.org/10.1002/ecm.1242</a>.
+</div>
+<div id="ref-Levine2009" class="csl-entry" role="listitem">
+Levine, Jonathan M., y Janneke HilleRisLambers. 2009. <span>«The importance of niches for the maintenance of species diversity»</span>. <em>Nature</em> 461: 254-57. <a href="https://doi.org/10.1038/nature08251">https://doi.org/10.1038/nature08251</a>.
+</div>
+<div id="ref-MayMacArthur1972" class="csl-entry" role="listitem">
+May, Robert M., y Robert H. MacArthur. 1972. <span>«Niche overlap as a function of environmental variability»</span>. <em>Proceedings of the National Academy of Sciences</em> 69: 1109-13. <a href="https://doi.org/10.1073/pnas.69.5.1109">https://doi.org/10.1073/pnas.69.5.1109</a>.
+</div>
+<div id="ref-Meszena2006" class="csl-entry" role="listitem">
+Meszéna, Géza, Mats Gyllenberg, Liz Pásztor, y Johan A. J. Metz. 2006. <span>«Competitive exclusion and limiting similarity: a unified theory»</span>. <em>Theoretical Population Biology</em> 69: 68-87. <a href="https://doi.org/10.1016/j.tpb.2005.07.001">https://doi.org/10.1016/j.tpb.2005.07.001</a>.
+</div>
+<div id="ref-Miller2005" class="csl-entry" role="listitem">
+Miller, Thomas E., Jean H. Burns, Pablo Munguia, et&nbsp;al. 2005. <span>«A critical review of twenty years’ use of the resource-ratio theory»</span>. <em>The American Naturalist</em> 165: 439-48. <a href="https://doi.org/10.1086/428681">https://doi.org/10.1086/428681</a>.
+</div>
+<div id="ref-Tilman1982" class="csl-entry" role="listitem">
+Tilman, David. 1982. <em>Resource Competition and Community Structure</em>. Princeton University Press.
+</div>
+<div id="ref-TilmanPacala1993" class="csl-entry" role="listitem">
+Tilman, David, y Stephen Pacala. 1993. <span>«The maintenance of species richness in plant communities»</span>. En <em>Species Diversity in Ecological Communities</em>, editado por Robert E. Ricklefs y Dolph Schluter. University of Chicago Press.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
+<!-- Simulaciones de los capítulos 3, 4, 5 y 6. No dependen de ninguna librería externa. -->
+<style>
+.quarto-float-tbl > div { overflow-x: auto; }
+.csl-entry a { overflow-wrap: anywhere; }
+.math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.sim{--azul:#257de0;--naranja:#f47230;--gris:#666;--linea:#999;--rejilla:#ececec;--fondo:#fff;--tinta:#222;
+  background:var(--fondo);color:var(--tinta);border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0 4px;font-size:15px}
+.sim .controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-bottom:12px}
+.sim label{display:block;font-weight:600}
+.sim label output{float:right;font-weight:400;font-variant-numeric:tabular-nums}
+.sim input[type=range]{width:100%;height:28px;accent-color:var(--azul)}
+.sim fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.sim fieldset label{font-weight:400;min-height:32px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.sim .graficas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.sim .graficas{grid-template-columns:minmax(0,1fr)}}
+.sim figure{margin:0;position:relative}
+.sim figcaption{font-weight:600;font-size:14px;margin-bottom:2px;color:var(--tinta)}
+.sim svg{display:block;width:100%;height:260px;overflow:visible}
+.sim svg text{font-size:12px;fill:var(--gris)}
+.sim .leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;min-height:22px;color:var(--gris)}
+.sim .leyenda i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.sim .leyenda i.raya{border-top-style:dashed}
+.sim .resultado{margin:12px 0 0;padding:9px 12px;background:#f3f6fa;border-radius:6px;line-height:1.45}
+.sim .nota{position:absolute;pointer-events:none;background:#fff;border:1px solid #ccc;border-radius:5px;padding:4px 8px;font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:0 1px 5px #0002;z-index:3}
+.sim button{font:inherit;font-size:14px;padding:5px 12px;min-height:34px;border:1px solid #bbb;border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer;margin-top:10px}
+.sim button:hover{background:#f3f6fa}
+.sim table{border-collapse:collapse;margin:0 0 6px;font-variant-numeric:tabular-nums;width:100%;max-width:520px}
+.sim .tabla{overflow-x:auto;margin-bottom:10px}
+.sim th,.sim td{padding:3px 6px;text-align:right;border-bottom:1px solid #e3e3e3}
+.sim th:first-child,.sim td:first-child{text-align:center}
+.sim input[type=number]{font:inherit;width:4.8em;max-width:100%;min-height:34px;padding:2px 5px;text-align:right;border:1px solid #bbb;border-radius:5px;background:#fff;color:var(--tinta)}
+@media(max-width:480px){.sim th,.sim td{padding:3px 2px;font-size:14px}.sim input[type=number]{width:4em}}
+.sim button+button{margin-left:8px}
+</style>
+<script>
+{
+const AZUL='#257de0', NARANJA='#f47230', GRIS='#666', VERDE='#00b894', MORADO='#8e44ad';
+const num=(x,d=0)=>{ if(!isFinite(x))return '∞';
+  const [e,f]=Math.abs(x).toFixed(d).split('.');
+  const s=e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e;
+  return (x<0&&+x.toFixed(d)!==0?'−':'')+s+(f?'.'+f:''); };
+
+// Escoge marcas "redondas" para un eje
+function marcas(a,b,n){ const paso0=(b-a)/n, p=10**Math.floor(Math.log10(paso0));
+  const paso=[1,2,5,10].map(k=>k*p).find(k=>k>=paso0*0.99), m=[];
+  for(let v=Math.ceil(a/paso-1e-9)*paso;v<=b+paso*1e-6;v+=paso)m.push(Math.abs(v)<paso*1e-6?0:v);
+  return {m,d:Math.max(0,-Math.floor(Math.log10(paso)+1e-9))}; }
+
+// Una gráfica: figura con título, leyenda, svg y recuadro al pasar el cursor
+function grafica(cont,titulo){
+  const fig=document.createElement('figure');
+  fig.innerHTML='<figcaption></figcaption><div class="leyenda"></div><svg role="img"></svg><div class="nota" hidden></div>';
+  fig.firstChild.textContent=titulo; cont.append(fig);
+  const svg=fig.querySelector('svg'), ley=fig.querySelector('.leyenda'), nota=fig.querySelector('.nota');
+  svg.setAttribute('aria-label',titulo);
+  const M={i:52,d:12,s:8,b:40}; let o=null, ex, ey, inv, invY, guia;
+  function dibujar(op){ if(op)o=op; if(!o)return;
+    const W=svg.clientWidth, H=260; if(!W)return;
+    const [x0,x1]=o.x,[y0,y1]=o.y;
+    ex=v=>M.i+(v-x0)/(x1-x0)*(W-M.i-M.d); ey=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.b-M.s);
+    inv=p=>x0+(p-M.i)/(W-M.i-M.d)*(x1-x0); invY=p=>y0+(H-M.b-p)/(H-M.b-M.s)*(y1-y0);
+    let h='';
+    const mx=marcas(x0,x1,W<330?4:5), my=marcas(y0,y1,5);
+    for(const v of my.m)h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${M.i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,my.d)}</text>`;
+    for(const v of mx.m)h+=`<text x="${ex(v)}" y="${H-M.b+16}" text-anchor="middle">${num(v,mx.d)}</text>`;
+    h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(Math.max(y0,0))}" y2="${ey(Math.max(y0,0))}" stroke="#999"/><line x1="${M.i}" x2="${M.i}" y1="${M.s}" y2="${H-M.b}" stroke="#999"/>`;
+    h+=`<text x="${(M.i+W-M.d)/2}" y="${H-5}" text-anchor="middle">${o.ejex}</text><text transform="translate(11 ${(H-M.b+M.s)/2}) rotate(-90)" text-anchor="middle">${o.ejey}</text>`;
+    const id='c'+Math.random().toString(36).slice(2);
+    h+=`<clipPath id="${id}"><rect x="${M.i}" y="${M.s}" width="${W-M.i-M.d}" height="${H-M.b-M.s}"/></clipPath><g clip-path="url(#${id})">`;
+    if(o.nube)h+=`<path d="${o.nube.map(([a,b])=>`M${ex(a).toFixed(1)} ${ey(b).toFixed(1)}h1`).join('')}" stroke="${AZUL}" stroke-opacity=".5" fill="none"/>`;
+    if(o.banda)h+=`<path d="${o.banda.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(b).toFixed(1)).join('')}Z" fill="#ddd" fill-opacity=".7"/>`;
+    for(const v of o.malla||[])h+=`<path d="M${ex(v)} ${ey(y0)}V${ey(y1)}M${ex(x0)} ${ey(v)}H${ex(x1)}" stroke="#bbb" stroke-width=".8"/>`;
+    if(o.disp)h+=o.disp.map(([a,b])=>`<circle cx="${ex(a).toFixed(1)}" cy="${ey(b).toFixed(1)}" r="2" fill="${AZUL}"/>`).join('');
+    for(const v of o.vert||[])h+=`<line x1="${ex(v.x)}" x2="${ex(v.x)}" y1="${M.s}" y2="${H-M.b}" stroke="${v.c||GRIS}" stroke-width="${v.w||1}" ${v.raya?'stroke-dasharray="4 4"':''}/>`;
+    for(const v of o.horiz||[])h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="${GRIS}" stroke-dasharray="4 4"/>`;
+    for(const s of o.series||[]){
+      h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(y0-9*(y1-y0),Math.min(y1+9*(y1-y0),b))).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
+      if(s.puntos)h+=s.p.map(([a,b])=>`<circle cx="${ex(a)}" cy="${ey(b)}" r="2.3" fill="${s.c}"/>`).join(''); }
+    for(const f of o.flechas||[]){ const X=ex(f.x+f.dx),Y=ey(f.y+f.dy),g=Math.atan2(Y-ey(f.y),X-ex(f.x))*180/Math.PI;
+      h+=`<path d="M${ex(f.x)} ${ey(f.y)}L${X} ${Y}" stroke="${f.c}" stroke-width="2.5"/><path d="M4 0L-5 -5V5Z" fill="${f.c}" transform="translate(${X} ${Y}) rotate(${g})"/>`; }
+    h+='</g>';
+    for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.c||(q.lleno?'#222':'#fff')}" stroke="#222" stroke-width="1.8"/>`;
+    svg.innerHTML=h+`<line class="guia" y1="${M.s}" y2="${H-M.b}" stroke="#aaa" visibility="hidden"/>`;
+    guia=svg.querySelector('.guia');
+    ley.innerHTML=(o.leyenda||[]).map(l=>`<span><i style="border-color:${l.c}" class="${l.raya?'raya':''}"></i>${l.t}</span>`).join('');
+  }
+  svg.addEventListener('pointermove',e=>{ if(!o||!o.info)return;
+    const r=svg.getBoundingClientRect(), px=e.clientX-r.left; let v=inv(px);
+    if(v<o.x[0]||v>o.x[1]){nota.hidden=true;guia.setAttribute('visibility','hidden');return;}
+    if(o.entero)v=Math.round(v);
+    nota.innerHTML=o.info(v); nota.hidden=false;
+    guia.setAttribute('x1',ex(v));guia.setAttribute('x2',ex(v));guia.setAttribute('visibility','visible');
+    const izq=ex(v)+12+nota.offsetWidth>r.width?ex(v)-12-nota.offsetWidth:ex(v)+12;
+    nota.style.left=Math.max(0,izq)+'px'; nota.style.top=(svg.offsetTop+14)+'px'; });
+  svg.addEventListener('pointerleave',()=>{nota.hidden=true;guia&&guia.setAttribute('visibility','hidden')});
+  new ResizeObserver(()=>dibujar()).observe(svg);
+  return {dibujar,svg,valorX:e=>inv(e.clientX-svg.getBoundingClientRect().left),valorY:e=>invY(e.clientY-svg.getBoundingClientRect().top)};
+}
+
+// Controles deslizantes. Devuelve los valores y avisa cuando cambian
+function controles(cont,lista,alCambiar){
+  const caja=document.createElement('div'); caja.className='controles'; cont.append(caja);
+  const v={}, el={};
+  for(const c of lista){
+    const d=document.createElement('div'), id=cont.id+'-'+c.id;
+    d.innerHTML=`<label for="${id}">${c.t}<output for="${id}"></output></label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.paso}" value="${c.ini}">`;
+    caja.append(d); const i=d.querySelector('input'), o=d.querySelector('output');
+    const leer=()=>{v[c.id]=c.f?c.f(+i.value):+i.value; o.textContent=c.ver?c.ver(v[c.id]):num(v[c.id],c.dec||0);
+      i.setAttribute('aria-valuetext',o.textContent)};
+    i.addEventListener('input',()=>{leer();alCambiar()}); leer(); el[c.id]={caja:d,poner:x=>{i.value=x;leer()}};
+  }
+  return {v,el,reiniciar(){for(const c of lista)el[c.id].poner(c.ini);alCambiar()}};
+}
+function armar(id){ const s=document.getElementById(id); if(!s)return null;
+  const g=document.createElement('div'), r=document.createElement('p'); g.className='graficas'; r.className='resultado'; r.setAttribute('aria-live','polite');
+  return {s,g,r,fin(rein){const b=document.createElement('button');b.type='button';b.textContent='Reiniciar';b.onclick=rein;s.append(g,r,b)}}; }
+
+/* ---------- Capítulo 3, simulación 1: tabla de vida ---------- */
+{ const a=armar('sim-tabla');
+  if(a){ const EJ={
+      caracoles:{t:'Caracoles',s:[.8,.1,0,0,0],m:[0,2.5,3,0,0,0]},
+      larga:{t:'Vida larga, pocos bebés',s:[.6,.9,.9,.9,.5],m:[0,0,.6,.6,.6,.6]},
+      muchos:{t:'Muchos bebés, pocos sobreviven',s:[.01,.5,.5,.5,.5],m:[0,100,150,150,150,150]}};
+    let ej='caracoles';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="tabla" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    caja.innerHTML='<table><thead><tr><th>Edad (x)</th><th>s<sub>x</sub></th><th>m<sub>x</sub></th><th>l<sub>x</sub></th><th>l<sub>x</sub>m<sub>x</sub></th></tr></thead><tbody>'
+      +[0,1,2,3,4,5].map(x=>`<tr><td>${x}</td><td>${x<5?`<input type="number" id="sim-tabla-s${x}" min="0" max="1" step="0.05" aria-label="Sobrevivencia de la edad ${x} a la ${x+1}">`:'0'}</td><td>${x?`<input type="number" id="sim-tabla-m${x}" min="0" step="0.1" aria-label="Bebés por individuo de edad ${x}">`:'0'}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Curva de sobrevivencia'), g2=grafica(a.g,'Crecimiento de la población');
+    const S=[0,1,2,3,4].map(x=>caja.querySelector('#sim-tabla-s'+x)), M=[1,2,3,4,5].map(x=>caja.querySelector('#sim-tabla-m'+x)), filas=caja.querySelectorAll('tbody tr');
+    const lim=(v,b)=>Math.min(b,Math.max(0,isFinite(v)?v:0));
+    const pinta=()=>{ const s=S.map(i=>lim(+i.value,1)), m=[0,...M.map(i=>lim(+i.value,1e6))], l=[1];
+      s.forEach((v,x)=>l.push(l[x]*v));
+      const lm=l.map((v,x)=>v*m[x]), R0=lm.reduce((p,q)=>p+q,0), T=15;
+      filas.forEach((f,x)=>{f.cells[3].textContent=num(l[x],l[x]&&l[x]<.01?4:3);f.cells[4].textContent=num(lm[x],3)});
+      const vivos=l.map((v,x)=>[x,v*1000]).filter(p=>p[1]>0).map(([x,v])=>[x,Math.log10(v)]);
+      g1.dibujar({x:[0,5],y:[Math.min(0,Math.floor(vivos[vivos.length-1][1])),3],ejex:'Edad',ejey:'log₁₀ (sobrevivientes)',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:vivos}],
+        info:x=>`Edad ${x}<br>De 1 000 quedan ${num(l[x]*1000,l[x]&&l[x]*1000<10?1:0)}`});
+      // Proyección: cada año todos envejecen (o mueren) y luego se reproducen
+      let n=[100,0,0,0,0,0]; const suma=()=>n.reduce((p,q)=>p+q,0), P=[[0,100]];
+      for(let t=1;t<=T;t++){ n=[0,...s.map((v,x)=>v*n[x])]; n[0]=n.reduce((p,q,x)=>p+q*m[x],0); P.push([t,suma()]); }
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.map(p=>p[1]))*1.1],ejex:'Años',ejey:'N',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:P}],info:t=>`Año ${t}<br>N = ${num(P[t][1],P[t][1]<10?1:0)}`});
+      if(R0<=0){a.r.textContent='R₀ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const G=lm.reduce((p,q,x)=>p+x*q,0)/R0, ra=Math.log(R0)/G;
+      let lo=-60,hi=60; for(let i=0;i<200;i++){const r=(lo+hi)/2; lm.reduce((p,q,x)=>p+q*Math.exp(-r*x),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, que=Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.';
+      a.r.innerHTML=`R₀ = ${num(R0,2)} &nbsp; G = ${num(G,2)} años<br>r aproximado = ${num(ra,3)} &nbsp; r exacto = ${num(r,3)} &nbsp; λ = ${num(Math.exp(r),2)}<br>${que}`; };
+    const cargar=()=>{EJ[ej].s.forEach((v,i)=>S[i].value=v);EJ[ej].m.slice(1).forEach((v,i)=>M[i].value=v);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 3, simulación 2: tamaño de las parcelas ---------- */
+{ const a=armar('sim-parcelas');
+  if(a){ const L=100, NI=400, LADOS=[2,4,5,10,20,25]; let c, tipo='Agregada', P=[], I=[];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=['Azarosa','Regular','Agregada'].map(t=>`<label><input type="radio" name="parcelas" value="${t}" ${t===tipo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Mapa de los individuos'), g2=grafica(a.g,'Varianza / promedio');
+    const U=Math.random, normal=()=>Math.sqrt(-2*Math.log(1-U()))*Math.cos(2*Math.PI*U()), dar=v=>((v%L)+L)%L;
+    const cociente=d=>{ const k=L/d, n=new Array(k*k).fill(0); for(const [x,y] of P)n[Math.floor(x/d)*k+Math.floor(y/d)]++;
+      const m=NI/n.length; return n.reduce((s,v)=>s+(v-m)**2,0)/(n.length-1)/m; };
+    const margen=d=>2*Math.sqrt(2/((L/d)**2-1));
+    const pinta=()=>{ const d=c.v.d, q=I[LADOS.indexOf(d)], e=margen(d);
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'Metros',ejey:'Metros',disp:P,malla:Array.from({length:L/d+1},(_,i)=>i*d)});
+      g2.dibujar({x:[0,26],y:[0,Math.max(2.5,...I)*1.1],ejex:'Lado de la parcela (m)',ejey:'σ² / promedio',horiz:[1],
+        banda:[...LADOS.map(v=>[v,1+margen(v)]),...[...LADOS].reverse().map(v=>[v,Math.max(0,1-margen(v))])],
+        series:[{c:AZUL,puntos:1,p:LADOS.map((v,i)=>[v,I[i]])}],marcas:[{x:d,y:q,lleno:1}]});
+      const que=q>1+e?'La distribución parece agregada.':q<1-e?'La distribución parece regular.':'El resultado es compatible con una distribución azarosa.';
+      a.r.textContent=`Con ${(L/d)**2} parcelas de ${d} × ${d} m hay en promedio ${num(NI*d*d/L/L,2)} individuos por parcela y la varianza es ${num(q*NI*d*d/L/L,2)}. Varianza / promedio = ${num(q,2)}. ${que}`; };
+    const nueva=()=>{ if(tipo==='Azarosa')P=Array.from({length:NI},()=>[U()*L,U()*L]);
+      else if(tipo==='Regular'){ // cada individuo nuevo se ubica, entre 15 sitios al azar, en el más alejado de los demás
+        const w=v=>{v=Math.abs(v);return Math.min(v,L-v)}; P=[];
+        while(P.length<NI){ let mejor=null, dm=-1;
+          for(let k=0;k<15;k++){ const q=[U()*L,U()*L]; let m=1e9; for(const p of P){const e=w(p[0]-q[0])**2+w(p[1]-q[1])**2; if(e<m)m=e}
+            if(m>dm){dm=m;mejor=q} } P.push(mejor); } }
+      else { const g=Array.from({length:20},()=>[U()*L,U()*L]); P=Array.from({length:NI},(_,i)=>[dar(g[i%20][0]+4*normal()),dar(g[i%20][1]+4*normal())]); }
+      I=LADOS.map(cociente); pinta(); };
+    c=controles(a.s,[{id:'d',t:'Lado de la parcela',min:0,max:5,paso:1,ini:3,f:i=>LADOS[i],ver:d=>d+' m'}],()=>pinta());
+    fs.addEventListener('change',e=>{tipo=e.target.value;nueva()});
+    a.fin(()=>c.reiniciar());
+    const b=document.createElement('button'); b.type='button'; b.textContent='Nueva muestra'; b.onclick=nueva; a.s.append(b);
+    nueva(); } }
+
+/* ---------- Capítulo 4, simulación 1: exponencial y logístico ---------- */
+{ const a=armar('sim-crecimiento');
+  if(a){ const T=50; let c;
+    const g1=grafica(a.g,'Tamaño de la población'), g2=grafica(a.g,'Crecimiento por individuo');
+    const pinta=()=>{ const {r,K,N0}=c.v;
+      const E=t=>N0*Math.exp(r*t), L=t=>K/(1+(K/N0-1)*Math.exp(-r*t));
+      const ts=Array.from({length:251},(_,i)=>i*T/250), ymax=Math.max(K,N0)*1.3;
+      const ley=[{c:NARANJA,t:'Exponencial'},{c:AZUL,t:'Logístico'}];
+      g1.dibujar({x:[0,T],y:[0,ymax],ejex:'Tiempo',ejey:'N',horiz:[K],
+        leyenda:[...ley,{c:GRIS,raya:1,t:'K'}],
+        series:[{c:NARANJA,p:ts.map(t=>[t,E(t)])},{c:AZUL,w:2.5,p:ts.map(t=>[t,L(t)])}],
+        info:t=>`Tiempo ${num(t,1)}<br>Exponencial: ${num(E(t))}<br>Logístico: ${num(L(t))}`});
+      const lo=Math.min(0,r*(1-ymax/K),r)*1.1, hi=Math.max(0,r,r*(1-ymax/K))*1.25||0.1;
+      g2.dibujar({x:[0,ymax],y:[lo,hi],ejex:'N',ejey:'(dN/dt) / N',leyenda:ley,vert:[{x:K,raya:1}],
+        series:[{c:NARANJA,p:[[0,r],[ymax,r]]},{c:AZUL,w:2.5,p:[[0,r],[ymax,r*(1-ymax/K)]]}],
+        info:n=>`N = ${num(n)}<br>Exponencial: ${num(r,3)}<br>Logístico: ${num(r*(1-n/K),3)}`});
+      a.r.textContent=`Tiempo de duplicación del modelo exponencial: ${num(Math.LN2/r,1)} unidades de tiempo. El crecimiento máximo del modelo logístico es de ${num(r*K/4,1)} individuos por unidad de tiempo, cuando N = ${num(K/2)}.`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.02,max:.6,paso:.01,ini:.24,dec:2},
+      {id:'K',t:'Capacidad de carga (K)',min:50,max:500,paso:10,ini:200},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:600,paso:1,ini:5}],pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 2: caos ---------- */
+{ const a=armar('sim-caos');
+  if(a){ const K=100, paso=(n,r)=>n+r*n*(1-n/K); let c;
+    const g1=grafica(a.g,'Dos poblaciones casi iguales'), g2=grafica(a.g,'Valores de N a largo plazo');
+    const nube=[]; for(let i=0;i<=340;i++){ const r=1.5+1.5*i/340; let n=37;
+      for(let k=0;k<600;k++)n=paso(n,r); const ya=new Set();
+      for(let k=0;k<70;k++){n=paso(n,r);const y=Math.round(n*2)/2;if(!ya.has(y)){ya.add(y);nube.push([r,n])}} }
+    // Comportamiento a largo plazo: exponente de Lyapunov y periodo del ciclo
+    const largo=r=>{ let n=37,L=0; for(let i=0;i<20000;i++)n=paso(n,r);
+      const n0=n; for(let i=0;i<4000;i++){L+=Math.log(Math.abs(1+r-2*r*n/K)+1e-300);n=paso(n,r)}
+      if(L/4000>0.005)return 'caos';
+      n=n0; for(let p=1;p<=64;p++){n=paso(n,r);if(Math.abs(n-n0)<1e-2)return p} return 'ciclo largo'; };
+    const pinta=()=>{ const {r,N0,dif}=c.v, T=50, A=[N0],B=[N0+dif];
+      for(let t=1;t<=T;t++){A.push(paso(A[t-1],r));B.push(paso(B[t-1],r))}
+      g1.dibujar({x:[0,T],y:[0,140],ejex:'Tiempo',ejey:'N',entero:1,
+        leyenda:[{c:NARANJA,t:`N₀ = ${N0+dif}`},{c:AZUL,t:`N₀ = ${N0}`}],
+        series:[{c:NARANJA,w:1.5,puntos:1,p:B.map((n,t)=>[t,n])},{c:AZUL,w:1.5,puntos:1,p:A.map((n,t)=>[t,n])}],
+        info:t=>`Tiempo ${t}<br>N₀ = ${N0+dif}: ${num(B[t],1)}<br>N₀ = ${N0}: ${num(A[t],1)}`});
+      g2.dibujar({x:[1.5,3],y:[0,140],ejex:'r',ejey:'N',nube,vert:r>=1.5?[{x:r,c:NARANJA,w:2}]:[],
+        leyenda:[{c:NARANJA,t:'valor actual de r'}],info:v=>`r = ${num(v,2)}<br>clic para escoger`});
+      const p=largo(r), sep=A.findIndex((n,t)=>Math.abs(n-B[t])>10);
+      const que=p==='caos'?'Hay caos: la población nunca se repite.':p===1?(r>1?'La población oscila cada vez menos y se estabiliza en K.':'La población se estabiliza en K sin oscilar.')
+        :p==='ciclo largo'?'La población entra en un ciclo de muchos valores.':`La población entra en un ciclo que se repite cada ${p} unidades de tiempo.`;
+      a.r.textContent=`${que} ${p!=='caos'?'':sep<0?`Las dos poblaciones no se separan en más de 10 individuos en estas ${T} unidades de tiempo.`:`Las dos poblaciones se diferencian en más de 10 individuos por primera vez en el tiempo ${sep}.`}`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.1,max:3,paso:.01,ini:2.8,dec:2},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:90,paso:1,ini:10},
+      {id:'dif',t:'Diferencia inicial',min:-6,max:0,paso:1,ini:-2,f:x=>10**x,ver:x=>String(+x.toFixed(6))}],pinta);
+    g2.svg.style.cursor='pointer';
+    g2.svg.addEventListener('click',e=>{const v=g2.valorX(e);if(v>=1.5&&v<=3){c.el.r.poner(v);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 3: cosecha ---------- */
+{ const a=armar('sim-cosecha');
+  if(a){ const K=1000, T=100, INI=10, MAL=40; let c, modo='cuota';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="cosecha" value="cuota" checked> Cuota fija</label><label><input type="radio" name="cosecha" value="esfuerzo"> Esfuerzo constante</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Productividad y cosecha'), g2=grafica(a.g,'Tamaño de la población');
+    const pinta=()=>{ const {r,H,E,mal}=c.v, cuota=modo==='cuota', max=r*K/4;
+      c.el.H.caja.hidden=!cuota; c.el.E.caja.hidden=cuota;
+      const G=n=>r*n*(1-n/K), C=n=>cuota?H:E*n;
+      const eq=[]; if(cuota){const D=1-H/max; if(H===0)eq.push({x:K,lleno:1}); else if(D>1e-9)eq.push({x:K/2*(1-Math.sqrt(D))},{x:K/2*(1+Math.sqrt(D)),lleno:1}); else if(D>-1e-9)eq.push({x:K/2});}
+      else if(E<r)eq.push({x:K*(1-E/r),lleno:1});
+      for(const q of eq)q.y=C(q.x);
+      const ns=Array.from({length:101},(_,i)=>i*K/100), tope=max*1.35;
+      g1.dibujar({x:[0,K],y:[0,tope],ejex:'N',ejey:'Individuos por año',marcas:eq.filter(q=>q.y<=tope),
+        leyenda:[{c:AZUL,t:'Productividad'},{c:NARANJA,t:'Cosecha'}],
+        series:[{c:AZUL,w:2.5,p:ns.map(n=>[n,G(n)])},{c:NARANJA,p:[[0,C(0)],[K,C(K)]]}],
+        info:n=>`N = ${num(n)}<br>Productividad: ${num(G(n))}<br>Cosecha: ${num(C(n))}`});
+      const dt=.05, P=[[0,K]]; let n=K, ext=null, total=0;
+      for(let i=1;i<=T/dt;i++){ const t=i*dt, cos=t>INI, f=x=>x<=0?0:G(x)-(cos?C(x):0);
+        const k1=f(n),k2=f(n+dt*k1/2),k3=f(n+dt*k2/2),k4=f(n+dt*k3); if(cos&&n>0)total+=C(n)*dt;
+        n=Math.max(0,n+dt*(k1+2*k2+2*k3+k4)/6);
+        if(Math.abs(t-MAL)<dt/2)n*=1-mal/100;
+        if(n<1&&ext===null){ext=t;n=0} if(ext!==null)n=0; P.push([t,n]); }
+      g2.dibujar({x:[0,T],y:[0,K*1.1],ejex:'Años',ejey:'N',leyenda:[{c:AZUL,t:'Población'},{c:GRIS,raya:1,t:'comienza la cosecha'+(mal?' / mal año':'')}],
+        vert:[{x:INI,raya:1},...(mal?[{x:MAL,raya:1}]:[])],series:[{c:AZUL,w:2.5,p:P}],
+        info:t=>`Año ${num(t)}<br>N = ${num(P[Math.round(t/dt)][1])}`});
+      const fin=P[P.length-1][1], y=C(fin);
+      const baja=ext===null&&P[P.length-1][1]<P[P.length-201][1]-1;
+      a.r.textContent=(ext!==null?`La población se extingue en el año ${num(ext)}.`
+        :`En el año ${T} quedan ${num(fin)} individuos y se cosechan ${num(y)} por año${baja?', pero la población sigue disminuyendo':''}.`)
+        +` La cosecha máxima sostenible de esta población es de ${num(max)} individuos por año. Cosecha total: ${num(total)}.`; };
+    c=controles(a.s,[{id:'H',t:'Cuota (individuos por año)',min:0,max:160,paso:1,ini:90},
+      {id:'E',t:'Esfuerzo (fracción cosechada por año)',min:0,max:.6,paso:.01,ini:.18,dec:2},
+      {id:'r',t:'Tasa de crecimiento (r)',min:.1,max:.6,paso:.02,ini:.4,dec:2},
+      {id:'mal',t:'Mortalidad en el mal año',min:0,max:80,paso:5,ini:0,ver:x=>x+'%'}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+/* ---------- Capítulo 5, simulación 1: matriz de Leslie ---------- */
+{ const a=armar('sim-leslie');
+  if(a){ const EJ={
+      texto:{t:'Ejemplo del texto',F:[1.6,1.5,.25,0],P:[.8,.5,.25],N:[200,0,0,0]},
+      una:{t:'Una sola reproducción',F:[0,3,0,0],P:[.4,0,0],N:[200,0,0,0]},
+      baja:{t:'Población que disminuye',F:[0,0,.9,.9],P:[.6,.85,.9],N:[200,200,200,200]}};
+    const COL=[AZUL,NARANJA,VERDE,MORADO], K=[0,1,2,3], T=20; let ej='texto';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="leslie" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    const campo=(id,i,max,paso,que)=>`<input type="number" id="sim-leslie-${id}${i+1}" min="0" ${max?`max="${max}"`:''} step="${paso}" aria-label="${que} ${i+1}">`;
+    caja.innerHTML='<table><thead><tr><th>Clase</th><th>F<sub>i</sub></th><th>P<sub>i</sub></th><th>N<sub>i</sub>(0)</th><th>n<sub>i</sub></th><th>v<sub>i</sub></th></tr></thead><tbody>'
+      +K.map(i=>`<tr><td>${i+1}</td><td>${campo('F',i,0,.1,'Fertilidad de la clase')}</td><td>${i<3?campo('P',i,1,.05,'Probabilidad de pasar a la siguiente clase desde la clase'):'0'}</td><td>${campo('N',i,0,50,'Número inicial de individuos de la clase')}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Individuos de cada clase'), g2=grafica(a.g,'Proporción de cada clase');
+    const E=(id,n)=>K.slice(0,n).map(i=>caja.querySelector(`#sim-leslie-${id}${i+1}`)), EF=E('F',4), EP=E('P',3), EN=E('N',4), filas=caja.querySelectorAll('tbody tr');
+    const lee=(i,b)=>Math.min(b,Math.max(0,+i.value||0));
+    const pinta=()=>{ const F=EF.map(i=>lee(i,1e4)), P=[...EP.map(i=>lee(i,1)),0], N0=EN.map(i=>lee(i,1e6));
+      const l=[1,P[0],P[0]*P[1],P[0]*P[1]*P[2]], fl=F.map((f,i)=>f*l[i]), R0=fl.reduce((p,q)=>p+q,0);
+      // Autovalor dominante con la ecuación de Euler-Lotka: suma de F_i l_i / λ^i = 1
+      let lo=-40,hi=40; if(R0>0)for(let k=0;k<200;k++){const r=(lo+hi)/2; fl.reduce((p,q,i)=>p+q*Math.exp(-r*(i+1)),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, L=R0>0?Math.exp(r):0;
+      let w=null,v=null;
+      if(R0>0){ w=l.map((x,i)=>x/L**i); const s=w.reduce((p,q)=>p+q,0); w=w.map(x=>x/s);
+        v=[0,0,0,0]; v[3]=F[3]/L; for(let i=2;i>=0;i--)v[i]=(F[i]+P[i]*v[i+1])/L; }
+      filas.forEach((f,i)=>{f.cells[4].textContent=w?num(w[i]*100,1)+'%':'–';f.cells[5].textContent=v?num(v[i],2):'–'});
+      const X=[N0]; for(let t=1;t<=T;t++){const n=X[t-1];X.push([F.reduce((p,f,i)=>p+f*n[i],0),P[0]*n[0],P[1]*n[1],P[2]*n[2]])}
+      const tot=X.map(n=>n.reduce((p,q)=>p+q,0)), logs=X.flat().filter(x=>x>0).map(Math.log10);
+      const y0=Math.max(-3,Math.min(0,Math.floor(Math.min(0,...logs)))), y1=Math.max(1,Math.ceil(Math.max(0,...logs)));
+      const ley=K.map(i=>({c:COL[i],t:'Clase '+(i+1)}));
+      g1.dibujar({x:[0,T],y:[y0,y1],ejex:'Tiempo',ejey:'log₁₀ (individuos)',entero:1,leyenda:ley,
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,n[i]]).filter(q=>q[1]>0).map(([t,n])=>[t,Math.log10(n)])})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+K.map(i=>`Clase ${i+1}: ${num(X[t][i],X[t][i]<10?1:0)}`).join('<br>')});
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Tiempo',ejey:'Proporción',entero:1,leyenda:[...ley,{c:GRIS,raya:1,t:'Estable'}],horiz:w?w.filter(x=>x>0):[],
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,tot[t]>0?n[i]/tot[t]:NaN]).filter(q=>isFinite(q[1]))})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+(tot[t]>0?K.map(i=>`Clase ${i+1}: ${num(X[t][i]/tot[t]*100,1)}%`).join('<br>'):'No quedan individuos')});
+      if(R0<=0){a.r.textContent='λ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const mcd=(p,q)=>q?mcd(q,p%q):p, per=fl.reduce((p,q,i)=>q>0?mcd(i+1,p):p,0);
+      const extinta=tot[T]<=0, que=extinta?'Los individuos iniciales ya no van a tener más crías, así que esta población se extingue aunque λ no sea cero.'
+        :(Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.')
+        +(per>1?` La estructura de edades no se estabiliza: oscila cada ${per} unidades de tiempo.`:'');
+      a.r.innerHTML=`λ = ${num(L,2)} &nbsp; r = ${num(r,2)} &nbsp; R₀ = ${num(R0,2)} &nbsp; Total en el tiempo ${T}: ${num(tot[T],tot[T]>0&&tot[T]<10?1:0)}<br>${que}`; };
+    const cargar=()=>{const e=EJ[ej];e.F.forEach((x,i)=>EF[i].value=x);e.P.forEach((x,i)=>EP[i].value=x);e.N.forEach((x,i)=>EN[i].value=x);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 5, simulación 2: tortugas (datos de Crouse y colaboradores, 1987) ---------- */
+{ const a=armar('sim-tortugas');
+  if(a){ const S=[.6747,.7857,.6758,.7425,.8091,.8091,.8091], D=[1,7,8,6,1,1,32], H=[0,0,0,0,127,4,80], T=60;
+    const GR=[{id:'h',t:'Huevos y recién nacidos',e:[0],c:NARANJA},{id:'p',t:'Juveniles pequeños',e:[1],c:VERDE},{id:'g',t:'Juveniles grandes',e:[2],c:AZUL},{id:'s',t:'Subadultos',e:[3],c:MORADO},{id:'a',t:'Hembras adultas',e:[4,5,6],c:'#333333'}];
+    // red[i] = fracción de la mortalidad del estado i que se evita
+    const matriz=red=>{ const M=H.map(()=>Array(7).fill(0)); M[0]=[...H];
+      S.forEach((s,i)=>{ const p=1-(1-s)*(1-red[i]), d=D[i], pasa=d===1?p:p>1-1e-9?1/d:p**d*(1-p)/(1-p**d);
+        M[i][i]+=p-pasa; if(i<6)M[i+1][i]=pasa; }); return M; };
+    const por=(M,n)=>M.map(f=>f.reduce((p,q,j)=>p+q*n[j],0));
+    const dom=M=>{ let n=Array(7).fill(1),L=1; for(let k=0;k<3000;k++){n=por(M,n);const s=n.reduce((p,q)=>p+q,0);n=n.map(x=>x/s);if(k>50&&Math.abs(s-L)<1e-12){L=s;break}L=s;} return {L,n}; };
+    const red=f=>{const x=Array(7).fill(0);GR.forEach(g=>g.e.forEach(i=>x[i]=f(g)));return x};
+    const base=dom(matriz(red(()=>0))), ad=n=>n[4]+n[5]+n[6], ini=base.n.map(x=>x*1000/ad(base.n)), M0=matriz(red(()=>0));
+    const XS=Array.from({length:21},(_,i)=>i*5), CUR=GR.map(g=>XS.map(x=>dom(matriz(red(q=>q===g?x/100:0))).L));
+    let c; const g1=grafica(a.g,'Hembras adultas'), g2=grafica(a.g,'λ si se protege un solo estado');
+    const pinta=()=>{ const M=matriz(red(g=>c.v[g.id]/100)), {L}=dom(M); let n=ini,m=ini; const A=[ad(n)],B=[ad(m)];
+      for(let t=1;t<=T;t++){n=por(M,n);m=por(M0,m);A.push(ad(n));B.push(ad(m))}
+      g1.dibujar({x:[0,T],y:[0,Math.min(1e4,Math.max(1100,...A)*1.05)],ejex:'Años',ejey:'Hembras adultas',entero:1,
+        leyenda:[{c:AZUL,t:'Con protección'},{c:GRIS,raya:1,t:'Sin cambios'}],
+        series:[{c:GRIS,raya:1,p:B.map((v,t)=>[t,v])},{c:AZUL,w:2.5,p:A.map((v,t)=>[t,v])}],
+        info:t=>`Año ${t}<br>Con protección: ${num(A[t])}<br>Sin cambios: ${num(B[t])}`});
+      g2.dibujar({x:[0,100],y:[.9,Math.ceil(Math.max(...CUR.flat())*20)/20],ejex:'Reducción de la mortalidad (%)',ejey:'λ',horiz:[1],
+        leyenda:GR.map(g=>({c:g.c,t:g.t})),series:GR.map((g,k)=>({c:g.c,p:XS.map((x,i)=>[x,CUR[k][i]])})),
+        info:x=>{const i=Math.round(x/5);return `Reducción de ${XS[i]}%<br>`+GR.map((g,k)=>`${g.t}: ${num(CUR[k][i],3)}`).join('<br>')}});
+      const cambio=(L-1)*100;
+      a.r.innerHTML=`λ = ${num(L,3)}. A largo plazo la población ${Math.abs(cambio)<.05?'se mantiene casi constante':`${cambio>0?'aumenta':'disminuye'} ${num(Math.abs(cambio),1)}% por año`}.<br>`
+        +`En el año ${T} hay ${num(A[T])} hembras adultas`+'.'; };
+    c=controles(a.s,GR.map(g=>({id:g.id,t:g.t,min:0,max:100,paso:5,ini:0,ver:x=>`−${x}% (sobrevive ${num(1-(1-S[g.e[0]])*(1-x/100),2)})`.replace('−0%','0%')})),pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 1: competencia de Lotka-Volterra ---------- */
+{ const a=armar('sim-competencia');
+  if(a){ const R=.5, T=60, CASOS={ // K1, K2, α21 (efecto de 2 en 1), α12 (efecto de 1 en 2)
+      1:{t:'Caso 1: gana la especie 1',K1:200,K2:120,a21:.8,a12:.9}, 2:{t:'Caso 2: gana la especie 2',K1:120,K2:200,a21:.9,a12:.8},
+      3:{t:'Caso 3: coexisten',K1:150,K2:150,a21:.6,a12:.5}, 4:{t:'Caso 4: depende del comienzo',K1:150,K2:150,a21:1.6,a12:1.5}};
+    let c, caso='3';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(CASOS).map(([k,e])=>`<label><input type="radio" name="competencia" value="${k}" ${k===caso?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const {K1,K2,a21,a12,n1,n2}=c.v, dt=.1;
+      const f=(x,y)=>[R*x*(K1-x-a21*y)/K1,R*y*(K2-y-a12*x)/K2];
+      const paso=([x,y])=>{ const p=f(x,y),q=f(x+dt*p[0]/2,y+dt*p[1]/2),s=f(x+dt*q[0]/2,y+dt*q[1]/2),u=f(x+dt*s[0],y+dt*s[1]);
+        return [x+dt*(p[0]+2*q[0]+2*s[0]+u[0])/6,y+dt*(p[1]+2*q[1]+2*s[1]+u[1])/6].map(v=>Math.max(0,v)); };
+      const P=[[n1,n2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      const inv1=K1-a21*K2, inv2=K2-a12*K1, tope=3*Math.max(K1,K2), cero=1e-6;
+      const X=Math.min(tope,Math.max(K1,a12?K2/a12:0,n1))*1.08, Y=Math.min(tope,Math.max(K2,a21?K1/a21:0,n2))*1.08;
+      const eq=[{x:K1,y:0,lleno:inv2<-cero},{x:0,y:K2,lleno:inv1<-cero}];
+      if(inv1*inv2>cero){const D=1-a21*a12; eq.push({x:inv1/D,y:inv2/D,lleno:inv1>0});}
+      g1.dibujar({x:[0,X],y:[0,Y],ejex:'N₁',ejey:'N₂',marcas:[...eq,{x:n1,y:n2,c:VERDE}],
+        leyenda:[{c:AZUL,t:'Isoclina de 1'},{c:NARANJA,raya:1,t:'Isoclina de 2'},{c:'#222',t:'Camino'}],
+        series:[{c:AZUL,w:2.5,p:a21?[[0,K1/a21],[K1,0]]:[[K1,0],[K1,Y*1.1]]},{c:NARANJA,w:2.5,raya:1,p:a12?[[0,K2],[K2/a12,0]]:[[0,K2],[X*1.1,K2]]},{c:'#222',w:1.8,p:P}]});
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.flat())*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie 1'},{c:NARANJA,t:'Especie 2'}],
+        series:[{c:AZUL,w:2.5,p:P.map((v,i)=>[i*dt,v[0]])},{c:NARANJA,w:2.5,p:P.map((v,i)=>[i*dt,v[1]])}],
+        info:t=>{const v=P[Math.round(t/dt)];return `Tiempo ${num(t)}<br>Especie 1: ${num(v[0])}<br>Especie 2: ${num(v[1])}`}});
+      let que;
+      if(Math.abs(inv1)<=cero||Math.abs(inv2)<=cero)que='Los parámetros están justo en el límite entre dos casos.';
+      else if(inv1>0&&inv2>0)que=`Las dos especies coexisten. A largo plazo hay ${num(eq[2].x)} individuos de la especie 1 y ${num(eq[2].y)} de la especie 2.`;
+      else if(inv1>0)que='La especie 1 desplaza a la especie 2, sin importar cómo comiencen.';
+      else if(inv2>0)que='La especie 2 desplaza a la especie 1, sin importar cómo comiencen.';
+      else { let v=P[P.length-1]; for(let i=0;i<2e5&&v[0]>1&&v[1]>1;i++)v=paso(v);
+        que=v[0]>1&&v[1]>1?'El resultado depende de las condiciones iniciales, y aquí comienzan justo en la frontera.':`El resultado depende de las condiciones iniciales. Desde este punto gana la especie ${v[0]>v[1]?1:2}.`; }
+      const cmp=d=>Math.abs(d)<=cero?'=':d>0?'&gt;':'&lt;', rho=Math.sqrt(a21*a12);
+      a.r.innerHTML=`${que}<br>K₁ = ${K1} ${cmp(inv1)} α₂₁K₂ = ${num(a21*K2,1)} &nbsp; K₂ = ${K2} ${cmp(inv2)} α₁₂K₁ = ${num(a12*K1,1)}`
+        +(rho>0?`<br>Sobreposición de nichos ρ = ${num(rho,2)} &nbsp; κ₁/κ₂ = ${num(K1/K2*Math.sqrt(a12/a21),2)}`:''); };
+    const ini=CASOS[caso];
+    c=controles(a.s,[{id:'K1',t:'K₁',min:50,max:300,paso:10,ini:ini.K1},{id:'K2',t:'K₂',min:50,max:300,paso:10,ini:ini.K2},
+      {id:'a21',t:'α₂₁ (efecto de 2 en 1)',min:0,max:3,paso:.05,ini:ini.a21,dec:2},{id:'a12',t:'α₁₂ (efecto de 1 en 2)',min:0,max:3,paso:.05,ini:ini.a12,dec:2},
+      {id:'n1',t:'N₁ inicial',min:1,max:300,paso:1,ini:10},{id:'n2',t:'N₂ inicial',min:1,max:300,paso:1,ini:30}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.n1.poner(x);c.el.n2.poner(y);pinta()}});
+    const cargar=()=>{for(const k of ['K1','K2','a21','a12'])c.el[k].poner(CASOS[caso][k]);pinta()};
+    fs.addEventListener('change',e=>{caso=e.target.value;cargar()});
+    a.fin(()=>{c.el.n1.poner(10);c.el.n2.poner(30);cargar()}); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 2: competencia por dos recursos (Tilman, 1982) ---------- */
+{ const a=armar('sim-recursos');
+  if(a){ const r=1, m=.25, ab=.25, T=150, dt=.05, L=8, PEND=2.8;
+    const REQ=[[1,2],[2,1]], k=REQ.map(q=>q.map(x=>x*(r-m)/m)); // requerimientos mínimos R* de A y de B
+    const CONS={si:[[.1,.1*PEND],[.1*PEND,.1]],no:[[.1*PEND,.1],[.1,.1*PEND]]};
+    let c, modo='si';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="recursos" value="si" checked> Cada especie consume más del recurso que más la limita</label><label><input type="radio" name="recursos" value="no"> Consume más del recurso que limita a la otra</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Recursos'), g2=grafica(a.g,'Poblaciones');
+    const pinta=()=>{ const {S1,S2,nA,nB}=c.v, S=[S1,S2], C=CONS[modo];
+      const f=v=>{ const g=k.map(q=>r*Math.min(v[2]/(v[2]+q[0]),v[3]/(v[3]+q[1])));
+        return [v[0]*(g[0]-m),v[1]*(g[1]-m),...[0,1].map(j=>ab*(S[j]-v[2+j])-v[0]*C[0][j]*g[0]-v[1]*C[1][j]*g[1])]; };
+      const mas=(v,d,h)=>v.map((x,i)=>Math.max(0,x+h*d[i]));
+      const paso=v=>{ const p=f(v),q=f(mas(v,p,dt/2)),s=f(mas(v,q,dt/2)),u=f(mas(v,s,dt)); return mas(v,p.map((x,i)=>x+2*q[i]+2*s[i]+u[i]),dt/6); };
+      const P=[[nA,nB,S1,S2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      // Resultado a largo plazo: sigue hasta que algo se decide o ya no cambia
+      let v=P[P.length-1]; for(let i=0;i<4e4;i++)v=paso(v);
+      const igual=modo==='no'&&S1===S2&&nA===nB, entre=S2-2>(S1-2)/PEND&&S1-2>(S2-2)/PEND;
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'R₁',ejey:'R₂',marcas:[{x:S1,y:S2,c:VERDE},...(igual?[]:[{x:v[2],y:v[3],lleno:1}])],
+        leyenda:[{c:AZUL,t:'Isoclina de A'},{c:NARANJA,raya:1,t:'Isoclina de B'},{c:'#222',t:'Camino de los recursos'}],
+        series:[{c:'#bbb',w:1,p:[[2,2],[2+6/PEND,L]]},{c:'#bbb',w:1,p:[[2,2],[L,2+6/PEND]]},
+          {c:AZUL,w:2.5,p:[[1,L],[1,2],[L,2]]},{c:NARANJA,w:2.5,raya:1,p:[[2,L],[2,1],[L,1]]},{c:'#222',w:1.8,p:P.filter((_,i)=>i%4===0).map(q=>[q[2],q[3]])}],
+        flechas:[{x:1,y:2,dx:-C[0][0]*3.4,dy:-C[0][1]*3.4,c:AZUL},{x:2,y:1,dx:-C[1][0]*3.4,dy:-C[1][1]*3.4,c:NARANJA}]});
+      const Q=P.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,...Q.map(q=>Math.max(q[0],q[1])))*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie A'},{c:NARANJA,t:'Especie B'}],
+        series:[{c:AZUL,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:t=>{const q=Q[Math.round(t/(10*dt))];return `Tiempo ${num(t)}<br>Especie A: ${num(q[0],1)}<br>Especie B: ${num(q[1],1)}`}});
+      const A=v[0]>.05||igual&&entre, B=v[1]>.05||igual&&entre;
+      const que=A&&B?(modo==='si'||!entre?'Las dos especies coexisten.':'Comienzan justo en la frontera entre los dos resultados.')
+        :A||B?`${modo==='no'&&entre?'El resultado depende de las condiciones iniciales. Desde este punto g':'G'}ana la especie ${A?'A':'B'}.`:'Ninguna de las dos especies sobrevive.';
+      a.r.innerHTML=`${que}<br>Punto de abastecimiento: R₁ = ${num(S1,1)}, R₂ = ${num(S2,1)}. ${igual&&entre?'':`Los recursos terminan en R₁ = ${num(v[2],2)}, R₂ = ${num(v[3],2)}.`}`; };
+    c=controles(a.s,[{id:'S1',t:'Abastecimiento de R₁',min:0,max:L,paso:.1,ini:2,dec:1},{id:'S2',t:'Abastecimiento de R₂',min:0,max:L,paso:.1,ini:3,dec:1},
+      {id:'nA',t:'Población inicial de A',min:1,max:30,paso:1,ini:1},{id:'nB',t:'Población inicial de B',min:1,max:30,paso:1,ini:1}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&x<=L&&y>=0&&y<=L){c.el.S1.poner(x);c.el.S2.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+}
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
