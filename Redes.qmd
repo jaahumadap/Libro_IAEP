@@ -1,0 +1,588 @@
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Mutualismo y redes de interacciones
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+library(patchwork)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+verde   <- "#00b894"
+morado  <- "#8e44ad"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          strip.text       = element_text(hjust = 0, face = "bold"),
+          legend.position  = "top",
+          legend.title     = element_blank())
+)
+
+punta <- arrow(length = unit(0.18, "cm"), type = "closed")
+
+# Un esquema sin cuadrícula ni números en los ejes
+esquema <- function(xmax, ymax, x, y) list(
+  coord_cartesian(xlim = c(0, xmax), ylim = c(0, ymax), expand = FALSE, clip = "off"),
+  labs(x = x, y = y),
+  theme(panel.grid.major = element_blank(), legend.position = "none",
+        axis.text = element_text(size = 11, colour = "#333333"), plot.margin = margin(8, 14, 4, 4)))
+
+flecha <- function(x, y, xend, yend, col = "#333333", ancho = 0.7)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linewidth = ancho, arrow = punta)
+
+recta <- function(x, y, xend, yend, col, tipo = "solid", ancho = 1.1)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linetype = tipo, linewidth = ancho)
+
+# Resuelve un sistema de ecuaciones diferenciales (Runge-Kutta de cuarto orden)
+resuelve <- function(f, y, tiempo, dt = 0.01, cada = 10) {
+  pasos <- round(tiempo / dt); m <- matrix(y, pasos + 1, length(y), byrow = TRUE)
+  for (i in seq_len(pasos)) {
+    k1 <- f(y); k2 <- f(y + dt / 2 * k1); k3 <- f(y + dt / 2 * k2); k4 <- f(y + dt * k3)
+    y <- y + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4); m[i + 1, ] <- y
+  }
+  i <- seq(1, pasos + 1, by = cada)
+  data.frame(t = (i - 1) * dt, m[i, , drop = FALSE])
+}
+
+# Cajas para los diagramas de flujo
+caja <- function(x, y, t, col = "#333333", w = 0.9, h = 0.6) list(
+  annotate("rect", xmin = x - w, xmax = x + w, ymin = y - h, ymax = y + h, fill = "white", colour = col, linewidth = 0.9),
+  annotate("text", x = x, y = y, label = t, size = 6, colour = "#222222"))
+letra <- function(x, y, t) annotate("text", x = x, y = y, label = t, size = 5, colour = "#333333", parse = TRUE)
+diagrama <- function(x, y) list(coord_equal(xlim = x, ylim = y, expand = FALSE, clip = "off"), theme_void())
+
+# Un equilibrio: punto lleno si es estable, blanco si no
+equilibrio <- function(x, y, estable = TRUE)
+  annotate("point", x = x, y = y, size = 3.4, shape = 21, stroke = 1, colour = "#222222", fill = if (estable) "#222222" else "white")
+```
+
+En los capítulos anteriores consideramos lo que sucede cuando dos especies compiten, cuando una se alimenta de la otra o cuando una vive a expensas de la otra. De las interacciones de la tabla que presentamos en el capítulo sobre competencia nos falta aquella donde ambas especies se benefician, el mutualismo, y con ella empezaremos este capítulo.
+
+Sin embargo, en la naturaleza las especies casi nunca interactúan de dos en dos. Un zorro consume conejos y ratones, los conejos consumen pastos y estos pastos compiten con otras plantas, de manera que un cambio en cualquiera de estas poblaciones puede afectar a las demás. ¿Qué sucede cuando agregamos una tercera especie a nuestros modelos? ¿Y qué sucede cuando la comunidad tiene decenas o cientos de especies? El estudio detallado de las comunidades está por fuera de los objetivos de este libro. Aquí nos limitaremos a examinar cómo la dinámica de una población depende de las otras especies con las que está conectada, primero con dos especies, luego con tres y finalmente con muchas.
+
+## Mutualismo
+
+Como mencionamos en el capítulo sobre competencia, los mutualismos son muy abundantes en la naturaleza, en especial en las interacciones entre plantas y animales. Existen muchos ejemplos, como las hormigas que protegen a las plantas donde viven, los insectos, aves y murciélagos que polinizan flores, los mamíferos que dispersan semillas y los hongos que forman micorrizas con las raíces de las plantas, a las cuales suministran nutrientes a cambio de azúcares.
+
+En todos estos casos cada una de las especies obtiene un beneficio (alimento, transporte o protección) pero también incurre en un costo, pues producir néctar, frutos o sitios de refugio requiere energía. Hablamos de mutualismo cuando el beneficio es mayor que el costo para ambas especies, es decir, cuando la presencia de cada una aumenta la tasa de crecimiento poblacional de la otra.
+
+Desde el punto de vista de la dinámica de poblaciones es importante distinguir dos tipos de mutualismo, dependiendo de si la especie puede vivir o no en ausencia de la otra:
+
+-   En un mutualismo **facultativo** la especie puede mantener una población sin la otra, aunque ésta será más pequeña. Este es el caso de muchos árboles con frutos carnosos cuyas semillas son dispersadas por varias especies de aves.
+-   En un mutualismo **obligatorio** la especie se extingue en ausencia de la otra. El ejemplo clásico es el de los higuerones y las avispas que los polinizan, pues las avispas solamente se reproducen dentro de los higos y los higuerones no producen semillas sin ellas.
+
+Nótese que la relación no tiene que ser simétrica, pues el mutualismo puede ser obligatorio para una de las especies y facultativo para la otra.
+
+### Un modelo sencillo
+
+El primer modelo de mutualismo fue propuesto por Gause y Witt en 1935 [@HaleValdovinos2021] y es una modificación del modelo de competencia de Lotka-Volterra. En la competencia, cada individuo de la otra especie disminuye la tasa de crecimiento de la población. En el mutualismo sucede lo contrario, y por lo tanto basta con cambiar el signo de los coeficientes de interacción:
+
+$$
+\begin{aligned}
+\frac{dN_1}{dt} &= r_1N_1\left(\frac{K_1-N_1+\alpha_{21}N_2}{K_1}\right) \\
+\frac{dN_2}{dt} &= r_2N_2\left(\frac{K_2-N_2+\alpha_{12}N_1}{K_2}\right)
+\end{aligned}
+$$ {#eq-mutualismo}
+
+donde $\alpha_{21}$ es el efecto de un individuo de la especie 2 sobre la especie 1 y $\alpha_{12}$ es el efecto de un individuo de la especie 1 sobre la especie 2, igual que en el capítulo sobre competencia. Las isoclinas de crecimiento cero se obtienen igualando cada una de las ecuaciones a cero:
+
+$$
+N_1=K_1+\alpha_{21}N_2 \qquad\qquad N_2=K_2+\alpha_{12}N_1
+$$
+
+Nótese que las dos isoclinas son líneas rectas, pero a diferencia de la competencia ahora tienen pendiente positiva, es decir, entre más individuos haya de una especie, mayor es el número de individuos que puede tener la otra. El punto donde se cruzan se encuentra reemplazando una ecuación en la otra:
+
+$$
+N_1^*=\frac{K_1+\alpha_{21}K_2}{1-\alpha_{12}\alpha_{21}} \qquad\qquad N_2^*=\frac{K_2+\alpha_{12}K_1}{1-\alpha_{12}\alpha_{21}}
+$$
+
+Es fácil ver que el resultado depende del producto de los dos coeficientes. Si $\alpha_{12}\alpha_{21}<1$ las isoclinas se cruzan en un equilibrio estable, en el que las dos especies son más abundantes que cuando están solas (@fig-mutualismo, izquierda). Por el contrario, si $\alpha_{12}\alpha_{21}>1$ el denominador es negativo y las isoclinas nunca se cruzan. En este caso el crecimiento de una población estimula el de la otra y ambas crecen indefinidamente (@fig-mutualismo, derecha).
+
+```{r}
+#| label: fig-mutualismo
+#| fig-cap: "Isoclinas del modelo de mutualismo de la @eq-mutualismo, con $K_1=K_2=100$. Azul: especie 1; naranja, línea cortada: especie 2. Las flechas muestran la dirección del cambio. Izquierda: $\\alpha_{12}=\\alpha_{21}=0.5$; las especies llegan a un equilibrio estable (punto negro). Derecha: $\\alpha_{12}=\\alpha_{21}=1.2$; las isoclinas nunca se cruzan."
+#| fig-width: 8
+#| fig-height: 4.2
+
+panel <- function(a, titulo) ggplot() +
+  recta(100, 0, 100 + a * 400, 400, azul) + recta(0, 100, 400, 100 + a * 400, naranja, "42") +
+  coord_cartesian(xlim = c(0, 400), ylim = c(0, 400), expand = FALSE) +
+  labs(x = expression(N[1]), y = expression(N[2]), title = titulo) + theme(plot.title = element_text(size = 13))
+p1 <- panel(0.5, "Beneficio débil") + equilibrio(200, 200) +
+  flecha(50, 50, 95, 95) + flecha(340, 340, 290, 290) + flecha(60, 330, 95, 280) + flecha(330, 60, 280, 95)
+p2 <- panel(1.2, "Beneficio fuerte") +
+  flecha(40, 40, 85, 85) + flecha(130, 130, 185, 185) + flecha(240, 240, 310, 310)
+p1 + p2
+```
+
+Este último resultado no es realista, pues ninguna población puede crecer indefinidamente. Esto quiere decir que alguno de los supuestos del modelo no es adecuado cuando el mutualismo es fuerte.
+
+### Los beneficios se saturan
+
+El supuesto más "grave" del modelo anterior es que cada individuo adicional de la especie 2 beneficia a la especie 1 en la misma cantidad, sin importar cuántos haya. Consideremos el caso de una planta y sus polinizadores. Cuando los polinizadores son escasos, cada uno de ellos aumenta el número de semillas que produce la planta, pero cuando son muy abundantes todas las flores ya han sido visitadas y un polinizador adicional no hace mayor diferencia. Lo mismo sucede con el polinizador, pues su capacidad de recolectar néctar es limitada. Por lo tanto, el beneficio debe aumentar cada vez más lentamente hasta llegar a un máximo. Este es el mismo razonamiento de la respuesta funcional de tipo II del capítulo sobre depredación, y se puede escribir de la misma manera [@HollandDeAngelis2010]:
+
+$$
+\begin{aligned}
+\frac{dN_1}{dt} &= N_1\left(r_1-c_1N_1+\frac{b_1N_2}{h+N_2}\right) \\
+\frac{dN_2}{dt} &= N_2\left(r_2-c_2N_2+\frac{b_2N_1}{h+N_1}\right)
+\end{aligned}
+$$ {#eq-saturado}
+
+donde $r_i$ es la tasa de crecimiento de la especie $i$ en ausencia de la otra, $c_i$ es la intensidad de la competencia entre individuos de la misma especie, $b_i$ es el beneficio máximo que la especie $i$ puede recibir de la otra y $h$ es el número de individuos de la otra especie con el que se obtiene la mitad de este beneficio. Si $r_i$ es positiva, la población de la especie $i$ sola llega a un equilibrio de $r_i/c_i$ individuos, que es su capacidad de carga.
+
+Esta modificación hace que las isoclinas se doblen y siempre terminen por cruzarse (@fig-saturado, izquierda). Las dos poblaciones siguen siendo más grandes que cuando están solas, pero su crecimiento ahora tiene un límite.
+
+### Mutualismo obligatorio
+
+Para representar un mutualismo obligatorio con este modelo basta con suponer que $r_i$ es negativa, es decir, que en ausencia de la otra especie la población disminuye hasta extinguirse. Cuando el mutualismo es obligatorio para ambas especies y el beneficio es suficientemente grande, las isoclinas se cruzan en dos puntos (@fig-saturado, derecha). El punto superior es un equilibrio estable, mientras que el inferior es inestable.
+
+```{r}
+#| label: fig-saturado
+#| fig-cap: "Isoclinas del modelo con beneficios que se saturan (@eq-saturado), con $c=0.005$ y $h=50$ para las dos especies. Azul: especie 1; naranja, línea cortada: especie 2. Punto negro: equilibrio estable; punto blanco: equilibrio inestable. Las líneas grises son cuatro poblaciones que empiezan en lugares distintos. Izquierda: mutualismo facultativo ($r=0.25$, $b=0.5$). Derecha: mutualismo obligatorio para las dos especies ($r=-0.2$, $b=1$)."
+#| fig-width: 8
+#| fig-height: 4.2
+
+mutualismo <- function(r, b, c = 0.005, h = 50) function(y)
+  c(y[1] * (r - c * y[1] + b * y[2] / (h + y[2])), y[2] * (r - c * y[2] + b * y[1] / (h + y[1])))
+panel <- function(r, b, inicio, mx, titulo) {
+  s <- seq(0, mx, length.out = 200); iso <- (r + b * s / (50 + s)) / 0.005
+  tr <- do.call(rbind, lapply(seq_along(inicio), function(i) cbind(resuelve(mutualismo(r, b), inicio[[i]], 150, 0.05), i = i)))
+  k <- c(tapply(seq_len(nrow(tr)), tr$i, function(j) j[8])); fl <- data.frame(tr[k, ], xe = tr$X1[k + 1], ye = tr$X2[k + 1])
+  ggplot() + geom_path(aes(X1, X2, group = i), tr, colour = "#999999", linewidth = 0.6) +
+    geom_segment(aes(X1, X2, xend = xe, yend = ye), fl, colour = "#777777", arrow = punta) +
+    geom_path(aes(iso, s), colour = azul, linewidth = 1.1) + geom_line(aes(s, iso), colour = naranja, linewidth = 1.1, linetype = "42") +
+    coord_cartesian(xlim = c(0, mx), ylim = c(0, mx), expand = FALSE, clip = "on") +
+    labs(x = expression(N[1]), y = expression(N[2]), title = titulo) + theme(plot.title = element_text(size = 13))
+}
+e <- 55 + c(-1, 1) * sqrt(55^2 - 2000)
+p1 <- panel(0.25, 0.5, list(c(10, 15), c(170, 60), c(20, 160), c(165, 165)), 180, "Facultativo") + equilibrio(50 + sqrt(5000), 50 + sqrt(5000))
+p2 <- panel(-0.2, 1, list(c(8, 32), c(25, 12), c(15, 75), c(120, 25)), 130, "Obligatorio") + equilibrio(e[1], e[1], FALSE) + equilibrio(e[2], e[2]) + equilibrio(0.8, 0.8)
+p1 + p2
+```
+
+El punto inestable actúa como un umbral. Si las poblaciones comienzan por encima de él, cada especie es lo suficientemente abundante para mantener a la otra y el sistema llega al equilibrio superior. Si comienzan por debajo, el beneficio no alcanza a compensar la mortalidad y ambas especies se extinguen. Este comportamiento es muy parecido al efecto Allee que discutimos en el capítulo sobre la dinámica de una sola población, con la diferencia de que en este caso el umbral depende de la densidad de las dos especies.
+
+La existencia de estos umbrales es uno de los resultados más comunes en los modelos de mutualismo obligatorio [@HaleValdovinos2021] y tiene implicaciones importantes para la conservación. Una perturbación que disminuya la población de una sola de las especies por debajo del umbral puede ocasionar la extinción de ambas, aunque antes de la perturbación las dos parecieran encontrarse en buen estado.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 1: dos especies que se ayudan
+
+La gráfica de la izquierda muestra las isoclinas y el camino de las dos poblaciones; la de la derecha, su cambio en el tiempo. Al hacer clic en la gráfica de la izquierda se cambia el tamaño inicial de las dos poblaciones.
+
+1.  Con beneficios que se saturan, mueva $r_1$ y $r_2$ hasta que las dos sean negativas. ¿Cuántas veces se cruzan ahora las isoclinas? Haga clic por encima y por debajo del punto blanco.
+2.  Deje $r_1$ negativa y $r_2$ positiva. ¿Sigue habiendo un umbral? Explique por qué.
+3.  Con las dos negativas, disminuya poco a poco el beneficio máximo. ¿Las poblaciones en equilibrio disminuyen gradualmente hasta cero o se extinguen de repente?
+4.  Escoja los beneficios sin límite y busque los valores de $\alpha_{12}$ y $\alpha_{21}$ donde las poblaciones dejan de llegar a un equilibrio. Compruebe que ocurre cuando su producto pasa de 1.
+
+```{=html}
+<div class="sim" id="sim-mutualismo"></div>
+```
+:::
+:::
+
+### Un mutualismo puede romperse
+
+Hasta ahora hemos asumido que los beneficios y los costos son constantes. En la naturaleza, sin embargo, éstos dependen de otros factores del ambiente, y si estos factores cambian la interacción puede dejar de ser un mutualismo. Un buen ejemplo de esto es un experimento realizado en las sabanas de Kenia con una especie de acacia que ofrece a las hormigas néctar y espinas huecas donde vivir [@Palmer2008]. Las hormigas a su vez defienden al árbol de los herbívoros grandes, como los elefantes y las jirafas.
+
+Los investigadores excluyeron a los herbívoros grandes de varias parcelas durante diez años. En principio esto debería favorecer a los árboles, pues ya no estaban siendo consumidos. Sin embargo, sin herbívoros los árboles redujeron la producción de néctar y de espinas, y la especie de hormiga que mejor los defendía fue reemplazada por otra que no depende de las espinas y que facilita el ataque de escarabajos que perforan el tronco. Como resultado, los árboles ocupados por esta segunda especie crecieron más lentamente y su mortalidad fue el doble de la de los árboles ocupados por la primera.
+
+Nótese que para explicar este resultado fue necesario considerar a la acacia, dos especies de hormigas, los herbívoros y los escarabajos. Un modelo de dos especies no hubiera sido suficiente.
+
+## Tres especies: los efectos indirectos
+
+Cuando consideramos tres especies aparece un fenómeno que no es posible con dos, y es que una especie puede afectar a otra sin interactuar directamente con ella. Si la especie A cambia la abundancia de la especie B, y ésta a su vez interactúa con la especie C, decimos que A tiene un **efecto indirecto** sobre C. La @fig-modulos ilustra las cuatro combinaciones de tres especies más estudiadas. Estas combinaciones se denominan normalmente **módulos**, pues se pueden considerar como las unidades que componen las redes más complejas.
+
+```{r}
+#| label: fig-modulos
+#| fig-cap: "Cuatro módulos de tres especies. Las flechas negras van del alimento al consumidor. Las líneas moradas cortadas son efectos indirectos, con su signo. La línea naranja es competencia directa. $R$: recurso; $V$: presas o herbívoros; $P$: depredadores."
+#| fig-width: 8
+#| fig-height: 5.6
+
+nodo <- function(x, y, t) list(annotate("point", x = x, y = y, size = 15, shape = 21, fill = "white", colour = "#333333", stroke = 0.9),
+  annotate("text", x = x, y = y, label = t, size = 5, parse = TRUE, colour = "#222222"))
+modulo <- function(titulo) list(coord_equal(xlim = c(-0.7, 2.7), ylim = c(-0.45, 2.45), expand = FALSE, clip = "off"), theme_void(base_size = 13),
+  ggtitle(titulo), theme(plot.title = element_text(size = 13, face = "bold", hjust = 0.5), plot.margin = margin(6, 6, 6, 6)))
+sube <- function(x, y, xend, yend) { k <- 0.34 / sqrt((xend - x)^2 + (yend - y)^2)
+  flecha(x + k * (xend - x), y + k * (yend - y), xend - k * (xend - x), yend - k * (yend - y)) }
+indirecto <- function(x, y, xend, yend, signo, xs, ys, curva = 0.4, ambos = FALSE) list(
+  annotate("curve", x = x, y = y, xend = xend, yend = yend, curvature = curva, colour = morado, linetype = "42", linewidth = 0.8,
+           arrow = arrow(length = unit(0.18, "cm"), type = "closed", ends = if (ambos) "both" else "last")),
+  annotate("text", x = xs, y = ys, label = signo, colour = morado, size = 6.5))
+m1 <- ggplot() + sube(1, 0.3, 0.2, 1.7) + sube(1, 0.3, 1.8, 1.7) + indirecto(0.5, 1.8, 1.5, 1.8, "\u2212", 1, 2.25, -0.4, TRUE) +
+  nodo(1, 0.3, "R") + nodo(0.2, 1.7, "V[1]") + nodo(1.8, 1.7, "V[2]") + modulo("Competencia por un recurso")
+m2 <- ggplot() + sube(0.2, 0.3, 1, 1.7) + sube(1.8, 0.3, 1, 1.7) + indirecto(0.5, 0.2, 1.5, 0.2, "\u2212", 1, -0.27, 0.4, TRUE) +
+  nodo(1, 1.7, "P") + nodo(0.2, 0.3, "V[1]") + nodo(1.8, 0.3, "V[2]") + modulo("Competencia aparente")
+m3 <- ggplot() + sube(1, 0, 1, 1) + sube(1, 1, 1, 2) + indirecto(1.32, 2, 1.32, 0, "+", 2.05, 1, -0.5) +
+  nodo(1, 0, "R") + nodo(1, 1, "V") + nodo(1, 2, "P") + modulo("Cascada trófica")
+m4 <- ggplot() + sube(0.2, 0.3, 1, 1.7) + recta(0.55, 0.3, 1.45, 0.3, naranja) + indirecto(1.35, 1.75, 1.85, 0.68, "+", 2, 1.45, -0.35) +
+  nodo(1, 1.7, "P") + nodo(0.2, 0.3, "V[1]") + nodo(1.8, 0.3, "V[2]") + modulo("Depredador clave")
+(m1 + m2) / (m3 + m4)
+```
+
+El primer módulo corresponde a la competencia por un recurso, que ya estudiamos en el capítulo sobre competencia. Veamos los otros tres con mayor detalle.
+
+### Competencia aparente
+
+En el capítulo sobre competencia mencionamos que dos presas que no comparten ningún recurso pueden parecer competidoras si comparten un depredador, un fenómeno que se denomina competencia aparente [@Holt1977]. Para entenderlo mejor podemos extender el modelo de depredación con denso-dependencia en la presa, incorporando una segunda especie de presa:
+
+$$
+\begin{aligned}
+\frac{dV_1}{dt} &= r_1V_1\left(1-\frac{V_1}{K_1}\right)-\alpha_1V_1P \\
+\frac{dV_2}{dt} &= r_2V_2\left(1-\frac{V_2}{K_2}\right)-\alpha_2V_2P \\
+\frac{dP}{dt} &= P\left(\beta\alpha_1V_1+\beta\alpha_2V_2-\mu\right)
+\end{aligned}
+$$ {#eq-aparente}
+
+donde $V_1$ y $V_2$ son las dos presas, $\alpha_1$ y $\alpha_2$ son sus tasas de encuentro con el depredador y los demás parámetros son los mismos del capítulo sobre depredación. Nótese que $V_2$ no aparece en la ecuación de $V_1$ y viceversa, es decir, no hay competencia entre las presas. Sin embargo, ambas contribuyen al crecimiento de la población del depredador.
+
+Es interesante conocer las condiciones bajo las cuales la presa 2 puede establecerse cuando es muy escasa. En este caso el término $V_2/K_2$ es muy cercano a cero y la población crece únicamente si $r_2-\alpha_2P>0$. Despejando $P$ obtenemos
+
+$$
+P<\frac{r_2}{\alpha_2}
+$$
+
+El cociente $r/\alpha$ es entonces el número máximo de depredadores que una presa puede soportar, y es alto para especies que se reproducen rápidamente (valores altos de $r$) o que son difíciles de capturar (valores bajos de $\alpha$). Si la presa 1 mantiene una población de depredadores mayor que la que puede soportar la presa 2, esta última se extingue aunque tenga recursos suficientes para crecer (@fig-aparente).
+
+```{r}
+#| label: fig-aparente
+#| fig-cap: "Competencia aparente. Un depredador (gris) y la presa 2 (naranja, línea cortada) están en equilibrio hasta que llega la presa 1 (azul) en el tiempo 100. La línea punteada es el número de depredadores que resiste la presa 2 ($r_2/\\alpha_2=20$). Solución de la @eq-aparente con $r_1=0.8$, $r_2=0.4$, $K=100$, $\\alpha=0.02$, $\\beta=0.5$ y $\\mu=0.3$."
+#| fig-width: 7
+#| fig-height: 3.8
+
+f <- function(y) c(0.8 * y[1] * (1 - y[1] / 100) - 0.02 * y[1] * y[3], 0.4 * y[2] * (1 - y[2] / 100) - 0.02 * y[2] * y[3],
+                   y[3] * (0.5 * 0.02 * (y[1] + y[2]) - 0.3))
+d1 <- resuelve(f, c(0, 30, 14), 100, 0.05); d2 <- resuelve(f, c(2, 30, 14), 200, 0.05); d2$t <- d2$t + 100
+d <- rbind(d1, d2); l <- stack(d[-1]); l$t <- d$t
+l$ind <- factor(l$ind, c("X1", "X2", "X3"), c("Presa 1", "Presa 2", "Depredador"))
+ggplot(l, aes(t, values, colour = ind, linetype = ind)) + geom_hline(yintercept = 20, linetype = "dotted", colour = gris) +
+  geom_line(linewidth = 1) + scale_colour_manual(values = c(azul, naranja, gris)) + scale_linetype_manual(values = c("solid", "42", "solid")) +
+  labs(x = "Tiempo", y = "Número de individuos") + theme(legend.key.width = unit(1.2, "cm"))
+```
+
+Un ejemplo de este fenómeno se observó en las islas del Canal, frente a la costa de California [@Roemer2002], donde habita una especie de zorro que no se encuentra en ningún otro lugar. Los cerdos introducidos por los humanos no afectaban directamente a los zorros, pero sus crías constituían un alimento abundante para el águila real, que gracias a ellas pudo establecerse en las islas y empezó a consumir zorros también. Los cerdos pudieron soportar esta depredación debido a su alta tasa de reproducción, pero los zorros no. En la isla Santa Cruz su población disminuyó de más de 1400 individuos a solamente 55 [@FWS2016]. Al mismo tiempo aumentó la población de un zorrillo que competía con ellos.
+
+En este caso proteger únicamente a los zorros no era suficiente, pues la causa de su disminución era un efecto indirecto de los cerdos. El programa de recuperación incluyó el traslado de las águilas reales al continente, la eliminación de los cerdos y la reintroducción del águila calva, y para 2015 la población de zorros de la isla era de cerca de 2100 individuos [@FWS2016].
+
+### Cascadas tróficas
+
+El siguiente módulo es una cadena con tres niveles tróficos: una planta, un herbívoro y un depredador. Si el depredador disminuye la población de herbívoros, la planta se beneficia aunque no interactúe directamente con el depredador. Cuando un efecto de este tipo se transmite desde los depredadores hasta las plantas hablamos de una **cascada trófica**.
+
+Esta idea se remonta a un trabajo de Hairston, Smith y Slobodkin [-@Hairston1960], quienes argumentaron que la vegetación es abundante en la mayoría de los ecosistemas terrestres porque los depredadores mantienen a los herbívoros en densidades bajas. En términos de un modelo tendríamos una ecuación para cada nivel trófico:
+
+$$
+\begin{aligned}
+\frac{dR}{dt} &= rR\left(1-\frac{R}{K}\right)-\alpha_RRV \\
+\frac{dV}{dt} &= V\left(\beta_R\alpha_RR-m-\alpha P\right) \\
+\frac{dP}{dt} &= P\left(\beta\alpha V-\mu\right)
+\end{aligned}
+$$ {#eq-cascada}
+
+donde $R$ es la población de plantas, que crece de manera logística, $V$ es la población de herbívoros, $m$ es su tasa de mortalidad en ausencia de depredadores y $P$ es la población de depredadores. Los parámetros $\alpha_R$ y $\beta_R$ son la tasa de encuentro y la eficiencia de conversión entre plantas y herbívoros. Igualando a cero la última ecuación y despejando $V$ obtenemos el número de herbívoros en equilibrio cuando hay depredadores:
+
+$$
+V^*=\frac{\mu}{\beta\alpha}
+$$
+
+Nótese que este número depende únicamente de los parámetros del depredador y no de la cantidad de plantas. ¿Qué sucede entonces si aumenta la productividad del ambiente, es decir, si aumenta $K$? La respuesta depende del número de niveles tróficos presentes [@Oksanen1981]. Cuando solamente hay plantas, la población de plantas aumenta con $K$. Cuando hay plantas y herbívoros, la población de plantas permanece constante, pues toda la producción adicional es consumida por los herbívoros, que son los que aumentan. Cuando están presentes los tres niveles aumentan las plantas y los depredadores, mientras que los herbívoros permanecen constantes (@fig-cascada).
+
+```{r}
+#| label: fig-cascada
+#| fig-cap: "Equilibrio de cada nivel según la capacidad de carga de las plantas ($K$) en el modelo de la @eq-cascada. Las líneas punteadas separan los ambientes donde caben uno, dos y tres niveles. $r=0.8$, $\\alpha_R=\\alpha=0.02$, $\\beta_R=\\beta=0.5$, $m=0.2$ y $\\mu=0.1$."
+#| fig-width: 7
+#| fig-height: 4
+
+K <- seq(1, 80, 0.25); u1 <- 20; u2 <- 80 / 3
+R <- ifelse(K < u1, K, ifelse(K < u2, u1, 0.75 * K)); V <- ifelse(K < u1, 0, ifelse(K < u2, 40 * (1 - 20 / K), 10))
+P <- ifelse(K < u2, 0, (0.01 * R - 0.2) / 0.02)
+d <- data.frame(K, n = c(R, V, P), e = factor(rep(c("Plantas", "Herbívoros", "Depredadores"), each = length(K)), c("Plantas", "Herbívoros", "Depredadores")))
+ggplot(d, aes(K, n, colour = e, linetype = e)) + geom_vline(xintercept = c(u1, u2), linetype = "dotted", colour = gris) + geom_line(linewidth = 1.1) +
+  annotate("text", x = c(10, 23.4, 53), y = 63, label = c("1 nivel", "2", "3 niveles"), size = 4.2, colour = "#333333") +
+  scale_colour_manual(values = c(verde, azul, naranja)) + scale_linetype_manual(values = c("solid", "solid", "42")) +
+  labs(x = "Capacidad de carga de las plantas (K)", y = "Abundancia en equilibrio") + theme(legend.key.width = unit(1.2, "cm"))
+```
+
+Uno de los ejemplos más conocidos de una cascada trófica es el de las nutrias marinas de las islas de Alaska. Las nutrias se alimentan de erizos de mar y éstos a su vez se alimentan de algas. En las islas con nutrias se encontraban bosques extensos de algas, mientras que en las islas sin nutrias los erizos eran muy abundantes y casi no había algas [@EstesPalmisano1974]. En los años noventa las orcas empezaron a consumir nutrias, con lo cual la cadena pasó de tres a cuatro niveles tróficos. Como era de esperarse, las nutrias disminuyeron, los erizos aumentaron y las algas desaparecieron nuevamente de muchos lugares [@Estes1998].
+
+También hay ejemplos en los ecosistemas tropicales. En 1986 se terminó de llenar el embalse de Guri, en Venezuela, y las cimas de las colinas quedaron convertidas en islas de diferentes tamaños. Las islas más pequeñas no podían mantener poblaciones de depredadores, y en ellas los herbívoros y los consumidores de semillas (roedores, iguanas, monos aulladores y hormigas arrieras) alcanzaron densidades entre 10 y 100 veces mayores que en tierra firme [@Terborgh2001]. Once años después de su aislamiento, la densidad de árboles jóvenes en estas islas era solamente el 37% de la densidad en los sitios con depredadores, y cinco años más tarde había disminuido al 25% [@Terborgh2006] (@fig-guri).
+
+```{r}
+#| label: fig-guri
+#| fig-cap: "Densidad de árboles jóvenes en las islas pequeñas y sin depredadores del lago Guri, Venezuela, como porcentaje de la densidad en los sitios con depredadores (línea punteada). Datos de Terborgh et al. (2006)."
+#| fig-width: 5
+#| fig-height: 3.4
+
+d <- data.frame(a = c("1997", "2002"), p = c(37, 25))
+ggplot(d, aes(a, p)) + geom_hline(yintercept = 100, linetype = "dotted", colour = gris) + geom_col(width = 0.5, fill = verde) +
+  geom_text(aes(label = paste0(p, "%")), vjust = -0.5, size = 4.2, colour = "#333333") +
+  annotate("text", x = 1.5, y = 94, label = "Sitios con depredadores", size = 4, colour = gris) +
+  scale_y_continuous(limits = c(0, 105)) + labs(x = NULL, y = "Árboles jóvenes (%)") + theme(panel.grid.major.x = element_blank())
+```
+
+### El depredador clave
+
+El último módulo combina la competencia y la depredación, pues consiste en dos presas que compiten entre sí y un depredador que consume preferentemente a una de ellas. En los años sesenta Robert Paine realizó un experimento en la costa rocosa del estado de Washington, donde eliminó continuamente a la estrella de mar *Pisaster ochraceus* de un área de 8 metros de largo por 2 de alto [@Paine1966]. El número de especies que ocupaban el espacio sobre la roca disminuyó de 15 a 8. La presa principal de la estrella, el mejillón *Mytilus californianus*, es también el mejor competidor por el espacio, y en ausencia de su depredador desplazó a las otras especies.
+
+Paine utilizó el término **especie clave** (*keystone species*) para referirse a una especie que, como esta estrella de mar, determina la composición de la comunidad [@Paine1969]. Actualmente el término se utiliza para aquellas especies cuyo efecto sobre la comunidad es mucho mayor que el que se esperaría por su abundancia.
+
+Para representar esta situación podemos combinar el modelo de competencia de Lotka-Volterra con el modelo de depredación:
+
+$$
+\begin{aligned}
+\frac{dV_1}{dt} &= r_1V_1\left(\frac{K_1-V_1-\alpha_{21}V_2}{K_1}\right)-\alpha_1V_1P \\
+\frac{dV_2}{dt} &= r_2V_2\left(\frac{K_2-V_2-\alpha_{12}V_1}{K_2}\right)-\alpha_2V_2P \\
+\frac{dP}{dt} &= P\left(\beta\alpha_1V_1+\beta\alpha_2V_2-\mu\right)
+\end{aligned}
+$$ {#eq-clave}
+
+Hay que tener cuidado con la notación, pues $\alpha_{21}$ y $\alpha_{12}$ (con dos subíndices) son los coeficientes de competencia, mientras que $\alpha_1$ y $\alpha_2$ (con un solo subíndice) son las tasas de encuentro con el depredador. La @fig-clave muestra un caso donde la presa 1 es el mejor competidor pero también la más fácil de capturar. Mientras el depredador está presente las dos presas coexisten, pues éste impide que la presa 1 llegue a las densidades en las que excluiría a la presa 2. Una vez se elimina el depredador, la presa 1 crece hasta su capacidad de carga y la presa 2 se extingue.
+
+```{r}
+#| label: fig-clave
+#| fig-cap: "Un depredador clave. El depredador (gris) se elimina en el tiempo 150. La presa 1 (azul) es el mejor competidor y la presa preferida; la presa 2 (naranja, línea cortada) desaparece sin el depredador. Solución de la @eq-clave con $r=0.5$, $K_1=100$, $K_2=80$, $\\alpha_{21}=0.7$, $\\alpha_{12}=0.9$, $\\alpha_1=0.01$, $\\alpha_2=0.005$, $\\beta=0.5$ y $\\mu=0.2$."
+#| fig-width: 7
+#| fig-height: 3.8
+
+f <- function(y) c(0.5 * y[1] * (100 - y[1] - 0.7 * y[2]) / 100 - 0.01 * y[1] * y[3], 0.5 * y[2] * (80 - y[2] - 0.9 * y[1]) / 80 - 0.005 * y[2] * y[3],
+                   y[3] * (0.5 * (0.01 * y[1] + 0.005 * y[2]) - 0.2))
+d1 <- resuelve(f, c(30, 30, 15), 150, 0.05); fin <- as.numeric(d1[nrow(d1), 2:3])
+d2 <- resuelve(f, c(fin, 0), 200, 0.05); d2$t <- d2$t + 150
+d <- rbind(d1, d2); l <- stack(d[-1]); l$t <- d$t
+l$ind <- factor(l$ind, c("X1", "X2", "X3"), c("Presa 1", "Presa 2", "Depredador"))
+ggplot(l, aes(t, values, colour = ind, linetype = ind)) + geom_vline(xintercept = 150, linetype = "dotted", colour = gris) + geom_line(linewidth = 1) +
+  scale_colour_manual(values = c(azul, naranja, gris)) + scale_linetype_manual(values = c("solid", "42", "solid")) +
+  labs(x = "Tiempo", y = "Número de individuos") + theme(legend.key.width = unit(1.2, "cm"))
+```
+
+Nótese que este resultado depende de que el depredador consuma principalmente al competidor dominante. Si el depredador captura a las dos presas con la misma facilidad, o prefiere al competidor inferior, puede acelerar la extinción de este último. Por lo tanto, no es posible afirmar que los depredadores siempre aumentan el número de especies de una comunidad.
+
+El resultado también depende de cuáles especies se consideren. Lafferty y Suchanek [-@LaffertySuchanek2016] hicieron notar que los mejillones forman bancos en los que viven más de 300 especies asociadas, que no están incluidas en las 15 especies de Paine. Si se tienen en cuenta estas especies, el número total aumenta en ausencia de la estrella. El experimento de Paine sigue siendo válido para las especies que compiten por el espacio sobre la roca, pero no se puede extender a toda la comunidad.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 2: agregar o quitar una especie
+
+Escoja uno de los tres módulos. En el tiempo 200 (línea punteada) ocurre un experimento: en la competencia aparente llega la presa 1; en los otros dos se elimina al depredador.
+
+1.  En la competencia aparente, disminuya $r_1$ o aumente $\alpha_1$ hasta que la presa 2 sobreviva. ¿Qué relación hay entre $r_1/\alpha_1$ y $r_2/\alpha_2$ en ese momento?
+2.  En la cascada, aumente $K$. ¿Qué niveles aumentan antes del experimento y cuáles después?
+3.  En la cascada, ¿qué pasa si $K$ es muy pequeña? Compare con la @fig-cascada.
+4.  Con el depredador clave, iguale $\alpha_1$ y $\alpha_2$. ¿Sigue permitiendo el depredador que coexistan las dos presas?
+
+```{=html}
+<div class="sim" id="sim-modulos"></div>
+```
+:::
+:::
+
+## Muchas especies: las redes
+
+En una comunidad natural estos módulos están conectados entre sí. La manera más sencilla de representar el conjunto es mediante una **red**, donde cada especie es un punto o *nodo* y cada interacción es una línea o *enlace* entre dos nodos. Si los enlaces representan relaciones de alimentación, la red se denomina **red trófica**.
+
+### Redes tróficas
+
+La @fig-red muestra una red trófica hipotética con 8 especies. Aun en una red tan pequeña es posible reconocer los módulos de la sección anterior. Por ejemplo, cada depredador que consume dos herbívoros representa un caso potencial de competencia aparente.
+
+```{r}
+#| label: fig-red
+#| fig-cap: "Una red trófica hipotética con 8 especies y 12 enlaces. Las flechas van del alimento al consumidor. Verde: plantas; azul: herbívoros; naranja: depredadores."
+#| fig-width: 6
+#| fig-height: 4
+
+n <- data.frame(id = 1:8, x = c(0, 2, 4, 0.3, 2, 3.7, 1, 3), y = c(0, 0, 0, 1.2, 1.2, 1.2, 2.4, 2.4), g = rep(c("a", "b", "c"), c(3, 3, 2)))
+e <- data.frame(de = c(1, 2, 2, 2, 3, 3, 4, 5, 5, 6, 4, 7), a = c(4, 4, 5, 6, 5, 6, 7, 7, 8, 8, 8, 8))
+s <- data.frame(x = n$x[e$de], y = n$y[e$de], xe = n$x[e$a], ye = n$y[e$a]); k <- 0.24 / sqrt((s$xe - s$x)^2 + (s$ye - s$y)^2)
+ggplot() + geom_segment(aes(x + k * (xe - x), y + k * (ye - y), xend = xe - k * (xe - x), yend = ye - k * (ye - y)), s, colour = "#777777", linewidth = 0.6, arrow = punta) +
+  geom_point(aes(x, y, fill = g), n, size = 11, shape = 21, colour = "white", stroke = 1) + scale_fill_manual(values = c(verde, azul, naranja)) +
+  coord_equal(xlim = c(-0.4, 4.4), ylim = c(-0.3, 2.7), clip = "off") + theme_void() + theme(legend.position = "none")
+```
+
+Para comparar diferentes redes se utilizan principalmente dos medidas. La primera es el número de especies, $S$. La segunda es la **conectancia**, $C$, que es la proporción de todos los enlaces posibles que realmente existen. En una red de $S$ especies, cada una puede consumir a cualquiera de las $S$ especies (incluyendo la suya, en el caso del canibalismo), de manera que hay $S^2$ enlaces posibles. Si $L$ es el número de enlaces observados,
+
+$$
+C=\frac{L}{S^2}
+$$
+
+En el ejemplo de la figura $S=8$ y $L=12$, por lo tanto $C=12/64=0.19$, es decir, existe el 19% de los enlaces posibles.
+
+Las redes tróficas naturales son mucho más grandes. En una comparación de 16 redes de ecosistemas acuáticos y terrestres, el número de nodos variaba entre 25 y 172, y su conectancia era mucho mayor que la de otros tipos de redes, como las sociales o las tecnológicas [@Dunne2002]. Hay que tener en cuenta que muchas de estas redes son incompletas. Los parásitos, por ejemplo, generalmente no se incluyen, aunque cuando se consideran participan en cerca del 75% de los enlaces [@Dobson2008].
+
+### Redes de plantas y polinizadores
+
+Los mutualismos también se pueden representar como redes, aunque en este caso hay dos grupos de especies y los enlaces solamente conectan especies de grupos diferentes. La @fig-polinizadores ilustra una red de plantas y visitantes florales estudiada cerca del Parque Nacional Nahuel Huapi, en Argentina, entre septiembre de 1999 y febrero de 2000 [@VazquezSimberloff2003]. En ella se registraron 1130 visitas de 27 especies o grupos de animales a 9 especies de plantas.
+
+```{r}
+#| label: fig-polinizadores
+#| fig-cap: "Red de plantas (verde) y visitantes florales (azul) en un bosque cerca de Nahuel Huapi, Argentina. El grosor de cada línea aumenta con el número de visitas. En naranja, las visitas del abejorro nativo *Bombus dahlbomii*. Los nombres sin cursiva son familias; el número distingue especies sin identificar. Datos de Vázquez y Simberloff (2003), distribuidos con el paquete *bipartite* de R."
+#| fig-width: 7.5
+#| fig-height: 8
+
+plantas <- c("Aristotelia chilensis", "Alstroemeria aurea", "Schinus patagonicus", "Berberis darwinii", "Rosa eglanteria",
+             "Cynanchum diemii", "Ribes magellanicum", "Mutisia decurrens", "Calceolaria crenatiflora")
+animales <- c("Policana albopilosa", "Bombus dahlbomii", "Ruizantheda mutabilis", "Trichophthalma amoena", "Syrphus octomaculatus", "Manuelia gayi",
+  "Allograpta / Toxomerus", "Trichophthalma jaffueli", "Phthiria sp. 1", "Platycheirus sp.", "Sapromyza / Minettia", "Formicidae 3", "Nitidulidae",
+  "Staphylinidae", "Ichneumonidae 4", "Braconidae 3", "Chalepogenus caeruleus", "Vespula germanica", "Torymidae 2", "Phthiria sp. 2",
+  "Svastrides melanura", "Sphecidae", "Thomisidae", "Corynura prothysteres", "Ichneumonidae 2", "Ruizantheda proxima", "Braconidae 2")
+# Una fila por enlace: animal, planta y número de visitas
+enlaces <- data.frame(
+  a = c(1, 2, 2, 3, 3, 4, 5, 5, 5, 6, 7, 7, 7, 7, 8, 9, 9, 10, 10, 11, 12, 13, 14, 14, 15, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 24, 25, 26, 27),
+  p = c(1, 2, 4, 1, 5, 7, 2, 4, 5, 2, 2, 5, 7, 9, 2, 2, 8, 1, 2, 2, 6, 6, 2, 5, 1, 3, 6, 9, 2, 6, 2, 2, 2, 2, 1, 2, 2, 2, 1),
+  n = c(673, 154, 67, 110, 6, 2, 5, 5, 4, 7, 1, 2, 3, 1, 3, 8, 1, 4, 1, 1, 8, 1, 4, 3, 1, 15, 2, 3, 4, 9, 1, 6, 1, 1, 1, 3, 4, 4, 1))
+visitas <- matrix(0, 9, 27, dimnames = list(plantas, animales)); visitas[as.matrix(enlaces[c("p", "a")])] <- enlaces$n
+np <- rowSums(visitas > 0); na <- colSums(visitas > 0)
+op <- order(-np, -rowSums(visitas)); oa <- order(-na, -colSums(visitas))   # de más a menos enlaces
+xp <- match(1:9, op); xa <- match(1:27, oa)
+yp <- 27 - (xp - 1) * 26 / 8; ya <- 28 - xa
+cursiva <- function(s) ifelse(grepl("idae", s), "plain", "italic")
+d <- transform(enlaces, y = yp[p], ye = ya[a], bombus = a == 2); d <- d[order(d$bombus), ]
+ggplot() + geom_segment(aes(0, y, xend = 1, yend = ye, linewidth = sqrt(n), colour = bombus), d, alpha = 0.75) +
+  geom_point(aes(0, yp), colour = verde, size = 4.5) + geom_point(aes(1, ya), colour = azul, size = 3.5) +
+  annotate("text", x = -0.04, y = yp, label = plantas, hjust = 1, size = 3.9, fontface = "italic", colour = "#222222") +
+  annotate("text", x = 1.04, y = ya, label = animales, hjust = 0, size = 3.7, fontface = cursiva(animales), colour = "#222222") +
+  scale_linewidth(range = c(0.4, 6)) + scale_colour_manual(values = c("#aaaaaa", naranja)) +
+  coord_cartesian(xlim = c(-0.62, 1.62), ylim = c(0.5, 27.5), clip = "off") + theme_void() + theme(legend.position = "none")
+```
+
+En esta red se observaron 39 enlaces de los $9\times27=243$ posibles, lo que equivale a una conectancia de 0.16 (nótese que en este caso el número de enlaces posibles es el número de plantas multiplicado por el número de animales). La red muestra además tres características que son comunes en este tipo de redes.
+
+En primer lugar, unas pocas especies tienen muchos enlaces mientras que la mayoría tiene muy pocos. De los 27 visitantes, 18 fueron observados en una sola especie de planta, mientras que *Alstroemeria aurea* fue visitada por 17 de ellos.
+
+En segundo lugar, los especialistas tienden a interactuar con los generalistas. De los 18 visitantes con un solo enlace, 10 fueron observados en *Alstroemeria*. Cuando las especies con las que interactúa un especialista son un subconjunto de aquellas con las que interactúan los generalistas se dice que la red está **anidada**. Esto se puede visualizar ordenando las especies de mayor a menor número de enlaces (@fig-anidamiento): en una red anidada los enlaces se concentran en la primera fila y en las primeras columnas. En un análisis de 52 redes de plantas y animales se encontró que la mayoría de ellas estaban altamente anidadas [@Bascompte2003].
+
+En tercer lugar, la dependencia entre las especies es asimétrica. Un visitante que solamente utiliza *Alstroemeria* depende completamente de ella, pero esta planta depende muy poco de él, pues recibe muchos otros visitantes. Los casos en los que dos especies dependen fuertemente la una de la otra son poco frecuentes [@Bascompte2006]. Esto favorece la persistencia de los especialistas, pues las especies generalistas de las que dependen suelen ser abundantes.
+
+```{r}
+#| label: fig-anidamiento
+#| fig-cap: "La misma red de la @fig-polinizadores como una matriz. Cada cuadro es un enlace. Las plantas y los visitantes están ordenados de más a menos enlaces."
+#| fig-width: 8
+#| fig-height: 3.4
+
+ggplot(enlaces) + geom_tile(aes(xa[a], 10 - xp[p]), fill = azul, colour = "white", linewidth = 0.8) +
+  scale_y_continuous(breaks = 10 - xp, labels = plantas, expand = c(0, 0), limits = c(0.5, 9.5)) +
+  scale_x_continuous(breaks = NULL, expand = c(0, 0), limits = c(0.5, 27.5)) + labs(x = "Visitantes florales (de más a menos enlaces)", y = NULL) +
+  coord_equal() + theme(axis.text.y = element_text(face = "italic", size = 10.5), panel.grid.major = element_blank(), panel.border = element_rect(fill = NA, colour = "#999999"))
+```
+
+Es importante anotar que muchos especialistas pueden serlo solo en apariencia, pues una especie que fue observada una sola vez no puede tener más de un enlace. Además, no todos los visitantes florales son polinizadores efectivos.
+
+Una pregunta importante para la conservación es qué sucede con las plantas a medida que se extinguen sus polinizadores. Una manera sencilla de abordarla es eliminar visitantes de la red uno por uno y contar el número de plantas que conservan por lo menos un visitante (@fig-extinciones). Si se eliminan primero los visitantes con menos enlaces, casi siempre las 9 plantas conservan algún visitante después de 9 extinciones. Por el contrario, si se eliminan primero los visitantes con más enlaces, después de 9 extinciones solamente 5 plantas en promedio conservan algún visitante.
+
+```{r}
+#| label: fig-extinciones
+#| fig-cap: "Plantas que conservan algún visitante en la red de la @fig-polinizadores a medida que los visitantes se extinguen. Azul: primero los que tienen menos enlaces; naranja, línea cortada: primero los que tienen más; gris: al azar. Promedios de 1000 repeticiones; los empates se resuelven al azar."
+#| fig-width: 7
+#| fig-height: 3.8
+
+quedan <- function(orden) sapply(0:27, function(i) sum(rowSums(visitas[, !(1:27 %in% orden[seq_len(i)]), drop = FALSE] > 0) > 0))
+set.seed(1)
+veces <- function(orden) rowMeans(replicate(1000, quedan(orden())))
+o <- c("Primero los de menos enlaces", "Al azar", "Primero los de más enlaces")
+d <- data.frame(i = 0:27, q = c(veces(function() order(na, runif(27))), veces(function() sample(27)), veces(function() order(-na, runif(27)))), o = factor(rep(o, each = 28), o))
+ggplot(d, aes(i, q, colour = o, linetype = o)) + geom_line(linewidth = 1.1) +
+  scale_colour_manual(values = c(azul, "#888888", naranja)) + scale_linetype_manual(values = c("solid", "solid", "42")) +
+  scale_y_continuous(breaks = seq(0, 9, 3)) + labs(x = "Visitantes extintos", y = "Plantas con visitantes") + theme(legend.key.width = unit(1.2, "cm"))
+```
+
+Memmott y colaboradores [-@Memmott2004] utilizaron este método con dos redes mucho más grandes y encontraron un resultado similar, pues la pérdida de plantas fue más rápida cuando se eliminaron primero los polinizadores con más enlaces. Sin embargo, aun en este caso la disminución fue gradual, ya que la mayoría de las plantas tenían varios polinizadores y los especialistas dependían de especies generalistas.
+
+La pérdida de los polinizadores más importantes es un problema real. En la red de Nahuel Huapi, el abejorro nativo *Bombus dahlbomii* realizó el 74% de las visitas a *Alstroemeria aurea* y el 93% de las visitas a *Berberis darwinii*. Este abejorro está siendo desplazado en la Patagonia por una especie introducida, *Bombus terrestris*, que se ha extendido por toda su área de distribución [@Lohrmann2025].
+
+Este análisis tiene la limitación de que no considera la dinámica de las poblaciones. En la naturaleza, los polinizadores que sobreviven pueden visitar otras plantas, y las poblaciones de plantas y animales cambian como respuesta a cada extinción. Para incluir estos efectos es necesario regresar a los modelos dinámicos.
+
+### ¿Son menos estables las comunidades más complejas?
+
+Por mucho tiempo los ecólogos pensaron que las comunidades con más especies y más interacciones eran más estables, pues un depredador con varias presas, por ejemplo, no depende de ninguna de ellas en particular. En 1970 Gardner y Ashby [-@GardnerAshby1970] encontraron mediante simulaciones que los sistemas grandes conectados al azar tienden a ser inestables, y dos años después Robert May [-@May1972] demostró analíticamente por qué sucede esto.
+
+En vez de escribir un modelo detallado para cada especie, May consideró una comunidad en equilibrio y analizó lo que sucede después de una pequeña perturbación. Si $x_i$ es la diferencia entre la población de la especie $i$ y su valor de equilibrio, cerca de este equilibrio podemos escribir
+
+$$
+\frac{dx_i}{dt}=-x_i+\sum_{j\neq i}m_{ij}\,x_j
+$$ {#eq-may}
+
+donde $m_{ij}$ es el efecto de la especie $j$ sobre la especie $i$. El primer término indica que cada especie regresaría a su equilibrio si estuviera sola, debido a la denso-dependencia. May asumió que los efectos $m_{ij}$ son aleatorios: con una probabilidad $C$ (la conectancia) la especie $j$ afecta a la especie $i$, y la magnitud de este efecto tiene un promedio de cero y una desviación estándar $\sigma$. Por lo tanto, $\sigma$ es una medida de la intensidad de las interacciones. Para comunidades con muchas especies, el equilibrio es casi siempre estable si
+
+$$
+\sigma\sqrt{SC}<1
+$$ {#eq-criterio}
+
+y casi siempre inestable en el caso contrario. Es decir, al aumentar el número de especies, la conectancia o la intensidad de las interacciones disminuye la estabilidad de la comunidad. Despejando $S$ podemos calcular el número máximo de especies de una comunidad estable. Por ejemplo, si $C=0.3$ y $\sigma=0.25$,
+
+$$
+S=\frac{1}{\sigma^2C}=\frac{1}{0.25^2\times0.3}\approx53\ \text{especies}
+$$
+
+La línea gris de la @fig-may muestra que esta predicción es bastante aproximada para comunidades armadas al azar.
+
+```{r}
+#| label: fig-may
+#| fig-cap: "Porcentaje de comunidades estables entre 60 armadas al azar, según el número de especies y el tipo de interacción, con $C=0.3$ y $\\sigma=0.25$. La línea punteada es el límite de May (53 especies)."
+#| fig-width: 7.5
+#| fig-height: 4.2
+
+# Una comunidad es estable si la parte real de todos los valores propios de M es negativa
+estable <- function(S, tipo, C = 0.3, s = 0.25) {
+  M <- matrix(0, S, S); u <- which(upper.tri(M), arr.ind = TRUE); u <- u[runif(nrow(u)) < C, , drop = FALSE]
+  a <- rnorm(nrow(u), 0, s); b <- rnorm(nrow(u), 0, s)
+  if (tipo != "Al azar") { a <- abs(a); b <- abs(b) }                                     # mutualismo: + y +
+  if (tipo == "Competencia") { a <- -a; b <- -b }                                         # - y -
+  if (tipo == "Depredación") { q <- sample(c(-1, 1), nrow(u), TRUE); a <- a * q; b <- -b * q }  # + y -
+  M[u] <- a; M[u[, 2:1, drop = FALSE]] <- b; diag(M) <- -1
+  max(Re(eigen(M, only.values = TRUE)$values)) < 0
+}
+set.seed(9)
+tipos <- c("Depredación", "Al azar", "Competencia", "Mutualismo")
+d <- expand.grid(S = seq(5, 100, 5), tipo = factor(tipos, tipos))
+d$p <- mapply(function(S, tipo) 100 * mean(replicate(60, estable(S, tipo))), d$S, as.character(d$tipo))
+ggplot(d, aes(S, p, colour = tipo, linetype = tipo)) + geom_vline(xintercept = 1 / (0.25^2 * 0.3), linetype = "dotted", colour = gris) + geom_line(linewidth = 1.1) +
+  scale_colour_manual(values = c(naranja, "#777777", azul, verde)) + scale_linetype_manual(values = c("42", "solid", "solid", "dotdash")) +
+  labs(x = "Número de especies (S)", y = "Comunidades estables (%)") + theme(legend.key.width = unit(1.2, "cm"))
+```
+
+Este resultado parece contradecir lo que observamos en la naturaleza, pues un bosque tropical puede tener miles de especies. Sin embargo, hay que recordar que el modelo de May se refiere a comunidades conectadas al azar. Lo que nos dice es que las comunidades naturales deben tener características particulares que les permiten persistir a pesar de su complejidad, y una gran parte de la investigación posterior se ha concentrado en encontrar cuáles son.
+
+Una de estas características es el tipo de interacción. Allesina y Tang [-@AllesinaTang2012] mostraron que las comunidades donde los enlaces son entre depredadores y presas son mucho más estables que las comunidades al azar, mientras que aquellas dominadas por competencia o mutualismo son menos estables (@fig-may). Esto hace sentido si recordamos los modelos de dos especies. Cuando aumenta la población de presas aumenta la de depredadores, y esto a su vez disminuye la población de presas. En un mutualismo, por el contrario, el aumento de una especie favorece a la otra, lo que aleja aún más a las dos poblaciones del equilibrio.
+
+Otra característica importante es la intensidad de las interacciones. En las redes tróficas naturales hay unas pocas interacciones fuertes y muchas interacciones débiles, y los modelos muestran que estas últimas amortiguan las oscilaciones entre consumidores y recursos y disminuyen la probabilidad de extinción [@McCann1998].
+
+El papel de la estructura de la red todavía está en discusión. En el caso de las redes de mutualistas, Bastolla y colaboradores [-@Bastolla2009] encontraron que el anidamiento disminuye la competencia y permite que coexistan más especies. James y colaboradores [-@James2012] analizaron 59 redes y llegaron a una conclusión diferente, pues según ellos lo que favorece la persistencia de una especie es el número de especies con las que interactúa y no el anidamiento en sí.
+
+Por último, los umbrales que encontramos en el modelo de mutualismo obligatorio también pueden aparecer en redes completas. En un modelo de plantas y polinizadores, el deterioro gradual del ambiente puede ocasionar que muchas especies de polinizadores se extingan al mismo tiempo cuando se llega a un punto crítico. Para que estas poblaciones se recuperen no es suficiente con regresar a las condiciones que había justo antes de la extinción, sino que es necesaria una mejoría mucho mayor [@Lever2014].
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 3: la pregunta de May
+
+La simulación arma una comunidad al azar en equilibrio y le aplica una pequeña perturbación. Cada línea de la izquierda es una especie. Si todas regresan a cero, la comunidad es estable. La gráfica de la derecha repite el ejercicio con 10 comunidades de cada tamaño.
+
+1.  Con interacciones al azar, aumente el número de especies hasta pasar el límite de May. ¿El cambio en la estabilidad es gradual o repentino?
+2.  Vuelva a una comunidad estable y aumente la conectancia. Haga lo mismo con la fuerza de las interacciones. ¿Cuál de las dos tiene más efecto? Explíquelo con la @eq-criterio.
+3.  Con los mismos valores, cambie el tipo de interacción. ¿Cuál de ellos permite comunidades estables con más especies?
+4.  Escoja interacciones entre depredador y presa y aumente $\sigma$ a 0.5. Observe la forma de las líneas. ¿Por qué oscilan antes de regresar al equilibrio?
+
+```{=html}
+<div class="sim" id="sim-may"></div>
+```
+:::
+:::
+
+## Consecuencias para el estudio de las poblaciones
+
+Los modelos de este capítulo muestran que los parámetros que utilizamos para describir a una población dependen de las otras especies de la comunidad. La capacidad de carga de una planta puede depender de sus polinizadores, la mortalidad de un herbívoro depende de las otras presas de sus depredadores y el resultado de la competencia entre dos especies puede depender de una tercera. Por esta razón, cuando se explota, se controla o se protege una población es necesario considerar los efectos que esto puede tener sobre las demás.
+
+Esto no quiere decir que sea necesario estudiar todas las especies de una comunidad para entender la dinámica de una de ellas. En la mayoría de los ejemplos que vimos fue suficiente considerar tres o cuatro especies para explicar los cambios observados. El problema está en identificar cuáles son las interacciones más importantes, y para ello son indispensables tanto los modelos como los experimentos de campo.
+
+Hasta ahora hemos asumido que todos los individuos de una población viven en un mismo lugar. En el próximo capítulo consideraremos qué sucede cuando el hábitat está dividido en parches y las poblaciones están conectadas por individuos que se mueven entre ellos.

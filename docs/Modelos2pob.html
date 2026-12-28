@@ -265,8 +265,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./Redes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Mutualismo y redes de interacciones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./Metapoblaciones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></span></a>
   </div>
 </li>
     </ul>
@@ -1122,7 +1128,7 @@ Tilman, David, y Stephen Pacala. 1993. <span>«The maintenance of species richne
 </section>
 
 </main> <!-- /main -->
-<!-- Simulaciones de los capítulos 3 a 8. No dependen de ninguna librería externa. -->
+<!-- Simulaciones de los capítulos 3 a 9. No dependen de ninguna librería externa. -->
 <style>
 .quarto-float-tbl > div { overflow-x: auto; }
 .csl-entry a { overflow-wrap: anywhere; }
@@ -1685,6 +1691,141 @@ function armar(id){ const s=document.getElementById(id); if(!s)return null;
       {id:'L',t:'Duración de la inmunidad (1/γ, días)',min:10,max:200,paso:10,ini:60}],()=>pinta());
     fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
     a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 1: mutualismo ---------- */
+{ const a=armar('sim-mutualismo');
+  if(a){ const c0=.005, h=50, T=200, dt=.05, TOPE=1e4; let c, modo='sat', ini=[30,60];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['sat','Los beneficios se saturan'],['lin','Los beneficios no tienen límite']].map(([k,t])=>`<label><input type="radio" name="mutualismo" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las poblaciones'), g2=grafica(a.g,'Las poblaciones en el tiempo');
+    const pinta=()=>{ const v=c.v, sat=modo==='sat'; for(const k of ['b1','b2'])c.el[k].caja.hidden=!sat; for(const k of ['a21','a12'])c.el[k].caja.hidden=sat;
+      const g=sat?[n=>v.b1*n/(h+n),n=>v.b2*n/(h+n)]:[n=>c0*v.a21*n,n=>c0*v.a12*n], r=[v.r1,v.r2];
+      const iso=[n=>(r[0]+g[0](n))/c0, n=>(r[1]+g[1](n))/c0];
+      const f=([x,y])=>[x*(r[0]-c0*x+g[0](y)), y*(r[1]-c0*y+g[1](x))], mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      let y=ini.slice(); const Y=[y]; let sin=false;
+      for(let i=1;i<=T/dt;i++){const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        y=[0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); Y.push(y); if(Math.max(...y)>TOPE){sin=true;break;}}
+      // Cruces de las isoclinas: raíces de N1 = iso1(iso2(N1))
+      const eq=[], F=x=>{const m=iso[1](x);return m<0?NaN:iso[0](m)-x}, mx=3000; let x0=.013,f0=F(x0);
+      for(let x=.513;x<=mx;x+=.5){const f1=F(x);
+        if(f0*f1<0){let l=x0,u=x;for(let k=0;k<40;k++){const m=(l+u)/2;if(F(l)*F(m)<=0)u=m;else l=m}
+          const n=(l+u)/2; eq.push({x:n,y:iso[1](n),est:f0>0});} x0=x;f0=f1;}
+      const est=eq.find(e=>e.est), k=r.map(q=>Math.max(0,q/c0));
+      let M=sat?Math.max(60,...ini,...(est?[est.x,est.y]:[]),...k)*1.25:Math.max(100,...ini,...(est?[est.x,est.y]:[400]),...k)*1.25; M=Math.min(M,4000);
+      const pts=[...Array(161)].map((_,i)=>i*M/160), m=[...eq.map(e=>({x:e.x,y:e.y,lleno:e.est}))];
+      // Equilibrios en los ejes: estables si la especie ausente no puede invadir
+      if(r[0]<0&&r[1]<0)m.push({x:0,y:0,lleno:1});
+      if(r[0]>0&&r[1]+g[1](k[0])<0)m.push({x:k[0],y:0,lleno:1}); if(r[1]>0&&r[0]+g[0](k[1])<0)m.push({x:0,y:k[1],lleno:1});
+      g1.dibujar({x:[0,M],y:[0,M],ejex:'Especie 1 (N₁)',ejey:'Especie 2 (N₂)',leyenda:[{c:AZUL,t:'Isoclina de la especie 1'},{c:NARANJA,raya:1,t:'Isoclina de la especie 2'}],
+        series:[{c:AZUL,p:pts.map(n=>[iso[0](n),n])},{c:NARANJA,raya:1,p:pts.map(n=>[n,iso[1](n)])},{c:'#222',w:1.6,p:Y.filter((_,i)=>i%4===0)}],marcas:[...m,{x:ini[0],y:ini[1],c:VERDE}]});
+      const t2=sin?(Y.length-1)*dt:T, Q=Y.filter((_,i)=>i%10===0), top=sin?M*2:Math.max(...Q.map(q=>Math.max(...q)))*1.1;
+      g2.dibujar({x:[0,t2],y:[0,top],ejex:'Tiempo',ejey:'Número de individuos',leyenda:[{c:AZUL,t:'Especie 1'},{c:NARANJA,raya:1,t:'Especie 2'}],
+        series:[{c:AZUL,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,raya:1,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:x=>{const q=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(10*dt))))];return `Tiempo ${num(x)}<br>Especie 1: ${num(q[0])}<br>Especie 2: ${num(q[1])}`}});
+      const fin=Y[Y.length-1], tipo=r.map(q=>q<0?'obligatorio':'facultativo'), sola=r.map(q=>num(Math.max(0,q/c0)));
+      a.r.innerHTML=`El mutualismo es ${tipo[0]} para la especie 1 y ${tipo[1]} para la especie 2. Solas llegarían a ${sola[0]} y ${sola[1]} individuos.${sat?'':` α₁₂α₂₁ = ${num(v.a12*v.a21,2)}.`}<br>`
+        +(sin?'Las dos poblaciones crecen sin límite.':fin[0]<1&&fin[1]<1?'Las dos especies se extinguen.'+(est?` Con poblaciones iniciales más grandes llegarían a ${num(est.x)} y ${num(est.y)}.`:' No hay ningún equilibrio donde puedan vivir juntas.')
+          :fin[0]<1||fin[1]<1?`Solo sobrevive la especie ${fin[0]<1?2:1}.`:`Juntas llegan a ${num(fin[0])} y ${num(fin[1])} individuos.`)
+        +(!sin&&eq.some(e=>!e.est)?' El punto blanco es un equilibrio inestable: marca el umbral.':''); };
+    c=controles(a.s,[{id:'r1',t:'Tasa de crecimiento de la especie 1 sola (r₁)',min:-.5,max:.5,paso:.05,ini:.2,dec:2},{id:'r2',t:'Tasa de crecimiento de la especie 2 sola (r₂)',min:-.5,max:.5,paso:.05,ini:.2,dec:2},
+      {id:'b1',t:'Beneficio máximo para la especie 1 (b₁)',min:0,max:1.5,paso:.05,ini:1,dec:2},{id:'b2',t:'Beneficio máximo para la especie 2 (b₂)',min:0,max:1.5,paso:.05,ini:1,dec:2},
+      {id:'a21',t:'Efecto de la especie 2 sobre la 1 (α₂₁)',min:0,max:2,paso:.05,ini:.5,dec:2},{id:'a12',t:'Efecto de la especie 1 sobre la 2 (α₁₂)',min:0,max:2,paso:.05,ini:.5,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    g1.svg.style.cursor='crosshair'; g1.svg.addEventListener('click',e=>{ini=[Math.max(1,g1.valorX(e)),Math.max(1,g1.valorY(e))];pinta()});
+    a.fin(()=>{ini=[30,60];c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 2: módulos de tres especies ---------- */
+{ const a=armar('sim-modulos');
+  if(a){ const T=400, T0=200, dt=.05, be=.5; let c, modo='apa';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['apa','Competencia aparente'],['cas','Cascada trófica'],['cla','Depredador clave']].map(([k,t])=>`<label><input type="radio" name="modulos" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Las poblaciones en el tiempo'), g2=grafica(a.g,'Abundancia antes y después');
+    const ver={apa:['r1','r2','a1','a2'],cas:['K','aV','mu'],cla:['p1','p2','c12','mu']};
+    const noms={apa:['Presa 1','Presa 2','Depredador'],cas:['Plantas','Herbívoros','Depredadores'],cla:['Presa 1','Presa 2','Depredador']};
+    const cols={apa:[AZUL,NARANJA,GRIS],cas:[VERDE,AZUL,NARANJA],cla:[AZUL,NARANJA,GRIS]}, ray={apa:[0,1,0],cas:[0,0,1],cla:[0,1,0]};
+    const pinta=()=>{ const v=c.v; for(const k in c.el)c.el[k].caja.hidden=!ver[modo].includes(k);
+      const mu=modo==='apa'?.3:v.mu;
+      const f=modo==='apa'?y=>[v.r1*y[0]*(1-y[0]/100)-v.a1*y[0]*y[2], v.r2*y[1]*(1-y[1]/100)-v.a2*y[1]*y[2], y[2]*(be*(v.a1*y[0]+v.a2*y[1])-mu)]
+        :modo==='cas'?y=>[.8*y[0]*(1-y[0]/v.K)-.02*y[0]*y[1], y[1]*(be*.02*y[0]-.2-v.aV*y[2]), y[2]*(be*v.aV*y[1]-mu)]
+        :y=>[.5*y[0]*(100-y[0]-.7*y[1])/100-v.p1*y[0]*y[2], .5*y[1]*(80-y[1]-v.c12*y[0])/80-v.p2*y[1]*y[2], y[2]*(be*(v.p1*y[0]+v.p2*y[1])-mu)];
+      const mas=(y,d,s)=>y.map((q,j)=>q+s*d[j]);
+      let y=modo==='apa'?[0,30,10]:modo==='cas'?[v.K*.6,10,5]:[30,30,10]; const Y=[y]; let antes; const N=T/dt, N0=T0/dt;
+      for(let i=1;i<=N;i++){ if(i===N0){antes=[0,1,2].map(j=>{let s=0;for(let k=N0-1000;k<N0;k++)s+=Y[k][j];return s/1000}); y=y.slice(); if(modo==='apa')y[0]=2; else y[2]=0;}
+        const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        y=y.map((z,j)=>Math.max(0,z+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); if(y[1]<1e-3&&modo!=='cas')y[1]=0; Y.push(y);}
+      const desp=[0,1,2].map(j=>{let s=0;for(let k=N-1000;k<N;k++)s+=Y[k][j];return s/1000}), Q=Y.filter((_,i)=>i%10===0);
+      const n=noms[modo],C=cols[modo],ra=ray[modo], top=Math.max(20,...Q.map(q=>Math.max(...q)))*1.08;
+      g1.dibujar({x:[0,T],y:[0,top],ejex:'Tiempo',ejey:'Número de individuos',vert:[{x:T0,raya:1}],leyenda:n.map((t,j)=>({t,c:C[j],raya:ra[j]})),
+        series:n.map((_,j)=>({c:C[j],raya:ra[j],p:Q.map((q,i)=>[i*10*dt,q[j]])})),
+        info:x=>{const q=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(10*dt))))];return `Tiempo ${num(x)}<br>`+n.map((t,j)=>`${t}: ${num(q[j])}`).join('<br>')}});
+      barras(n,C,antes,desp);
+      const vive=x=>x>=.5;
+      let m='';
+      if(modo==='apa'){ const R=[v.r1/v.a1,v.r2/v.a2];
+        m=`La presa 1 soporta hasta r₁/α₁ = ${num(R[0])} depredadores, y la presa 2 hasta r₂/α₂ = ${num(R[1])}.<br>`
+          +(!vive(desp[0])?`La presa 1 no logra establecerse, pues la presa 2 ya mantiene ${num(antes[2])} depredadores.`:vive(desp[1])?`Las dos presas sobreviven, pero la presa 2 pasa de ${num(antes[1])} a ${num(desp[1])} individuos sin que haya competencia entre ellas.`
+            :`Con la presa 1 los depredadores pasan de ${num(antes[2])} a ${num(desp[2])} y la presa 2 se extingue, aunque las dos presas no compiten.`); }
+      else if(modo==='cas'){ const niv=vive(antes[2])?3:vive(antes[1])?2:1;
+        m=niv===3?`Con tres niveles hay ${num(antes[0])} plantas y ${num(antes[1])} herbívoros. Sin depredadores los herbívoros llegan a ${num(desp[1])} y las plantas ${desp[0]<antes[0]?'disminuyen':'pasan'} a ${num(desp[0])}.`
+          :niv===2?'El ambiente no es suficientemente productivo para mantener depredadores. Eliminarlos no cambia nada.':'El ambiente no es suficientemente productivo para mantener herbívoros. Solo hay plantas.'; }
+      else { const d=j=>vive(desp[j]), A=[0,1].filter(j=>vive(antes[j])), D=[0,1].filter(d);
+        const q=x=>x.length===2?'las dos presas coexisten':x.length?`solo sobrevive la presa ${x[0]+1}`:'no sobrevive ninguna presa';
+        m=`Con el depredador ${q(A)}. Sin él ${q(D)}.<br>`+(!vive(antes[2])?'El depredador no logra mantenerse con estos valores.':A.length>D.length?'En este caso es un depredador clave: permite que haya más especies.':A.length<D.length?'En este caso el depredador disminuye el número de especies.':'En este caso el depredador no cambia el número de presas.'); }
+      a.r.innerHTML=m; };
+    function barras(n,C,p,q){ const M=Math.max(20,...p,...q)*1.15;
+      const s=g2.svg, W=s.clientWidth||300, H=260, i=52, b=40, ey=v=>H-b-v/M*(H-b-8), an=(W-i-12)/3;
+      let h=''; const e=marcas(0,M,5); for(const v of e.m)h+=`<line x1="${i}" x2="${W-12}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,e.d)}</text>`;
+      n.forEach((t,j)=>{ const x=i+an*j, w=an*.3; [[p[j],.17,.4],[q[j],.53,1]].forEach(([v,d,o])=>{h+=`<rect x="${x+an*d}" width="${w}" y="${ey(v)}" height="${Math.max(0,ey(0)-ey(v))}" fill="${C[j]}" fill-opacity="${o}"/><text x="${x+an*d+w/2}" y="${ey(v)-4}" text-anchor="middle">${num(v)}</text>`});
+        h+=`<text x="${x+an/2}" y="${H-b+16}" text-anchor="middle">${t}</text>`; });
+      h+=`<line x1="${i}" x2="${W-12}" y1="${ey(0)}" y2="${ey(0)}" stroke="#999"/><text x="${(i+W-12)/2}" y="${H-5}" text-anchor="middle">Barra clara: antes; barra oscura: después</text><text transform="translate(11 ${(H-b+8)/2}) rotate(-90)" text-anchor="middle">Número de individuos</text>`;
+      s.innerHTML=h; }
+    c=controles(a.s,[{id:'r1',t:'Tasa de crecimiento de la presa 1 (r₁)',min:.1,max:1,paso:.05,ini:.8,dec:2},{id:'r2',t:'Tasa de crecimiento de la presa 2 (r₂)',min:.1,max:1,paso:.05,ini:.4,dec:2},
+      {id:'a1',t:'Encuentro con la presa 1 (α₁)',min:.01,max:.05,paso:.002,ini:.02,dec:3},{id:'a2',t:'Encuentro con la presa 2 (α₂)',min:.01,max:.05,paso:.002,ini:.02,dec:3},
+      {id:'K',t:'Capacidad de carga de las plantas (K)',min:10,max:150,paso:5,ini:80},{id:'aV',t:'Encuentro entre depredador y herbívoro (α)',min:.01,max:.05,paso:.002,ini:.02,dec:3},
+      {id:'p1',t:'Encuentro con la presa 1 (α₁)',min:.002,max:.02,paso:.001,ini:.01,dec:3},{id:'p2',t:'Encuentro con la presa 2 (α₂)',min:.002,max:.02,paso:.001,ini:.005,dec:3},
+      {id:'c12',t:'Competencia de la presa 1 sobre la 2 (α₁₂)',min:0,max:1.5,paso:.05,ini:.9,dec:2},{id:'mu',t:'Mortalidad del depredador (μ)',min:.05,max:.4,paso:.01,ini:.15,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    new ResizeObserver(()=>pinta()).observe(g2.svg.parentNode);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 3: la pregunta de May ---------- */
+{ const a=armar('sim-may');
+  if(a){ const T=12, h=.05; let c, modo='azar', sem=7, espera;
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['azar','Al azar'],['dep','Depredador y presa'],['com','Competencia'],['mut','Mutualismo']].map(([k,t])=>`<label><input type="radio" name="may" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Distancia de cada especie a su equilibrio'), g2=grafica(a.g,'Comunidades estables de cada 10');
+    const azar=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    // Comunidad al azar, guardada como lista de enlaces
+    function comunidad(S,C,sg,u){ const I=[],J=[],M=[], z=()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u())*sg;
+      for(let i=0;i<S;i++)for(let j=0;j<i;j++)if(u()<C){ let p=z(),q=z();
+        if(modo!=='azar'){p=Math.abs(p);q=Math.abs(q)} if(modo==='com'){p=-p;q=-q} if(modo==='dep'){if(u()<.5)p=-p;else q=-q}
+        I.push(i,j);J.push(j,i);M.push(p,q);}
+      return {S,I:Int16Array.from(I),J:Int16Array.from(J),M:Float64Array.from(M)}; }
+    const der=(k,x)=>{const d=new Float64Array(k.S);for(let i=0;i<k.S;i++)d[i]=-x[i];for(let e=0;e<k.M.length;e++)d[k.I[e]]+=k.M[e]*x[k.J[e]];return d};
+    const paso=(k,x,h)=>{const m=(d,s)=>x.map((v,i)=>v+s*d[i]),p=der(k,x),q=der(k,m(p,h/2)),r=der(k,m(q,h/2)),s=der(k,m(r,h));return x.map((v,i)=>v+h*(p[i]+2*q[i]+2*r[i]+s[i])/6)};
+    const norma=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0));
+    // Estable si la perturbación termina disminuyendo (tasa promedio en la segunda mitad)
+    function tasa(k,u){ let x=Float64Array.from({length:k.S},()=>u()-.5), l=0; const h=.25,n=240;
+      for(let i=0;i<n;i++){x=paso(k,x,h);const m=norma(x);if(i>=n/2)l+=Math.log(m);x=x.map(v=>v/m);} return l/(n/2*h); }
+    const curva=()=>{ const {C,s}=c.v, lim=1/(s*s*C), p=[], sp=[5,10,20,30,40,50,60,70,80];
+      for(const S of sp){const u=azar(sem*1000+S);let n=0;for(let i=0;i<10;i++)if(tasa(comunidad(S,C,s,u),u)<0)n++;p.push([S,n]);}
+      g2.dibujar({x:[0,82],y:[0,10.5],ejex:'Número de especies (S)',ejey:'Comunidades estables',leyenda:[{c:AZUL,t:'Estables de cada 10'},{c:GRIS,raya:1,t:'Límite de May (al azar)'}],
+        vert:[...(lim<82?[{x:lim,raya:1}]:[]),{x:c.v.S,c:VERDE,w:2}],series:[{c:AZUL,p,puntos:1}],info:x=>{const q=p.reduce((m,e)=>Math.abs(e[0]-x)<Math.abs(m[0]-x)?e:m);return `${q[0]} especies<br>${q[1]} de 10 estables`}}); };
+    const pinta=()=>{ const {S,C,s}=c.v, u=azar(sem), k=comunidad(S,C,s,u), v=azar(sem+99), l=tasa(k,v);
+      let x=Float64Array.from({length:S},()=>(v()-.5)*2); const X=[x], n=T/h; for(let i=1;i<=n;i++){x=paso(k,x,h);X.push(x);}
+      const P=[AZUL,NARANJA,VERDE,MORADO,GRIS];
+      g1.dibujar({x:[0,T],y:[-2,2],ejex:'Tiempo',ejey:'Distancia al equilibrio',series:[...Array(S)].map((_,i)=>({c:P[i%5],w:1,p:X.filter((_,j)=>j%2===0).map((q,j)=>[j*2*h,q[i]])}))});
+      const m=s*Math.sqrt(S*C);
+      a.r.innerHTML=`Esta comunidad es <strong>${l<0?'estable':'inestable'}</strong>: ${l<0?'la perturbación termina por desaparecer.':'la perturbación crece y las especies se alejan del equilibrio.'}<br>σ√(SC) = ${num(m,2)}. Según el criterio de May, una comunidad grande al azar es estable si este valor es menor que 1.`;
+      clearTimeout(espera); espera=setTimeout(curva,150); };
+    c=controles(a.s,[{id:'S',t:'Número de especies (S)',min:3,max:80,paso:1,ini:20},{id:'C',t:'Conectancia (C)',min:.05,max:1,paso:.05,ini:.3,dec:2},{id:'s',t:'Fuerza de las interacciones (σ)',min:.05,max:.6,paso:.05,ini:.25,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{sem=7;c.reiniciar()});
+    const b=document.createElement('button'); b.type='button'; b.textContent='Otra comunidad'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
+    pinta(); } }
 }
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
