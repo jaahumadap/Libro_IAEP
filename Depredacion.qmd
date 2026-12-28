@@ -1,0 +1,664 @@
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Depredación y forrajeo
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+library(patchwork)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          strip.text       = element_text(hjust = 0, face = "bold"),
+          legend.position  = "top",
+          legend.title     = element_blank())
+)
+
+punta <- arrow(length = unit(0.18, "cm"), type = "closed")
+
+# Un esquema sin cuadrícula ni números en los ejes
+esquema <- function(xmax, ymax, x, y) list(
+  coord_cartesian(xlim = c(0, xmax), ylim = c(0, ymax), expand = FALSE, clip = "off"),
+  labs(x = x, y = y),
+  theme(panel.grid.major = element_blank(), legend.position = "none",
+        axis.text = element_text(size = 11, colour = "#333333"), plot.margin = margin(8, 14, 4, 4)))
+
+flecha <- function(x, y, xend, yend, col = "#333333", ancho = 0.7)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linewidth = ancho, arrow = punta)
+
+recta <- function(x, y, xend, yend, col, tipo = "solid", ancho = 1.1)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linetype = tipo, linewidth = ancho)
+
+# Depredador (P) y presa (V). K = Inf: la presa crece exponencialmente; h = 0: sin tiempo de
+# manipulación; A: presas de otras especies; q: denso-dependencia del depredador
+alfa <- 0.02; beta <- 0.01; r <- 0.5
+simula <- function(V0, P0, tiempo, K = Inf, h = 0, mu = 0.2, A = 0, q = 0, dt = 0.02) {
+  f <- function(y) {
+    n <- alfa * y[1] / (1 + alfa * h * y[1])
+    c(r * y[1] * (1 - y[1] / K) - n * y[2],
+      y[2] * (beta / alfa * n - mu + A / (5 + y[2]) - q * y[2]))
+  }
+  y <- c(V0, P0); pasos <- round(tiempo / dt); m <- matrix(y, pasos + 1, 2, byrow = TRUE)
+  for (i in seq_len(pasos)) {
+    k1 <- f(y); k2 <- f(y + dt / 2 * k1); k3 <- f(y + dt / 2 * k2); k4 <- f(y + dt * k3)
+    y <- y + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4); m[i + 1, ] <- y
+  }
+  data.frame(t = (0:pasos) * dt, V = m[, 1], P = m[, 2])
+}
+
+# Isoclina de la presa cuando hay denso-dependencia y respuesta funcional
+iso_presa <- function(V, K, h) r / alfa * (1 - V / K) * (1 + alfa * h * V)
+
+camino <- function(d, col = "#333333") list(
+  geom_path(data = d, aes(V, P), colour = col, linewidth = 0.6),
+  annotate("point", x = d$V[1], y = d$P[1], size = 2.2, colour = col))
+```
+
+Pasamos ahora a analizar la más popular de las interacciones naturales. Para el público en general, la depredación es sinónimo de la lucha por la supervivencia, de grandes depredadores consumiendo indefensas presas, de sangre, pena y dolor por la supervivencia del más apto.
+
+Para los ecólogos, sin embargo, la depredación constituye un espectro de interacciones que van desde el consumo total de una presa por un depredador hasta el mismo parasitismo. Aquí distinguiremos varios tipos de depredación:
+
+-   **Depredación popular:** Un organismo consume a otro totalmente.
+-   **Herbivoría:** Un organismo consume parte de los módulos de una planta.
+-   **Parasitoidismo:** Un organismo ovoposita en un huésped. Las crías nacen dentro del huésped y lo utilizan como alimento, lo cual resulta en la muerte del huésped.
+-   **Parasitismo:** Un organismo consume parte de otro organismo, muchas veces sin matarlo.
+
+En este capítulo estaremos más que todo concentrados en la depredación popular, aunque muchos de los modelos se aplican a la herbivoría también. Veremos un modelo sencillo de parasitoidismo y dedicaremos un capítulo completo al estudio del parasitismo. Al final cambiaremos de punto de vista: en vez de contar depredadores y presas, nos preguntaremos cómo decide un depredador qué comer y dónde buscarlo.
+
+## El modelo de Lotka-Volterra
+
+El matemático italiano Vito Volterra y el estadounidense A.J. Lotka, responsables de los modelos clásicos de competencia, también desarrollaron, cada uno por su lado, la teoría de la depredación. El modelo es muy sencillo y se puede escribir como un par de ecuaciones diferenciales, una para la presa y otra para el depredador:
+
+$$
+\frac{dV}{dt} = rV - \alpha V P
+$$ {#eq-presa}
+
+$$
+\frac{dP}{dt} = \beta V P - \mu P
+$$ {#eq-depredador}
+
+donde $V$ es la densidad de presas y $P$ es la densidad de depredadores. La tasa de crecimiento natural de la presa se denota como $r$, $\alpha$ es la tasa de encuentro entre el depredador y la presa, $\beta$ es la tasa a la que esos encuentros se convierten en bebés depredadores y $\mu$ es la mortalidad natural del depredador.
+
+Este modelo asume varias cosas. Por un lado, en ausencia del depredador la presa crece de manera exponencial y la probabilidad de encuentro entre depredador y presa depende directamente de sus densidades (ley de acción de masas). También se asume que el depredador es un especialista: en ausencia de la presa el depredador muere de inanición. Podemos analizar el modelo de manera gráfica. Hallamos las condiciones bajo las cuales ninguno de los dos crece:
+
+$$
+\begin{aligned}
+0 &= rV - \alpha V P \\
+0 &= \beta V P - \mu P
+\end{aligned}
+$$
+
+Esto nos da las siguientes isoclinas para la presa y el depredador:
+
+$$
+\begin{aligned}
+\text{cuando } \frac{dV}{dt} = 0 \text{ entonces } P &= \frac{r}{\alpha} \\
+\text{cuando } \frac{dP}{dt} = 0 \text{ entonces } V &= \frac{\mu}{\beta}
+\end{aligned}
+$$ {#eq-isoclinas}
+
+Gráficamente esto se ve de la siguiente forma en un diagrama de fase de depredador contra presa:
+
+```{r}
+#| label: fig-isoclinas-dp
+#| fig-cap: "Diagramas de fase mostrando la isoclina de la presa (izquierda, línea azul) y la del depredador (derecha, línea naranja punteada)."
+#| fig-width: 7.5
+#| fig-height: 3.3
+
+a <- ggplot() + recta(0, 4, 8, 4, azul) +
+  flecha(5.5, 5.8, 2.5, 5.8) + flecha(2.5, 2, 5.5, 2) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = 4, labels = expression(r / alpha)) +
+  esquema(8, 8, "V", "P")
+b <- ggplot() + recta(4, 0, 4, 8, naranja, "42") +
+  flecha(2, 5.5, 2, 2.5) + flecha(6, 2.5, 6, 5.5) +
+  scale_y_continuous(breaks = NULL) + scale_x_continuous(breaks = 4, labels = expression(mu / beta)) +
+  esquema(8, 8, "V", "P")
+a + plot_spacer() + b + plot_layout(widths = c(1, 0.08, 1))
+```
+
+La parte izquierda de la @fig-isoclinas-dp muestra la isoclina de la presa. Esta está dada por un número constante de depredadores ($r/\alpha$). Por encima de esa densidad de depredadores la población de presas disminuye y por debajo de ella la población de presas aumenta, como lo indican las flechas. La parte derecha de la figura muestra la isoclina para los depredadores, que constituye un número constante de presas ($\mu/\beta$). Por debajo de esta densidad de presas la población de depredadores disminuye y por encima de ella aumenta (ver las flechas). ¿Qué pasa si ponemos las dos isoclinas en la misma gráfica?
+
+```{r}
+#| label: fig-ciclos
+#| fig-cap: "Ciclos del modelo de Lotka-Volterra. Izquierda: las dos isoclinas en el mismo diagrama de fase y tres ciclos que comienzan en puntos diferentes. Derecha: el ciclo intermedio a través del tiempo. El depredador (naranja punteado) llega a su máximo después que la presa (azul)."
+#| fig-width: 8
+#| fig-height: 3.8
+
+d <- simula(20, 11, 30)
+sentido <- function(d, t) { i <- which.min(abs(d$t - t)); flecha(d$V[i], d$P[i], d$V[i + 15], d$P[i + 15]) }
+a <- ggplot() + recta(0, 25, 82, 25, azul) + recta(20, 0, 20, 68, naranja, "42") +
+  camino(simula(20, 18, 30), "#999999") + camino(d) + camino(simula(20, 7, 30), "#999999") +
+  sentido(d, 2.5) + sentido(d, 12) +
+  scale_x_continuous(breaks = 20, labels = expression(mu / beta)) + scale_y_continuous(breaks = 25, labels = expression(r / alpha)) +
+  esquema(82, 68, "V", "P")
+d <- simula(20, 11, 60)
+b <- ggplot(d, aes(t)) + geom_line(aes(y = V), colour = azul, linewidth = 1) +
+  geom_line(aes(y = P), colour = naranja, linetype = "42", linewidth = 1) +
+  labs(x = "Tiempo", y = "Individuos") + coord_cartesian(ylim = c(0, NA))
+a + b
+```
+
+Esto da como resultado ciclos desfasados entre depredador y presa. Estos ciclos son **neutrales**: su amplitud depende de las condiciones iniciales del sistema y no varía una vez iniciados. Si algo perturba a las poblaciones, por ejemplo un invierno muy fuerte, éstas no regresan al ciclo anterior sino que continúan en uno nuevo.
+
+### El lince y la liebre
+
+El ejemplo más famoso de ciclos entre un depredador y su presa viene de los registros de pieles de la Compañía de la Bahía de Hudson en Canadá, que Charles Elton y Mary Nicholson analizaron en los años 40 [@EltonNicholson1942]:
+
+```{r}
+#| label: fig-lince
+#| fig-cap: "Pieles de liebre americana (*Lepus americanus*) y de lince canadiense (*Lynx canadensis*) registradas por la Compañía de la Bahía de Hudson entre 1900 y 1920."
+#| fig-width: 7
+#| fig-height: 3.6
+
+pieles <- data.frame(
+  anio = rep(1900:1920, 2), especie = rep(c("Liebre", "Lince"), each = 21),
+  n = c(30, 47.2, 70.2, 77.4, 36.3, 20.6, 18.1, 21.4, 22, 25.4, 27.1, 40.3, 57, 76.6, 52.3, 19.5, 11.2, 7.6, 14.6, 16.2, 24.7,
+        4, 6.1, 9.8, 35.2, 59.4, 41.7, 19, 13, 8.3, 9.1, 7.4, 8, 12.3, 19.5, 45.7, 51.1, 29.7, 15.8, 9.7, 10.1, 8.6))
+pieles$especie <- factor(pieles$especie, levels = c("Liebre", "Lince"))
+
+ggplot(pieles, aes(anio, n, colour = especie, shape = especie)) +
+  geom_line(linewidth = 0.9) + geom_point(size = 2.2) +
+  scale_colour_manual(values = c(azul, naranja)) +
+  labs(x = "Año", y = "Pieles (miles)")
+```
+
+Los ciclos duran cerca de 10 años, y el lince llega a su máximo uno o dos años después que la liebre, como predice el modelo. Durante mucho tiempo esta gráfica se presentó como una prueba de que el lince causa los ciclos. Pero una gráfica no es un experimento. Entre los años 80 y 90 un grupo de ecólogos encabezado por Charles Krebs manipuló durante ocho años la comida y los depredadores en parcelas de un kilómetro cuadrado en el Yukón. Sin mamíferos depredadores, la densidad de liebres se duplicó durante el pico y el descenso del ciclo. Con comida adicional se triplicó. Con las dos cosas al mismo tiempo **aumentó 11 veces** [@Krebs1995]. El ciclo es entonces el resultado de tres niveles que interactúan: las plantas, las liebres y sus depredadores. De las liebres que se siguieron con radiocollares, el 95% murió por depredación [@Krebs2001], y no solo por el lince, sino también por coyotes, búhos y otras aves rapaces.
+
+Aunque muchos datos empíricos muestran que varias parejas de depredador-presa tienen cierto tipo de comportamiento cíclico, consideraciones más reales de los modelos muestran que este comportamiento puede "degenerarse" a ciclos que se apagan o inclusive a un equilibrio estable. Variemos algunos de los supuestos del modelo de Lotka-Volterra empezando con consideraciones sobre la dinámica de la población de presas.
+
+## Incorporando denso-dependencia en la presa
+
+Uno de los supuestos del modelo de Lotka-Volterra es que en ausencia de los depredadores, la población de presas crece exponencialmente. Esto es fácil de modificar incorporando una ecuación de crecimiento logístico dentro de la población de presas:
+
+$$
+\frac{dV}{dt} = rV\left[1 - \frac{V}{K_V}\right] - \alpha V P
+$$ {#eq-presa-k}
+
+donde $K_V$ es la capacidad de carga de las presas. ¿Qué le hace esto a la isoclina de la presa? Es fácil deducir que la isoclina se dobla hacia abajo, hasta llegar a $K_V$:
+
+```{r}
+#| label: fig-denso
+#| fig-cap: "Efecto de la denso-dependencia en la población de presas en la dinámica de la interacción depredador-presa. Línea azul: isoclina de la presa; línea naranja punteada: isoclina del depredador; línea delgada: camino de las dos poblaciones hasta el equilibrio (punto negro)."
+#| fig-width: 5
+#| fig-height: 3.8
+
+ggplot() + recta(0, 25, 100, 0, azul) + recta(20, 0, 20, 45, naranja, "42") +
+  camino(simula(60, 8, 200, K = 100)) + annotate("point", x = 20, y = 20, size = 3.2) +
+  scale_x_continuous(breaks = c(20, 100), labels = expression(mu / beta, K[V])) +
+  scale_y_continuous(breaks = 25, labels = expression(r / alpha)) +
+  esquema(108, 45, "V", "P")
+```
+
+Este cambio en la isoclina de la presa cambia totalmente la dinámica del sistema. Los ciclos neutrales desaparecen y son reemplazados por ciclos decrecientes que eventualmente llegan a un punto de equilibrio estable. La denso-dependencia estabiliza la relación entre depredador y presa.
+
+## Incorporando una respuesta funcional del depredador
+
+Otro de los supuestos "graves" del modelo de Lotka-Volterra es asumir que el depredador tiene una capacidad infinita de consumir presas. Normalmente un depredador tiene un estómago finito. Otro supuesto, directamente relacionado con esto, es que el depredador apenas encuentra una presa la consume instantáneamente. Normalmente los depredadores deben contar con un tiempo de manipulación (y a veces de digestión cuando la presa es muy grande).
+
+Preocupado por este problema, un señor llamado Holling simuló el comportamiento de un depredador bajo diferentes densidades de presas. En su experimento el depredador era su secretaria, con los ojos vendados, y las presas eran discos de papel de lija clavados en una mesa que ella debía encontrar dando golpecitos con el dedo. Cada vez que encontraba uno tenía que quitarlo y ponerlo a un lado antes de seguir buscando. Entre más discos había, más tiempo pasaba quitándolos y menos tiempo le quedaba para buscar. Holling había descubierto la **respuesta funcional de tipo II** [@Holling1959]:
+
+$$
+n = \frac{\alpha V}{1 + \alpha V h}
+$$ {#eq-holling}
+
+donde $n$ es el número de presas atrapadas por el depredador por unidad de tiempo, $V$ es la densidad de las presas, $\alpha$ es la tasa de encuentro entre depredador y presa y $h$ es el tiempo que se demora un depredador manipulando una presa. Gráficamente la respuesta funcional se ve así:
+
+```{r}
+#| label: fig-tipo2
+#| fig-cap: "Respuesta funcional de tipo II."
+#| fig-width: 5
+#| fig-height: 3.5
+
+V <- seq(0, 8, length.out = 200)
+ggplot(data.frame(V, n = V / (1 + V)), aes(V, n)) +
+  geom_hline(yintercept = 1, linetype = "dotted", colour = gris) +
+  annotate("path", x = c(0, 1, 1), y = c(0.5, 0.5, 0), linetype = "dotted", colour = gris) +
+  geom_line(colour = naranja, linewidth = 1.1) +
+  scale_x_continuous(breaks = 1, labels = expression(1 / (alpha * h))) +
+  scale_y_continuous(breaks = c(0.5, 1), labels = expression(1 / (2 * h), 1 / h)) +
+  esquema(8, 1.15, "V", "n")
+```
+
+El depredador tiene una capacidad máxima de consumir presas dada por $1/h$, y la densidad de presas correspondiente a la mitad de la capacidad máxima de consumo del depredador está dada por $1/\alpha h$.
+
+Holling describió otros dos tipos. En la respuesta de **tipo I** el consumo aumenta en línea recta con el número de presas, como en el modelo de Lotka-Volterra, hasta que se detiene de repente. Es típica de animales filtradores. En la de **tipo III** el depredador casi no consume a las presas cuando son escasas, ya sea porque no las reconoce, porque se esconden bien o porque se dedica a buscar otra cosa, y las consume cada vez más rápido a medida que se vuelven comunes. La curva tiene forma de S:
+
+```{r}
+#| label: fig-tipos
+#| fig-cap: "Los tres tipos de respuesta funcional. Arriba: presas consumidas por cada depredador. Abajo: riesgo que corre cada presa de ser consumida."
+#| fig-width: 7.5
+#| fig-height: 4.6
+
+V <- seq(0.01, 6, length.out = 300)
+tipos <- rbind(data.frame(V, n = pmin(V / 3, 1), tipo = "Tipo I"),
+               data.frame(V, n = V / (1 + V), tipo = "Tipo II"),
+               data.frame(V, n = V^2 / (2 + V^2), tipo = "Tipo III"))
+dibujo <- function(y, titulo) ggplot(tipos, aes(V, {{ y }})) +
+  geom_line(colour = naranja, linewidth = 1.1) + facet_wrap(~tipo, scales = "free_y") +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL, limits = c(0, NA)) + labs(x = "V", y = titulo) +
+  theme(panel.spacing = unit(0.8, "cm"))
+dibujo(n, "Consumo (n)") / (dibujo(n / V, "Riesgo (n / V)") + theme(strip.text = element_blank()))
+```
+
+La parte de abajo de la @fig-tipos muestra por qué importa la diferencia. Con una respuesta de tipo II, entre menos presas haya más peligro corre cada una, y una población pequeña tiene pocas esperanzas. Con una de tipo III, las últimas presas quedan casi a salvo, y esto les permite recuperarse. En ese caso la depredación actúa como una denso-dependencia más y puede estabilizar el sistema.
+
+¿Cómo se verían las ecuaciones si incorporamos una respuesta funcional de tipo II para el depredador?
+
+$$
+\begin{aligned}
+\frac{dV}{dt} &= rV - P\left[\frac{\alpha V}{1 + \alpha V h}\right] \\
+\frac{dP}{dt} &= P\left[\frac{\beta V}{1 + \alpha V h}\right] - \mu P
+\end{aligned}
+$$ {#eq-presa-h}
+
+La isoclina del depredador sigue siendo vertical, aunque se mueve a $\mu/(\beta - \mu\alpha h)$. Es fácil demostrar que la isoclina de la presa cambiaría de la siguiente manera:
+
+```{r}
+#| label: fig-funcional
+#| fig-cap: "Modificación de la isoclina de la presa (línea azul) al introducir una respuesta funcional del depredador. El punto blanco es un equilibrio inestable."
+#| fig-width: 5
+#| fig-height: 3.8
+
+Ve <- 0.2 / (beta - 0.2 * alfa)
+ggplot() + recta(0, 25, 110, 25 * (1 + alfa * 110), azul) + recta(Ve, 0, Ve, 110, naranja, "42") +
+  camino(simula(30, 38, 33, h = 1)) +
+  annotate("point", x = Ve, y = 25 * (1 + alfa * Ve), size = 3.2, shape = 21, fill = "white", stroke = 1.1) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = 25, labels = expression(r / alpha)) +
+  esquema(110, 110, "V", "P")
+```
+
+Esto desestabilizaría la relación entre depredador y presa, ocasionando ciclos de amplitud creciente. Desde el punto de vista biológico esto tiene sentido, pues si el depredador solo es capaz de consumir un número limitado de presas y éstas están creciendo exponencialmente, llegará un momento en que el depredador no podrá controlar más a las presas, los ciclos se harán más amplios y uno de los dos se extinguirá.
+
+## Denso-dependencia y respuesta funcional juntas
+
+Una modificación bastante razonable a la dinámica poblacional de la presa es incorporar la denso-dependencia y la respuesta funcional del depredador al mismo tiempo [@RosenzweigMacArthur1963]:
+
+$$
+\frac{dV}{dt} = rV\left[1 - \frac{V}{K_V}\right] - P\left[\frac{\alpha V}{1 + \alpha V h}\right]
+$$ {#eq-rm}
+
+Esto modifica la isoclina de la presa nuevamente y enriquece el comportamiento del modelo aún más:
+
+```{r}
+#| label: fig-joroba
+#| fig-cap: "Modificación de la isoclina de la presa (parábola azul) al introducir denso-dependencia en la presa y una respuesta funcional de tipo II en el depredador. La dinámica del sistema depende de la posición relativa de la isoclina del depredador (línea naranja punteada). Punto blanco: equilibrio inestable; punto negro: equilibrio estable."
+#| fig-width: 8.4
+#| fig-height: 3.5
+
+V <- seq(0, 150, length.out = 200)
+panel <- function(Ve, V0, P0, titulo, estable, tiempo = 260) {
+  Pe <- iso_presa(Ve, 150, 1)
+  ggplot() + geom_line(data = data.frame(V, P = iso_presa(V, 150, 1)), aes(V, P), colour = azul, linewidth = 1.1) +
+    recta(Ve, 0, Ve, 65, naranja, "42") +
+    camino(simula(V0, P0, tiempo, K = 150, h = 1, mu = beta * Ve / (1 + alfa * Ve))) +
+    annotate("point", x = Ve, y = Pe, size = 2.8, shape = 21, fill = if (estable) "black" else "white", stroke = 1) +
+    scale_x_continuous(breaks = 150, labels = expression(K[V])) + scale_y_continuous(breaks = NULL) +
+    esquema(155, 65, "V", "P") + ggtitle(titulo) + theme(plot.title = element_text(size = 12))
+}
+panel(33.3, 40, 32, "Depredador eficiente", FALSE) + panel(50, 60, 33.3, "Intermedio", TRUE, 60) + panel(90, 60, 15, "Depredador ineficiente", TRUE)
+```
+
+En este caso, el comportamiento del sistema depende de la posición relativa de la isoclina del depredador. Si éste es relativamente **eficiente** (necesita una baja densidad de presas, de manera que su isoclina queda a la izquierda del punto más alto de la parábola), desestabilizará el sistema. Los ciclos se hacen cada vez más amplios, pero no de manera indefinida: llegan a un tamaño que ya no cambia, y al que el sistema regresa sin importar dónde comience. Esto es un **ciclo límite**, muy distinto de los ciclos neutrales del modelo original. Si el depredador es muy eficiente, el ciclo límite es tan amplio que en su punto más bajo quedan muy pocas presas. En la naturaleza, donde no hay fracciones de individuos y siempre existe el azar, es fácil que en ese momento una de las dos especies se extinga.
+
+Si el depredador es relativamente **ineficiente** (es decir, necesita una alta densidad de presas para vivir, y su isoclina queda a la derecha del punto más alto), el sistema se estabiliza con ciclos con amplitud cada vez menor hasta llegar a un equilibrio estable. Esto tiene sentido, pues la denso-dependencia de la presa combinada con la relativa ineficiencia del depredador estabiliza la relación. Este podría ser el caso para parejas de presas-depredadores populares como los leones y sus presas herbívoras: la relativa ineficiencia del depredador en remover presas de la población, junto con una alta denso-dependencia, estabilizaría la relación entre ellos.
+
+El punto más alto de la parábola es entonces la **frontera** entre los dos comportamientos. Si la isoclina del depredador pasa exactamente por ahí, los ciclos se apagan pero muy lentamente, como se ve en el panel del centro.
+
+### La paradoja del enriquecimiento
+
+En 1971 Michael Rosenzweig encontró algo inesperado: en seis modelos diferentes de depredador y presa, aumentar la productividad del sistema tendía a desestabilizar la relación entre depredadores y presas [@Rosenzweig1971]. Esto se denominó como la **paradoja del enriquecimiento**. Se esperaría que con más alimento las dos especies estuvieran más seguras, pero sucede lo contrario. A la luz de los modelos de depredación es fácil entender por qué sucede esto:
+
+```{r}
+#| label: fig-paradoja
+#| fig-cap: "Explicación de la paradoja del enriquecimiento. Izquierda: al aumentar la productividad, la capacidad de carga de la presa aumenta de $K$ a $K'$ y el punto más alto de su isoclina se mueve hacia la derecha. Derecha: número de presas a través del tiempo en los dos casos."
+#| fig-width: 8
+#| fig-height: 3.8
+
+V <- seq(0, 200, length.out = 300)
+iso <- rbind(data.frame(V, P = iso_presa(V, 90, 1), K = "K"), data.frame(V, P = iso_presa(V, 180, 1), K = "K'"))
+a <- ggplot() + geom_line(data = subset(iso, P >= 0), aes(V, P, colour = K), linewidth = 1.1) +
+  recta(Ve, 0, Ve, 50, naranja, "42") +
+  annotate("point", x = Ve, y = iso_presa(Ve, 90, 1), size = 3) +
+  annotate("point", x = Ve, y = iso_presa(Ve, 180, 1), size = 3, shape = 21, fill = "white", stroke = 1.1) +
+  scale_colour_manual(values = c(azul, "#0b3d78")) +
+  scale_x_continuous(breaks = c(90, 180), labels = c("K", "K'")) + scale_y_continuous(breaks = NULL) + esquema(190, 50, "V", "P")
+d <- rbind(cbind(simula(45, 25, 150, K = 90, h = 1), K = "K"), cbind(simula(45, 25, 150, K = 180, h = 1), K = "K'"))
+b <- ggplot(d, aes(t, V, colour = K)) + geom_line(linewidth = 0.9) +
+  scale_colour_manual(values = c(azul, "#0b3d78")) + labs(x = "Tiempo", y = "V")
+a + b
+```
+
+Al aumentar la capacidad de carga de la presa, el punto más alto de su isoclina se mueve hacia la derecha, mientras que la isoclina del depredador se queda en el mismo lugar. A una productividad menor el sistema se comporta establemente; al aumentar la productividad de las presas, la intersección de las dos isoclinas se da en la región de inestabilidad. Hay además una segunda sorpresa: en el equilibrio, el número de presas es el mismo con $K$ que con $K'$. Todo lo que se gana con el enriquecimiento va a parar a los depredadores.
+
+¿Sucede esto en la realidad? En el laboratorio sí. En cultivos de algas y rotíferos se pudo pasar de un equilibrio estable a ciclos, y de los ciclos a la extinción, cambiando los nutrientes y la velocidad con la que se renovaba el agua, tal como lo predecía un modelo sencillo [@Fussmann2000]. En la naturaleza es mucho más difícil de observar, probablemente porque allí actúan otros factores que estabilizan: refugios para la presa, presas que el depredador no puede comer, respuestas funcionales de tipo III o depredadores que se interfieren entre sí.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 1: depredador y presa
+
+Escoja un modelo y mueva los controles, o haga clic en la gráfica de la izquierda para escoger el número inicial de presas y depredadores.
+
+1.  En el modelo de Lotka-Volterra, haga clic en varios puntos. ¿Qué cambia y qué no cambia en los ciclos?
+2.  Agregue la denso-dependencia de la presa. ¿Qué sucede con los ciclos? ¿Y si solamente agrega la respuesta funcional?
+3.  Escoja el modelo con las dos cosas y aumente $K_V$ poco a poco, como si enriqueciera el sistema. ¿En qué valor aparecen los ciclos? ¿Qué sucede con el número más bajo de presas?
+4.  Con $K_V$ = 150, aumente la mortalidad del depredador. ¿Por qué se estabiliza el sistema?
+
+```{=html}
+<div class="sim" id="sim-depredador"></div>
+```
+:::
+:::
+
+## Modificaciones en la isoclina del depredador
+
+Hasta ahora solamente hemos considerado cambios en la isoclina de la presa. ¿Qué sucede cuando el depredador presenta denso-dependencia? ¿Qué sucede cuando al bajar la densidad de presas el depredador cambia de presa? ¿Cómo afecta esto la isoclina del depredador?
+
+Vamos a examinar estos problemas solamente desde el punto de vista gráfico. Analicemos primero el caso en el cual el depredador se autorregula, por ejemplo porque defiende un territorio:
+
+```{r}
+#| label: fig-autoregula
+#| fig-cap: "Isoclina del depredador cuando éste se autorregula por denso-dependencia (línea sólida). Línea punteada: isoclina del depredador en el modelo de Lotka-Volterra."
+#| fig-width: 4.8
+#| fig-height: 3.4
+
+V <- seq(Ve, 200, length.out = 200)
+ggplot() + recta(Ve, 0, Ve, 60, "#999999", "dotted", 0.8) +
+  geom_line(data = data.frame(V, P = (beta * V / (1 + alfa * V) - 0.2) / 0.005), aes(V, P), colour = naranja, linewidth = 1.1) +
+  annotate("text", x = c(65, 150), y = c(47, 14), label = c("El depredador\ndecrece", "El depredador\ncrece"), size = 4.2, lineheight = 0.95) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL) + esquema(200, 60, "V", "P")
+```
+
+Al existir denso-dependencia en el depredador la isoclina se curva hacia la derecha, pues ya su crecimiento no depende únicamente de la densidad de presas como en el modelo de Lotka-Volterra. No importa cuánto aumente la densidad de las presas, la población de depredadores no puede crecer por encima de cierto valor que sería como su capacidad de carga.
+
+Algo similar (pero al revés) ocurre cuando por debajo de cierta densidad las presas no están disponibles para el depredador y éste cambia de presa:
+
+```{r}
+#| label: fig-cambia
+#| fig-cap: "Modificación de la isoclina del depredador cuando éste puede cambiar de presa al bajar la densidad de sus víctimas (línea sólida). Línea punteada: isoclina del depredador en el modelo de Lotka-Volterra."
+#| fig-width: 4.8
+#| fig-height: 3.4
+
+iso_cambia <- function(V, A) A / (0.2 - beta * V / (1 + alfa * V)) - 5
+V <- seq(0, 31, length.out = 400)
+cambia <- subset(data.frame(V, P = iso_cambia(V, 3)), P <= 60)
+ggplot() + recta(Ve, 0, Ve, 60, "#999999", "dotted", 0.8) +
+  geom_line(data = cambia, aes(V, P), colour = naranja, linewidth = 1.1) +
+  annotate("text", x = c(11, 46), y = c(47, 25), label = c("El depredador\ndecrece", "El depredador\ncrece"), size = 4.2, lineheight = 0.95) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL) + esquema(60, 60, "V", "P")
+```
+
+En el modelo clásico, a la izquierda de la isoclina la población del depredador siempre disminuía. Pero supongamos que al bajar la cantidad de presas, el depredador decide cambiar de especie de presa. Esto le permite la posibilidad de crecer aún a bajas densidades de $V$, en el área por debajo de la isoclina a la izquierda de la @fig-cambia.
+
+¿Cómo afectan estos cambios la riqueza dinámica del modelo? Asumiendo que la presa tiene denso-dependencia y el depredador tiene una respuesta funcional de tipo II, podemos explorar estas nuevas posibilidades con la isoclina del depredador:
+
+```{r}
+#| label: fig-dos-cambios
+#| fig-cap: "Comportamiento dinámico de un modelo depredador-presa donde el depredador cambia de presa a bajas densidades (izquierda) y donde el depredador se autorregula (derecha). Línea naranja: isoclina del depredador; línea azul: isoclina de la presa. Con la isoclina vertical del modelo anterior (línea punteada), los dos sistemas tendrían un ciclo límite."
+#| fig-width: 8
+#| fig-height: 3.8
+
+base <- function(titulo) list(
+  geom_line(data = data.frame(V = 0:150, P = iso_presa(0:150, 150, 1)), aes(V, P), colour = azul, linewidth = 1.1),
+  recta(Ve, 0, Ve, 60, "#999999", "dotted", 0.8),
+  scale_x_continuous(breaks = 150, labels = expression(K[V])), scale_y_continuous(breaks = NULL), esquema(155, 60, "V", "P"),
+  ggtitle(titulo), theme(plot.title = element_text(size = 12)))
+a <- ggplot() + base("Cambia de presa") +
+  geom_line(data = cambia, aes(V, P), colour = naranja, linewidth = 1.1) +
+  camino(simula(30, 18, 300, K = 150, h = 1, A = 3)) + annotate("point", x = 14.4, y = 29.1, size = 3)
+Vq <- seq(Ve, 150, length.out = 200)
+b <- ggplot() + base("Se autorregula") +
+  geom_line(data = subset(data.frame(V = Vq, P = (beta * Vq / (1 + alfa * Vq) - 0.2) / 0.0025), P <= 60), aes(V, P), colour = naranja, linewidth = 1.1) +
+  camino(simula(25, 14, 300, K = 150, h = 1, q = 0.0025))
+fin <- tail(simula(25, 14, 900, K = 150, h = 1, q = 0.0025), 1)
+a + (b + annotate("point", x = fin$V, y = fin$P, size = 3))
+```
+
+La parte izquierda de la @fig-dos-cambios ilustra la situación donde a bajas densidades de su presa, el depredador cambia de presa. Los ciclos se apagan y el sistema llega a un equilibrio estable, a pesar de que el equilibrio está a la izquierda del punto más alto de la parábola. La razón es que los depredadores ya no desaparecen cuando escasea la presa, y por lo tanto no hay un período largo sin depredadores en el que la presa pueda crecer sin control. Sin embargo, esta estabilidad tiene un precio: entre más alimento alternativo haya, más depredadores se mantienen y menos presas quedan. Si hay demasiado, el depredador puede llevar a la presa a la extinción sin sufrir ninguna consecuencia. Esto es lo que puede suceder cuando un depredador introducido en una isla, como un gato, se alimenta de ratones y además de un ave nativa.
+
+La parte derecha de la @fig-dos-cambios muestra el comportamiento del sistema cuando el depredador se autorregula. Esto también estabiliza el sistema con ciclos de amplitud decreciente.
+
+Las poblaciones de roedores del norte de Europa parecen ilustrar esta diferencia. En el extremo norte de Escandinavia, donde dominan depredadores especialistas como las comadrejas, los roedores tienen ciclos muy marcados. Más al sur abundan los generalistas, como los zorros y varias aves rapaces, y los ciclos desaparecen [@Hanski1991].
+
+Es posible seguir complicando los modelos e introduciendo nuevas situaciones. Esto es tan solo una introducción a la complejidad de las relaciones entre un depredador y su presa. La utilización de modelos matemáticos simplifica muchísimo el análisis de los problemas y permite una comprensión más integral de este problema "aparentemente" sencillo.
+
+## Parasitoides y sus huéspedes
+
+Los parasitoides, en su mayoría avispas y moscas, son especialmente fáciles de modelar por dos razones. Muchos tienen una sola generación al año, sincronizada con la de su huésped, y cada huésped atacado se convierte directamente en nuevos parasitoides. En 1935 A.J. Nicholson y V.A. Bailey propusieron el siguiente modelo [@NicholsonBailey1935]:
+
+$$
+\begin{aligned}
+H_{t+1} &= \lambda H_t\, e^{-aP_t} \\
+P_{t+1} &= H_t \left(1 - e^{-aP_t}\right)
+\end{aligned}
+$$ {#eq-nb}
+
+donde $H_t$ y $P_t$ son el número de huéspedes y de parasitoides en la generación $t$, $\lambda$ es la tasa finita de aumento del huésped y $a$ es el área que explora cada parasitoide durante su vida. Si los parasitoides buscan al azar, $e^{-aP_t}$ es la fracción de huéspedes que no son atacados. De cada huésped atacado nace un parasitoide.
+
+El modelo tiene un equilibrio, pero es inestable. Cualquier diferencia, por pequeña que sea, produce ciclos cada vez más amplios hasta que uno de los dos desaparece. ¿Por qué entonces todavía hay parasitoides? Una de las respuestas es que no buscan al azar. Los huéspedes suelen vivir agrupados, y los parasitoides se concentran en unos grupos mientras que otros se salvan. Robert May mostró que basta con cambiar la fracción de huéspedes que escapan por
+
+$$
+\left(1 + \frac{aP_t}{k}\right)^{-k}
+$$ {#eq-may}
+
+donde $k$ mide qué tan repartidos están los ataques: entre menor sea $k$, más agregados. El equilibrio es estable siempre que $k < 1$ [@May1978]:
+
+```{r}
+#| label: fig-parasitoides
+#| fig-cap: "El modelo de Nicholson y Bailey cuando los parasitoides buscan al azar (izquierda) y cuando sus ataques están agregados (derecha, $k = 0.5$). En los dos casos $\\lambda = 2$ y $a = 0.068$, y los parasitoides comienzan en el equilibrio. A la izquierda los huéspedes comienzan 10% por encima de él y a la derecha 60%."
+#| fig-width: 7.8
+#| fig-height: 3.6
+
+parasitoides <- function(escapa, cerca, titulo, T = 22) {
+  P0 <- uniroot(function(P) escapa(P) - 1 / 2, c(0.1, 500))$root
+  H <- 2 * P0 * cerca; P <- P0
+  for (t in 1:T) { s <- escapa(P[t]); P[t + 1] <- H[t] * (1 - s); H[t + 1] <- 2 * H[t] * s }
+  data.frame(t = rep(0:T, 2), n = c(H, P), especie = rep(c("Huésped", "Parasitoide"), each = T + 1), caso = titulo)
+}
+d <- rbind(parasitoides(function(P) exp(-0.068 * P), 1.1, "Al azar"),
+           parasitoides(function(P) (1 + 0.068 * P / 0.5)^-0.5, 1.6, "Agregados"))
+d$caso <- factor(d$caso, levels = c("Al azar", "Agregados"))
+ggplot(d, aes(t, n, colour = especie, linetype = especie)) + geom_line(linewidth = 1) +
+  facet_wrap(~caso, scales = "free_y") + scale_colour_manual(values = c(azul, naranja)) +
+  scale_linetype_manual(values = c("solid", "42")) +
+  labs(x = "Generaciones", y = "Individuos") + theme(panel.spacing = unit(0.8, "cm"))
+```
+
+Es la misma lección de la respuesta de tipo III: lo que estabiliza la relación es que una parte de las presas tenga dónde salvarse. Este modelo es la base teórica del **control biológico**, donde se liberan parasitoides para controlar plagas de los cultivos.
+
+## Lo que los modelos dejan por fuera
+
+En todos los modelos que hemos visto un depredador afecta a su presa de una sola manera: comiéndosela. En los últimos 25 años dos líneas de trabajo han mostrado que esto se queda corto.
+
+La primera es el **miedo**. Una presa que vigila, se esconde o evita los mejores sitios para comer paga un costo, aunque nadie la mate. En la Columbia Británica, unos investigadores protegieron los nidos de una población de gorriones (*Melospiza melodia*) para que ningún depredador los pudiera atacar, y les pusieron grabaciones. Los que oían depredadores produjeron **40% menos crías al año** que los que oían animales inofensivos [@Zanette2011]. Lo mismo se ha visto en las liebres del Yukón: las hembras sometidas al estrés de un depredador tienen crías más pequeñas y livianas [@Sheriff2009]. No es un efecto menor. Al reunir muchos experimentos se encontró que la intimidación afecta a las presas por lo menos tanto como el consumo directo [@Preisser2005].
+
+La segunda es la **evolución**. Normalmente suponemos que la evolución es muy lenta y que los parámetros de un modelo no cambian. Pero las presas que sobreviven a un depredador son las mejor defendidas, y si tienen generaciones cortas la población cambia en pocas semanas. En cultivos de algas con rotíferos, cuando todas las algas eran genéticamente iguales los ciclos eran cortos y el depredador seguía a la presa como en la @fig-ciclos. Cuando había variación genética los ciclos eran largos, y el depredador alcanzaba su máximo casi al mismo tiempo que la presa llegaba a su mínimo [@Yoshida2003].
+
+## Teoría general de forrajeo
+
+Dentro de las consideraciones de la teoría de depredación hemos dejado por fuera el comportamiento explícito del depredador. Muchos animales prefieren consumir cierto tipo de presas o cambian de presa en presa según su abundancia relativa. Este tipo de comportamiento es de vital importancia para el depredador pues va a afectar directamente su adecuación biológica. Dependiendo de la abundancia de presas, el depredador va a ser más o menos selectivo escogiendo presas de mayor valor nutricional.
+
+Tratando de entender y predecir este comportamiento en términos energéticos, surge la teoría general de forrajeo, que comprende dos tipos de modelos básicos: el modelo de tipo de presa y el modelo de parche. El primero fue propuesto por Charnov y Orians [-@CharnovOrians1973] basándose en consideraciones de la respuesta funcional de tipo II propuesta por Holling. Los modelos de presa se concentran en predecir el comportamiento de un depredador (*to eat or not to eat, that's the question*) al encontrarse una presa con determinado contenido energético.
+
+Los modelos tipo parche fueron desarrollados por Charnov [-@Charnov1976] a partir de un artículo de MacArthur y Pianka [-@MacArthurPianka1966]. Estos modelos de parche buscan predecir cuánto tiempo debe demorarse un depredador en un parche de alimentación, considerando que la ganancia de energía es una función del tiempo de alimentación y que el depredador debe moverse hacia otro parche de alimento con cierto costo.
+
+Consideraremos a continuación aspectos generales de estos dos tipos de modelos y las predicciones que hacen sobre el comportamiento de depredadores. Es importante considerar que en estos modelos es normal hablar de las "decisiones" que debe tomar un depredador. Sin embargo, se asume que estas decisiones no son tomadas conscientemente, sino que son el resultado de un proceso de selección natural que optimiza la ganancia energética del depredador y por lo tanto su adecuación biológica. Para una revisión completa de la teoría general de forrajeo véase Stephens y Krebs [-@StephensKrebs1986].
+
+### Modelos de presa
+
+El problema fundamental al que se enfrenta un depredador es qué tan selectivo debe ser. En otras palabras, al encontrarse con una presa ¿debe consumirla? ¿O debe ignorarla y buscar otra presa más apetitosa? En términos generales esta "decisión" depende de la cantidad de energía que el animal espera ganar al consumir a la presa atrapada comparada con la cantidad de energía esperada si el animal ignora a esta presa y continúa buscando. Un depredador debe consumir una presa $i$ al encontrársela si:
+
+$$
+\frac{E_i}{h_i} \geq \frac{\bar{E}}{\bar{s} + \bar{h}}
+$$ {#eq-dieta}
+
+donde $E_i$ es el contenido energético de la presa $i$, $h_i$ es el tiempo de manipulación de la presa por parte del depredador, $\bar{E}$ es la ganancia energética promedio de las demás presas que consume, $\bar{s}$ es el tiempo de búsqueda promedio y $\bar{h}$ el tiempo promedio de manipulación de una presa. El lado izquierdo de la desigualdad es simplemente la **rentabilidad** de la presa $i$ (la ganancia energética devaluada por el tiempo de manipulación). El lado derecho representa la rentabilidad promedio (la ganancia energética promedio devaluada por el tiempo promedio de búsqueda y de manipulación de la presa). Si la rentabilidad de la presa encontrada es mayor o igual que la rentabilidad promedio esperada (@eq-dieta), el depredador debe consumirla; si no, debe ignorarla y continuar buscando.
+
+Esta desigualdad predice aspectos muy generales de la manera en que se comportan muchos depredadores. Algunas predicciones de los modelos de presa son:
+
+-   **Un depredador con un tiempo de manipulación de presas pequeño comparado con el tiempo de búsqueda siempre debe consumir las presas que se encuentra (generalista).** La @eq-dieta se cumple.
+
+    *Ejemplo:* Varias aves insectívoras (aquellas que toman insectos dentro del follaje, en la superficie o envés de las hojas) presentan tiempos de búsqueda mucho mayores (30-60 segundos) que sus tiempos de manipulación de presas (0.5-1 segundo). En general, este tipo de aves consumen todos los insectos que encuentran a su paso.
+
+-   **Depredadores que presentan tiempos de manipulación de presa muy largos comparados con el tiempo de búsqueda tienden a ser selectivos y escoger las presas con mayor ganancia energética.** Si $\bar{s}$ es muy pequeño, el lado derecho de la @eq-dieta es casi igual a $\bar{E}/\bar{h}$, y solamente vale la pena consumir presas tan rentables como las mejores.
+
+    *Ejemplo:* En un león africano el tiempo de manipulación de la presa es muy largo (2-3 horas) comparado con el tiempo de búsqueda de la presa (los leones viven prácticamente inmersos en un mar de presas). Aquí el depredador se puede dar el lujo de tomar las presas más apetitosas desde el punto de vista energético (animales viejos o jóvenes relativamente fáciles de atrapar).
+
+-   **En un ambiente improductivo (tiempo de búsqueda muy grande comparado con el tiempo de manipulación) el depredador siempre debe ser generalista.**
+
+    *Ejemplo:* Experimentos realizados con un ave insectívora europea (*Parus major*) muestran que cuando la densidad de presas es baja (productividad) el ave no selecciona entre presas grandes (apetitosas) y pequeñas (menos apetitosas). Al aumentar la densidad de presas los animales seleccionan las presas más apetitosas [@KrebsJR1977].
+
+-   **La decisión de ignorar una presa poco apetitosa no depende de qué tan abundante sea ella, sino de qué tan abundantes sean las mejores.** El tiempo de búsqueda de la presa $i$ no aparece en la @eq-dieta. Si las presas apetitosas son comunes, no vale la pena perder tiempo con las otras, por muchas que haya.
+
+    *Ejemplo:* En la misma serie de experimentos con *Parus major* se demostró que cuando las presas apetitosas eran abundantes, los animales ignoraban las menos apetitosas independientemente de la abundancia de estas últimas [@KrebsJR1977].
+
+La última predicción es la menos intuitiva, y se entiende mejor con una gráfica:
+
+```{r}
+#| label: fig-dieta
+#| fig-cap: "Energía que gana por minuto un depredador que solamente consume la presa apetitosa (especialista) y uno que consume las dos (generalista), según la abundancia de la presa apetitosa. Presa apetitosa: 10 calorías y 2 minutos de manipulación. Presa pequeña: 4 calorías y 2 minutos. Las dos líneas de generalistas muestran presas pequeñas escasas y abundantes."
+#| fig-width: 6.6
+#| fig-height: 4
+
+x <- seq(0, 1.2, length.out = 200)
+gana <- function(x, y) (10 * x + 4 * y) / (1 + 2 * x + 2 * y)
+d <- rbind(data.frame(x, e = gana(x, 0), dieta = "Especialista"),
+           data.frame(x, e = gana(x, 0.3), dieta = "Generalista, pocas presas pequeñas"),
+           data.frame(x, e = gana(x, 1.5), dieta = "Generalista, muchas presas pequeñas"))
+d$dieta <- factor(d$dieta, levels = unique(d$dieta))
+ggplot(d, aes(x, e, colour = dieta, linetype = dieta)) +
+  geom_vline(xintercept = 1 / 3, colour = "#999999", linetype = "dotted") +
+  geom_line(linewidth = 1.1) + annotate("point", x = 1 / 3, y = 2, size = 3) +
+  scale_colour_manual(values = c(azul, naranja, naranja)) + scale_linetype_manual(values = c("solid", "42", "12")) +
+  annotate("text", x = c(0.31, 0.36), y = 3.35, label = c("Conviene ser\ngeneralista", "Conviene ser\nespecialista"), hjust = c(1, 0), size = 4, lineheight = 0.95) +
+  coord_cartesian(ylim = c(0, 3.6), expand = FALSE) +
+  labs(x = "Presas apetitosas encontradas por minuto de búsqueda", y = "Calorías por minuto") +
+  theme(legend.direction = "vertical", legend.key.width = unit(1.2, "cm"))
+```
+
+Todas las líneas se cruzan en el mismo punto, sin importar cuántas presas pequeñas haya. A la izquierda de ese punto conviene consumirlas y a la derecha conviene ignorarlas.
+
+### Modelos de parche
+
+Muchos animales obtienen su alimento en unidades discretas o parches. Algunos ejemplos de parches son un árbol con frutos, un enjambre de insectos, un hormiguero o una rama llena de hojas jóvenes. Un depredador que se alimenta en un parche está enfrentado básicamente al siguiente problema: ¿cuánto tiempo debe quedarse en el parche antes de abandonarlo e ir en busca de otro?
+
+Básicamente hay dos consideraciones que debe hacer el animal: el tiempo que demora en viajar de un parche a otro y la cantidad acumulada de energía que gana en el parche a medida que pasa el tiempo. En muchos parches esta cantidad aumenta cada vez más despacio, como se puede visualizar así:
+
+```{r}
+#| label: fig-ganancia
+#| fig-cap: "Energía acumulada por un depredador ($E$) a medida que pasa el tiempo ($t$) en un parche."
+#| fig-width: 4.8
+#| fig-height: 3.2
+
+# Energía acumulada después de t unidades de tiempo en el parche, menos lo que cuesta buscar
+g <- function(t, G = 100, costo = 1.2) ifelse(t < 0, 0, G * (1 - exp(-0.18 * t)) - costo * t)
+t <- seq(0, 30, length.out = 200)
+ggplot(data.frame(t, E = g(t)), aes(t, E)) + geom_line(colour = azul, linewidth = 1.1) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL) + esquema(31, 85, "t", "E")
+```
+
+Nótese que la energía ganada por unidad de tiempo (pendiente en cualquier punto de esta curva) es inicialmente muy alta pues el animal entra al parche y empieza a consumir "presas". A medida que pasa el tiempo la energía ganada por unidad de tiempo disminuye, pues las presas son cada vez más difíciles de encontrar, hasta cierto punto donde es cero (máximo en la curva). A partir de este momento el animal empieza a perder energía, pues la energía que invierte buscando las "presas" es mayor que la que gana consumiéndolas. La intuición nos diría que el animal debe salir del parche en el máximo de la curva; sin embargo, no hemos tenido en cuenta el costo de desplazarse a otro parche:
+
+```{r}
+#| label: fig-parche
+#| fig-cap: "Explicación gráfica del modelo de parche. El tiempo se cuenta desde que el animal sale del parche anterior. Ver el texto para los detalles."
+#| fig-width: 5.6
+#| fig-height: 4
+
+t0 <- 5
+tasa <- function(t) g(t - t0) / t
+topt <- optimize(tasa, c(t0, 40), maximum = TRUE)$maximum
+ts <- c(8, topt, t0 + log(0.18 * 100 / 1.2) / 0.18); es <- g(ts - t0)
+t <- seq(t0, 26, length.out = 200)
+ggplot() +
+  annotate("segment", x = ts, xend = ts, y = 0, yend = es, linetype = "dotted", colour = gris) +
+  annotate("segment", x = 0, xend = ts, y = es, yend = es, linetype = "dotted", colour = gris) +
+  annotate("segment", x = 0, y = 0, xend = ts[c(1, 3)], yend = es[c(1, 3)], colour = "#999999", linewidth = 0.7) +
+  annotate("segment", x = 0, y = 0, xend = 17, yend = 17 * tasa(topt), colour = naranja, linewidth = 1.1) +
+  geom_line(data = data.frame(t, E = g(t - t0)), aes(t, E), colour = azul, linewidth = 1.1) +
+  annotate("point", x = ts, y = es, size = c(2.2, 3.2, 2.2)) +
+  scale_x_continuous(breaks = c(t0, ts), labels = expression(t[0], t[1], t^"*", t[2])) +
+  scale_y_continuous(breaks = es, labels = expression(e[1], e^"*", e[2])) + esquema(26, 90, "t", "E")
+```
+
+El animal ha gastado un tiempo $t_0$ en llegar al parche. Si lo abandona en el tiempo $t_1$, ha acumulado una cierta cantidad de energía $e_1$. La tasa de adquisición de energía, contando el viaje, es pues $e_1/t_1$, que es la pendiente de la recta que une el origen con ese punto. Si el animal lo abandona en $t_2$, en el máximo de la curva, adquiere la cantidad $e_2$ con una tasa de adquisición $e_2/t_2$. Nótese que la tasa de adquisición de energía es máxima si el animal abandona el parche en el tiempo $t^*$ ($e^*/t^*$), es decir, después de pasar $t^* - t_0$ unidades de tiempo en él. Este punto coincide con el punto tangente a la curva de una recta que sale del origen de la gráfica. Este razonamiento corresponde al **teorema del valor marginal** [@Charnov1976], y predice el tiempo óptimo que un animal debe permanecer en un parche con recursos limitados y ganancia de energía decreciente. En palabras: **el animal debe irse cuando lo que está ganando en ese momento baja hasta lo que ganaría, en promedio, en el resto del hábitat.**
+
+¿Qué sucede si los parches son diferentes? El animal debe abandonarlos todos cuando la ganancia instantánea llega al mismo valor, el promedio del hábitat. En un parche más productivo la ganancia se demora más en bajar hasta ese valor, y por lo tanto el modelo predice que los animales deben pasar más tiempo en los parches más productivos (@fig-predicciones, A). En parches con la misma productividad, aquellos que están más cercanos entre sí deben ser abandonados más rápidamente que aquellos que están más alejados (@fig-predicciones, B).
+
+```{r}
+#| label: fig-predicciones
+#| fig-cap: "Predicciones del modelo de parche. A. Dentro del mismo hábitat, los parches más productivos tienen mayor tiempo de residencia ($t_2$) que los menos productivos ($t_1$). Las dos rectas tienen la misma pendiente: la ganancia promedio del hábitat. B. Los parches más alejados entre sí (línea punteada) tienen mayor tiempo de residencia que los más cercanos."
+#| message: false
+#| fig-width: 8
+#| fig-height: 3.8
+
+f <- function(t, G) ifelse(t < 0, 0, G * (1 - exp(-0.18 * t)))
+optimo <- function(G, R) log(0.18 * G / R) / 0.18          # tiempo en el que la ganancia instantánea baja a R
+# A. La mitad de los parches son ricos y la mitad pobres; 5 unidades de tiempo entre parches
+R <- uniroot(function(R) (f(optimo(100, R), 100) + f(optimo(55, R), 55)) / (2 * 5 + optimo(100, R) + optimo(55, R)) - R, c(1, 9))$root
+t1 <- optimo(55, R); t2 <- optimo(100, R); t <- seq(0, 16, length.out = 200)
+tangente <- function(tt, e, m, ancho = 3.6) recta(tt - ancho, e - m * ancho, tt + ancho, e + m * ancho, naranja, "solid", 0.9)
+a <- ggplot() +
+  geom_line(data = data.frame(t, E = f(t, 100)), aes(t, E), colour = azul, linewidth = 1.1) +
+  geom_line(data = data.frame(t, E = f(t, 55)), aes(t, E), colour = azul, linewidth = 1.1) +
+  tangente(t1, f(t1, 55), R) + tangente(t2, f(t2, 100), R) +
+  annotate("segment", x = c(t1, t2), xend = c(t1, t2), y = 0, yend = c(f(t1, 55), f(t2, 100)), linetype = "dotted", colour = gris) +
+  annotate("text", x = 15.8, y = c(101, 58), label = c("Rico", "Pobre"), size = 4.2, hjust = 1) +
+  scale_x_continuous(breaks = c(t1, t2), labels = expression(t[1], t[2])) + scale_y_continuous(breaks = NULL) +
+  esquema(16, 110, "Tiempo en el parche", "E") + ggtitle("A")
+# B. La misma curva con viajes de 2 y 8 unidades de tiempo
+viaje <- function(t0) { m <- optimize(function(t) f(t, 100) / (t + t0), c(0, 40), maximum = TRUE); c(t = m$maximum, R = m$objective) }
+p <- viaje(2); l <- viaje(8); t <- seq(0, 20, length.out = 200)
+b <- ggplot() + geom_line(data = data.frame(t, E = f(t, 100)), aes(t, E), colour = azul, linewidth = 1.1) +
+  recta(-2, 0, 8, 10 * p["R"], naranja, "solid", 0.9) + recta(-8, 0, 14, 22 * l["R"], naranja, "42", 0.9) +
+  annotate("segment", x = c(p["t"], l["t"]), xend = c(p["t"], l["t"]), y = 0, yend = f(c(p["t"], l["t"]), 100), linetype = "dotted", colour = gris) +
+  geom_vline(xintercept = 0, colour = "#999999", linewidth = 0.4) +
+  annotate("text", x = -4.2, y = -9, label = "Viaje", size = 4.2) +
+  scale_x_continuous(breaks = c(p["t"], l["t"]), labels = expression(t[1], t[2])) + scale_y_continuous(breaks = NULL) +
+  esquema(20, 110, "Tiempo en el parche", "E") + coord_cartesian(xlim = c(-9, 20), ylim = c(0, 110), expand = FALSE, clip = "off") + ggtitle("B")
+a + b
+```
+
+La primera predicción compara parches **dentro del mismo hábitat**. No se puede extender a dos hábitats diferentes. Si en un hábitat todos los parches tienen el doble de alimento, lo que gana el animal en el parche se duplica, pero también se duplica lo que ganaría en el siguiente, y el tiempo óptimo puede ser exactamente el mismo [@Calcagno2014].
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 2: ¿cuándo abandonar el parche?
+
+Usted es el depredador. Escoja cuánto tiempo se queda en cada parche, con el control o haciendo clic en la gráfica de la izquierda.
+
+1.  Busque el tiempo que le da la mayor ganancia. ¿Qué tiene de especial la recta en ese punto?
+2.  Aumente el tiempo de viaje. ¿Cómo cambia el tiempo óptimo? ¿Por qué?
+3.  Duplique la energía de todos los parches. ¿Cambia el tiempo óptimo? ¿Cambia la ganancia?
+4.  Haga que el alimento se agote más rápido. ¿Conviene quedarse más o menos tiempo?
+
+```{=html}
+<div class="sim" id="sim-parche"></div>
+```
+:::
+:::
+
+### ¿Qué tan bien funcionan estos modelos?
+
+La teoría de forrajeo ha sido probada experimentalmente en varios grupos de organismos incluyendo insectos, aves, mamíferos y reptiles. Para una revisión detallada de los primeros estudios véase Stephens y Krebs [-@StephensKrebs1986].
+
+Las revisiones más recientes muestran dónde funciona y dónde no. En una revisión de 134 estudios, el modelo de presa predijo bien la dieta de los animales que consumen presas **inmóviles**, como semillas, hojas o almejas, pero falló con frecuencia cuando las presas eran **móviles** [@SihChristensen2001]. Tiene sentido: cuando la presa se escapa, lo que come el depredador depende tanto de lo que puede atrapar como de lo que le conviene.
+
+En cuanto al modelo de parche, los animales responden en la dirección que predice la teoría, pero en 26 estudios tendieron a quedarse en el parche **más tiempo** del óptimo [@Nonacs2001]. Una explicación es que los animales no solo maximizan energía. Moverse entre parches puede ser peligroso, y un animal que tiene suficiente alimento puede preferir la seguridad. Volvemos entonces al miedo: un animal que forrajea casi siempre es, al mismo tiempo, la presa de alguien más.
+
+Hasta aquí hemos tratado a las especies de dos en dos. Pero un depredador puede determinar cuáles de sus presas coexisten, y los efectos de su presencia pueden llegar hasta las plantas. De esto hablaremos cuando lleguemos a las redes de interacciones.

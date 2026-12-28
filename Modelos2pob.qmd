@@ -122,7 +122,7 @@ Por último, es interesante distinguir entre dos tipos de competencia: competenc
 
 La **competencia por interferencia** implica una interacción física entre dos especies que inmediatamente sugiere que hay competencia entre ellas. Este es el tipo de competencia más popular en los programas de televisión sobre la naturaleza: leones desplazando a guepardos de un cadáver, monos lanudos atacando a monos araña en un árbol con frutos, diferentes especies de escarabajos estercoleros peleando por lo que queda de un mojón, etc.
 
-Hay que tener cuidado con una interacción que parece competencia y no lo es. Supongamos que dos especies de presa no comparten ningún recurso, pero sí un depredador. Si aumenta la primera presa, aumenta el depredador, y entonces disminuye la segunda presa. En los datos se vería como si las dos presas compitieran. A esto se le llama **competencia aparente** [@Holt1977], y es otra razón para hacer experimentos en vez de confiar solamente en los patrones.
+Hay que tener cuidado con una interacción que parece competencia y no lo es. Supongamos que dos especies de presa no comparten ningún recurso, pero sí un depredador. Si aumenta la primera presa, aumenta el depredador, y entonces disminuye la segunda presa. En los datos se vería como si las dos presas compitieran. A esto se le llama **competencia aparente** [@Holt1977], y es otra razón para hacer experimentos en vez de confiar solamente en los patrones. Volveremos a ella cuando hablemos de redes de interacciones, donde los efectos de una especie sobre otra pasan a través de una tercera.
 
 ## El modelo de Lotka-Volterra
 

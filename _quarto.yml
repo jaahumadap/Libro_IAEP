@@ -18,6 +18,7 @@ book:
     - Modelos1pob.qmd
     - Poblacion_est_edades.qmd
     - Modelos2pob.qmd
+    - Depredacion.qmd
     - Metapoblaciones.qmd
   cover-image: owl.png
 

@@ -1,4 +1,4 @@
-<!-- Simulaciones de los capítulos 3, 4, 5 y 6. No dependen de ninguna librería externa. -->
+<!-- Simulaciones de los capítulos 3 a 7. No dependen de ninguna librería externa. -->
 <style>
 .quarto-float-tbl > div { overflow-x: auto; }
 .csl-entry a { overflow-wrap: anywhere; }
@@ -435,6 +435,77 @@ function armar(id){ const s=document.getElementById(id); if(!s)return null;
     g1.svg.style.cursor='pointer';
     g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&x<=L&&y>=0&&y<=L){c.el.S1.poner(x);c.el.S2.poner(y);pinta()}});
     fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 7, simulación 1: depredador y presa ---------- */
+{ const a=armar('sim-depredador');
+  if(a){ const R=.5, AL=.02, BE=.01, T=200, dt=.05;
+    const MOD={lv:{t:'Lotka-Volterra'},k:{t:'Denso-dependencia en la presa',k:1},h:{t:'Respuesta funcional',h:1},kh:{t:'Las dos cosas',k:1,h:1}};
+    let c, modo='lv';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(MOD).map(([k,e])=>`<label><input type="radio" name="depredador" value="${k}" ${k===modo?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const m=MOD[modo], {mu,V0,P0}=c.v, K=m.k?c.v.K:Infinity, h=m.h?c.v.h:0;
+      c.el.K.caja.hidden=!m.k; c.el.h.caja.hidden=!m.h;
+      const f=([v,p])=>{const n=AL*v/(1+AL*h*v); return [R*v*(1-v/K)-n*p,p*(BE/AL*n-mu)]};
+      const mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      const paso=y=>{ const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        return [0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); };
+      const Y=[[V0,P0]]; for(let i=1;i<=T/dt;i++){const y=paso(Y[i-1]);Y.push(y);if(y[0]>1e5||y[1]>1e5)break;}
+      const D=BE-mu*AL*h, Ve=D>0?mu/D:Infinity, iso=v=>R/AL*(1-v/K)*(1+AL*h*v), Pe=iso(Ve);
+      const vive=Ve<K, joroba=h>0?(K-1/(AL*h))/2:-1, crece=vive&&h>0&&(K===Infinity||Ve<joroba-1e-9);
+      const vs=Y.map(y=>y[0]), ps=Y.map(y=>y[1]), MAX=modo==='h'?Math.max(300,V0*1.5):600;
+      const X=Math.min(MAX,Math.max(isFinite(K)?K:0,isFinite(Ve)?Ve*1.6:0,V0,...vs)*1.08), Z=Math.min(MAX,Math.max(40,P0,...ps)*1.08);
+      const xs=Array.from({length:101},(_,i)=>i*Math.min(X,K)/100), fin=(Y.length-1)*dt;
+      g1.dibujar({x:[0,X],y:[0,Z],ejex:'Presas (V)',ejey:'Depredadores (P)',marcas:[...(vive&&Pe<=Z?[{x:Ve,y:Pe,lleno:!crece,c:modo==='lv'?'#bbb':undefined}]:[]),{x:V0,y:P0,c:VERDE}],
+        leyenda:[{c:AZUL,t:'Isoclina de la presa'},{c:NARANJA,raya:1,t:'Isoclina del depredador'}],
+        vert:isFinite(Ve)&&Ve<=X?[{x:Ve,c:NARANJA,raya:1,w:2.5}]:[],
+        series:[{c:AZUL,w:2.5,p:xs.map(v=>[v,iso(v)])},{c:'#222',w:1.4,p:Y.filter((_,i)=>i%4===0)}]});
+      const Q=Y.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.min(MAX,Math.max(X,Z))],ejex:'Tiempo',ejey:'Individuos',leyenda:[{c:AZUL,t:'Presas'},{c:NARANJA,t:'Depredadores'}],
+        series:[{c:AZUL,p:Q.map((y,i)=>[i*10*dt,y[0]])},{c:NARANJA,p:Q.map((y,i)=>[i*10*dt,y[1]])}],
+        info:t=>{const y=Q[Math.min(Q.length-1,Math.round(t/(10*dt)))];return t>fin+1?'Fuera de la gráfica':`Tiempo ${num(t)}<br>Presas: ${num(y[0],y[0]<10?1:0)}<br>Depredadores: ${num(y[1],y[1]<10?1:0)}`}});
+      const n=x=>num(x,x<.1?3:x<10?1:0); let que;
+      if(!isFinite(Ve))que='El depredador no puede vivir ni con un número infinito de presas: se demora demasiado manipulando cada una.';
+      else if(!vive)que=`El depredador desaparece. Necesita ${num(Ve)} presas para mantenerse y el ambiente solo soporta ${num(K)}.`;
+      else if(modo==='lv'){ const quieto=Math.abs(V0-Ve)<.5&&Math.abs(P0-R/AL)<.5;
+        que=quieto?'Las dos poblaciones están en equilibrio y no cambian.':`Ciclos neutrales: su tamaño depende de dónde comienzan. Las presas varían entre ${n(Math.min(...vs))} y ${n(Math.max(...vs))}, y los depredadores entre ${n(Math.min(...ps))} y ${n(Math.max(...ps))}.`; }
+      else if(modo==='h')que='El equilibrio es inestable. '+(Y.length<=T/dt?'Las presas aumentan tanto que los depredadores ya no las pueden controlar.':'Los ciclos son cada vez más amplios.');
+      else if(crece){ let y=Y[Y.length-1], lo=1e9, hi=0; for(let i=0;i<4e4;i++)y=paso(y); for(let i=0;i<8000;i++){y=paso(y);lo=Math.min(lo,y[0]);hi=Math.max(hi,y[0])}
+        que=`El equilibrio es inestable y el sistema llega a un ciclo límite, sin importar dónde comience. A largo plazo las presas varían entre ${n(lo)} y ${n(hi)}.${lo<1?' Con tan pocas presas, en la naturaleza sería fácil que alguna de las dos se extinguiera.':''}`; }
+      else que=`El sistema llega a un equilibrio estable con ${num(Ve)} presas y ${num(Pe)} depredadores.`;
+      a.r.innerHTML=que+(vive&&isFinite(Ve)?`<br>Isoclina del depredador: V = ${num(Ve,1)}.${modo==='kh'?(joroba>0?` Punto más alto de la isoclina de la presa: V = ${num(joroba,1)}.`:' La isoclina de la presa no tiene joroba.'):''}`:''); };
+    c=controles(a.s,[{id:'K',t:'Capacidad de carga (K)',min:40,max:300,paso:5,ini:90},{id:'h',t:'Tiempo de manipulación (h)',min:.2,max:2,paso:.1,ini:1,dec:1},
+      {id:'mu',t:'Mortalidad del depredador (μ)',min:.05,max:.45,paso:.01,ini:.2,dec:2},
+      {id:'V0',t:'Presas al comienzo',min:1,max:300,paso:1,ini:40},{id:'P0',t:'Depredadores al comienzo',min:1,max:150,paso:1,ini:15}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.V0.poner(x);c.el.P0.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 7, simulación 2: el teorema del valor marginal ---------- */
+{ const a=armar('sim-parche');
+  if(a){ const T=30; let c;
+    const g1=grafica(a.g,'Energía en cada parche'), g2=grafica(a.g,'Ganancia promedio, contando el viaje');
+    const pinta=()=>{ const {G,b,v,t}=c.v, g=x=>x<0?0:G*(1-Math.exp(-b*x)), tasa=x=>g(x)/(x+v);
+      let lo=0,hi=400; for(let i=0;i<100;i++){const m=(lo+hi)/2; G*b*Math.exp(-b*m)*(m+v)>g(m)?lo=m:hi=m;}
+      const op=(lo+hi)/2, xs=Array.from({length:201},(_,i)=>i*T/200), m=tasa(t);
+      g1.dibujar({x:[-20,T],y:[0,220],ejex:'Tiempo en el parche',ejey:'Energía (calorías)',vert:[{x:0}],marcas:[{x:t,y:g(t),lleno:1}],
+        leyenda:[{c:AZUL,t:'Energía acumulada'},{c:NARANJA,t:'Ganancia promedio (pendiente)'}],
+        series:[{c:AZUL,w:2.5,p:xs.map(x=>[x,g(x)])},{c:NARANJA,p:[[-v,0],[T,m*(T+v)]]}],
+        info:x=>x<0?`Viajando`:`Tiempo ${num(x,1)}<br>Energía: ${num(g(x))}`});
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,tasa(op)*1.2)],ejex:'Tiempo en el parche',ejey:'Calorías por minuto',marcas:[{x:t,y:m,lleno:1}],vert:op<=T?[{x:op,raya:1}]:[],
+        leyenda:[{c:NARANJA,t:'Ganancia promedio'},{c:GRIS,raya:1,t:'Tiempo óptimo'}],series:[{c:NARANJA,w:2.5,p:xs.map(x=>[x,tasa(x)])}],
+        info:x=>`Tiempo ${num(x,1)}<br>${num(tasa(x),2)} calorías por minuto`});
+      const dif=t-op, cerca=m/tasa(op)>.999;
+      a.r.innerHTML=`Si se queda ${num(t,1)} minutos en cada parche gana ${num(m,2)} calorías por minuto. En el momento de irse estaba ganando ${num(G*b*Math.exp(-b*t),2)}.<br>`
+        +(cerca?'Este es el tiempo óptimo: las dos cantidades son casi iguales.':dif<0?'Se va demasiado pronto: todavía está ganando más que el promedio.':'Se queda demasiado tiempo: ya está ganando menos que el promedio.')
+        +` La máxima ganancia posible es de ${num(tasa(op),2)}.`; };
+    c=controles(a.s,[{id:'t',t:'Tiempo en el parche (minutos)',min:.5,max:T,paso:.1,ini:20,dec:1},{id:'v',t:'Tiempo de viaje (minutos)',min:.5,max:20,paso:.5,ini:5,dec:1},
+      {id:'G',t:'Energía en cada parche (calorías)',min:40,max:200,paso:10,ini:100},{id:'b',t:'Rapidez con la que se agota',min:.05,max:.5,paso:.01,ini:.18,dec:2}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e);if(x>=0&&x<=T){c.el.t.poner(x);pinta()}});
     a.fin(()=>c.reiniciar()); pinta(); } }
 }
 </script>
