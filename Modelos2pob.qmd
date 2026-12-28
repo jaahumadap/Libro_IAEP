@@ -1,1 +1,655 @@
-# Modelos demográficos de dos o más poblaciones
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Interacciones entre especies: competencia
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+library(patchwork)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          strip.text       = element_text(hjust = 0, face = "bold"),
+          legend.position  = "top",
+          legend.title     = element_blank())
+)
+
+punta <- arrow(length = unit(0.18, "cm"), type = "closed")
+
+# Un esquema sin cuadrícula ni números en los ejes
+esquema <- function(xmax, ymax, x, y) list(
+  coord_cartesian(xlim = c(0, xmax), ylim = c(0, ymax), expand = FALSE, clip = "off"),
+  labs(x = x, y = y),
+  theme(panel.grid.major = element_blank(), legend.position = "none",
+        axis.text = element_text(size = 11, colour = "#333333"), plot.margin = margin(8, 14, 4, 4)))
+
+flecha <- function(x, y, xend, yend, col = "#333333", ancho = 0.7)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linewidth = ancho, arrow = punta)
+
+recta <- function(x, y, xend, yend, col, tipo = "solid", ancho = 1.1)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linetype = tipo, linewidth = ancho)
+```
+
+Todos los modelos que hemos considerado hasta ahora conciernen lo que sucede dentro de una sola población. Sin embargo, la naturaleza está llena de interacciones entre poblaciones de diferentes especies cuyo resultado depende de la relación misma. Consideremos todas las posibles combinaciones de resultados para una interacción entre dos especies:
+
+::: {#tbl-interacciones}
+|                   | Especie 1 (+) | Especie 1 (−)                                       | Especie 1 (0)                       |
+|-------------------|---------------|-----------------------------------------------------|-------------------------------------|
+| **Especie 2 (+)** | Mutualismo    | Depredación, herbivoría, parasitismo, parasitoidismo | Comensalismo                        |
+| **Especie 2 (−)** |               | Competencia                                         | Amensalismo, competencia asimétrica |
+| **Especie 2 (0)** |               |                                                     | Neutral                             |
+
+Todos los posibles resultados de la interacción entre dos poblaciones de dos especies diferentes, dependiendo de si la especie se beneficia de la interacción (+), se perjudica (−) o es neutral (0). Las casillas vacías son las mismas interacciones con las especies intercambiadas.
+:::
+
+Si ambas especies se benefician de la relación estamos hablando de un **mutualismo**. Los mutualismos son muy abundantes en la naturaleza, en especial en las interacciones entre plantas y animales. Por ejemplo, hormigas que protegen a plantas, peces que viven entre los tentáculos de anémonas, aves que se alimentan de los parásitos de la piel de mamíferos grandes, mamíferos que dispersan las semillas de plantas, etc.
+
+Si una de las especies se perjudica pero la otra se beneficia, la relación es claramente asimétrica. Tendríamos aquí interacciones como la depredación, herbivoría, parasitismo y parasitoidismo. De estas interacciones hablaremos con mayor detalle más adelante.
+
+Si una de las especies se beneficia, pero para la otra la interacción es neutral, hablamos de un **comensalismo**. De esto también hay múltiples ejemplos en la naturaleza, como las orquídeas y bromelias que viven sobre las ramas de los árboles, los balanos (crustáceos cirrípedos) que viven sobre las ballenas jorobadas, líquenes que viven sobre los troncos de los árboles, etc.
+
+Si una de las especies se perjudica de la interacción, mientras que para la otra la interacción es neutral, hablamos de **amensalismo**. Esta extraña interacción se entiende mejor cuando se considera como un caso de competencia altamente asimétrica. Es decir, donde una de las especies es tan dominante sobre otra que no "siente" la competencia con ella cuando ambas interactúan. Ejemplos de competencia asimétrica se dan en muchos insectos y entre los árboles del dosel de un bosque y aquellos en el sotobosque, por ejemplo.
+
+La última interacción que vamos a discutir es cuando ambas especies se perjudican de la interacción. Esto es la tan popular **competencia interespecífica**. Los ejemplos de competencia interespecífica son muchos, hasta tal punto que en una época se llegó a pensar que la competencia era la "fuerza" que estructuraba las comunidades naturales. De ella trata el resto de este capítulo.
+
+## Competencia interespecífica
+
+Basados en la @tbl-interacciones es fácil ver que la competencia entre dos poblaciones de diferentes especies da como resultado una disminución en la tasa de crecimiento de éstas. A menos que la interacción sea altamente asimétrica, ambas poblaciones van a crecer a una tasa menor cuando están juntas en comparación de cuando están separadas.
+
+### Historia
+
+El estudio formal de la competencia interespecífica empezó con Vito Volterra (1860-1940), un matemático italiano que se interesó por problemas biológicos debido a la relación de su hija Luisa con un biólogo marino que trabajaba en las pesquerías del Adriático (Umberto D'Ancona). Aunque inicialmente Volterra se interesó en problemas de depredación, sus modelos se extendieron hacia la competencia y los mutualismos. Varios años más tarde un biólogo ruso, G.F. Gause (1910-1986), probó con datos algunas de las predicciones de los modelos de Volterra experimentando con poblaciones de paramecio en el laboratorio [@Gause1934]:
+
+```{r}
+#| label: fig-gause
+#| fig-cap: "Los experimentos de Gause con dos especies de paramecio, creciendo solas y juntas. Cada punto es el promedio de tres cultivos. Datos del apéndice de Gause [-@Gause1934]."
+#| fig-width: 7.5
+#| fig-height: 3.6
+
+dia <- 0:25
+paramecios <- rbind(
+  data.frame(dia, cultivo = "Solas", especie = "P. aurelia",
+             n = c(2, NA, 14, 34, 56, 94, 189, 266, 330, 416, 507, 580, 610, 513, 593, 557, 560, 522, 565, 517, 500, 585, 500, 495, 525, 510)),
+  data.frame(dia, cultivo = "Solas", especie = "P. caudatum",
+             n = c(2, NA, 10, 10, 11, 21, 56, 104, 137, 165, 194, 217, 199, 201, 182, 192, 179, 190, 206, 209, 196, 195, 234, 210, 210, 180)),
+  data.frame(dia, cultivo = "Juntas", especie = "P. aurelia",
+             n = c(2, NA, 10, 21, 58, 92, 202, 163, 221, 293, 236, 303, 302, 340, 387, 335, 363, 323, 358, 308, 350, 330, 350, 350, 330, 350)),
+  data.frame(dia, cultivo = "Juntas", especie = "P. caudatum",
+             n = c(2, NA, 10, 11, 29, 50, 88, 102, 124, 93, 80, 66, 83, 55, 67, 52, 55, 40, 48, 47, 50, 40, 20, 20, 35, 20)))
+paramecios$cultivo <- factor(paramecios$cultivo, levels = c("Solas", "Juntas"))
+
+ggplot(na.omit(paramecios), aes(dia, n, colour = especie, shape = especie)) +
+  geom_line(linewidth = 0.8) + geom_point(size = 2) +
+  facet_wrap(~cultivo) +
+  scale_colour_manual(values = c(azul, naranja)) +
+  labs(x = "Días", y = "Individuos por muestra (0.5 cm³)") +
+  theme(legend.text = element_text(face = "italic"), panel.spacing = unit(0.7, "cm"))
+```
+
+Cuando crecen solas, las dos especies aumentan hasta alcanzar su capacidad de carga. Cuando crecen juntas, a *Paramecium caudatum* le va bien durante la primera semana pero después comienza a desaparecer, y *P. aurelia* tampoco alcanza la densidad que tenía cuando estaba sola. De sus experimentos salió el **principio de exclusión competitiva** o principio de Gause: "Dos especies no pueden coexistir si tienen exactamente los mismos requerimientos".
+
+Este principio se extendió y popularizó en la ecología de comunidades y por mucho tiempo fue el paradigma de la ecología. Robert MacArthur (1930-1972) mostró analíticamente cómo la competencia puede estructurar comunidades enteras y afectar la distribución y abundancia presente de organismos. Sin embargo, los modelos de Volterra y MacArthur eran difíciles de probar pues medir los parámetros en el campo o en el laboratorio no es fácil.
+
+Hacia principios de los años 80 surgió una nueva corriente encabezada por David Tilman (un ecólogo vegetal) donde se proponían modelos de competencia interespecífica basados en la dinámica de los recursos importantes para las plantas. Esto originó la teoría de competencia basada en recursos que predice muchos patrones en las comunidades de plantas. Desde el año 2000 ha tomado fuerza una tercera corriente, que en vez de preguntar quién gana pregunta qué permite que tantas especies vivan juntas. La veremos al final del capítulo.
+
+### ¿Cuándo podemos hablar de competencia?
+
+Antes de entrar a ver los modelos de competencia en detalle, es importante mencionar las condiciones bajo las cuales se puede dar. Este término ha sido altamente abusado por ecólogos y conservacionistas y por el público general en populares series de televisión. Sin embargo, la competencia es un fenómeno difícil de demostrar en la naturaleza y muchas veces su presencia se intuye en el pasado, por patrones que vemos en la naturaleza hoy en día.
+
+La definición de competencia es muy clara e inambigua: **es una interacción entre dos poblaciones que tiene como resultado una reducción en la natalidad y/o un aumento en la mortalidad de ambas poblaciones**. La interacción misma se debe a que ambas poblaciones necesitan y utilizan un recurso común que es **limitante** en el ambiente. Si el recurso no es limitante las dos poblaciones no tienen por qué competir pues "hay suficiente para todos".
+
+Es importante distinguir entre competencia que ocurre en este momento en la naturaleza y lo que se denomina como "el fantasma de la competencia en el pasado" [@Connell1980]. La mejor manera de probar que existe competencia entre dos organismos es realizando experimentos controlados. Si existe competencia, al remover una de las especies la otra debe disminuir su mortalidad o aumentar su natalidad, y por lo tanto debe aumentar su número. Existen varios experimentos que han demostrado esto. En el desierto de Chihuahua, en Arizona, se excluyó desde 1977 a las ratas canguro (*Dipodomys*) de varias parcelas cercadas, y los roedores pequeños que también comen semillas se volvieron más abundantes [@Heske1994; @Ernest2008]. Sin embargo, durante casi veinte años éstos utilizaron en promedio apenas el 14% de la energía que las ratas canguro habían dejado libre. Solo cuando llegó al sitio otra especie, *Chaetodipus baileyi*, se utilizó casi toda [@Ernest2008]. Es decir, las especies sí compiten, pero no son intercambiables.
+
+Por otro lado, cuando se observa que dos especies similares están separadas en su nicho, normalmente se intuye que ha ocurrido competencia en el pasado y que el resultado de ésta es la separación del nicho por el principio de Gause. Sin embargo, esto es tan solo una de las posibilidades. Las especies pudieron haber separado su nicho mucho antes de su encuentro en el mismo hábitat o de hecho desde que se formaron como especies nuevas. Echarle la culpa a la competencia de todo lo que se ve en la naturaleza es un poco apresurado y muchas veces erróneo.
+
+Por último, es interesante distinguir entre dos tipos de competencia: competencia por explotación y competencia por interferencia. La **competencia por explotación** es una interacción competitiva entre dos especies sin necesidad de que haya desplazamiento activo o físico de una especie por la otra. Por ejemplo, dos especies de aves que comen en el mismo árbol pueden competir activamente si 1) la cantidad de frutos en el árbol es limitante y 2) una de las especies come más rápido que la otra. Aunque no se observe agresión entre ellas, las especies pueden estar compitiendo activamente por explotación. Plantas compitiendo por nutrientes en el suelo, o haciendo sombra a otras especies que también necesitan luz, también son buenos ejemplos de competencia por explotación. La competencia por explotación es activa pero invisible y sutil.
+
+La **competencia por interferencia** implica una interacción física entre dos especies que inmediatamente sugiere que hay competencia entre ellas. Este es el tipo de competencia más popular en los programas de televisión sobre la naturaleza: leones desplazando a guepardos de un cadáver, monos lanudos atacando a monos araña en un árbol con frutos, diferentes especies de escarabajos estercoleros peleando por lo que queda de un mojón, etc.
+
+Hay que tener cuidado con una interacción que parece competencia y no lo es. Supongamos que dos especies de presa no comparten ningún recurso, pero sí un depredador. Si aumenta la primera presa, aumenta el depredador, y entonces disminuye la segunda presa. En los datos se vería como si las dos presas compitieran. A esto se le llama **competencia aparente** [@Holt1977], y es otra razón para hacer experimentos en vez de confiar solamente en los patrones.
+
+## El modelo de Lotka-Volterra
+
+El estadounidense A.J. Lotka (1880-1949) y el matemático italiano V. Volterra, trabajando independientemente, lograron sentar las bases del análisis teórico de la competencia entre dos o más especies. Sus ideas parten de la ecuación logística, pero la idea general es describir el crecimiento de cada una de las especies en función de su propia densidad y de la de las otras especies. En el caso de dos especies que compiten entre sí, podemos escribir las siguientes ecuaciones generales:
+
+$$
+\begin{aligned}
+\frac{dN_1}{dt} &= f_1(N_1, N_2) \\
+\frac{dN_2}{dt} &= f_2(N_1, N_2)
+\end{aligned}
+$$
+
+donde $f_1$ y $f_2$ son funciones que pueden tomar cualquier forma y $N_1$ y $N_2$ son las densidades de las especies 1 y 2 respectivamente. El modelo de Lotka-Volterra asume que las especies crecen de acuerdo a la ecuación logística a la que se le añade un término que disminuye el crecimiento de la población de una especie por la presencia de individuos de la otra especie:
+
+$$
+\frac{dN_1}{dt} = r_1 N_1 \left( \frac{K_1 - N_1 - \alpha_{21} N_2}{K_1} \right)
+$$ {#eq-lv1}
+
+$$
+\frac{dN_2}{dt} = r_2 N_2 \left( \frac{K_2 - N_2 - \alpha_{12} N_1}{K_2} \right)
+$$ {#eq-lv2}
+
+donde $\alpha_{21}$ es el efecto de la especie 2 en la especie 1 y $\alpha_{12}$ es el efecto de la especie 1 en la 2. (En muchos libros los subíndices están en el orden contrario, así que siempre hay que revisar cómo los define el autor.) Para entender mejor el significado de $\alpha$ (que se denomina normalmente como el **coeficiente de competencia**) consideremos la siguiente figura:
+
+```{r}
+#| label: fig-alfa
+#| fig-cap: "Diagrama que ilustra el concepto de $\\alpha$. El rectángulo exterior representa la capacidad de carga de la especie 1. El cuadrado pequeño es la cantidad de recursos que consume un individuo de la especie 1 por unidad de tiempo. El cuadrado grande representa la cantidad que consume uno de la especie 2. La especie 2 tiene un cuadrado 4 veces más grande que la especie 1; por lo tanto $\\alpha_{21} = 4$."
+#| fig-width: 5.2
+#| fig-height: 2.9
+
+ggplot() +
+  annotate("rect", xmin = 0, xmax = 9, ymin = 0, ymax = 5, fill = "white", colour = "#333333", linewidth = 0.8) +
+  annotate("rect", xmin = 1.6, xmax = 2.6, ymin = 0.8, ymax = 1.8, fill = "#d6e6fa", colour = azul, linewidth = 0.9) +
+  annotate("rect", xmin = 4.4, xmax = 6.4, ymin = 0.8, ymax = 2.8, fill = "#fde0d0", colour = naranja, linewidth = 0.9) +
+  annotate("text", x = c(2.1, 5.4), y = c(2.2, 3.2), label = c("Especie 1", "Especie 2"), size = 4.4) +
+  annotate("text", x = 0.6, y = 4.4, label = "K[1]", parse = TRUE, size = 5.5) +
+  coord_equal() + theme_void()
+```
+
+La @fig-alfa ilustra el concepto de $\alpha$ claramente. Es simplemente el equivalente de individuos de una especie en términos de otra especie. Si $\alpha_{21} = 1$ un individuo de la especie 2 es equivalente a un individuo de la especie 1. Si $\alpha_{21} = 0$ y $\alpha_{12} = 0$ las dos especies no interactúan y volvemos al modelo logístico de una sola población.
+
+¿Cómo podemos analizar este modelo? ¿Cuáles son las condiciones bajo las cuales se da coexistencia entre las dos especies? En este caso es útil (y muchas veces rutinario) igualar las ecuaciones [-@eq-lv1] y [-@eq-lv2] a 0 para hallar las condiciones bajo las cuales ninguna de las dos especies crece:
+
+$$
+\begin{aligned}
+0 &= r_1 N_1 \left( \frac{K_1 - N_1 - \alpha_{21} N_2}{K_1} \right) \\
+0 &= r_2 N_2 \left( \frac{K_2 - N_2 - \alpha_{12} N_1}{K_2} \right)
+\end{aligned}
+$$
+
+Tomando únicamente la primera tenemos:
+
+$$
+0 = r_1 N_1 (K_1 - N_1 - \alpha_{21} N_2)
+$$
+
+Aquí hay dos posibilidades: $r_1 N_1 = 0$ o el término entre paréntesis es igual a cero. La primera no es interesante pues implica que $r_1$ o $N_1$ son iguales a 0. Considerando el segundo caso tenemos que:
+
+$$
+N_1 = K_1 - \alpha_{21} N_2
+$$ {#eq-iso1}
+
+Si hacemos una gráfica de la densidad de la especie 1 contra la densidad de la especie 2 podemos dibujar una **isoclina** de crecimiento, es decir, las combinaciones de $N_1$ y $N_2$ donde la población de la especie 1 no crece:
+
+```{r}
+#| label: fig-isoclina1
+#| fig-cap: "Isoclina de crecimiento de la especie 1. Por debajo de la isoclina la población de la especie 1 crece y por encima de ella decrece. También se muestran los puntos de corte con los dos ejes."
+#| fig-width: 4.4
+#| fig-height: 3.3
+
+ggplot() +
+  recta(0, 6, 7, 0, azul) +
+  flecha(0.8, 2.6, 2.4, 2.6) + flecha(6.4, 2.6, 4.8, 2.6) +
+  scale_x_continuous(breaks = 7, labels = expression(K[1])) +
+  scale_y_continuous(breaks = 6, labels = expression(K[1] / alpha[21])) +
+  esquema(9, 8, expression(N[1]), expression(N[2]))
+```
+
+Si hacemos lo mismo para la especie 2 obtenemos:
+
+$$
+N_2 = K_2 - \alpha_{12} N_1
+$$ {#eq-iso2}
+
+con la siguiente isoclina de crecimiento:
+
+```{r}
+#| label: fig-isoclina2
+#| fig-cap: "Isoclina de crecimiento de la especie 2. Por debajo de la isoclina la población de la especie 2 crece y por encima de ella decrece. También se muestran los puntos de corte con los dos ejes."
+#| fig-width: 4.4
+#| fig-height: 3.3
+
+ggplot() +
+  recta(0, 6, 7, 0, naranja, "42") +
+  flecha(2.6, 0.7, 2.6, 2.3) + flecha(2.6, 6.8, 2.6, 5.2) +
+  scale_x_continuous(breaks = 7, labels = expression(K[2] / alpha[12])) +
+  scale_y_continuous(breaks = 6, labels = expression(K[2])) +
+  esquema(9, 8, expression(N[1]), expression(N[2]))
+```
+
+Las flechas de la especie 1 son horizontales y las de la especie 2 son verticales, porque cada especie solamente se puede mover a lo largo de su propio eje. ¿Qué pasa cuando colocamos las dos isoclinas en la misma gráfica? Existen cuatro maneras diferentes de colocar las isoclinas. Las examinaremos una por una.
+
+### Casos 1 y 2: la isoclina de una de las especies está por encima de la otra
+
+En este caso es fácil ver que la especie que tiene su isoclina por encima siempre gana en competencia:
+
+```{r}
+#| label: fig-caso1
+#| fig-cap: "Resultado de la competencia entre dos especies cuando la isoclina de la especie 1 (línea azul) está por encima de la de la especie 2 (línea naranja punteada). El sistema tiende a $K_1$ (punto negro)."
+#| fig-width: 5
+#| fig-height: 3.8
+
+ggplot() +
+  recta(0, 7, 8, 0, azul) + recta(0, 4, 5, 0, naranja, "42") +
+  flecha(0.9, 1, 1.9, 1, azul) + flecha(0.9, 1, 0.9, 2, naranja) +
+  flecha(2.4, 3.4, 3.4, 3.4, azul) + flecha(2.4, 3.4, 2.4, 2.4, naranja) +
+  flecha(6.6, 4.6, 5.6, 4.6, azul) + flecha(6.6, 4.6, 6.6, 3.6, naranja) +
+  annotate("text", x = c(0.45, 1.5, 7.4), y = c(0.6, 4.1, 5.2), label = 1:3, size = 5, fontface = "bold", colour = gris) +
+  annotate("point", x = 8, y = 0, size = 3.5) +
+  scale_x_continuous(breaks = c(5, 8), labels = expression(K[2] / alpha[12], K[1])) +
+  scale_y_continuous(breaks = c(4, 7), labels = expression(K[2], K[1] / alpha[21])) +
+  esquema(9.5, 8, expression(N[1]), expression(N[2]))
+```
+
+La @fig-caso1 está dividida en 3 regiones. En la región 1 ambas especies crecen pues están por debajo de sus respectivas isoclinas. Sin embargo, al entrar a la región 2, la especie 2 empieza a decrecer pues está por encima de su isoclina mientras que la especie 1 sigue creciendo pues está por debajo de su isoclina. En esta región la especie 2 disminuye hasta desaparecer y la especie 1 se fija en $K_1$. En la región 3 ambas especies decrecen hasta que entran a la región 2, donde sucede lo mismo. En conclusión, sin importar las condiciones iniciales, la especie 1 siempre desplazará a la especie 2. Si la isoclina de la especie 2 está por encima de la de la especie 1 se dará el caso contrario: la especie 2 siempre ganará.
+
+### Caso 3: las dos especies coexisten establemente
+
+En términos intuitivos, es fácil entender que **para que haya coexistencia cada especie tiene que competir más contra individuos de su propia especie que contra individuos de la otra especie**. Si ambas especies están haciendo esto van a coexistir de manera estable. En términos gráficos esto se daría de la siguiente manera:
+
+```{r}
+#| label: fig-caso3
+#| fig-cap: "Posición de las isoclinas donde la coexistencia de las dos especies es estable. Línea azul: isoclina de la especie 1; línea naranja punteada: isoclina de la especie 2. El punto negro es el equilibrio."
+#| fig-width: 5
+#| fig-height: 3.8
+
+ggplot() +
+  recta(0, 7, 5, 0, azul) + recta(0, 4.4, 8, 0, naranja, "42") +
+  flecha(0.8, 0.9, 1.9, 1.8) + flecha(6, 5.6, 4.4, 4.2) +
+  flecha(0.7, 5.1, 1.7, 4) + flecha(5.9, 0.45, 4.7, 1.25) +
+  annotate("point", x = 3.06, y = 2.71, size = 3.5) +
+  scale_x_continuous(breaks = c(5, 8), labels = expression(K[1], K[2] / alpha[12])) +
+  scale_y_continuous(breaks = c(4.4, 7), labels = expression(K[2], K[1] / alpha[21])) +
+  esquema(9.5, 8, expression(N[1]), expression(N[2]))
+```
+
+Si se dan estas condiciones, ambas especies pueden coexistir de manera estable. ¿Cuáles son estas condiciones? Nótese que en la @fig-caso3,
+
+$$
+\begin{aligned}
+K_1 &> \alpha_{21} K_2 \\
+K_2 &> \alpha_{12} K_1
+\end{aligned}
+$$ {#eq-coexistencia}
+
+Esto en términos biológicos significa que para la especie 1 el efecto de la competencia intraespecífica ($K_1$) es mayor que el efecto que pueda tener la competencia máxima con la otra especie ($\alpha_{21} K_2$). Para la otra especie (2) también se da la misma condición: el efecto de la competencia intraespecífica ($K_2$) es mayor que el efecto máximo que puede tener la competencia interespecífica con la especie 1 ($\alpha_{12} K_1$).
+
+Hay otra manera de leer estas condiciones que será útil más adelante. Supongamos que la especie 2 está sola en su capacidad de carga y llegan unos pocos individuos de la especie 1. Si $K_1 > \alpha_{21} K_2$, los residentes no alcanzan a ocupar todo el espacio de la especie 1 y los recién llegados pueden aumentar. **Dos especies coexisten cuando cada una puede invadir a la otra.**
+
+En general, tiene sentido que habrá coexistencia cuando cada especie está compitiendo más con individuos de su propia especie que con individuos de otras especies.
+
+### Caso 4: el resultado de la competencia depende de las condiciones iniciales
+
+Cuando las isoclinas de las dos especies se cruzan de manera inversa a lo mostrado en la @fig-caso3 las condiciones de coexistencia estable no se dan pues,
+
+$$
+\begin{aligned}
+K_1 &< \alpha_{21} K_2 \\
+K_2 &< \alpha_{12} K_1
+\end{aligned}
+$$
+
+En este caso cualquiera de las dos especies puede ganar dependiendo de las condiciones iniciales:
+
+```{r}
+#| label: fig-caso4
+#| fig-cap: "Posiciones de las isoclinas donde cualquiera de las dos especies puede ganar dependiendo de las condiciones iniciales. Línea azul: isoclina de la especie 1; línea naranja punteada: isoclina de la especie 2. El punto blanco es un equilibrio inestable y los puntos negros son los dos resultados posibles."
+#| fig-width: 5
+#| fig-height: 3.8
+
+ggplot() +
+  recta(0, 4.4, 8, 0, azul) + recta(0, 7, 5, 0, naranja, "42") +
+  flecha(0.8, 0.8, 1.9, 1.7) + flecha(6, 5.4, 4.5, 4.1) +
+  flecha(2.3, 3.6, 1.1, 4.8) + flecha(3.7, 2.15, 5.1, 1.3) +
+  annotate("point", x = 3.06, y = 2.71, size = 3.5, shape = 21, fill = "white", stroke = 1.1) +
+  annotate("point", x = c(0, 8), y = c(7, 0), size = 3.5) +
+  scale_x_continuous(breaks = c(5, 8), labels = expression(K[2] / alpha[12], K[1])) +
+  scale_y_continuous(breaks = c(4.4, 7), labels = expression(K[1] / alpha[21], K[2])) +
+  esquema(9.5, 8, expression(N[1]), expression(N[2]))
+```
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 1: dos especies que compiten
+
+Mueva los controles, o haga clic en la gráfica de la izquierda para escoger el número inicial de individuos de cada especie. La línea negra es el camino que siguen las dos poblaciones.
+
+1.  Comience con el caso 3. Aumente $\alpha_{21}$ poco a poco. ¿En qué valor deja de haber coexistencia? Compruébelo con la @eq-coexistencia.
+2.  Escoja el caso 4 y haga clic en varios puntos de la gráfica. ¿Dónde está la frontera entre los puntos donde gana la especie 1 y los puntos donde gana la especie 2?
+3.  En el caso 1, ¿es posible salvar a la especie 2 comenzando con muchos individuos? ¿Qué parámetros habría que cambiar?
+
+```{=html}
+<div class="sim" id="sim-competencia"></div>
+```
+:::
+:::
+
+### Supuestos del modelo de Lotka-Volterra
+
+El modelo de Lotka-Volterra es una aproximación útil al entendimiento de los factores que pueden afectar la coexistencia de dos especies. Sin embargo, tiene varios supuestos importantes:
+
+-   Los recursos se encuentran en cantidad limitada.
+-   Los coeficientes de competencia ($\alpha$) y las capacidades de carga ($K_1$ y $K_2$) son constantes.
+-   La denso-dependencia es lineal.
+
+El modelo de Lotka-Volterra presenta graves problemas al tratar de aplicarlo a situaciones naturales. Es muy difícil medir los coeficientes de competencia en condiciones naturales o artificiales. El mismo problema se presenta al tratar de medir las capacidades de carga de una especie. Estos dos parámetros pueden fluctuar en condiciones naturales y de hecho afectar el resultado de la competencia entre dos especies.
+
+Estos problemas repercutieron directamente para que los ecólogos empezaran a pensar en modelos alternativos de competencia, sin demeritar el alto valor del modelo de Lotka-Volterra. De hecho, surgió una nueva corriente de modelos basados en la dinámica de recursos que utilizan teoría general de forrajeo y básicamente llegan a las mismas conclusiones que el modelo clásico. Estos modelos los discutiremos en una sección más adelante.
+
+## El concepto de similitud limitante
+
+En un esfuerzo para tratar de aplicar el modelo de Lotka-Volterra a situaciones naturales y estimar los valores de $\alpha$, R. MacArthur y R. May igualaron el nicho de una especie a una distribución de probabilidad de uso del recurso. La idea es encontrar el máximo de similitud entre dos especies para que puedan coexistir:
+
+```{r}
+#| label: fig-nicho
+#| fig-cap: "Distribución de probabilidad de uso de un recurso por dos especies diferentes, donde $d$ es la distancia entre los promedios y $w$ es la desviación estándar de cada distribución. El recurso puede ser, por ejemplo, el tamaño de las semillas."
+#| fig-width: 5.6
+#| fig-height: 3.3
+
+x <- seq(0, 10, length.out = 400)
+nichos <- rbind(data.frame(x, y = dnorm(x, 3.8, 1), sp = "1"), data.frame(x, y = dnorm(x, 6.2, 1), sp = "2"))
+dos <- arrow(length = unit(0.16, "cm"), ends = "both", type = "closed")
+
+ggplot(nichos, aes(x, y, colour = sp, linetype = sp)) +
+  geom_line(linewidth = 1.1) +
+  scale_colour_manual(values = c(azul, naranja)) + scale_linetype_manual(values = c("solid", "42")) +
+  annotate("segment", x = c(3.8, 6.2), xend = c(3.8, 6.2), y = 0, yend = 0.44, colour = "#999999", linetype = "dotted") +
+  annotate("segment", x = 3.8, xend = 6.2, y = 0.44, yend = 0.44, arrow = dos) +
+  annotate("text", x = 5, y = 0.47, label = "d", fontface = "italic", size = 5) +
+  annotate("segment", x = 6.2, xend = 7.2, y = 0.242, yend = 0.242, arrow = dos) +
+  annotate("text", x = 6.7, y = 0.27, label = "w", fontface = "italic", size = 5) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL) +
+  esquema(10, 0.5, "Recurso", "Frecuencia de uso")
+```
+
+donde $d$ es la distancia entre los promedios de uso de dos especies y $w$ es la desviación estándar de la distribución. Si las distribuciones son normales, la sobreposición entre las dos curvas ($\alpha$) es igual a:
+
+$$
+\alpha = e^{-d^2 / 4w^2}
+$$
+
+Como en este caso las dos especies tienen el mismo efecto una sobre otra ($\alpha_{12} = \alpha_{21} = \alpha$), las condiciones de la @eq-coexistencia se reducen a que el cociente $K_1/K_2$ esté entre $\alpha$ y $1/\alpha$. La siguiente figura ilustra esto claramente:
+
+```{r}
+#| label: fig-similitud
+#| fig-cap: "Condiciones de estabilidad e inestabilidad en la coexistencia de dos especies a diferentes valores de $d/w$. El eje vertical está en escala logarítmica."
+#| fig-width: 5.6
+#| fig-height: 3.6
+
+dw    <- seq(0, 3, length.out = 200)
+alfa  <- exp(-dw^2 / 4)
+
+ggplot(data.frame(dw, alfa), aes(dw)) +
+  geom_ribbon(aes(ymin = alfa, ymax = 1 / alfa), fill = "#d6e6fa") +
+  geom_line(aes(y = alfa), colour = azul, linewidth = 1) + geom_line(aes(y = 1 / alfa), colour = azul, linewidth = 1) +
+  geom_vline(xintercept = 1, linetype = "dotted", colour = gris) +
+  annotate("text", x = c(2.3, 1.1, 1.1), y = c(1, 5, 0.2), label = c("Coexisten", "Gana la especie 1", "Gana la especie 2"),
+           hjust = c(0.5, 0, 0), size = 4.4) +
+  scale_y_log10(breaks = c(0.1, 0.5, 1, 2, 10), labels = c("0.1", "0.5", "1", "2", "10")) +
+  coord_cartesian(ylim = c(0.1, 10), expand = FALSE) +
+  labs(x = expression(italic(d / w)), y = expression(K[1] / K[2]))
+```
+
+Es decir, entre más separados los nichos de dos especies, más probable es la coexistencia estable entre ellas. Cuando $d/w = 2$ las especies coexisten aunque la capacidad de carga de una sea más del doble que la de la otra. Cuando $d/w = 0.5$ solamente coexisten si sus capacidades de carga se diferencian en menos de 7%, algo muy poco probable. En un ambiente constante no hay entonces un límite absoluto: dos especies muy parecidas pueden coexistir, pero en un rango de condiciones cada vez más estrecho [@Meszena2006]. El límite aparece cuando el ambiente varía al azar. En este caso May y MacArthur encontraron que la coexistencia requiere que $d/w$ sea aproximadamente 1 o mayor [@MayMacArthur1972].
+
+Sin embargo, el problema más substancial de este modelo consiste en medir el nicho de una especie y a partir de él calcular $\alpha$. En términos prácticos, el nicho es casi imposible de medir en la naturaleza y aunque se pudiera medir, calcular $\alpha$ como la sobreposición de los nichos de dos especies no es una medida directa del efecto de una especie sobre la otra. Sin embargo, es importante mencionar estos modelos simplemente para ilustrar el hecho de que la teoría en ecología a veces va más adelante que la práctica y simplemente no hemos resuelto muchos de los problemas prácticos inherentes a probar algunos modelos.
+
+## Teoría de coexistencia basada en recursos
+
+Hacia principios de los años 80 una corriente de ecólogos encabezada por David Tilman comenzó a desarrollar una teoría alterna para encontrar las condiciones bajo las cuales dos especies podrían coexistir. Los problemas inherentes a la medición de las capacidades de carga y los coeficientes de competencia llevaron a esta corriente a pensar en medir el consumo de los recursos importantes para dos especies. Pensando más que todo en plantas, Tilman desarrolló una teoría basada en la dinámica de recursos normalmente consumidos por las plantas en el suelo [@Tilman1982]. Antes de hablar de la teoría en detalle, es necesario hablar sobre los diferentes tipos de recursos.
+
+### Recursos esenciales y sustituibles
+
+Desde el punto de vista de una planta existen dos tipos principales de recursos: esenciales y sustituibles. **Recursos esenciales** son aquellos que la planta necesita en cierta concentración para crecer. Si hacemos una gráfica de las isoclinas de crecimiento de una población a diferentes concentraciones de dos recursos, para un recurso esencial éstas se verían así:
+
+```{r}
+#| label: fig-esenciales
+#| fig-cap: "Isoclina de crecimiento de una población cuando los recursos $R_1$ y $R_2$ son perfectamente esenciales. La concentración mínima de $R_1$ es $R_1^*$ y la de $R_2$ es $R_2^*$."
+#| fig-width: 4.6
+#| fig-height: 3.4
+
+# Isoclina en forma de L para una especie que necesita al menos r1 y r2
+ele <- function(r1, r2, col, tipo = "solid", hasta = 8)
+  annotate("path", x = c(r1, r1, hasta), y = c(hasta, r2, r2), colour = col, linetype = tipo, linewidth = 1.1)
+
+ggplot() +
+  ele(1.8, 1.8, azul) +
+  annotate("text", x = c(4.8, 4.8), y = c(4.8, 0.9), label = c("La población crece", "La población decrece"), size = 4.4) +
+  scale_x_continuous(breaks = 1.8, labels = expression(R[1]^"*")) +
+  scale_y_continuous(breaks = 1.8, labels = expression(R[2]^"*")) +
+  esquema(8, 8, expression(R[1]), expression(R[2]))
+```
+
+Por debajo de cierta concentración de $R_2$ (debajo de la línea horizontal), la población no va a crecer sin importar cuánto aumente la concentración de $R_1$. Cada recurso se necesita en una concentración mínima ($R_1^*$ y $R_2^*$ en la @fig-esenciales) para que la población crezca. Por ello, los recursos se denominan esenciales. Por encima de la isoclina de crecimiento la población crece; por debajo de ella decrece. Ejemplos de recursos esenciales para una planta son el nitrógeno y el fósforo en el suelo. Debido a que cada uno sirve para construir diferentes tipos de moléculas, aumentar uno a expensas del otro no es una opción viable para la planta.
+
+Por otro lado, existen recursos que son intercambiables entre sí; estos son los denominados **recursos sustituibles**. La isoclina de crecimiento para una población que depende de dos recursos sustituibles se vería así:
+
+```{r}
+#| label: fig-sustituibles
+#| fig-cap: "Isoclina de crecimiento para una población que crece de acuerdo a dos recursos sustituibles."
+#| fig-width: 4.6
+#| fig-height: 3.4
+
+ggplot() +
+  recta(0, 4.5, 4.5, 0, azul) +
+  annotate("text", x = c(5, 1.45), y = c(4.8, 1.2), label = c("La población crece", "Decrece"), size = 4.4) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL) +
+  esquema(8, 8, expression(R[1]), expression(R[2]))
+```
+
+En este caso, una disminución en la cantidad de uno de los recursos (por ejemplo $R_1$) se puede compensar con un aumento en la cantidad del otro ($R_2$). Un ejemplo de recursos sustituibles son dos tipos de semillas para un ave granívora: cuando escasea una puede comer más de la otra. En su gran mayoría, las plantas dependen más de recursos esenciales (agua, luz, diferentes nutrientes), mientras que los animales tienden a depender más de recursos sustituibles (aunque hay algunos esenciales, como los denominados aminoácidos esenciales).
+
+### El modelo de Tilman
+
+Entremos ahora sí de lleno a la teoría de competencia por recursos. Para ello es necesario reconocer un elemento más: la dinámica del punto de abastecimiento de dos recursos esenciales. Si queremos hallar las condiciones bajo las cuales una población de una planta está en equilibrio (no crece) son necesarias dos cosas:
+
+-   Que ese punto esté sobre la isoclina de crecimiento.
+-   Que el consumo de cada uno de los dos recursos por la planta sea igual a su renovación en el medio ambiente.
+
+Esto se ilustra gráficamente en la @fig-abastecimiento. El **punto de abastecimiento** indica la cantidad de cada uno de los recursos $R_1$ y $R_2$ que ofrece inicialmente el hábitat. Nuestra población consume una determinada cantidad de $R_1$ (flecha horizontal hacia la izquierda) y de $R_2$ (flecha vertical hacia abajo) resultando en un vector total de consumo, la suma de los anteriores (vector diagonal hacia abajo). En este caso nuestra población depende más de $R_2$ que de $R_1$ pues necesita mayor cantidad de $R_2$ para sobrevivir (nótese que consume más de ese recurso).
+
+```{r}
+#| label: fig-abastecimiento
+#| fig-cap: "Punto de abastecimiento de los recursos ($a$) y punto donde la población y los recursos están en equilibrio ($b$). Las flechas naranjas son el consumo y las verdes la renovación de los recursos. Ver texto para una explicación más detallada."
+#| fig-width: 5.6
+#| fig-height: 4.1
+
+verde <- "#00a383"
+
+ggplot() +
+  ele(1.2, 1.5, azul) +
+  recta(3, 1.5, 5.5, 6.5, "#bbbbbb", "dotted", 0.8) +
+  flecha(5.5, 6.5, 4.7, 6.5, naranja) + flecha(5.5, 6.5, 5.5, 4.9, naranja) + flecha(5.5, 6.5, 4.7, 4.9, naranja, 1) +
+  flecha(3, 1.5, 2.45, 0.4, naranja, 1) + flecha(3, 1.5, 3.55, 2.6, verde, 1) +
+  annotate("point", x = c(5.5, 3), y = c(6.5, 1.5), size = 3.2) +
+  annotate("text", x = c(5.75, 3.3), y = c(6.75, 1.1), label = c("a", "b"), fontface = "italic", size = 5.2) +
+  annotate("text", x = c(6.05, 4.0), y = c(6.2, 2.25), label = c("Punto de\nabastecimiento", "Punto de equilibrio"), hjust = 0, vjust = c(1, 0.5), size = 4.1, lineheight = 0.95) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL) +
+  esquema(8, 8, expression(R[1]), expression(R[2]))
+```
+
+Ahora bien, para que la cantidad de recurso se encuentre en el equilibrio, la tasa de consumo del recurso debe ser igual a su tasa de renovación (vector diagonal apuntando hacia arriba). Sin embargo, una población que esté en equilibrio (esta es la condición que queremos) debe consumir combinaciones de $R_1$ y $R_2$ que se encuentran sobre la isoclina (allí es donde la población no crece). Esta condición y la anterior (que la tasa de consumo y de renovación del recurso sean iguales) solo se dan en el punto $b$ sobre la isoclina. Por lo tanto, para cada punto de abastecimiento de recursos en el hábitat existe **un solo punto** sobre la isoclina de una especie donde la **población y el recurso están en equilibrio**.
+
+Compliquemos un poco más el problema: consideremos las isoclinas de dos especies con sus respectivos vectores de consumo:
+
+```{r}
+#| label: fig-gana-a
+#| fig-cap: "Isoclinas de crecimiento de dos especies, A (línea azul) y B (línea naranja punteada), con sus respectivos vectores de consumo. La especie B consume más $R_1$ que $R_2$ mientras que la especie A consume más de $R_2$ que de $R_1$. Sin embargo, la especie A necesita menor concentración de ambos recursos para sobrevivir, por lo tanto siempre desplaza a la especie B."
+#| fig-width: 4.8
+#| fig-height: 3.7
+
+ggplot() +
+  ele(1.2, 1.2, azul) + ele(2.6, 2.6, naranja, "42") +
+  flecha(1.2, 1.2, 0.85, 0.2, azul, 1) + flecha(2.6, 2.6, 1.6, 2.25, naranja, 1) +
+  annotate("text", x = 7.6, y = c(1.55, 2.95), label = c("A", "B"), colour = c(azul, naranja), fontface = "bold", size = 5) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL) +
+  esquema(8, 8, expression(R[1]), expression(R[2]))
+```
+
+La @fig-gana-a muestra el caso cuando la isoclina de una especie está completamente por encima de la isoclina de la otra. En este caso, e **independientemente de los vectores de consumo de las dos especies**, siempre ganará la especie que menos recurso necesita de las dos. En este caso la especie A necesita menores concentraciones de $R_1$ y $R_2$ para sobrevivir. Por lo tanto siempre desplazará a la especie B: consume los recursos hasta una concentración en la que B ya no puede crecer.
+
+¿Qué pasa si las isoclinas se cruzan? Esto se ilustra en la @fig-zonas:
+
+```{r}
+#| label: fig-zonas
+#| fig-cap: "Posiciones de las isoclinas de dos especies, A (línea azul) y B (línea naranja punteada), con sus respectivos vectores de consumo. Ver explicación en el texto."
+#| fig-width: 5.2
+#| fig-height: 4.2
+
+# Isoclinas que se cruzan en (2, 2): A necesita menos R1 y B necesita menos R2
+cruce <- function() list(
+  ele(1, 2, azul), ele(2, 1, naranja, "42"),
+  recta(2, 2, 2 + 6 / 2.8, 8, "#999999", "solid", 0.6), recta(2, 2, 8, 2 + 6 / 2.8, "#999999", "solid", 0.6),
+  scale_x_continuous(breaks = c(1, 2), labels = expression(R["1A"]^"*", R["1B"]^"*")),
+  scale_y_continuous(breaks = c(1, 2), labels = expression(R["2B"]^"*", R["2A"]^"*")),
+  esquema(8, 8, expression(R[1]), expression(R[2])))
+
+numeros <- annotate("text", x = c(0.45, 1.5, 2.75, 5.4, 6.6, 6.6, 6.6), y = c(7.4, 7.4, 7.4, 5.8, 2.75, 1.5, 0.45),
+                    label = c(1, 2, 3, 4, 5, 6, 1), size = 5, fontface = "bold", colour = gris)
+
+ggplot() + cruce() + numeros +
+  flecha(3.2, 2, 2.8, 0.88, azul, 1) + flecha(2, 3.2, 0.88, 2.8, naranja, 1)
+```
+
+Este caso es un poco más complicado que el anterior. Aquí tenemos seis zonas diferentes en la gráfica; examinemos las zonas más sencillas primero. En la zona 1 (por debajo de las isoclinas de ambas especies) ninguna de las dos especies sobrevive. En la zona 2 la especie que sobrevive con la menor cantidad de $R_1$ (que es el que está en menor concentración en esta zona) es la que ganará (en este caso la especie A). Lo mismo sucede en la zona 6 pero al revés. Aquí el recurso limitante es $R_2$ y la especie que sobreviva a menor concentración de ese recurso ganará en competencia (en este caso la especie B).
+
+Las zonas 3, 4 y 5 son un poco más complicadas. Examinemos la zona 4 primero. Para todos los puntos de abastecimiento en esta zona, los puntos de equilibrio para cada especie (localizados sobre sus respectivas isoclinas) estarán en zonas donde cada especie está limitada por el recurso que limita más su crecimiento. Por ejemplo, la especie B está más limitada por $R_1$ que por $R_2$, pues necesita una concentración mayor de $R_1$, y es también el recurso que más consume, como se ve claramente en su vector de consumo. Ahora bien, para cualquier punto de abastecimiento en la zona, la condición de equilibrio lleva a esta especie a una zona de baja concentración de $R_1$. Por lo tanto la especie B está compitiendo más con individuos de su propia especie (pues todos están limitados por $R_1$) que con individuos de la otra especie (que está en el equilibrio en una zona de baja concentración de $R_2$, el recurso que la limita más). Debido a que para todos los puntos de abastecimiento en la zona 4 cada especie está limitada por el recurso que más limita su crecimiento, ambas pueden coexistir de manera estable. ¿Qué pasa en las zonas 3 y 5? La siguiente figura ilustra el problema:
+
+```{r}
+#| label: fig-zonas35
+#| fig-cap: "Resultado de la competencia entre dos especies para los puntos de abastecimiento (puntos negros) en las zonas 3 y 5. Las líneas delgadas muestran hacia dónde llevaría cada especie los recursos si estuviera sola. Ver explicación en el texto."
+#| fig-width: 5.2
+#| fig-height: 4.2
+
+ggplot() + cruce() + numeros +
+  flecha(2.5, 6.4, 1.03, 2.28, azul) + flecha(2.5, 6.4, 2.03, 6.23, naranja) +
+  flecha(7.3, 2.5, 7.13, 2.03, azul) + flecha(7.3, 2.5, 3.18, 1.03, naranja) +
+  annotate("point", x = c(2.5, 7.3), y = c(6.4, 2.5), size = 3.2)
+```
+
+En la zona 3 (baja concentración de $R_1$) ambas especies están limitadas por el mismo recurso, $R_1$. En este caso la especie que esté menos limitada en su crecimiento por $R_1$ ganará en competencia con la otra. La especie A sobrevive con una concentración menor de $R_1$ y por lo tanto, para todos los puntos en la zona 3, ganará en competencia con la especie B. En la zona 5 se da la situación contraria: ambas especies están limitadas por $R_2$ y la especie que esté menos limitada en su crecimiento por este recurso ganará en competencia. En la zona 5, la especie B ganará. Todos estos resultados los podemos resumir en la siguiente figura:
+
+```{r}
+#| label: fig-resumen
+#| fig-cap: "Zonas de coexistencia y desplazamiento dados los vectores de consumo de cada especie."
+#| fig-width: 5.2
+#| fig-height: 4.2
+
+zonas <- function(medio) list(
+  annotate("polygon", x = c(1, 2, 2 + 6 / 2.8, 1), y = c(2, 2, 8, 8), fill = "#d6e6fa"),
+  annotate("polygon", x = c(2, 2, 8, 8), y = c(1, 2, 2 + 6 / 2.8, 1), fill = "#fde0d0"),
+  annotate("polygon", x = c(2, 2 + 6 / 2.8, 8, 8), y = c(2, 8, 8, 2 + 6 / 2.8), fill = "#e9e9e9"),
+  annotate("text", x = c(2.68, 6.4, 5.6), y = c(7.2, 2.55, 5.6), label = c("Gana\nA", "Gana B", medio), size = 4.3, lineheight = 0.95))
+
+ggplot() + zonas("Ambas\ncoexisten") + cruce() +
+  flecha(1, 2, 0.6, 0.88, azul, 1) + flecha(2, 1, 0.88, 0.6, naranja, 1)
+```
+
+Sin embargo, existe un caso más: cuando los vectores de consumo de cada especie están invertidos. En la zona 4 cada especie sigue limitada por el mismo recurso, pero ahora consume más del recurso que más limita a la otra. En este caso cada especie "forrajea" de manera no óptima, perjudica más a la otra especie que a sí misma, y el resultado de la competencia depende de las condiciones iniciales:
+
+```{r}
+#| label: fig-no-optimo
+#| fig-cap: "Resultado de la competencia cuando las especies forrajean de manera no óptima (cada una consume más del recurso que más limita a la otra especie)."
+#| fig-width: 5.2
+#| fig-height: 4.2
+
+ggplot() + zonas("Gana cualquiera,\nsegún las condiciones\niniciales") + cruce() +
+  flecha(1, 2, 0.05, 1.66, azul, 1) + flecha(2, 1, 1.66, 0.05, naranja, 1)
+```
+
+Nótese que son los mismos cuatro casos del modelo de Lotka-Volterra: gana una especie, gana la otra, coexisten, o depende de las condiciones iniciales. La diferencia es que ahora sabemos por qué: el resultado depende de lo que cada especie necesita, de lo que consume y de lo que ofrece el hábitat.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 2: competencia por dos recursos
+
+Son las mismas dos especies de la @fig-zonas. Mueva los controles, o haga clic en la gráfica de la izquierda para cambiar el punto de abastecimiento. La línea negra muestra cómo cambian los recursos a medida que las plantas los consumen.
+
+1.  Aumente $R_1$ sin cambiar $R_2$, como si se fertilizara el suelo con un solo nutriente. ¿Qué especies ganan a medida que $R_1$ aumenta?
+2.  Escoja un punto donde las dos especies coexistan. ¿Dónde terminan los recursos? Cambie un poco el punto. ¿Cambia el lugar donde terminan?
+3.  Con ese mismo punto, haga que cada especie consuma más del recurso que limita a la otra. ¿Qué especie gana? ¿Y si la otra comienza con más individuos?
+
+```{=html}
+<div class="sim" id="sim-recursos"></div>
+```
+:::
+:::
+
+### ¿Qué tan bien funciona esta teoría?
+
+La teoría de competencia por recursos tiene varias ventajas sobre la teoría clásica. Todos los parámetros son medibles y es relativamente fácil establecer las isoclinas de crecimiento para cada especie. Sobre todo para plantas, generalmente el número de recursos esenciales es limitado, facilitando una comprensión integral de los factores que afectan la competencia en plantas. Esta teoría se ha utilizado para explicar patrones a nivel de comunidades tales como la relación entre productividad y diversidad [@TilmanPacala1993].
+
+¿Se cumplen sus predicciones? Una revisión de más de 1300 artículos que citaban la teoría encontró que solamente 26 la habían puesto a prueba con un buen diseño. En ellos las predicciones se cumplieron el 75% de las veces, y la más importante, que la especie dominante cambia cuando cambia la proporción entre los recursos, en 13 de 16 pruebas [@Miller2005]. El problema es que la mayoría se hizo en el laboratorio o en microcosmos con organismos de agua dulce, y todavía hay pocas pruebas en condiciones naturales.
+
+Todo el análisis que hemos hecho de la teoría de competencia por recursos hasta ahora ha sido gráfico. Sin embargo, toda la teoría se puede analizar a partir de ecuaciones diferenciales para recursos y especies. Las ecuaciones se muestran de manera informal y son del tipo:
+
+$$
+\begin{aligned}
+\frac{dN_i}{N_i\,dt} &= \min_{j=1,2} \left[ \frac{r_i R_j}{R_j + k_{ij}} - m_i \right] \\
+\frac{dR_j}{dt} &= a(S_j - R_j) - \sum_{i=1}^{n} N_i\, c_{ij} \left( \frac{dN_i}{N_i\,dt} + m_i \right)
+\end{aligned}
+$$
+
+donde $i$ identifica a la especie (hay $n$ especies), $j$ identifica al recurso limitante (en este caso hay 2), $N_i$ es la densidad poblacional de la especie $i$, $R_j$ es la concentración del recurso $j$, $r_i$ es la tasa máxima de crecimiento de la especie $i$, $k_{ij}$ es la concentración del recurso $j$ a la cual la especie $i$ alcanza la mitad de su máxima tasa de crecimiento, $m_i$ es la tasa de mortalidad de la especie $i$, $S_j$ es el punto de abastecimiento del recurso $j$ en el hábitat, $a$ es una constante que determina la tasa de conversión del recurso de su forma inutilizable a la utilizable por la planta y $c_{ij}$ es una función que describe la tasa de consumo del recurso $j$ por la especie $i$.
+
+Aunque este modelo se ve poco amigable en comparación con el modelo de Lotka-Volterra, todos los parámetros son medibles en condiciones naturales y/o experimentales y su tratamiento analítico es menos complicado de lo que parece. Para más detalles sobre el modelo de competencia por recursos ver Tilman [-@Tilman1982].
+
+## ¿Por qué coexisten tantas especies?
+
+En una hectárea de selva amazónica puede haber cientos de especies de árboles, y todas necesitan luz, agua y los mismos nutrientes. Si el principio de exclusión competitiva es cierto, ¿por qué no ha ganado una sola? La **teoría moderna de la coexistencia** aborda esta pregunta separando dos cosas que en el modelo de Lotka-Volterra están mezcladas [@Chesson2000]:
+
+-   Las **diferencias de nicho** hacen que cada especie compita más consigo misma que con las demás. Pueden ser diferencias en los recursos que utilizan, en los sitios o las épocas en que crecen, o en los enemigos naturales que las atacan. Cuando una especie se vuelve escasa se libera de su principal competidor, que es ella misma, y puede volver a aumentar. Por eso estas diferencias **estabilizan** la coexistencia.
+-   Las **diferencias de aptitud competitiva** son las que hacen que una especie sea mejor competidora que otra en promedio. Estas favorecen la exclusión. Entre más parecidas sean las especies en este sentido, menos diferencias de nicho se necesitan para que coexistan.
+
+Podemos calcular las dos cantidades a partir del modelo de Lotka-Volterra [@ChessonKuang2008]. La sobreposición de nichos ($\rho$) y el cociente entre las aptitudes competitivas de las dos especies ($\kappa_1/\kappa_2$) son:
+
+$$
+\rho = \sqrt{\alpha_{12}\,\alpha_{21}} \qquad\qquad \frac{\kappa_1}{\kappa_2} = \frac{K_1}{K_2}\sqrt{\frac{\alpha_{12}}{\alpha_{21}}}
+$$ {#eq-rho}
+
+y las dos especies coexisten cuando
+
+$$
+\rho < \frac{\kappa_1}{\kappa_2} < \frac{1}{\rho}
+$$ {#eq-chesson}
+
+Esta expresión no es una condición nueva. Es la misma @eq-coexistencia escrita de otra manera, pero nos permite poner los cuatro casos en una sola figura:
+
+```{r}
+#| label: fig-coexistencia
+#| fig-cap: "Los cuatro casos de la competencia entre dos especies según su diferencia de nicho ($1 - \\rho$) y el cociente entre sus aptitudes competitivas ($\\kappa_1/\\kappa_2$, en escala logarítmica). El punto negro son dos especies idénticas."
+#| fig-width: 6.2
+#| fig-height: 4.1
+
+dif <- seq(-1, 0.9, length.out = 400)
+rho <- 1 - dif
+d <- data.frame(dif, abajo = pmin(rho, 1 / rho), arriba = pmax(rho, 1 / rho), lado = ifelse(dif < 0, "4", "3"))
+
+ggplot(d, aes(dif)) +
+  geom_ribbon(aes(ymin = abajo, ymax = arriba, fill = lado)) +
+  geom_line(aes(y = rho), colour = "#777777") + geom_line(aes(y = 1 / rho), colour = "#777777") +
+  annotate("point", x = 0, y = 1, size = 3.2) +
+  annotate("text", x = c(0.56, -0.66, -0.05, -0.05), y = c(1, 1, 3, 0.33), size = 4.2, lineheight = 0.95,
+           label = c("Coexisten\n(caso 3)", "Depende de las\ncondiciones iniciales\n(caso 4)", "Gana la especie 1 (caso 1)", "Gana la especie 2 (caso 2)")) +
+  scale_fill_manual(values = c("3" = "#d6e6fa", "4" = "#e9e9e9"), guide = "none") +
+  scale_x_continuous(breaks = c(-1, -0.5, 0, 0.5), labels = c("\u22121", "\u22120.5", "0", "0.5")) +
+  scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 4), labels = c("0.25", "0.5", "1", "2", "4")) +
+  coord_cartesian(xlim = c(-1, 0.85), ylim = c(0.22, 4.6), expand = FALSE) +
+  labs(x = expression("Diferencia de nicho (1 - " * rho * ")"), y = expression("Aptitud competitiva (" * kappa[1] / kappa[2] * ")"))
+```
+
+Compárese el lado derecho con la @fig-similitud: es el mismo embudo de MacArthur y May, con la diferencia de que ahora no hay que medir el nicho. Basta con medir cómo le va a cada especie a diferentes densidades de sí misma y de la otra. Esto se puede hacer con un experimento de campo o con censos de varios años, y es lo que ha cambiado desde que se escribió la primera versión de este libro.
+
+¿Qué han mostrado estos estudios? En una comunidad de plantas anuales se eliminó experimentalmente el efecto de las diferencias de nicho. Después de dos generaciones, la diversidad de las parcelas que conservaban estas diferencias era más de 50% mayor que la de aquellas donde se habían eliminado [@Levine2009]. Y al reunir los datos de 39 estudios de plantas terrestres se encontró que, en los pares de especies que compiten, la competencia intraespecífica es en promedio entre cuatro y cinco veces más fuerte que la interespecífica [@Adler2018]. Es justamente lo que se necesita para el caso 3. La teoría de recursos de Tilman también se puede expresar en estos términos, así que las dos corrientes no son rivales [@Letten2017].
+
+### ¿Y si todas las especies fueran iguales?
+
+Hay otra respuesta posible. En su **teoría neutral**, Stephen Hubbell propuso que los árboles de una selva son, en la práctica, competidores idénticos [@Hubbell2001]. Es el punto negro de la @fig-coexistencia. Ninguna especie tiene ventaja sobre otra, y sus abundancias suben y bajan al azar. Las especies terminan por desaparecer, pero tan lentamente que alcanzan a ser reemplazadas por especies nuevas que se originan o que llegan de otros sitios.
+
+La idea fue muy polémica, y pocos ecólogos creen que las especies sean realmente idénticas. Pero ha sido muy útil como punto de comparación: antes de decir que un patrón se debe a la competencia o al nicho, hay que mostrar que no se puede explicar por puro azar. Es la misma precaución que vimos con el fantasma de la competencia en el pasado.
