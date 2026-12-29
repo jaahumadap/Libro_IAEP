@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Modelos en Ecología – Introducción a la Ecología de Poblaciones</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./Ind_Pob_Dist.html" rel="next">
+<link href="./Introduccion.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Modelos.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos en Ecología</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./owl_head.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./owl_head.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introducción a la Ecología de Poblaciones</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/jaahumadap/Libro_IAEP" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bienvenidos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Prefacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nota del autor</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Introduccion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Modelos.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos en Ecología</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Ind_Pob_Dist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Individuos, Poblaciones, Ciclos de Vida y Distribución</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Modelos1pob.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos demográficos de una sola población</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Poblacion_est_edades.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modelos con estructura de edad</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Modelos2pob.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacciones entre especies: competencia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Depredacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Depredación y forrajeo</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Parasitos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Parásitos y epidemias</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Redes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Mutualismo y redes de interacciones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Metapoblaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones y biogeografía de islas</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#qué-es-un-modelo-matemático" id="toc-qué-es-un-modelo-matemático" class="nav-link active" data-scroll-target="#qué-es-un-modelo-matemático"><span class="header-section-number">2.1</span> ¿Qué es un modelo matemático?</a></li>
+  <li><a href="#las-partes-de-un-modelo" id="toc-las-partes-de-un-modelo" class="nav-link" data-scroll-target="#las-partes-de-un-modelo"><span class="header-section-number">2.2</span> Las partes de un modelo</a></li>
+  <li><a href="#tipos-de-modelos" id="toc-tipos-de-modelos" class="nav-link" data-scroll-target="#tipos-de-modelos"><span class="header-section-number">2.3</span> Tipos de modelos</a></li>
+  <li><a href="#sec-ajuste" id="toc-sec-ajuste" class="nav-link" data-scroll-target="#sec-ajuste"><span class="header-section-number">2.4</span> De los datos al modelo</a></li>
+  <li><a href="#presencia-y-ausencia-la-regresión-logística" id="toc-presencia-y-ausencia-la-regresión-logística" class="nav-link" data-scroll-target="#presencia-y-ausencia-la-regresión-logística"><span class="header-section-number">2.5</span> Presencia y ausencia: la regresión logística</a></li>
+  <li><a href="#una-introducción-a-la-estadística-bayesiana" id="toc-una-introducción-a-la-estadística-bayesiana" class="nav-link" data-scroll-target="#una-introducción-a-la-estadística-bayesiana"><span class="header-section-number">2.6</span> Una introducción a la estadística bayesiana</a>
+  <ul class="collapse">
+  <li><a href="#un-solo-parámetro" id="toc-un-solo-parámetro" class="nav-link" data-scroll-target="#un-solo-parámetro"><span class="header-section-number">2.6.1</span> Un solo parámetro</a></li>
+  <li><a href="#la-regresión-logística-bayesiana" id="toc-la-regresión-logística-bayesiana" class="nav-link" data-scroll-target="#la-regresión-logística-bayesiana"><span class="header-section-number">2.6.2</span> La regresión logística bayesiana</a></li>
+  </ul></li>
+  <li><a href="#qué-tan-bueno-es-un-modelo" id="toc-qué-tan-bueno-es-un-modelo" class="nav-link" data-scroll-target="#qué-tan-bueno-es-un-modelo"><span class="header-section-number">2.7</span> ¿Qué tan bueno es un modelo?</a></li>
+  <li><a href="#los-modelos-de-este-libro" id="toc-los-modelos-de-este-libro" class="nav-link" data-scroll-target="#los-modelos-de-este-libro"><span class="header-section-number">2.8</span> Los modelos de este libro</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos en Ecología</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>“Todo debe hacerse tan simple como sea posible, pero no más simple.”</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>– <cite>Atribuido a Albert Einstein (Físico, 1879-1955)</cite></p>
+</blockquote>
+<p>Un concepto central en la ecología moderna es la utilización de modelos para tratar de entender los procesos que explican los fenómenos y patrones que vemos en la naturaleza. Los modelos son una herramienta general de la ciencia y han venido siendo usados desde su origen mismo. Ciencias como la física y la química están basadas casi en su totalidad en modelos conceptuales de cómo funciona la naturaleza.</p>
+<p>Uno de los ejemplos clásicos de un modelo científico lo constituyen las leyes de Newton. Para explicar cómo se mueven los cuerpos, el famoso matemático y filósofo Isaac Newton (1642-1727) postuló las famosas leyes de la mecánica clásica. Estas leyes están constituidas por una serie de ecuaciones matemáticas que describen la relación entre la fuerza que actúa sobre un objeto, su masa y su aceleración, es decir, el cambio de su velocidad en el tiempo. Los modelos son pues, construcciones mentales que tratan de simular el comportamiento de los fenómenos naturales que observamos a nuestro alrededor.</p>
+<p>Generalmente, asociamos un modelo con una serie de ecuaciones matemáticas complicadas, poco atractivas y que poco o nada tienen que ver con el mundo natural que nos rodea. Esto es cierto de muchos modelos, pero en biología existen modelos que son netamente verbales. Uno de estos es el mecanismo de la evolución por medio de la selección natural propuesto por Charles Darwin (1809-1882) <span class="citation" data-cites="Darwin1859">(<a href="#ref-Darwin1859" role="doc-biblioref">Darwin 1859</a>)</span>. Para tratar de explicar cómo una especie podía dar origen a otra diferente, Darwin propuso un mecanismo de cambio en dos fases. Primero, la presencia de variabilidad fenotípica heredable dentro de los individuos de una especie, donde varios fenotipos están representados en diferentes proporciones en la población. Segundo, la presencia de un factor medio-ambiental que hace que individuos portadores de un fenotipo particular se reproduzcan más que individuos poseedores de otros fenotipos (reproducción diferencial). Esto pues, representa un modelo mecanístico de cómo evolucionan las especies. El modelo de selección natural de Darwin, aunque completamente verbal, fue determinante en la concepción actual de la biología moderna y constituye uno de sus pivotes centrales.</p>
+<section id="qué-es-un-modelo-matemático" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="qué-es-un-modelo-matemático"><span class="header-section-number">2.1</span> ¿Qué es un modelo matemático?</h2>
+<p>Un modelo matemático difiere de un modelo conceptual en el lenguaje utilizado para expresar el proceso a explicar. Normalmente las ecuaciones matemáticas simplifican ideas que son complejas de expresar en palabras. Algunos modelos matemáticos tienen la ventaja de poder predecir numéricamente el valor de la variable de interés bajo ciertas condiciones. Este tipo de modelos son de particular importancia en ecología de poblaciones donde normalmente estamos interesados en cómo cambia el número de individuos de una población hacia el futuro. Algunos autores consideran que los modelos matemáticos son una manera más explícita de formular hipótesis <span class="citation" data-cites="Hilborn1997">(<a href="#ref-Hilborn1997" role="doc-biblioref">Hilborn y Mangel 1997</a>)</span>.</p>
+<p>Utilicemos por ahora como ejemplo un modelo no ecológico por su sencillez. Existe una relación funcional sencilla entre la temperatura ambiental a la que está expuesto un organismo ectotérmico y la cantidad de oxígeno que consume (<a href="#fig-ecto" class="quarto-xref">Figura&nbsp;<span>2.1</span></a>).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>escarabajo <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">temperatura =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="fl">10.5</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">29</span>), <span class="at">oxigeno =</span> <span class="fu">c</span>(<span class="dv">53</span>, <span class="dv">99</span>, <span class="dv">146</span>, <span class="dv">199</span>, <span class="dv">300</span>, <span class="dv">380</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> <span class="fu">lm</span>(oxigeno <span class="sc">~</span> temperatura, escarabajo)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(escarabajo, <span class="fu">aes</span>(temperatura, oxigeno)) <span class="sc">+</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">fitted</span>(ajuste)), <span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">colour =</span> <span class="st">"#222222"</span>) <span class="sc">+</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperatura (°C)"</span>, <span class="at">y =</span> <span class="st">"Consumo de oxígeno"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-ecto" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ecto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos_files/figure-html/fig-ecto-1.png" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ecto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.1: Relación entre la temperatura ambiental y el consumo de oxígeno del escarabajo del Colorado (<em>Leptinotarsa decemlineata</em>). Modificado de Marzusch <span class="citation" data-cites="Marzusch52">(<a href="#ref-Marzusch52" role="doc-biblioref">1952</a>)</span>. Tomado de Begon et al. <span class="citation" data-cites="Begon86">(<a href="#ref-Begon86" role="doc-biblioref">1986</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Los puntos se encuentran muy cerca de una línea recta, y por lo tanto podemos describir esta relación con la ecuación</p>
+<p><span id="eq-recta"><span class="math display">\[
+O(T) = aT +b
+\tag{2.1}\]</span></span></p>
+<p>donde <span class="math inline">\(O(T)\)</span> es el consumo de oxígeno a la temperatura <span class="math inline">\(T\)</span>, <span class="math inline">\(a\)</span> es la pendiente de la recta y <span class="math inline">\(b\)</span> es el valor de <span class="math inline">\(O\)</span> cuando la temperatura es cero. La pendiente nos dice cuánto aumenta el consumo de oxígeno cuando la temperatura aumenta un grado. Para los datos de la figura los valores son <span class="math inline">\(a=14.5\)</span> y <span class="math inline">\(b=-60.7\)</span>, es decir</p>
+<p><span class="math display">\[
+O(T) = 14.5\,T - 60.7
+\]</span></p>
+<p>¿De dónde salieron estos dos valores? En la <a href="#sec-ajuste" class="quarto-xref"><span>Sección 2.4</span></a> veremos cómo se obtienen a partir de los datos. Por ahora nos interesa lo que podemos hacer con la ecuación una vez que los conocemos.</p>
+<p>Esta ecuación resume en una sola línea lo que muestran los seis datos, pero además nos permite hacer predicciones. Si queremos saber cuánto oxígeno consume el escarabajo a 22 °C, una temperatura a la que no se hizo el experimento, simplemente reemplazamos este valor en la ecuación y obtenemos un consumo de 258.</p>
+</section>
+<section id="las-partes-de-un-modelo" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="las-partes-de-un-modelo"><span class="header-section-number">2.2</span> Las partes de un modelo</h2>
+<p>Aunque este ejemplo es muy sencillo, contiene las mismas partes de los modelos que veremos en el resto del libro. En primer lugar están las <strong>variables</strong>, que son las cantidades cuyo valor no es fijo. Generalmente se hace una distinción entre la variable <strong>dependiente</strong>, que en este caso es el consumo de oxígeno, y la variable <strong>independiente</strong>, que es la temperatura. La primera es la que queremos explicar o predecir y la segunda es la que utilizamos para hacerlo. En la mayoría de los modelos de este libro la variable dependiente es el número de individuos de una población y la independiente es el tiempo.</p>
+<p>En segundo lugar están los <strong>parámetros</strong>, que son las cantidades que permanecen fijas en la ecuación, en este caso <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>. Nótese que otra especie de escarabajo puede tener la misma ecuación pero con valores diferentes de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>. Por esta razón es muy útil que los parámetros tengan un significado biológico claro, pues nos permiten comparar especies o poblaciones distintas usando el mismo modelo.</p>
+<p>Por último están los <strong>supuestos</strong>, que son todo aquello que damos por cierto al construir el modelo. Al usar la <a href="#eq-recta" class="quarto-xref">Ecuación&nbsp;<span>2.1</span></a> suponemos que cada grado adicional produce el mismo aumento en el consumo de oxígeno, sin importar si hace frío o calor. ¿Qué tan razonable es esto? Si calculamos el consumo de oxígeno a 2 °C el resultado es un número negativo, lo cual es imposible. A temperaturas muy altas tampoco esperamos que el consumo siga aumentando, pues el escarabajo muere. Es decir, el modelo es útil en el rango de temperaturas en que se hizo el experimento, pero no necesariamente por fuera de él.</p>
+<p>Todos los modelos tienen supuestos que no se cumplen completamente. Esto no quiere decir que no sirvan, pero sí que es necesario conocerlos. De hecho, muchas veces se aprende más de un modelo cuando falla, pues al buscar cuál de los supuestos no se cumple encontramos un proceso que no habíamos tenido en cuenta.</p>
+</section>
+<section id="tipos-de-modelos" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="tipos-de-modelos"><span class="header-section-number">2.3</span> Tipos de modelos</h2>
+<p>Existen muchas maneras de clasificar los modelos. Las siguientes distinciones son útiles para entender los que veremos en los próximos capítulos.</p>
+<p><strong>Descriptivos y mecanísticos.</strong> La recta de la <a href="#fig-ecto" class="quarto-xref">Figura&nbsp;<span>2.1</span></a> describe muy bien los datos, pero no nos dice por qué el consumo de oxígeno aumenta con la temperatura. Este es un modelo descriptivo. En un modelo mecanístico, por el contrario, se parte de los procesos que originan el patrón. Por ejemplo, en los modelos de depredación el número de presas cambia porque nacen, porque se encuentran con los depredadores y porque éstos las consumen, y cada uno de estos procesos aparece explícitamente en la ecuación. La selección natural de Darwin también es un modelo mecanístico.</p>
+<p><strong>Discretos y continuos.</strong> Para aquellos procesos que ocurren a ciertos intervalos de tiempo, como la reproducción de una planta anual, se utilizan ecuaciones de diferencia, del tipo</p>
+<p><span class="math display">\[
+N_{t+1}=f(N_t)
+\]</span></p>
+<p>Este tipo de ecuaciones expresan el estado de la variable <span class="math inline">\(N\)</span> en función de la misma variable un intervalo de tiempo atrás. Para los procesos biológicos que ocurren de manera continua, o a intervalos de tiempo muy pequeños, como el crecimiento de una población de bacterias, se utilizan ecuaciones diferenciales, del tipo</p>
+<p><span class="math display">\[
+\frac{dN}{dt}=f(N)
+\]</span></p>
+<p>donde <span class="math inline">\(dN/dt\)</span> es el cambio instantáneo en el número de individuos. En los dos casos lo que se busca es conocer el valor de <span class="math inline">\(N\)</span> después de cierto tiempo, dadas las condiciones iniciales del sistema (<span class="math inline">\(N_0\)</span>). Muchos de los modelos que veremos involucran uno de estos dos tipos de ecuaciones.</p>
+<p><strong>Determinísticos y estocásticos.</strong> En un modelo determinístico las mismas condiciones iniciales siempre dan como resultado el mismo valor de <span class="math inline">\(N\)</span>. En un modelo estocástico interviene el azar, y por lo tanto cada vez que lo utilizamos el resultado es diferente. En una población de 10 000 individuos el azar tiene poca importancia, pero en una de cinco puede suceder que todos mueran el mismo año aunque el modelo determinístico prediga que la población va a crecer. Los modelos estocásticos son por lo tanto muy importantes en el estudio de la extinción.</p>
+<p><strong>Sencillos y detallados.</strong> En la introducción nos preguntamos qué nivel de detalle necesita un modelo para explicar lo que vemos. Richard Levins <span class="citation" data-cites="Levins1966">(<a href="#ref-Levins1966" role="doc-biblioref">1966</a>)</span> propuso que un modelo no puede ser general, realista y preciso al mismo tiempo, y que es necesario sacrificar una de estas tres cualidades para obtener las otras dos. Un modelo para predecir la pesca del próximo año en un lugar determinado debe ser realista y preciso, pero no podemos utilizarlo en otro sitio. Los modelos de este libro son en su mayoría generales, pues su propósito es entender cómo funcionan las poblaciones y no predecir exactamente cuántos individuos va a tener una de ellas. El nivel de detalle adecuado depende entonces de la pregunta que queremos responder.</p>
+</section>
+<section id="sec-ajuste" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-ajuste"><span class="header-section-number">2.4</span> De los datos al modelo</h2>
+<p>Hasta ahora hemos utilizado los valores de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> sin decir cómo se obtuvieron. ¿Cómo sabemos que <span class="math inline">\(a=14.5\)</span> es mejor que <span class="math inline">\(a=12\)</span>? Al proceso de encontrar los valores de los parámetros a partir de los datos se le denomina <strong>ajustar</strong> el modelo.</p>
+<p>La manera más conocida de ajustar una recta es comparar cada dato con el valor que predice el modelo. A la diferencia entre los dos se le denomina el <strong>residuo</strong>. Si elevamos los residuos al cuadrado y los sumamos obtenemos</p>
+<p><span class="math display">\[
+SC=\sum_{i=1}^{n}\left[O_i-(aT_i+b)\right]^2
+\]</span></p>
+<p>donde <span class="math inline">\(O_i\)</span> es el consumo de oxígeno medido a la temperatura <span class="math inline">\(T_i\)</span> y <span class="math inline">\(n\)</span> es el número de datos. Entre más cerca pase la recta de los puntos, menor es esta suma. Los mejores valores de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> son entonces los que producen la suma más pequeña, y por eso este método se conoce como el de los <strong>mínimos cuadrados</strong>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 1: ajustar una recta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los puntos son los datos del escarabajo de la <a href="#fig-ecto" class="quarto-xref">Figura&nbsp;<span>2.1</span></a> y las líneas grises son los residuos. La gráfica de la derecha es un mapa de la suma de cuadrados para todas las combinaciones de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>. Todos los puntos de una misma curva tienen la misma suma, y entre más oscuro es el color, menor es ésta. El punto azul corresponde a la recta de la izquierda, y se puede mover también haciendo clic en el mapa.</p>
+<ol type="1">
+<li>Mueva los valores de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> hasta obtener la suma de cuadrados más pequeña que pueda. Después compárela con la de la mejor recta.</li>
+<li>Cambie un poco <span class="math inline">\(a\)</span> a partir de la mejor recta. ¿Es posible compensar este cambio modificando <span class="math inline">\(b\)</span>? ¿Cómo se relaciona esto con la forma alargada e inclinada de las curvas del mapa?</li>
+<li>¿A partir de qué temperatura predice su recta un consumo negativo?</li>
+</ol>
+<div class="sim" id="sim-recta"></div>
+</div>
+</div>
+<p>Existe otra manera de ajustar un modelo que es mucho más general, pues sirve para cualquier tipo de datos. En vez de preguntarnos qué tan lejos están los datos de la predicción, nos preguntamos qué tan probable es obtener esos datos si el modelo fuera cierto. Veamos un ejemplo. Gary Polis y sus colaboradores estudiaron 19 islas pequeñas y grandes en el Golfo de California, en México, y en 10 de ellas encontraron la lagartija <em>Uta stansburiana</em> <span class="citation" data-cites="Polis1998">(<a href="#ref-Polis1998" role="doc-biblioref">Polis et&nbsp;al. 1998</a>)</span>. Supongamos que todas las islas tienen la misma probabilidad <span class="math inline">\(p\)</span> de tener lagartijas y que la presencia en una isla es independiente de las demás. La probabilidad de encontrar lagartijas en 10 islas y no encontrarlas en 9 es proporcional a</p>
+<p><span id="eq-verosimilitud"><span class="math display">\[
+L(p)=p^{10}(1-p)^9
+\tag{2.2}\]</span></span></p>
+<p>A esta cantidad se le denomina la <strong>verosimilitud</strong> de <span class="math inline">\(p\)</span>. Es fácil ver que algunos valores de <span class="math inline">\(p\)</span> son poco verosímiles. Si <span class="math inline">\(p\)</span> fuera 0.1, por ejemplo, sería muy raro encontrar lagartijas en más de la mitad de las islas. El valor de <span class="math inline">\(p\)</span> que hace más probables los datos es <span class="math inline">\(10/19=0.53\)</span>, es decir, la proporción de islas con lagartijas. Este es el estimador de <strong>máxima verosimilitud</strong>. Cuando los residuos tienen una distribución normal, los mínimos cuadrados y la máxima verosimilitud dan como resultado la misma recta.</p>
+</section>
+<section id="presencia-y-ausencia-la-regresión-logística" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="presencia-y-ausencia-la-regresión-logística"><span class="header-section-number">2.5</span> Presencia y ausencia: la regresión logística</h2>
+<p>En ecología muchos de los datos son de sí o no: una especie está presente o ausente, un animal sobrevive o muere, una semilla germina o no. ¿Cómo podemos relacionar este tipo de datos con una variable independiente? En el ejemplo de las lagartijas supusimos que todas las islas son iguales, pero esto es poco razonable, ya que unas son mucho más grandes que otras. Para cada isla conocemos la razón entre su perímetro y su área (<span class="math inline">\(x\)</span>, en km de perímetro por km² de área). Esta razón es alta en las islas pequeñas y baja en las grandes. Una isla circular de 200 m de radio, por ejemplo, tiene una razón de 10, mientras que la de una isla de 67 m de radio es de 30.</p>
+<p>Una línea recta no es adecuada en este caso, pues tarde o temprano predice probabilidades menores que cero o mayores que uno. Necesitamos entonces una curva que siempre esté entre estos dos valores. La más utilizada es</p>
+<p><span id="eq-logit"><span class="math display">\[
+p(x)=\frac{1}{1+e^{-(a+bx)}}
+\tag{2.3}\]</span></span></p>
+<p>donde <span class="math inline">\(p(x)\)</span> es la probabilidad de que la especie esté presente en una isla con razón <span class="math inline">\(x\)</span>. El parámetro <span class="math inline">\(b\)</span> determina qué tan rápido cambia la probabilidad con <span class="math inline">\(x\)</span>: si es negativo la probabilidad disminuye, si es positivo aumenta y si es cero <span class="math inline">\(x\)</span> no tiene ningún efecto. El parámetro <span class="math inline">\(a\)</span> determina la posición de la curva. Al ajustar esta ecuación a los datos se le denomina <strong>regresión logística</strong>. La curva tiene la misma forma de S de la ecuación logística que veremos más adelante, pero no se deben confundir, pues la ecuación logística describe el crecimiento de una población en el tiempo.</p>
+<p>La verosimilitud se calcula igual que en la <a href="#eq-verosimilitud" class="quarto-xref">Ecuación&nbsp;<span>2.2</span></a>, con la diferencia de que ahora cada isla tiene su propia probabilidad: se multiplican los valores de <span class="math inline">\(p(x)\)</span> de las islas con lagartijas y los de <span class="math inline">\(1-p(x)\)</span> de las islas sin ellas. Los valores que hacen máxima la verosimilitud son <span class="math inline">\(a=3.61\)</span> y <span class="math inline">\(b=-0.22\)</span> (<a href="#fig-presencia" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Razón perímetro/área de cada isla y presencia de lagartijas</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>islas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">razon    =</span> <span class="fu">c</span>(<span class="fl">15.41</span>, <span class="fl">5.63</span>, <span class="fl">25.92</span>, <span class="fl">15.17</span>, <span class="fl">13.04</span>, <span class="fl">18.85</span>, <span class="fl">30.95</span>, <span class="fl">22.87</span>, <span class="fl">12.01</span>, <span class="fl">11.60</span>, <span class="fl">6.09</span>, <span class="fl">2.28</span>, <span class="fl">4.05</span>, <span class="fl">59.94</span>, <span class="fl">63.16</span>, <span class="fl">22.76</span>, <span class="fl">23.54</span>, <span class="fl">0.21</span>, <span class="fl">2.55</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">presente =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>regresion <span class="ot">&lt;-</span> <span class="fu">glm</span>(presente <span class="sc">~</span> razon, binomial, islas)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">65</span>, <span class="fl">0.25</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>puntos <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">geom_point</span>(<span class="fu">aes</span>(razon, presente), islas, <span class="at">size =</span> <span class="fl">2.6</span>, <span class="at">colour =</span> <span class="st">"#222222"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Razón perímetro/área (islas grandes a la izquierda)"</span>, <span class="at">y =</span> <span class="st">"Probabilidad de presencia"</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(x, <span class="fu">predict</span>(regresion, <span class="fu">data.frame</span>(<span class="at">razon =</span> x), <span class="at">type =</span> <span class="st">"response"</span>)), <span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span> puntos</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-presencia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-presencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos_files/figure-html/fig-presencia-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-presencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.2: Presencia (1) o ausencia (0) de la lagartija <em>Uta stansburiana</em> en 19 islas del Golfo de California según la razón entre su perímetro y su área. La curva es la regresión logística (<a href="#eq-logit" class="quarto-xref">Ecuación&nbsp;<span>2.3</span></a>) con <span class="math inline">\(a=3.61\)</span> y <span class="math inline">\(b=-0.22\)</span>. Datos de Polis et al.&nbsp;(1998).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Esto da como resultado que las lagartijas están casi siempre en las islas grandes y casi nunca en las pequeñas. La probabilidad de presencia es de 0.80 en una isla con una razón de 10 y de 0.05 en una con una razón de 30. ¿Por qué? El modelo no lo dice, pues es descriptivo. Una posible explicación es que en las islas pequeñas las poblaciones son pequeñas y se extinguen con más frecuencia, un tema que veremos en el último capítulo.</p>
+</section>
+<section id="una-introducción-a-la-estadística-bayesiana" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="una-introducción-a-la-estadística-bayesiana"><span class="header-section-number">2.6</span> Una introducción a la estadística bayesiana</h2>
+<p>La regresión logística nos da un valor para cada parámetro, pero ¿qué tan seguros estamos de él? Tenemos solamente 19 islas, y es de esperar que con otras 19 los valores fueran un poco diferentes. La <strong>estadística bayesiana</strong> es una manera de responder a esta pregunta que se utiliza cada vez más en ecología <span class="citation" data-cites="Ellison2004 Clark2005">(<a href="#ref-Ellison2004" role="doc-biblioref">Ellison 2004</a>; <a href="#ref-Clark2005" role="doc-biblioref">Clark 2005</a>)</span>. En vez de buscar un único valor para el parámetro, consideramos todos los valores posibles y le asignamos a cada uno una probabilidad, que representa lo que sabemos sobre él.</p>
+<p>La idea es muy similar a la manera como aprendemos todos los días. Comenzamos con lo que sabemos antes de ver los datos, observamos los datos y actualizamos lo que sabemos. Esto se expresa con la regla de Bayes, propuesta por el reverendo inglés Thomas Bayes y publicada en 1763, después de su muerte:</p>
+<p><span id="eq-bayes"><span class="math display">\[
+P(\theta\,|\,\text{datos})=\frac{P(\text{datos}\,|\,\theta)\;P(\theta)}{P(\text{datos})}
+\tag{2.4}\]</span></span></p>
+<p>donde <span class="math inline">\(\theta\)</span> es el parámetro que nos interesa y la línea vertical se lee “dado que conocemos”. Cada uno de los términos tiene un nombre:</p>
+<ul>
+<li><span class="math inline">\(P(\theta)\)</span> es la <strong>distribución previa</strong>, es decir, lo que sabemos del parámetro antes de ver los datos.</li>
+<li><span class="math inline">\(P(\text{datos}\,|\,\theta)\)</span> es la verosimilitud, la misma que utilizamos en la sección anterior.</li>
+<li><span class="math inline">\(P(\theta\,|\,\text{datos})\)</span> es la <strong>distribución posterior</strong>, es decir, lo que sabemos del parámetro después de ver los datos.</li>
+<li><span class="math inline">\(P(\text{datos})\)</span> es un número que hace que las probabilidades de la distribución posterior sumen uno. No depende de <span class="math inline">\(\theta\)</span>, y por lo tanto no afecta la forma de la distribución.</li>
+</ul>
+<p>En otras palabras, la distribución posterior es proporcional a la distribución previa multiplicada por la verosimilitud.</p>
+<section id="un-solo-parámetro" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="un-solo-parámetro"><span class="header-section-number">2.6.1</span> Un solo parámetro</h3>
+<p>Volvamos a la proporción de islas con lagartijas (<span class="math inline">\(p\)</span>), sin tener en cuenta su tamaño. Si no sabemos nada sobre estas islas, podemos suponer que todos los valores de <span class="math inline">\(p\)</span> entre 0 y 1 son igualmente probables. La distribución previa es entonces una línea horizontal, y al multiplicarla por la <a href="#eq-verosimilitud" class="quarto-xref">Ecuación&nbsp;<span>2.2</span></a> la distribución posterior tiene la forma de la verosimilitud (<a href="#fig-previa" class="quarto-xref">Figura&nbsp;<span>2.3</span></a>, izquierda).</p>
+<p>Supongamos ahora que un estudio anterior en otro archipiélago nos hace pensar que las lagartijas son muy comunes en las islas, con valores de <span class="math inline">\(p\)</span> alrededor de 0.8. La distribución previa tiene en este caso una joroba a la derecha, y la distribución posterior queda en un punto intermedio entre lo que creíamos y lo que muestran los datos (<a href="#fig-previa" class="quarto-xref">Figura&nbsp;<span>2.3</span></a>, derecha).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.005</span>); casos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Sin información previa"</span>, <span class="st">"Con información previa"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>curvas <span class="ot">&lt;-</span> <span class="cf">function</span>(previa) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  posterior <span class="ot">&lt;-</span> previa <span class="sc">*</span> p<span class="sc">^</span><span class="dv">10</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">9</span>                <span class="co"># previa por verosimilitud</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(p, <span class="at">densidad =</span> <span class="fu">c</span>(previa <span class="sc">/</span> <span class="fu">sum</span>(previa), posterior <span class="sc">/</span> <span class="fu">sum</span>(posterior)) <span class="sc">/</span> <span class="fl">0.005</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">tipo =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Previa"</span>, <span class="st">"Posterior"</span>), <span class="at">each =</span> <span class="fu">length</span>(p))) }</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">cbind</span>(<span class="fu">curvas</span>(<span class="fu">dbeta</span>(p, <span class="dv">1</span>, <span class="dv">1</span>)), <span class="at">caso =</span> casos[<span class="dv">1</span>]), <span class="fu">cbind</span>(<span class="fu">curvas</span>(<span class="fu">dbeta</span>(p, <span class="dv">8</span>, <span class="dv">2</span>)), <span class="at">caso =</span> casos[<span class="dv">2</span>]))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(p, densidad, <span class="at">colour =</span> tipo, <span class="at">linetype =</span> tipo)) <span class="sc">+</span> <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">10</span> <span class="sc">/</span> <span class="dv">19</span>, <span class="at">colour =</span> gris, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="fu">factor</span>(caso, casos)) <span class="sc">+</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Previa =</span> naranja, <span class="at">Posterior =</span> azul)) <span class="sc">+</span> <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Previa =</span> <span class="st">"42"</span>, <span class="at">Posterior =</span> <span class="st">"solid"</span>)) <span class="sc">+</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Proporción de islas con lagartijas (p)"</span>, <span class="at">y =</span> <span class="st">"Densidad"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.spacing =</span> <span class="fu">unit</span>(<span class="fl">1.4</span>, <span class="st">"lines"</span>), <span class="at">legend.key.width =</span> <span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"cm"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-previa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-previa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos_files/figure-html/fig-previa-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-previa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.3: Distribución previa (naranja, línea cortada) y distribución posterior (azul) de la proporción de islas con lagartijas, después de encontrarlas en 10 de 19 islas. Izquierda: antes de ver los datos todos los valores son igualmente probables. Derecha: un estudio anterior (hipotético) sugiere que las lagartijas son comunes. Línea punteada: proporción observada, 10/19.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La distribución posterior contiene todo lo que sabemos sobre <span class="math inline">\(p\)</span>, pero generalmente es útil resumirla. En el primer caso el promedio es 0.52, y el 95% de la probabilidad está entre 0.32 y 0.73. A este rango se le denomina el <strong>intervalo de credibilidad</strong> del 95%, y su interpretación es muy directa: dados los datos y la distribución previa, la probabilidad de que <span class="math inline">\(p\)</span> se encuentre entre 0.32 y 0.73 es de 0.95. Esto es lo que muchas personas creen que significa un intervalo de confianza. Sin embargo, el intervalo de confianza se refiere a lo que sucedería si repitiéramos el muestreo muchas veces: el 95% de los intervalos calculados de esa manera contendrían el valor verdadero.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 2: aprender de los datos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Escoja lo que se cree antes de ver los datos y agregue las islas una por una, en el orden de la tabla de datos. La gráfica de la derecha muestra el promedio y el intervalo de credibilidad del 95% después de cada isla.</p>
+<ol type="1">
+<li>Sin información previa, agregue las 19 islas poco a poco. ¿Qué le sucede al ancho de la distribución posterior?</li>
+<li>Compare las creencias “son raras” y “son comunes”. ¿Qué tan diferentes son las conclusiones con 3 islas? ¿Y con 19?</li>
+<li>Aumente la seguridad con que se tiene la creencia previa. ¿Qué efecto tiene en la distribución posterior? ¿Cuándo sería esto razonable?</li>
+</ol>
+<div class="sim" id="sim-bayes"></div>
+</div>
+</div>
+</section>
+<section id="la-regresión-logística-bayesiana" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="la-regresión-logística-bayesiana"><span class="header-section-number">2.6.2</span> La regresión logística bayesiana</h3>
+<p>Podemos utilizar exactamente el mismo procedimiento con la regresión logística, solo que ahora hay dos parámetros, <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>. Primero necesitamos una distribución previa para cada uno. Utilizaremos distribuciones normales centradas en cero, con una desviación estándar de 5 para <span class="math inline">\(a\)</span> y de 1 para <span class="math inline">\(b\)</span>. Al centrar <span class="math inline">\(b\)</span> en cero estamos diciendo que, antes de ver los datos, es igualmente probable que el efecto del tamaño de la isla sea positivo o negativo.</p>
+<p>Después calculamos la distribución posterior para muchas combinaciones de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>. En cada una de ellas multiplicamos la distribución previa por la verosimilitud, tal como lo indica la <a href="#eq-bayes" class="quarto-xref">Ecuación&nbsp;<span>2.4</span></a>. En el computador es más conveniente sumar los logaritmos que multiplicar números muy pequeños, pero el resultado es el mismo.</p>
+<p>Al final tenemos una probabilidad para cada combinación de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>, pero es difícil trabajar directamente con una tabla de más de 200 000 combinaciones. Lo que se hace entonces es escoger al azar 10 000 parejas de valores de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>, de tal manera que las combinaciones más probables salgan escogidas más veces. A este conjunto de parejas se le denomina una <strong>muestra</strong> de la distribución posterior. Con ella los cálculos son muy sencillos: si queremos el intervalo de credibilidad de <span class="math inline">\(b\)</span>, por ejemplo, basta con ordenar sus 10 000 valores y dejar por fuera el 2.5% más bajo y el 2.5% más alto. El número 10 000 no tiene nada de especial, simplemente es lo suficientemente grande para que el resultado no cambie mucho si repetimos el sorteo.</p>
+<p>Todo el cálculo se puede hacer en unas pocas líneas de R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Todas las combinaciones de a y b que vamos a considerar</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">a =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">20</span>, <span class="fl">0.05</span>),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">b =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">0.5</span>, <span class="fl">0.005</span>))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Distribución previa (en logaritmos)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>m<span class="sc">$</span>log_post <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(m<span class="sc">$</span>a, <span class="dv">0</span>, <span class="dv">5</span>, <span class="at">log =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>              <span class="fu">dnorm</span>(m<span class="sc">$</span>b, <span class="dv">0</span>, <span class="dv">1</span>, <span class="at">log =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Se agrega la verosimilitud de cada isla</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(islas)) {</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  p_i <span class="ot">&lt;-</span> <span class="fu">plogis</span>(m<span class="sc">$</span>a <span class="sc">+</span> m<span class="sc">$</span>b <span class="sc">*</span> islas<span class="sc">$</span>razon[i])</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  m<span class="sc">$</span>log_post <span class="ot">&lt;-</span> m<span class="sc">$</span>log_post <span class="sc">+</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>                <span class="fu">dbinom</span>(islas<span class="sc">$</span>presente[i], <span class="dv">1</span>, p_i, <span class="at">log =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Las probabilidades deben sumar uno</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>m<span class="sc">$</span>post <span class="ot">&lt;-</span> <span class="fu">exp</span>(m<span class="sc">$</span>log_post <span class="sc">-</span> <span class="fu">max</span>(m<span class="sc">$</span>log_post))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>m<span class="sc">$</span>post <span class="ot">&lt;-</span> m<span class="sc">$</span>post <span class="sc">/</span> <span class="fu">sum</span>(m<span class="sc">$</span>post)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Se escogen al azar 10 000 parejas de a y b,</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co">#    según su probabilidad</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>filas <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(m), <span class="dv">10000</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> m<span class="sc">$</span>post)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>muestra <span class="ot">&lt;-</span> m[filas, ]</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(muestra<span class="sc">$</span>b, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.5</span>, <span class="fl">0.975</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  2.5%    50%  97.5% 
+-0.470 -0.235 -0.085 </code></pre>
+</div>
+</div>
+<p>El último renglón muestra que el valor central de <span class="math inline">\(b\)</span> es −0.235 y que su intervalo de credibilidad del 95% va de −0.470 a −0.085. Prácticamente toda la distribución posterior está por debajo de cero, y por lo tanto podemos estar muy seguros de que la presencia de las lagartijas disminuye en las islas pequeñas. De lo que no estamos tan seguros es de qué tan rápido lo hace.</p>
+<p>Nótese que el resultado no es una sola curva sino un conjunto de curvas, una por cada pareja de <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> de la muestra. La <a href="#fig-bayes" class="quarto-xref">Figura&nbsp;<span>2.4</span></a> muestra 100 de estas curvas y una banda que contiene el 95% de las 10 000 curvas en cada punto del eje horizontal. En una isla con una razón de 10, por ejemplo, el intervalo de la probabilidad de presencia va de 0.50 a 0.97. Es decir, sabemos que es más probable encontrar lagartijas que no encontrarlas, pero con tan pocas islas no podemos decir mucho más.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>curva <span class="ot">&lt;-</span> <span class="fu">sapply</span>(x, <span class="cf">function</span>(z) <span class="fu">quantile</span>(<span class="fu">plogis</span>(muestra<span class="sc">$</span>a <span class="sc">+</span> muestra<span class="sc">$</span>b <span class="sc">*</span> z), <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.5</span>, <span class="fl">0.975</span>)))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>cien <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="cf">function</span>(j) <span class="fu">data.frame</span>(x, <span class="at">y =</span> <span class="fu">plogis</span>(muestra<span class="sc">$</span>a[j] <span class="sc">+</span> muestra<span class="sc">$</span>b[j] <span class="sc">*</span> x), j)))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(x, <span class="at">ymin =</span> curva[<span class="dv">1</span>, ], <span class="at">ymax =</span> curva[<span class="dv">3</span>, ]), <span class="at">fill =</span> <span class="st">"#dddddd"</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(x, y, <span class="at">group =</span> j), cien, <span class="at">colour =</span> azul, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(x, curva[<span class="dv">2</span>, ]), <span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.3</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(x, <span class="fu">predict</span>(regresion, <span class="fu">data.frame</span>(<span class="at">razon =</span> x), <span class="at">type =</span> <span class="st">"response"</span>)), <span class="at">colour =</span> naranja, <span class="at">linetype =</span> <span class="st">"42"</span>, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span> puntos</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-bayes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos_files/figure-html/fig-bayes-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.4: Regresión logística bayesiana para las lagartijas del Golfo de California. Líneas azules delgadas: 100 de las curvas de la distribución posterior. Banda gris: intervalo de credibilidad del 95%. Línea gruesa: valor central. Línea naranja cortada: regresión logística de la <a href="#fig-presencia" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La curva central es casi igual a la que obtuvimos con la máxima verosimilitud. Esto sucede porque la distribución previa que escogimos es muy amplia y casi toda la información proviene de los datos. No siempre es así. Si hubiéramos utilizado una desviación estándar de 0.05 para <span class="math inline">\(b\)</span>, es decir, si estuviéramos casi seguros de que el tamaño de la isla no importa, el valor central de <span class="math inline">\(b\)</span> sería de −0.08 en vez de −0.235. Por esta razón, siempre se debe decir cuál distribución previa se utilizó y verificar cuánto cambian los resultados con otra. Entre más datos se tengan, menor es su importancia.</p>
+<p>El método de probar todas las combinaciones funciona muy bien con uno o dos parámetros, pero no con veinte, pues el número de combinaciones es demasiado grande. Para modelos más complicados se utilizan métodos que recorren al azar solamente las combinaciones más probables, conocidos como MCMC (cadenas de Markov Monte Carlo), que se encuentran en programas como Stan o JAGS. El principio, sin embargo, es el mismo. Una introducción más completa, con ejemplos ecológicos, se encuentra en McCarthy <span class="citation" data-cites="McCarthy2007">(<a href="#ref-McCarthy2007" role="doc-biblioref">2007</a>)</span>.</p>
+</section>
+</section>
+<section id="qué-tan-bueno-es-un-modelo" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="qué-tan-bueno-es-un-modelo"><span class="header-section-number">2.7</span> ¿Qué tan bueno es un modelo?</h2>
+<p>Un modelo que pasa muy cerca de los datos no es necesariamente un buen modelo. Volvamos a los seis datos del escarabajo. La recta tiene dos parámetros y pasa cerca de los puntos, pero no exactamente por ellos. Si en vez de una recta utilizamos una ecuación con seis parámetros,</p>
+<p><span class="math display">\[
+O(T)=c_0+c_1T+c_2T^2+c_3T^3+c_4T^4+c_5T^5
+\]</span></p>
+<p>es posible encontrar una curva que pase exactamente por los seis puntos (<a href="#fig-sobreajuste" class="quarto-xref">Figura&nbsp;<span>2.5</span></a>). Su suma de cuadrados es cero, y podríamos pensar que es un modelo mejor. Sin embargo, veamos qué predice por fuera de los datos. A 33 °C la recta predice un consumo de 417, mientras que la curva predice 303, es decir, menos de los 380 que se midieron a 29 °C. No hay nada en los datos que sugiera que el consumo disminuye a partir de esta temperatura. La curva baja simplemente porque tuvo que doblarse para pasar por todos los puntos.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>curva6 <span class="ot">&lt;-</span> <span class="fu">lm</span>(oxigeno <span class="sc">~</span> <span class="fu">poly</span>(temperatura, <span class="dv">5</span>), escarabajo)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">temperatura =</span> <span class="fu">seq</span>(<span class="dv">6</span>, <span class="dv">34</span>, <span class="fl">0.1</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">cbind</span>(d, <span class="at">y =</span> <span class="fu">predict</span>(ajuste, d), <span class="at">modelo =</span> <span class="st">"Recta (2 parámetros)"</span>), <span class="fu">cbind</span>(d, <span class="at">y =</span> <span class="fu">predict</span>(curva6, d), <span class="at">modelo =</span> <span class="st">"Curva (6 parámetros)"</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>modelo <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>modelo, <span class="fu">unique</span>(d<span class="sc">$</span>modelo))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(temperatura, y)) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="dv">29</span>, <span class="at">xmax =</span> <span class="dv">34</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>, <span class="at">fill =</span> <span class="st">"#eeeeee"</span>) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">colour =</span> modelo, <span class="at">linetype =</span> modelo), <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> oxigeno), escarabajo, <span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">colour =</span> <span class="st">"#222222"</span>) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span> <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"42"</span>)) <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperatura (°C)"</span>, <span class="at">y =</span> <span class="st">"Consumo de oxígeno"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.key.width =</span> <span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"cm"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-sobreajuste" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sobreajuste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Modelos_files/figure-html/fig-sobreajuste-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sobreajuste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.5: Dos modelos para los datos de la <a href="#fig-ecto" class="quarto-xref">Figura&nbsp;<span>2.1</span></a>. Azul: recta, con dos parámetros. Naranja, línea cortada: curva con seis parámetros, que pasa exactamente por todos los puntos. En la zona gris no hay datos, y las predicciones de los dos modelos son muy diferentes.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>A este problema se le denomina <strong>sobreajuste</strong>. Al agregar parámetros el ajuste siempre mejora, pero llega un momento en que el modelo describe el ruido de esos datos en particular y no el proceso que nos interesa.</p>
+<p>La mejor manera de evaluar un modelo es comparar sus predicciones con datos que no se utilizaron para ajustarlo. Cuando esto no es posible se pueden utilizar medidas como el criterio de información de Akaike (<span class="math inline">\(AIC\)</span>),</p>
+<p><span class="math display">\[
+AIC=2k-2\ln(L)
+\]</span></p>
+<p>donde <span class="math inline">\(k\)</span> es el número de parámetros y <span class="math inline">\(L\)</span> es la verosimilitud máxima. El mejor modelo es el que tiene el menor valor, es decir, el que se ajusta bien a los datos con pocos parámetros <span class="citation" data-cites="BurnhamAnderson2002">(<a href="#ref-BurnhamAnderson2002" role="doc-biblioref">Burnham y Anderson 2002</a>)</span>. En el ejemplo de las lagartijas el <span class="math inline">\(AIC\)</span> es de 28.3 si suponemos que todas las islas son iguales y de 18.2 si tenemos en cuenta la razón entre perímetro y área. El segundo modelo es mejor, a pesar de tener un parámetro más. Volvemos así a la idea con la que comenzamos este capítulo: un modelo debe ser tan simple como sea posible, pero no más simple.</p>
+</section>
+<section id="los-modelos-de-este-libro" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="los-modelos-de-este-libro"><span class="header-section-number">2.8</span> Los modelos de este libro</h2>
+<p>En los próximos capítulos utilizaremos estas ideas para estudiar las poblaciones. Comenzaremos con las tablas de vida, que resumen la sobrevivencia y la reproducción de los individuos, y con modelos de una sola población, primero sin estructura de edades y después con ella. Más adelante veremos modelos con dos especies que compiten, que se consumen o que se benefician mutuamente, y modelos de enfermedades, donde los individuos se clasifican de acuerdo con su estado de salud. Por último consideraremos muchas poblaciones conectadas entre sí.</p>
+<p>La mayoría de estos modelos son mecanísticos, determinísticos y muy sencillos. Al estudiar cada uno de ellos es conveniente hacerse siempre las mismas preguntas. ¿Cuáles son las variables y cuáles los parámetros? ¿Qué se está suponiendo? ¿Qué predice el modelo, y qué datos necesitaríamos para saber si está equivocado?</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Begon86" class="csl-entry" role="listitem">
+Begon, Michael, John L. Harper, y Colin R. Townsend. 1986. <em>Ecology: Individuals, populations and communities</em>. Blackwell Scientific Publications.
+</div>
+<div id="ref-BurnhamAnderson2002" class="csl-entry" role="listitem">
+Burnham, Kenneth P., y David R. Anderson. 2002. <em>Model selection and multimodel inference: A practical information-theoretic approach</em>. 2.ª ed. Springer.
+</div>
+<div id="ref-Clark2005" class="csl-entry" role="listitem">
+Clark, James S. 2005. <span>«Why environmental scientists are becoming <span>Bayesians</span>»</span>. <em>Ecology Letters</em> 8: 2-14.
+</div>
+<div id="ref-Darwin1859" class="csl-entry" role="listitem">
+Darwin, Charles. 1859. <em>On the origin of species by means of natural selection, or the preservation of favoured races in the struggle for life</em>. John Murray.
+</div>
+<div id="ref-Ellison2004" class="csl-entry" role="listitem">
+Ellison, Aaron M. 2004. <span>«Bayesian inference in ecology»</span>. <em>Ecology Letters</em> 7: 509-20.
+</div>
+<div id="ref-Hilborn1997" class="csl-entry" role="listitem">
+Hilborn, Ray, y Marc Mangel. 1997. <em>The ecological detective: Confronting models with data</em>. Princeton University Press.
+</div>
+<div id="ref-Levins1966" class="csl-entry" role="listitem">
+Levins, Richard. 1966. <span>«The strategy of model building in population biology»</span>. <em>American Scientist</em> 54: 421-31.
+</div>
+<div id="ref-Marzusch52" class="csl-entry" role="listitem">
+Marzusch, K. 1952. <span>«Untersuchungen <span>ü</span>ber die <span>Temperaturabh<span>ä</span>ngigkeit</span> von <span>Lebensprozessen</span> bei <span>Insekten</span> unter besonderer <span>Ber<span>ü</span>cksichtigung</span> winterschlafender <span>Kartoffelk<span>ä</span>fer</span>»</span>. <em>Zeitschrift f<span class="nocase">ü</span>r vergleichende Physiologie</em> 34: 75-92. <a href="https://doi.org/10.1007/BF00298944">https://doi.org/10.1007/BF00298944</a>.
+</div>
+<div id="ref-McCarthy2007" class="csl-entry" role="listitem">
+McCarthy, Michael A. 2007. <em>Bayesian methods for ecology</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511802454">https://doi.org/10.1017/CBO9780511802454</a>.
+</div>
+<div id="ref-Polis1998" class="csl-entry" role="listitem">
+Polis, Gary A., Stephen D. Hurd, C. Todd Jackson, y Francisco Sanchez-Piñero. 1998. <span>«Multifactor population limitation: Variable spatial and temporal control of spiders on <span>Gulf</span> of <span>California</span> islands»</span>. <em>Ecology</em> 79: 490-502.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<!-- Simulaciones de los capítulos 2 a 10. No dependen de ninguna librería externa. -->
+<style>
+.quarto-float-tbl > div { overflow-x: auto; }
+.csl-entry a { overflow-wrap: anywhere; }
+.math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.sim{--azul:#257de0;--naranja:#f47230;--gris:#666;--linea:#999;--rejilla:#ececec;--fondo:#fff;--tinta:#222;
+  background:var(--fondo);color:var(--tinta);border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0 4px;font-size:15px}
+.sim .controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-bottom:12px}
+.sim label{display:block;font-weight:600}
+.sim label output{float:right;font-weight:400;font-variant-numeric:tabular-nums}
+.sim input[type=range]{width:100%;height:28px;accent-color:var(--azul)}
+.sim fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.sim fieldset label{font-weight:400;min-height:32px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.sim .graficas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.sim .graficas{grid-template-columns:minmax(0,1fr)}}
+.sim figure{margin:0;position:relative}
+.sim figcaption{font-weight:600;font-size:14px;margin-bottom:2px;color:var(--tinta)}
+.sim svg{display:block;width:100%;height:260px;overflow:visible}
+.sim svg text{font-size:12px;fill:var(--gris)}
+.sim .leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;min-height:22px;color:var(--gris)}
+.sim .leyenda i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.sim .leyenda i.raya{border-top-style:dashed}
+.sim .resultado{margin:12px 0 0;padding:9px 12px;background:#f3f6fa;border-radius:6px;line-height:1.45}
+.sim .nota{position:absolute;pointer-events:none;background:#fff;border:1px solid #ccc;border-radius:5px;padding:4px 8px;font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:0 1px 5px #0002;z-index:3}
+.sim button{font:inherit;font-size:14px;padding:5px 12px;min-height:34px;border:1px solid #bbb;border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer;margin-top:10px}
+.sim button:hover{background:#f3f6fa}
+.sim table{border-collapse:collapse;margin:0 0 6px;font-variant-numeric:tabular-nums;width:100%;max-width:520px}
+.sim .tabla{overflow-x:auto;margin-bottom:10px}
+.sim th,.sim td{padding:3px 6px;text-align:right;border-bottom:1px solid #e3e3e3}
+.sim th:first-child,.sim td:first-child{text-align:center}
+.sim input[type=number]{font:inherit;width:4.8em;max-width:100%;min-height:34px;padding:2px 5px;text-align:right;border:1px solid #bbb;border-radius:5px;background:#fff;color:var(--tinta)}
+@media(max-width:480px){.sim th,.sim td{padding:3px 2px;font-size:14px}.sim input[type=number]{width:4em}}
+.sim button+button{margin-left:8px}
+</style>
+<script>
+{
+const AZUL='#257de0', NARANJA='#f47230', GRIS='#666', VERDE='#00b894', MORADO='#8e44ad';
+const num=(x,d=0)=>{ if(!isFinite(x))return '∞';
+  const [e,f]=Math.abs(x).toFixed(d).split('.');
+  const s=e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e;
+  return (x<0&&+x.toFixed(d)!==0?'−':'')+s+(f?'.'+f:''); };
+
+// Escoge marcas "redondas" para un eje
+function marcas(a,b,n){ const paso0=(b-a)/n, p=10**Math.floor(Math.log10(paso0));
+  const paso=[1,2,5,10].map(k=>k*p).find(k=>k>=paso0*0.99), m=[];
+  for(let v=Math.ceil(a/paso-1e-9)*paso;v<=b+paso*1e-6;v+=paso)m.push(Math.abs(v)<paso*1e-6?0:v);
+  return {m,d:Math.max(0,-Math.floor(Math.log10(paso)+1e-9))}; }
+
+// Una gráfica: figura con título, leyenda, svg y recuadro al pasar el cursor
+function grafica(cont,titulo){
+  const fig=document.createElement('figure');
+  fig.innerHTML='<figcaption></figcaption><div class="leyenda"></div><svg role="img"></svg><div class="nota" hidden></div>';
+  fig.firstChild.textContent=titulo; cont.append(fig);
+  const svg=fig.querySelector('svg'), ley=fig.querySelector('.leyenda'), nota=fig.querySelector('.nota');
+  svg.setAttribute('aria-label',titulo);
+  const M={i:52,d:12,s:8,b:40}; let o=null, ex, ey, inv, invY, guia;
+  function dibujar(op){ if(op)o=op; if(!o)return;
+    const W=svg.clientWidth, H=260; if(!W)return;
+    const [x0,x1]=o.x,[y0,y1]=o.y;
+    ex=v=>M.i+(v-x0)/(x1-x0)*(W-M.i-M.d); ey=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.b-M.s);
+    inv=p=>x0+(p-M.i)/(W-M.i-M.d)*(x1-x0); invY=p=>y0+(H-M.b-p)/(H-M.b-M.s)*(y1-y0);
+    let h='';
+    const mx=marcas(x0,x1,W<330?4:5), my=marcas(y0,y1,5);
+    for(const v of my.m)h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${M.i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,my.d)}</text>`;
+    for(const v of mx.m)h+=`<text x="${ex(v)}" y="${H-M.b+16}" text-anchor="middle">${num(v,mx.d)}</text>`;
+    h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(Math.max(y0,0))}" y2="${ey(Math.max(y0,0))}" stroke="#999"/><line x1="${M.i}" x2="${M.i}" y1="${M.s}" y2="${H-M.b}" stroke="#999"/>`;
+    h+=`<text x="${(M.i+W-M.d)/2}" y="${H-5}" text-anchor="middle">${o.ejex}</text><text transform="translate(11 ${(H-M.b+M.s)/2}) rotate(-90)" text-anchor="middle">${o.ejey}</text>`;
+    const id='c'+Math.random().toString(36).slice(2);
+    h+=`<clipPath id="${id}"><rect x="${M.i}" y="${M.s}" width="${W-M.i-M.d}" height="${H-M.b-M.s}"/></clipPath><g clip-path="url(#${id})">`;
+    if(o.nube)h+=`<path d="${o.nube.map(([a,b])=>`M${ex(a).toFixed(1)} ${ey(b).toFixed(1)}h1`).join('')}" stroke="${AZUL}" stroke-opacity=".5" fill="none"/>`;
+    if(o.banda)h+=`<path d="${o.banda.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(b).toFixed(1)).join('')}Z" fill="#ddd" fill-opacity=".7"/>`;
+    for(const v of o.malla||[])h+=`<path d="M${ex(v)} ${ey(y0)}V${ey(y1)}M${ex(x0)} ${ey(v)}H${ex(x1)}" stroke="#bbb" stroke-width=".8"/>`;
+    if(o.disp)h+=o.disp.map(([a,b])=>`<circle cx="${ex(a).toFixed(1)}" cy="${ey(b).toFixed(1)}" r="2" fill="${AZUL}"/>`).join('');
+    for(const v of o.vert||[])h+=`<line x1="${ex(v.x)}" x2="${ex(v.x)}" y1="${M.s}" y2="${H-M.b}" stroke="${v.c||GRIS}" stroke-width="${v.w||1}" ${v.raya?'stroke-dasharray="4 4"':''}/>`;
+    for(const v of o.horiz||[])h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="${GRIS}" stroke-dasharray="4 4"/>`;
+    for(const s of o.series||[]){
+      h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(y0-9*(y1-y0),Math.min(y1+9*(y1-y0),b))).toFixed(1)).join('')}" fill="${s.f||'none'}" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
+      if(s.puntos)h+=s.p.map(([a,b])=>`<circle cx="${ex(a)}" cy="${ey(b)}" r="2.3" fill="${s.c}"/>`).join(''); }
+    for(const f of o.flechas||[]){ const X=ex(f.x+f.dx),Y=ey(f.y+f.dy),g=Math.atan2(Y-ey(f.y),X-ex(f.x))*180/Math.PI;
+      h+=`<path d="M${ex(f.x)} ${ey(f.y)}L${X} ${Y}" stroke="${f.c}" stroke-width="2.5"/><path d="M4 0L-5 -5V5Z" fill="${f.c}" transform="translate(${X} ${Y}) rotate(${g})"/>`; }
+    for(const t of o.textos||[])h+=`<text x="${ex(t.x)}" y="${ey(t.y)+4}" text-anchor="middle" style="font-size:11px;fill:#222;paint-order:stroke;stroke:#fff;stroke-width:3px">${t.t}</text>`;
+    h+='</g>';
+    for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.c||(q.lleno?'#222':'#fff')}" stroke="#222" stroke-width="1.8"/>`;
+    svg.innerHTML=h+`<line class="guia" y1="${M.s}" y2="${H-M.b}" stroke="#aaa" visibility="hidden"/>`;
+    guia=svg.querySelector('.guia');
+    ley.innerHTML=(o.leyenda||[]).map(l=>`<span><i style="border-color:${l.c}" class="${l.raya?'raya':''}"></i>${l.t}</span>`).join('');
+  }
+  svg.addEventListener('pointermove',e=>{ if(!o||!o.info)return;
+    const r=svg.getBoundingClientRect(), px=e.clientX-r.left; let v=inv(px);
+    if(v<o.x[0]||v>o.x[1]){nota.hidden=true;guia.setAttribute('visibility','hidden');return;}
+    if(o.entero)v=Math.round(v);
+    nota.innerHTML=o.info(v); nota.hidden=false;
+    guia.setAttribute('x1',ex(v));guia.setAttribute('x2',ex(v));guia.setAttribute('visibility','visible');
+    const izq=ex(v)+12+nota.offsetWidth>r.width?ex(v)-12-nota.offsetWidth:ex(v)+12;
+    nota.style.left=Math.max(0,izq)+'px'; nota.style.top=(svg.offsetTop+14)+'px'; });
+  svg.addEventListener('pointerleave',()=>{nota.hidden=true;guia&&guia.setAttribute('visibility','hidden')});
+  new ResizeObserver(()=>dibujar()).observe(svg);
+  return {dibujar,svg,valorX:e=>inv(e.clientX-svg.getBoundingClientRect().left),valorY:e=>invY(e.clientY-svg.getBoundingClientRect().top)};
+}
+
+// Controles deslizantes. Devuelve los valores y avisa cuando cambian
+function controles(cont,lista,alCambiar){
+  const caja=document.createElement('div'); caja.className='controles'; cont.append(caja);
+  const v={}, el={};
+  for(const c of lista){
+    const d=document.createElement('div'), id=cont.id+'-'+c.id;
+    d.innerHTML=`<label for="${id}">${c.t}<output for="${id}"></output></label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.paso}" value="${c.ini}">`;
+    caja.append(d); const i=d.querySelector('input'), o=d.querySelector('output');
+    const leer=()=>{v[c.id]=c.f?c.f(+i.value):+i.value; o.textContent=c.ver?c.ver(v[c.id]):num(v[c.id],c.dec||0);
+      i.setAttribute('aria-valuetext',o.textContent)};
+    i.addEventListener('input',()=>{leer();alCambiar()}); leer(); el[c.id]={caja:d,poner:x=>{i.value=x;leer()}};
+  }
+  return {v,el,reiniciar(){for(const c of lista)el[c.id].poner(c.ini);alCambiar()}};
+}
+function armar(id){ const s=document.getElementById(id); if(!s)return null;
+  const g=document.createElement('div'), r=document.createElement('p'); g.className='graficas'; r.className='resultado'; r.setAttribute('aria-live','polite');
+  return {s,g,r,fin(rein){const b=document.createElement('button');b.type='button';b.textContent='Reiniciar';b.onclick=rein;s.append(g,r,b)}}; }
+
+/* ---------- Capítulo 3, simulación 1: tabla de vida ---------- */
+{ const a=armar('sim-tabla');
+  if(a){ const EJ={
+      caracoles:{t:'Caracoles',s:[.8,.1,0,0,0],m:[0,2.5,3,0,0,0]},
+      larga:{t:'Vida larga, pocos bebés',s:[.6,.9,.9,.9,.5],m:[0,0,.6,.6,.6,.6]},
+      muchos:{t:'Muchos bebés, pocos sobreviven',s:[.01,.5,.5,.5,.5],m:[0,100,150,150,150,150]}};
+    let ej='caracoles';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="tabla" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    caja.innerHTML='<table><thead><tr><th>Edad (x)</th><th>s<sub>x</sub></th><th>m<sub>x</sub></th><th>l<sub>x</sub></th><th>l<sub>x</sub>m<sub>x</sub></th></tr></thead><tbody>'
+      +[0,1,2,3,4,5].map(x=>`<tr><td>${x}</td><td>${x<5?`<input type="number" id="sim-tabla-s${x}" min="0" max="1" step="0.05" aria-label="Sobrevivencia de la edad ${x} a la ${x+1}">`:'0'}</td><td>${x?`<input type="number" id="sim-tabla-m${x}" min="0" step="0.1" aria-label="Bebés por individuo de edad ${x}">`:'0'}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Curva de sobrevivencia'), g2=grafica(a.g,'Crecimiento de la población');
+    const S=[0,1,2,3,4].map(x=>caja.querySelector('#sim-tabla-s'+x)), M=[1,2,3,4,5].map(x=>caja.querySelector('#sim-tabla-m'+x)), filas=caja.querySelectorAll('tbody tr');
+    const lim=(v,b)=>Math.min(b,Math.max(0,isFinite(v)?v:0));
+    const pinta=()=>{ const s=S.map(i=>lim(+i.value,1)), m=[0,...M.map(i=>lim(+i.value,1e6))], l=[1];
+      s.forEach((v,x)=>l.push(l[x]*v));
+      const lm=l.map((v,x)=>v*m[x]), R0=lm.reduce((p,q)=>p+q,0), T=15;
+      filas.forEach((f,x)=>{f.cells[3].textContent=num(l[x],l[x]&&l[x]<.01?4:3);f.cells[4].textContent=num(lm[x],3)});
+      const vivos=l.map((v,x)=>[x,v*1000]).filter(p=>p[1]>0).map(([x,v])=>[x,Math.log10(v)]);
+      g1.dibujar({x:[0,5],y:[Math.min(0,Math.floor(vivos[vivos.length-1][1])),3],ejex:'Edad',ejey:'log₁₀ (sobrevivientes)',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:vivos}],
+        info:x=>`Edad ${x}<br>De 1 000 quedan ${num(l[x]*1000,l[x]&&l[x]*1000<10?1:0)}`});
+      // Proyección: cada año todos envejecen (o mueren) y luego se reproducen
+      let n=[100,0,0,0,0,0]; const suma=()=>n.reduce((p,q)=>p+q,0), P=[[0,100]];
+      for(let t=1;t<=T;t++){ n=[0,...s.map((v,x)=>v*n[x])]; n[0]=n.reduce((p,q,x)=>p+q*m[x],0); P.push([t,suma()]); }
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.map(p=>p[1]))*1.1],ejex:'Años',ejey:'N',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:P}],info:t=>`Año ${t}<br>N = ${num(P[t][1],P[t][1]<10?1:0)}`});
+      if(R0<=0){a.r.textContent='R₀ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const G=lm.reduce((p,q,x)=>p+x*q,0)/R0, ra=Math.log(R0)/G;
+      let lo=-60,hi=60; for(let i=0;i<200;i++){const r=(lo+hi)/2; lm.reduce((p,q,x)=>p+q*Math.exp(-r*x),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, que=Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.';
+      a.r.innerHTML=`R₀ = ${num(R0,2)} &nbsp; G = ${num(G,2)} años<br>r aproximado = ${num(ra,3)} &nbsp; r exacto = ${num(r,3)} &nbsp; λ = ${num(Math.exp(r),2)}<br>${que}`; };
+    const cargar=()=>{EJ[ej].s.forEach((v,i)=>S[i].value=v);EJ[ej].m.slice(1).forEach((v,i)=>M[i].value=v);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 3, simulación 2: tamaño de las parcelas ---------- */
+{ const a=armar('sim-parcelas');
+  if(a){ const L=100, NI=400, LADOS=[2,4,5,10,20,25]; let c, tipo='Agregada', P=[], I=[];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=['Azarosa','Regular','Agregada'].map(t=>`<label><input type="radio" name="parcelas" value="${t}" ${t===tipo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Mapa de los individuos'), g2=grafica(a.g,'Varianza / promedio');
+    const U=Math.random, normal=()=>Math.sqrt(-2*Math.log(1-U()))*Math.cos(2*Math.PI*U()), dar=v=>((v%L)+L)%L;
+    const cociente=d=>{ const k=L/d, n=new Array(k*k).fill(0); for(const [x,y] of P)n[Math.floor(x/d)*k+Math.floor(y/d)]++;
+      const m=NI/n.length; return n.reduce((s,v)=>s+(v-m)**2,0)/(n.length-1)/m; };
+    const margen=d=>2*Math.sqrt(2/((L/d)**2-1));
+    const pinta=()=>{ const d=c.v.d, q=I[LADOS.indexOf(d)], e=margen(d);
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'Metros',ejey:'Metros',disp:P,malla:Array.from({length:L/d+1},(_,i)=>i*d)});
+      g2.dibujar({x:[0,26],y:[0,Math.max(2.5,...I)*1.1],ejex:'Lado de la parcela (m)',ejey:'σ² / promedio',horiz:[1],
+        banda:[...LADOS.map(v=>[v,1+margen(v)]),...[...LADOS].reverse().map(v=>[v,Math.max(0,1-margen(v))])],
+        series:[{c:AZUL,puntos:1,p:LADOS.map((v,i)=>[v,I[i]])}],marcas:[{x:d,y:q,lleno:1}]});
+      const que=q>1+e?'La distribución parece agregada.':q<1-e?'La distribución parece regular.':'El resultado es compatible con una distribución azarosa.';
+      a.r.textContent=`Con ${(L/d)**2} parcelas de ${d} × ${d} m hay en promedio ${num(NI*d*d/L/L,2)} individuos por parcela y la varianza es ${num(q*NI*d*d/L/L,2)}. Varianza / promedio = ${num(q,2)}. ${que}`; };
+    const nueva=()=>{ if(tipo==='Azarosa')P=Array.from({length:NI},()=>[U()*L,U()*L]);
+      else if(tipo==='Regular'){ // cada individuo nuevo se ubica, entre 15 sitios al azar, en el más alejado de los demás
+        const w=v=>{v=Math.abs(v);return Math.min(v,L-v)}; P=[];
+        while(P.length<NI){ let mejor=null, dm=-1;
+          for(let k=0;k<15;k++){ const q=[U()*L,U()*L]; let m=1e9; for(const p of P){const e=w(p[0]-q[0])**2+w(p[1]-q[1])**2; if(e<m)m=e}
+            if(m>dm){dm=m;mejor=q} } P.push(mejor); } }
+      else { const g=Array.from({length:20},()=>[U()*L,U()*L]); P=Array.from({length:NI},(_,i)=>[dar(g[i%20][0]+4*normal()),dar(g[i%20][1]+4*normal())]); }
+      I=LADOS.map(cociente); pinta(); };
+    c=controles(a.s,[{id:'d',t:'Lado de la parcela',min:0,max:5,paso:1,ini:3,f:i=>LADOS[i],ver:d=>d+' m'}],()=>pinta());
+    fs.addEventListener('change',e=>{tipo=e.target.value;nueva()});
+    a.fin(()=>c.reiniciar());
+    const b=document.createElement('button'); b.type='button'; b.textContent='Nueva muestra'; b.onclick=nueva; a.s.append(b);
+    nueva(); } }
+
+/* ---------- Capítulo 4, simulación 1: exponencial y logístico ---------- */
+{ const a=armar('sim-crecimiento');
+  if(a){ const T=50; let c;
+    const g1=grafica(a.g,'Tamaño de la población'), g2=grafica(a.g,'Crecimiento por individuo');
+    const pinta=()=>{ const {r,K,N0}=c.v;
+      const E=t=>N0*Math.exp(r*t), L=t=>K/(1+(K/N0-1)*Math.exp(-r*t));
+      const ts=Array.from({length:251},(_,i)=>i*T/250), ymax=Math.max(K,N0)*1.3;
+      const ley=[{c:NARANJA,t:'Exponencial'},{c:AZUL,t:'Logístico'}];
+      g1.dibujar({x:[0,T],y:[0,ymax],ejex:'Tiempo',ejey:'N',horiz:[K],
+        leyenda:[...ley,{c:GRIS,raya:1,t:'K'}],
+        series:[{c:NARANJA,p:ts.map(t=>[t,E(t)])},{c:AZUL,w:2.5,p:ts.map(t=>[t,L(t)])}],
+        info:t=>`Tiempo ${num(t,1)}<br>Exponencial: ${num(E(t))}<br>Logístico: ${num(L(t))}`});
+      const lo=Math.min(0,r*(1-ymax/K),r)*1.1, hi=Math.max(0,r,r*(1-ymax/K))*1.25||0.1;
+      g2.dibujar({x:[0,ymax],y:[lo,hi],ejex:'N',ejey:'(dN/dt) / N',leyenda:ley,vert:[{x:K,raya:1}],
+        series:[{c:NARANJA,p:[[0,r],[ymax,r]]},{c:AZUL,w:2.5,p:[[0,r],[ymax,r*(1-ymax/K)]]}],
+        info:n=>`N = ${num(n)}<br>Exponencial: ${num(r,3)}<br>Logístico: ${num(r*(1-n/K),3)}`});
+      a.r.textContent=`Tiempo de duplicación del modelo exponencial: ${num(Math.LN2/r,1)} unidades de tiempo. El crecimiento máximo del modelo logístico es de ${num(r*K/4,1)} individuos por unidad de tiempo, cuando N = ${num(K/2)}.`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.02,max:.6,paso:.01,ini:.24,dec:2},
+      {id:'K',t:'Capacidad de carga (K)',min:50,max:500,paso:10,ini:200},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:600,paso:1,ini:5}],pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 2: caos ---------- */
+{ const a=armar('sim-caos');
+  if(a){ const K=100, paso=(n,r)=>n+r*n*(1-n/K); let c;
+    const g1=grafica(a.g,'Dos poblaciones casi iguales'), g2=grafica(a.g,'Valores de N a largo plazo');
+    const nube=[]; for(let i=0;i<=340;i++){ const r=1.5+1.5*i/340; let n=37;
+      for(let k=0;k<600;k++)n=paso(n,r); const ya=new Set();
+      for(let k=0;k<70;k++){n=paso(n,r);const y=Math.round(n*2)/2;if(!ya.has(y)){ya.add(y);nube.push([r,n])}} }
+    // Comportamiento a largo plazo: exponente de Lyapunov y periodo del ciclo
+    const largo=r=>{ let n=37,L=0; for(let i=0;i<20000;i++)n=paso(n,r);
+      const n0=n; for(let i=0;i<4000;i++){L+=Math.log(Math.abs(1+r-2*r*n/K)+1e-300);n=paso(n,r)}
+      if(L/4000>0.005)return 'caos';
+      n=n0; for(let p=1;p<=64;p++){n=paso(n,r);if(Math.abs(n-n0)<1e-2)return p} return 'ciclo largo'; };
+    const pinta=()=>{ const {r,N0,dif}=c.v, T=50, A=[N0],B=[N0+dif];
+      for(let t=1;t<=T;t++){A.push(paso(A[t-1],r));B.push(paso(B[t-1],r))}
+      g1.dibujar({x:[0,T],y:[0,140],ejex:'Tiempo',ejey:'N',entero:1,
+        leyenda:[{c:NARANJA,t:`N₀ = ${N0+dif}`},{c:AZUL,t:`N₀ = ${N0}`}],
+        series:[{c:NARANJA,w:1.5,puntos:1,p:B.map((n,t)=>[t,n])},{c:AZUL,w:1.5,puntos:1,p:A.map((n,t)=>[t,n])}],
+        info:t=>`Tiempo ${t}<br>N₀ = ${N0+dif}: ${num(B[t],1)}<br>N₀ = ${N0}: ${num(A[t],1)}`});
+      g2.dibujar({x:[1.5,3],y:[0,140],ejex:'r',ejey:'N',nube,vert:r>=1.5?[{x:r,c:NARANJA,w:2}]:[],
+        leyenda:[{c:NARANJA,t:'valor actual de r'}],info:v=>`r = ${num(v,2)}<br>clic para escoger`});
+      const p=largo(r), sep=A.findIndex((n,t)=>Math.abs(n-B[t])>10);
+      const que=p==='caos'?'Hay caos: la población nunca se repite.':p===1?(r>1?'La población oscila cada vez menos y se estabiliza en K.':'La población se estabiliza en K sin oscilar.')
+        :p==='ciclo largo'?'La población entra en un ciclo de muchos valores.':`La población entra en un ciclo que se repite cada ${p} unidades de tiempo.`;
+      a.r.textContent=`${que} ${p!=='caos'?'':sep<0?`Las dos poblaciones no se separan en más de 10 individuos en estas ${T} unidades de tiempo.`:`Las dos poblaciones se diferencian en más de 10 individuos por primera vez en el tiempo ${sep}.`}`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.1,max:3,paso:.01,ini:2.8,dec:2},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:90,paso:1,ini:10},
+      {id:'dif',t:'Diferencia inicial',min:-6,max:0,paso:1,ini:-2,f:x=>10**x,ver:x=>String(+x.toFixed(6))}],pinta);
+    g2.svg.style.cursor='pointer';
+    g2.svg.addEventListener('click',e=>{const v=g2.valorX(e);if(v>=1.5&&v<=3){c.el.r.poner(v);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 3: cosecha ---------- */
+{ const a=armar('sim-cosecha');
+  if(a){ const K=1000, T=100, INI=10, MAL=40; let c, modo='cuota';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="cosecha" value="cuota" checked> Cuota fija</label><label><input type="radio" name="cosecha" value="esfuerzo"> Esfuerzo constante</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Productividad y cosecha'), g2=grafica(a.g,'Tamaño de la población');
+    const pinta=()=>{ const {r,H,E,mal}=c.v, cuota=modo==='cuota', max=r*K/4;
+      c.el.H.caja.hidden=!cuota; c.el.E.caja.hidden=cuota;
+      const G=n=>r*n*(1-n/K), C=n=>cuota?H:E*n;
+      const eq=[]; if(cuota){const D=1-H/max; if(H===0)eq.push({x:K,lleno:1}); else if(D>1e-9)eq.push({x:K/2*(1-Math.sqrt(D))},{x:K/2*(1+Math.sqrt(D)),lleno:1}); else if(D>-1e-9)eq.push({x:K/2});}
+      else if(E<r)eq.push({x:K*(1-E/r),lleno:1});
+      for(const q of eq)q.y=C(q.x);
+      const ns=Array.from({length:101},(_,i)=>i*K/100), tope=max*1.35;
+      g1.dibujar({x:[0,K],y:[0,tope],ejex:'N',ejey:'Individuos por año',marcas:eq.filter(q=>q.y<=tope),
+        leyenda:[{c:AZUL,t:'Productividad'},{c:NARANJA,t:'Cosecha'}],
+        series:[{c:AZUL,w:2.5,p:ns.map(n=>[n,G(n)])},{c:NARANJA,p:[[0,C(0)],[K,C(K)]]}],
+        info:n=>`N = ${num(n)}<br>Productividad: ${num(G(n))}<br>Cosecha: ${num(C(n))}`});
+      const dt=.05, P=[[0,K]]; let n=K, ext=null, total=0;
+      for(let i=1;i<=T/dt;i++){ const t=i*dt, cos=t>INI, f=x=>x<=0?0:G(x)-(cos?C(x):0);
+        const k1=f(n),k2=f(n+dt*k1/2),k3=f(n+dt*k2/2),k4=f(n+dt*k3); if(cos&&n>0)total+=C(n)*dt;
+        n=Math.max(0,n+dt*(k1+2*k2+2*k3+k4)/6);
+        if(Math.abs(t-MAL)<dt/2)n*=1-mal/100;
+        if(n<1&&ext===null){ext=t;n=0} if(ext!==null)n=0; P.push([t,n]); }
+      g2.dibujar({x:[0,T],y:[0,K*1.1],ejex:'Años',ejey:'N',leyenda:[{c:AZUL,t:'Población'},{c:GRIS,raya:1,t:'comienza la cosecha'+(mal?' / mal año':'')}],
+        vert:[{x:INI,raya:1},...(mal?[{x:MAL,raya:1}]:[])],series:[{c:AZUL,w:2.5,p:P}],
+        info:t=>`Año ${num(t)}<br>N = ${num(P[Math.round(t/dt)][1])}`});
+      const fin=P[P.length-1][1], y=C(fin);
+      const baja=ext===null&&P[P.length-1][1]<P[P.length-201][1]-1;
+      a.r.textContent=(ext!==null?`La población se extingue en el año ${num(ext)}.`
+        :`En el año ${T} quedan ${num(fin)} individuos y se cosechan ${num(y)} por año${baja?', pero la población sigue disminuyendo':''}.`)
+        +` La cosecha máxima sostenible de esta población es de ${num(max)} individuos por año. Cosecha total: ${num(total)}.`; };
+    c=controles(a.s,[{id:'H',t:'Cuota (individuos por año)',min:0,max:160,paso:1,ini:90},
+      {id:'E',t:'Esfuerzo (fracción cosechada por año)',min:0,max:.6,paso:.01,ini:.18,dec:2},
+      {id:'r',t:'Tasa de crecimiento (r)',min:.1,max:.6,paso:.02,ini:.4,dec:2},
+      {id:'mal',t:'Mortalidad en el mal año',min:0,max:80,paso:5,ini:0,ver:x=>x+'%'}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+/* ---------- Capítulo 5, simulación 1: matriz de Leslie ---------- */
+{ const a=armar('sim-leslie');
+  if(a){ const EJ={
+      texto:{t:'Ejemplo del texto',F:[1.6,1.5,.25,0],P:[.8,.5,.25],N:[200,0,0,0]},
+      una:{t:'Una sola reproducción',F:[0,3,0,0],P:[.4,0,0],N:[200,0,0,0]},
+      baja:{t:'Población que disminuye',F:[0,0,.9,.9],P:[.6,.85,.9],N:[200,200,200,200]}};
+    const COL=[AZUL,NARANJA,VERDE,MORADO], K=[0,1,2,3], T=20; let ej='texto';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="leslie" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    const campo=(id,i,max,paso,que)=>`<input type="number" id="sim-leslie-${id}${i+1}" min="0" ${max?`max="${max}"`:''} step="${paso}" aria-label="${que} ${i+1}">`;
+    caja.innerHTML='<table><thead><tr><th>Clase</th><th>F<sub>i</sub></th><th>P<sub>i</sub></th><th>N<sub>i</sub>(0)</th><th>n<sub>i</sub></th><th>v<sub>i</sub></th></tr></thead><tbody>'
+      +K.map(i=>`<tr><td>${i+1}</td><td>${campo('F',i,0,.1,'Fertilidad de la clase')}</td><td>${i<3?campo('P',i,1,.05,'Probabilidad de pasar a la siguiente clase desde la clase'):'0'}</td><td>${campo('N',i,0,50,'Número inicial de individuos de la clase')}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Individuos de cada clase'), g2=grafica(a.g,'Proporción de cada clase');
+    const E=(id,n)=>K.slice(0,n).map(i=>caja.querySelector(`#sim-leslie-${id}${i+1}`)), EF=E('F',4), EP=E('P',3), EN=E('N',4), filas=caja.querySelectorAll('tbody tr');
+    const lee=(i,b)=>Math.min(b,Math.max(0,+i.value||0));
+    const pinta=()=>{ const F=EF.map(i=>lee(i,1e4)), P=[...EP.map(i=>lee(i,1)),0], N0=EN.map(i=>lee(i,1e6));
+      const l=[1,P[0],P[0]*P[1],P[0]*P[1]*P[2]], fl=F.map((f,i)=>f*l[i]), R0=fl.reduce((p,q)=>p+q,0);
+      // Autovalor dominante con la ecuación de Euler-Lotka: suma de F_i l_i / λ^i = 1
+      let lo=-40,hi=40; if(R0>0)for(let k=0;k<200;k++){const r=(lo+hi)/2; fl.reduce((p,q,i)=>p+q*Math.exp(-r*(i+1)),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, L=R0>0?Math.exp(r):0;
+      let w=null,v=null;
+      if(R0>0){ w=l.map((x,i)=>x/L**i); const s=w.reduce((p,q)=>p+q,0); w=w.map(x=>x/s);
+        v=[0,0,0,0]; v[3]=F[3]/L; for(let i=2;i>=0;i--)v[i]=(F[i]+P[i]*v[i+1])/L; }
+      filas.forEach((f,i)=>{f.cells[4].textContent=w?num(w[i]*100,1)+'%':'–';f.cells[5].textContent=v?num(v[i],2):'–'});
+      const X=[N0]; for(let t=1;t<=T;t++){const n=X[t-1];X.push([F.reduce((p,f,i)=>p+f*n[i],0),P[0]*n[0],P[1]*n[1],P[2]*n[2]])}
+      const tot=X.map(n=>n.reduce((p,q)=>p+q,0)), logs=X.flat().filter(x=>x>0).map(Math.log10);
+      const y0=Math.max(-3,Math.min(0,Math.floor(Math.min(0,...logs)))), y1=Math.max(1,Math.ceil(Math.max(0,...logs)));
+      const ley=K.map(i=>({c:COL[i],t:'Clase '+(i+1)}));
+      g1.dibujar({x:[0,T],y:[y0,y1],ejex:'Tiempo',ejey:'log₁₀ (individuos)',entero:1,leyenda:ley,
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,n[i]]).filter(q=>q[1]>0).map(([t,n])=>[t,Math.log10(n)])})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+K.map(i=>`Clase ${i+1}: ${num(X[t][i],X[t][i]<10?1:0)}`).join('<br>')});
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Tiempo',ejey:'Proporción',entero:1,leyenda:[...ley,{c:GRIS,raya:1,t:'Estable'}],horiz:w?w.filter(x=>x>0):[],
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,tot[t]>0?n[i]/tot[t]:NaN]).filter(q=>isFinite(q[1]))})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+(tot[t]>0?K.map(i=>`Clase ${i+1}: ${num(X[t][i]/tot[t]*100,1)}%`).join('<br>'):'No quedan individuos')});
+      if(R0<=0){a.r.textContent='λ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const mcd=(p,q)=>q?mcd(q,p%q):p, per=fl.reduce((p,q,i)=>q>0?mcd(i+1,p):p,0);
+      const extinta=tot[T]<=0, que=extinta?'Los individuos iniciales ya no van a tener más crías, así que esta población se extingue aunque λ no sea cero.'
+        :(Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.')
+        +(per>1?` La estructura de edades no se estabiliza: oscila cada ${per} unidades de tiempo.`:'');
+      a.r.innerHTML=`λ = ${num(L,2)} &nbsp; r = ${num(r,2)} &nbsp; R₀ = ${num(R0,2)} &nbsp; Total en el tiempo ${T}: ${num(tot[T],tot[T]>0&&tot[T]<10?1:0)}<br>${que}`; };
+    const cargar=()=>{const e=EJ[ej];e.F.forEach((x,i)=>EF[i].value=x);e.P.forEach((x,i)=>EP[i].value=x);e.N.forEach((x,i)=>EN[i].value=x);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 5, simulación 2: tortugas (datos de Crouse y colaboradores, 1987) ---------- */
+{ const a=armar('sim-tortugas');
+  if(a){ const S=[.6747,.7857,.6758,.7425,.8091,.8091,.8091], D=[1,7,8,6,1,1,32], H=[0,0,0,0,127,4,80], T=60;
+    const GR=[{id:'h',t:'Huevos y recién nacidos',e:[0],c:NARANJA},{id:'p',t:'Juveniles pequeños',e:[1],c:VERDE},{id:'g',t:'Juveniles grandes',e:[2],c:AZUL},{id:'s',t:'Subadultos',e:[3],c:MORADO},{id:'a',t:'Hembras adultas',e:[4,5,6],c:'#333333'}];
+    // red[i] = fracción de la mortalidad del estado i que se evita
+    const matriz=red=>{ const M=H.map(()=>Array(7).fill(0)); M[0]=[...H];
+      S.forEach((s,i)=>{ const p=1-(1-s)*(1-red[i]), d=D[i], pasa=d===1?p:p>1-1e-9?1/d:p**d*(1-p)/(1-p**d);
+        M[i][i]+=p-pasa; if(i<6)M[i+1][i]=pasa; }); return M; };
+    const por=(M,n)=>M.map(f=>f.reduce((p,q,j)=>p+q*n[j],0));
+    const dom=M=>{ let n=Array(7).fill(1),L=1; for(let k=0;k<3000;k++){n=por(M,n);const s=n.reduce((p,q)=>p+q,0);n=n.map(x=>x/s);if(k>50&&Math.abs(s-L)<1e-12){L=s;break}L=s;} return {L,n}; };
+    const red=f=>{const x=Array(7).fill(0);GR.forEach(g=>g.e.forEach(i=>x[i]=f(g)));return x};
+    const base=dom(matriz(red(()=>0))), ad=n=>n[4]+n[5]+n[6], ini=base.n.map(x=>x*1000/ad(base.n)), M0=matriz(red(()=>0));
+    const XS=Array.from({length:21},(_,i)=>i*5), CUR=GR.map(g=>XS.map(x=>dom(matriz(red(q=>q===g?x/100:0))).L));
+    let c; const g1=grafica(a.g,'Hembras adultas'), g2=grafica(a.g,'λ si se protege un solo estado');
+    const pinta=()=>{ const M=matriz(red(g=>c.v[g.id]/100)), {L}=dom(M); let n=ini,m=ini; const A=[ad(n)],B=[ad(m)];
+      for(let t=1;t<=T;t++){n=por(M,n);m=por(M0,m);A.push(ad(n));B.push(ad(m))}
+      g1.dibujar({x:[0,T],y:[0,Math.min(1e4,Math.max(1100,...A)*1.05)],ejex:'Años',ejey:'Hembras adultas',entero:1,
+        leyenda:[{c:AZUL,t:'Con protección'},{c:GRIS,raya:1,t:'Sin cambios'}],
+        series:[{c:GRIS,raya:1,p:B.map((v,t)=>[t,v])},{c:AZUL,w:2.5,p:A.map((v,t)=>[t,v])}],
+        info:t=>`Año ${t}<br>Con protección: ${num(A[t])}<br>Sin cambios: ${num(B[t])}`});
+      g2.dibujar({x:[0,100],y:[.9,Math.ceil(Math.max(...CUR.flat())*20)/20],ejex:'Reducción de la mortalidad (%)',ejey:'λ',horiz:[1],
+        leyenda:GR.map(g=>({c:g.c,t:g.t})),series:GR.map((g,k)=>({c:g.c,p:XS.map((x,i)=>[x,CUR[k][i]])})),
+        info:x=>{const i=Math.round(x/5);return `Reducción de ${XS[i]}%<br>`+GR.map((g,k)=>`${g.t}: ${num(CUR[k][i],3)}`).join('<br>')}});
+      const cambio=(L-1)*100;
+      a.r.innerHTML=`λ = ${num(L,3)}. A largo plazo la población ${Math.abs(cambio)<.05?'se mantiene casi constante':`${cambio>0?'aumenta':'disminuye'} ${num(Math.abs(cambio),1)}% por año`}.<br>`
+        +`En el año ${T} hay ${num(A[T])} hembras adultas`+'.'; };
+    c=controles(a.s,GR.map(g=>({id:g.id,t:g.t,min:0,max:100,paso:5,ini:0,ver:x=>`−${x}% (sobrevive ${num(1-(1-S[g.e[0]])*(1-x/100),2)})`.replace('−0%','0%')})),pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 1: competencia de Lotka-Volterra ---------- */
+{ const a=armar('sim-competencia');
+  if(a){ const R=.5, T=60, CASOS={ // K1, K2, α21 (efecto de 2 en 1), α12 (efecto de 1 en 2)
+      1:{t:'Caso 1: gana la especie 1',K1:200,K2:120,a21:.8,a12:.9}, 2:{t:'Caso 2: gana la especie 2',K1:120,K2:200,a21:.9,a12:.8},
+      3:{t:'Caso 3: coexisten',K1:150,K2:150,a21:.6,a12:.5}, 4:{t:'Caso 4: depende del comienzo',K1:150,K2:150,a21:1.6,a12:1.5}};
+    let c, caso='3';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(CASOS).map(([k,e])=>`<label><input type="radio" name="competencia" value="${k}" ${k===caso?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const {K1,K2,a21,a12,n1,n2}=c.v, dt=.1;
+      const f=(x,y)=>[R*x*(K1-x-a21*y)/K1,R*y*(K2-y-a12*x)/K2];
+      const paso=([x,y])=>{ const p=f(x,y),q=f(x+dt*p[0]/2,y+dt*p[1]/2),s=f(x+dt*q[0]/2,y+dt*q[1]/2),u=f(x+dt*s[0],y+dt*s[1]);
+        return [x+dt*(p[0]+2*q[0]+2*s[0]+u[0])/6,y+dt*(p[1]+2*q[1]+2*s[1]+u[1])/6].map(v=>Math.max(0,v)); };
+      const P=[[n1,n2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      const inv1=K1-a21*K2, inv2=K2-a12*K1, tope=3*Math.max(K1,K2), cero=1e-6;
+      const X=Math.min(tope,Math.max(K1,a12?K2/a12:0,n1))*1.08, Y=Math.min(tope,Math.max(K2,a21?K1/a21:0,n2))*1.08;
+      const eq=[{x:K1,y:0,lleno:inv2<-cero},{x:0,y:K2,lleno:inv1<-cero}];
+      if(inv1*inv2>cero){const D=1-a21*a12; eq.push({x:inv1/D,y:inv2/D,lleno:inv1>0});}
+      g1.dibujar({x:[0,X],y:[0,Y],ejex:'N₁',ejey:'N₂',marcas:[...eq,{x:n1,y:n2,c:VERDE}],
+        leyenda:[{c:AZUL,t:'Isoclina de 1'},{c:NARANJA,raya:1,t:'Isoclina de 2'},{c:'#222',t:'Camino'}],
+        series:[{c:AZUL,w:2.5,p:a21?[[0,K1/a21],[K1,0]]:[[K1,0],[K1,Y*1.1]]},{c:NARANJA,w:2.5,raya:1,p:a12?[[0,K2],[K2/a12,0]]:[[0,K2],[X*1.1,K2]]},{c:'#222',w:1.8,p:P}]});
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.flat())*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie 1'},{c:NARANJA,t:'Especie 2'}],
+        series:[{c:AZUL,w:2.5,p:P.map((v,i)=>[i*dt,v[0]])},{c:NARANJA,w:2.5,p:P.map((v,i)=>[i*dt,v[1]])}],
+        info:t=>{const v=P[Math.round(t/dt)];return `Tiempo ${num(t)}<br>Especie 1: ${num(v[0])}<br>Especie 2: ${num(v[1])}`}});
+      let que;
+      if(Math.abs(inv1)<=cero||Math.abs(inv2)<=cero)que='Los parámetros están justo en el límite entre dos casos.';
+      else if(inv1>0&&inv2>0)que=`Las dos especies coexisten. A largo plazo hay ${num(eq[2].x)} individuos de la especie 1 y ${num(eq[2].y)} de la especie 2.`;
+      else if(inv1>0)que='La especie 1 desplaza a la especie 2, sin importar cómo comiencen.';
+      else if(inv2>0)que='La especie 2 desplaza a la especie 1, sin importar cómo comiencen.';
+      else { let v=P[P.length-1]; for(let i=0;i<2e5&&v[0]>1&&v[1]>1;i++)v=paso(v);
+        que=v[0]>1&&v[1]>1?'El resultado depende de las condiciones iniciales, y aquí comienzan justo en la frontera.':`El resultado depende de las condiciones iniciales. Desde este punto gana la especie ${v[0]>v[1]?1:2}.`; }
+      const cmp=d=>Math.abs(d)<=cero?'=':d>0?'&gt;':'&lt;', rho=Math.sqrt(a21*a12);
+      a.r.innerHTML=`${que}<br>K₁ = ${K1} ${cmp(inv1)} α₂₁K₂ = ${num(a21*K2,1)} &nbsp; K₂ = ${K2} ${cmp(inv2)} α₁₂K₁ = ${num(a12*K1,1)}`
+        +(rho>0?`<br>Sobreposición de nichos ρ = ${num(rho,2)} &nbsp; κ₁/κ₂ = ${num(K1/K2*Math.sqrt(a12/a21),2)}`:''); };
+    const ini=CASOS[caso];
+    c=controles(a.s,[{id:'K1',t:'K₁',min:50,max:300,paso:10,ini:ini.K1},{id:'K2',t:'K₂',min:50,max:300,paso:10,ini:ini.K2},
+      {id:'a21',t:'α₂₁ (efecto de 2 en 1)',min:0,max:3,paso:.05,ini:ini.a21,dec:2},{id:'a12',t:'α₁₂ (efecto de 1 en 2)',min:0,max:3,paso:.05,ini:ini.a12,dec:2},
+      {id:'n1',t:'N₁ inicial',min:1,max:300,paso:1,ini:10},{id:'n2',t:'N₂ inicial',min:1,max:300,paso:1,ini:30}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.n1.poner(x);c.el.n2.poner(y);pinta()}});
+    const cargar=()=>{for(const k of ['K1','K2','a21','a12'])c.el[k].poner(CASOS[caso][k]);pinta()};
+    fs.addEventListener('change',e=>{caso=e.target.value;cargar()});
+    a.fin(()=>{c.el.n1.poner(10);c.el.n2.poner(30);cargar()}); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 2: competencia por dos recursos (Tilman, 1982) ---------- */
+{ const a=armar('sim-recursos');
+  if(a){ const r=1, m=.25, ab=.25, T=150, dt=.05, L=8, PEND=2.8;
+    const REQ=[[1,2],[2,1]], k=REQ.map(q=>q.map(x=>x*(r-m)/m)); // requerimientos mínimos R* de A y de B
+    const CONS={si:[[.1,.1*PEND],[.1*PEND,.1]],no:[[.1*PEND,.1],[.1,.1*PEND]]};
+    let c, modo='si';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="recursos" value="si" checked> Cada especie consume más del recurso que más la limita</label><label><input type="radio" name="recursos" value="no"> Consume más del recurso que limita a la otra</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Recursos'), g2=grafica(a.g,'Poblaciones');
+    const pinta=()=>{ const {S1,S2,nA,nB}=c.v, S=[S1,S2], C=CONS[modo];
+      const f=v=>{ const g=k.map(q=>r*Math.min(v[2]/(v[2]+q[0]),v[3]/(v[3]+q[1])));
+        return [v[0]*(g[0]-m),v[1]*(g[1]-m),...[0,1].map(j=>ab*(S[j]-v[2+j])-v[0]*C[0][j]*g[0]-v[1]*C[1][j]*g[1])]; };
+      const mas=(v,d,h)=>v.map((x,i)=>Math.max(0,x+h*d[i]));
+      const paso=v=>{ const p=f(v),q=f(mas(v,p,dt/2)),s=f(mas(v,q,dt/2)),u=f(mas(v,s,dt)); return mas(v,p.map((x,i)=>x+2*q[i]+2*s[i]+u[i]),dt/6); };
+      const P=[[nA,nB,S1,S2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      // Resultado a largo plazo: sigue hasta que algo se decide o ya no cambia
+      let v=P[P.length-1]; for(let i=0;i<4e4;i++)v=paso(v);
+      const igual=modo==='no'&&S1===S2&&nA===nB, entre=S2-2>(S1-2)/PEND&&S1-2>(S2-2)/PEND;
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'R₁',ejey:'R₂',marcas:[{x:S1,y:S2,c:VERDE},...(igual?[]:[{x:v[2],y:v[3],lleno:1}])],
+        leyenda:[{c:AZUL,t:'Isoclina de A'},{c:NARANJA,raya:1,t:'Isoclina de B'},{c:'#222',t:'Camino de los recursos'}],
+        series:[{c:'#bbb',w:1,p:[[2,2],[2+6/PEND,L]]},{c:'#bbb',w:1,p:[[2,2],[L,2+6/PEND]]},
+          {c:AZUL,w:2.5,p:[[1,L],[1,2],[L,2]]},{c:NARANJA,w:2.5,raya:1,p:[[2,L],[2,1],[L,1]]},{c:'#222',w:1.8,p:P.filter((_,i)=>i%4===0).map(q=>[q[2],q[3]])}],
+        flechas:[{x:1,y:2,dx:-C[0][0]*3.4,dy:-C[0][1]*3.4,c:AZUL},{x:2,y:1,dx:-C[1][0]*3.4,dy:-C[1][1]*3.4,c:NARANJA}]});
+      const Q=P.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,...Q.map(q=>Math.max(q[0],q[1])))*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie A'},{c:NARANJA,t:'Especie B'}],
+        series:[{c:AZUL,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:t=>{const q=Q[Math.round(t/(10*dt))];return `Tiempo ${num(t)}<br>Especie A: ${num(q[0],1)}<br>Especie B: ${num(q[1],1)}`}});
+      const A=v[0]>.05||igual&&entre, B=v[1]>.05||igual&&entre;
+      const que=A&&B?(modo==='si'||!entre?'Las dos especies coexisten.':'Comienzan justo en la frontera entre los dos resultados.')
+        :A||B?`${modo==='no'&&entre?'El resultado depende de las condiciones iniciales. Desde este punto g':'G'}ana la especie ${A?'A':'B'}.`:'Ninguna de las dos especies sobrevive.';
+      a.r.innerHTML=`${que}<br>Punto de abastecimiento: R₁ = ${num(S1,1)}, R₂ = ${num(S2,1)}. ${igual&&entre?'':`Los recursos terminan en R₁ = ${num(v[2],2)}, R₂ = ${num(v[3],2)}.`}`; };
+    c=controles(a.s,[{id:'S1',t:'Abastecimiento de R₁',min:0,max:L,paso:.1,ini:2,dec:1},{id:'S2',t:'Abastecimiento de R₂',min:0,max:L,paso:.1,ini:3,dec:1},
+      {id:'nA',t:'Población inicial de A',min:1,max:30,paso:1,ini:1},{id:'nB',t:'Población inicial de B',min:1,max:30,paso:1,ini:1}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&x<=L&&y>=0&&y<=L){c.el.S1.poner(x);c.el.S2.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 7, simulación 1: depredador y presa ---------- */
+{ const a=armar('sim-depredador');
+  if(a){ const R=.5, AL=.02, BE=.01, T=200, dt=.05;
+    const MOD={lv:{t:'Lotka-Volterra'},k:{t:'Denso-dependencia en la presa',k:1},h:{t:'Respuesta funcional',h:1},kh:{t:'Las dos cosas',k:1,h:1}};
+    let c, modo='lv';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(MOD).map(([k,e])=>`<label><input type="radio" name="depredador" value="${k}" ${k===modo?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const m=MOD[modo], {mu,V0,P0}=c.v, K=m.k?c.v.K:Infinity, h=m.h?c.v.h:0;
+      c.el.K.caja.hidden=!m.k; c.el.h.caja.hidden=!m.h;
+      const f=([v,p])=>{const n=AL*v/(1+AL*h*v); return [R*v*(1-v/K)-n*p,p*(BE/AL*n-mu)]};
+      const mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      const paso=y=>{ const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        return [0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); };
+      const Y=[[V0,P0]]; for(let i=1;i<=T/dt;i++){const y=paso(Y[i-1]);Y.push(y);if(y[0]>1e5||y[1]>1e5)break;}
+      const D=BE-mu*AL*h, Ve=D>0?mu/D:Infinity, iso=v=>R/AL*(1-v/K)*(1+AL*h*v), Pe=iso(Ve);
+      const vive=Ve<K, joroba=h>0?(K-1/(AL*h))/2:-1, crece=vive&&h>0&&(K===Infinity||Ve<joroba-1e-9);
+      const vs=Y.map(y=>y[0]), ps=Y.map(y=>y[1]), MAX=modo==='h'?Math.max(300,V0*1.5):600;
+      const X=Math.min(MAX,Math.max(isFinite(K)?K:0,isFinite(Ve)?Ve*1.6:0,V0,...vs)*1.08), Z=Math.min(MAX,Math.max(40,P0,...ps)*1.08);
+      const xs=Array.from({length:101},(_,i)=>i*Math.min(X,K)/100), fin=(Y.length-1)*dt;
+      g1.dibujar({x:[0,X],y:[0,Z],ejex:'Presas (V)',ejey:'Depredadores (P)',marcas:[...(vive&&Pe<=Z?[{x:Ve,y:Pe,lleno:!crece,c:modo==='lv'?'#bbb':undefined}]:[]),{x:V0,y:P0,c:VERDE}],
+        leyenda:[{c:AZUL,t:'Isoclina de la presa'},{c:NARANJA,raya:1,t:'Isoclina del depredador'}],
+        vert:isFinite(Ve)&&Ve<=X?[{x:Ve,c:NARANJA,raya:1,w:2.5}]:[],
+        series:[{c:AZUL,w:2.5,p:xs.map(v=>[v,iso(v)])},{c:'#222',w:1.4,p:Y.filter((_,i)=>i%4===0)}]});
+      const Q=Y.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.min(MAX,Math.max(X,Z))],ejex:'Tiempo',ejey:'Individuos',leyenda:[{c:AZUL,t:'Presas'},{c:NARANJA,t:'Depredadores'}],
+        series:[{c:AZUL,p:Q.map((y,i)=>[i*10*dt,y[0]])},{c:NARANJA,p:Q.map((y,i)=>[i*10*dt,y[1]])}],
+        info:t=>{const y=Q[Math.min(Q.length-1,Math.round(t/(10*dt)))];return t>fin+1?'Fuera de la gráfica':`Tiempo ${num(t)}<br>Presas: ${num(y[0],y[0]<10?1:0)}<br>Depredadores: ${num(y[1],y[1]<10?1:0)}`}});
+      const n=x=>num(x,x<.1?3:x<10?1:0); let que;
+      if(!isFinite(Ve))que='El depredador no puede vivir ni con un número infinito de presas: se demora demasiado manipulando cada una.';
+      else if(!vive)que=`El depredador desaparece. Necesita ${num(Ve)} presas para mantenerse y el ambiente solo soporta ${num(K)}.`;
+      else if(modo==='lv'){ const quieto=Math.abs(V0-Ve)<.5&&Math.abs(P0-R/AL)<.5;
+        que=quieto?'Las dos poblaciones están en equilibrio y no cambian.':`Ciclos neutrales: su tamaño depende de dónde comienzan. Las presas varían entre ${n(Math.min(...vs))} y ${n(Math.max(...vs))}, y los depredadores entre ${n(Math.min(...ps))} y ${n(Math.max(...ps))}.`; }
+      else if(modo==='h')que='El equilibrio es inestable. '+(Y.length<=T/dt?'Las presas aumentan tanto que los depredadores ya no las pueden controlar.':'Los ciclos son cada vez más amplios.');
+      else if(crece){ let y=Y[Y.length-1], lo=1e9, hi=0; for(let i=0;i<4e4;i++)y=paso(y); for(let i=0;i<8000;i++){y=paso(y);lo=Math.min(lo,y[0]);hi=Math.max(hi,y[0])}
+        que=`El equilibrio es inestable y el sistema llega a un ciclo límite, sin importar dónde comience. A largo plazo las presas varían entre ${n(lo)} y ${n(hi)}.${lo<1?' Con tan pocas presas, en la naturaleza sería fácil que alguna de las dos se extinguiera.':''}`; }
+      else que=`El sistema llega a un equilibrio estable con ${num(Ve)} presas y ${num(Pe)} depredadores.`;
+      a.r.innerHTML=que+(vive&&isFinite(Ve)?`<br>Isoclina del depredador: V = ${num(Ve,1)}.${modo==='kh'?(joroba>0?` Punto más alto de la isoclina de la presa: V = ${num(joroba,1)}.`:' La isoclina de la presa no tiene joroba.'):''}`:''); };
+    c=controles(a.s,[{id:'K',t:'Capacidad de carga (K)',min:40,max:300,paso:5,ini:90},{id:'h',t:'Tiempo de manipulación (h)',min:.2,max:2,paso:.1,ini:1,dec:1},
+      {id:'mu',t:'Mortalidad del depredador (μ)',min:.05,max:.45,paso:.01,ini:.2,dec:2},
+      {id:'V0',t:'Presas al comienzo',min:1,max:300,paso:1,ini:40},{id:'P0',t:'Depredadores al comienzo',min:1,max:150,paso:1,ini:15}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.V0.poner(x);c.el.P0.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 7, simulación 2: el teorema del valor marginal ---------- */
+{ const a=armar('sim-parche');
+  if(a){ const T=30; let c;
+    const g1=grafica(a.g,'Energía en cada parche'), g2=grafica(a.g,'Ganancia promedio, contando el viaje');
+    const pinta=()=>{ const {G,b,v,t}=c.v, g=x=>x<0?0:G*(1-Math.exp(-b*x)), tasa=x=>g(x)/(x+v);
+      let lo=0,hi=400; for(let i=0;i<100;i++){const m=(lo+hi)/2; G*b*Math.exp(-b*m)*(m+v)>g(m)?lo=m:hi=m;}
+      const op=(lo+hi)/2, xs=Array.from({length:201},(_,i)=>i*T/200), m=tasa(t);
+      g1.dibujar({x:[-20,T],y:[0,220],ejex:'Tiempo en el parche',ejey:'Energía (calorías)',vert:[{x:0}],marcas:[{x:t,y:g(t),lleno:1}],
+        leyenda:[{c:AZUL,t:'Energía acumulada'},{c:NARANJA,t:'Ganancia promedio (pendiente)'}],
+        series:[{c:AZUL,w:2.5,p:xs.map(x=>[x,g(x)])},{c:NARANJA,p:[[-v,0],[T,m*(T+v)]]}],
+        info:x=>x<0?`Viajando`:`Tiempo ${num(x,1)}<br>Energía: ${num(g(x))}`});
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,tasa(op)*1.2)],ejex:'Tiempo en el parche',ejey:'Calorías por minuto',marcas:[{x:t,y:m,lleno:1}],vert:op<=T?[{x:op,raya:1}]:[],
+        leyenda:[{c:NARANJA,t:'Ganancia promedio'},{c:GRIS,raya:1,t:'Tiempo óptimo'}],series:[{c:NARANJA,w:2.5,p:xs.map(x=>[x,tasa(x)])}],
+        info:x=>`Tiempo ${num(x,1)}<br>${num(tasa(x),2)} calorías por minuto`});
+      const dif=t-op, cerca=m/tasa(op)>.999;
+      a.r.innerHTML=`Si se queda ${num(t,1)} minutos en cada parche gana ${num(m,2)} calorías por minuto. En el momento de irse estaba ganando ${num(G*b*Math.exp(-b*t),2)}.<br>`
+        +(cerca?'Este es el tiempo óptimo: las dos cantidades son casi iguales.':dif<0?'Se va demasiado pronto: todavía está ganando más que el promedio.':'Se queda demasiado tiempo: ya está ganando menos que el promedio.')
+        +` La máxima ganancia posible es de ${num(tasa(op),2)}.`; };
+    c=controles(a.s,[{id:'t',t:'Tiempo en el parche (minutos)',min:.5,max:T,paso:.1,ini:20,dec:1},{id:'v',t:'Tiempo de viaje (minutos)',min:.5,max:20,paso:.5,ini:5,dec:1},
+      {id:'G',t:'Energía en cada parche (calorías)',min:40,max:200,paso:10,ini:100},{id:'b',t:'Rapidez con la que se agota',min:.05,max:.5,paso:.01,ini:.18,dec:2}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e);if(x>=0&&x<=T){c.el.t.poner(x);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 8, simulación 1: el lagópodo y su nemátodo ---------- */
+{ const a=armar('sim-gusanos');
+  if(a){ const A=1.8,B=1.05,C=.004,AL=.0003,LA=11,BE=.11,W=15, T0=160, T=40, dt=.005, NI=T/.1; let c;
+    const g1=grafica(a.g,'Aves'), g2=grafica(a.g,'Gusanos por ave');
+    const pinta=()=>{ const k=c.v.k, de=c.v.de/1e4, mu=1+c.v.tr, q=AL*(k+1)/k;
+      const f=([H,P,L])=>H<1e-6?[0,0,0]:[(A-B)*H-C*H*H-(AL+de)*P, BE*L*H-(mu+B+AL)*P-q*P*P/H, LA*P-W*L-BE*L*H];
+      const mas=(y,d,s)=>y.map((v,i)=>v+s*d[i]);
+      const paso=y=>{const p=f(y),r=f(mas(y,p,dt/2)),s=f(mas(y,r,dt/2)),u=f(mas(y,s,dt));return y.map((v,i)=>Math.max(1e-9,v+dt*(p[i]+2*r[i]+2*s[i]+u[i])/6))};
+      let y=[60,15000,8000]; for(let i=0;i<T0/dt;i++)y=paso(y);
+      const Y=[y]; for(let i=0;i<NI;i++){for(let j=0;j<20;j++)y=paso(y);Y.push(y)}
+      const g=y=>y[1]/y[0], hs=Y.map(y=>y[0]), gs=Y.map(g), m=Math.min(...hs), M=Math.max(...hs), G=Math.max(...gs), Hu=W*(mu+B+AL)/(BE*(LA-mu-B-AL));
+      const info=(fn,t,d)=>x=>{const v=fn(Y[Math.max(0,Math.min(NI,Math.round(x*10)))]);return `Año ${num(x,1)}<br>${t}: ${num(v,v<10?1:d)}`};
+      g1.dibujar({x:[0,T],y:[0,Math.max(100,M*1.1)],ejex:'Años',ejey:'Aves por km²',series:[{c:AZUL,w:2.5,p:Y.map((y,i)=>[i/10,y[0]])}],info:info(y=>y[0],'Aves',0)});
+      g2.dibujar({x:[0,T],y:[0,Math.max(500,G*1.1)],ejex:'Años',ejey:'Gusanos por ave',series:[{c:NARANJA,w:2.5,p:Y.map((y,i)=>[i/10,g(y)])}],info:info(g,'Gusanos por ave',0)});
+      const n=x=>num(x,x<10?1:0);
+      a.r.innerHTML=(G<1?(Hu>0?`El parásito desaparece. Necesita al menos ${num(Hu)} aves por km² para mantenerse y el ambiente solo soporta ${num((A-B)/C)}.`:'El parásito desaparece: los gusanos mueren antes de poder reemplazarse, sin importar cuántas aves haya.')
+        :M-m>.05*M?`Hay ciclos: las aves varían entre ${n(m)} y ${n(M)}, y los gusanos entre ${n(Math.min(...gs))} y ${n(G)} por ave.${m<2?' Con tan pocas aves, en la naturaleza la población se podría extinguir.':''}`
+        :`Las dos poblaciones llegan a un equilibrio, con cerca de ${num((m+M)/2)} aves y ${num(gs.reduce((s,x)=>s+x)/gs.length)} gusanos por ave.`)
+        +`<br>Sin gusanos habría ${num((A-B)/C)} aves por kilómetro cuadrado.`; };
+    c=controles(a.s,[{id:'k',t:'Parámetro de agregación (k)',min:.2,max:1.2,paso:.05,ini:1,dec:2},{id:'de',t:'Efecto en la reproducción (δ × 10 000)',min:0,max:6,paso:.5,ini:5,dec:1},
+      {id:'tr',t:'Tratamiento (mortalidad adicional de los gusanos por año)',min:0,max:10,paso:.25,ini:0,dec:2}],()=>pinta());
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 8, simulación 2: una epidemia ---------- */
+{ const a=armar('sim-epidemia');
+  if(a){ const T=300, dt=.1; let c, modo='sir';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['sir','La inmunidad dura para siempre (SIR)'],['sirs','La inmunidad se pierde (SIRS)']].map(([k,t])=>`<label><input type="radio" name="epidemia" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'La epidemia en el tiempo'), g2=grafica(a.g,'Susceptibles e infectados');
+    const pinta=()=>{ const {N,D,V,L}=c.v, b=c.v.b/1e4, nu=1/D, sirs=modo==='sirs', ga=sirs?1/L:0; c.el.L.caja.hidden=!sirs;
+      const S0=(N-1)*(1-V/100), R0=b*N/nu, Re=b*S0/nu, u=nu/b;
+      const f=([S,I])=>[-b*S*I+ga*(N-S-I), b*S*I-nu*I], mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      let y=[S0,1]; const Y=[y]; let inf=0;
+      for(let i=1;i<=T/dt;i++){const p=f(y),q=f(mas(y,p,dt/2)),r=f(mas(y,q,dt/2)),s=f(mas(y,r,dt)),z=y;
+        y=[0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*r[j]+s[j])/6)); inf+=dt*b*(z[0]*z[1]+y[0]*y[1])/2; Y.push(y);}
+      const Q=Y.filter((_,i)=>i%5===0), t=i=>i*5*dt, pico=Y.reduce((m,y,i)=>y[1]>Y[m][1]?i:m,0), fin=Y[Y.length-1];
+      g1.dibujar({x:[0,T],y:[0,N*1.05],ejex:'Días',ejey:'Individuos',leyenda:[{c:AZUL,t:'Susceptibles'},{c:NARANJA,t:'Infectados'},{c:VERDE,t:'Recuperados o vacunados'}],
+        series:[{c:AZUL,p:Q.map((y,i)=>[t(i),y[0]])},{c:VERDE,p:Q.map((y,i)=>[t(i),N-y[0]-y[1]])},{c:NARANJA,w:2.5,p:Q.map((y,i)=>[t(i),y[1]])}],
+        info:x=>{const y=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(5*dt))))];return `Día ${num(x)}<br>Susceptibles: ${num(y[0])}<br>Infectados: ${num(y[1])}<br>Recuperados o vacunados: ${num(N-y[0]-y[1])}`}});
+      g2.dibujar({x:[0,N*1.05],y:[0,Math.max(10,Y[pico][1]*1.15)],ejex:'Susceptibles (S)',ejey:'Infectados (I)',leyenda:[{c:'#222',t:'Camino de la epidemia'},{c:GRIS,raya:1,t:'ν/β'}],
+        vert:u<=N*1.05?[{x:u,raya:1}]:[],marcas:[{x:S0,y:1,c:VERDE}],series:[{c:'#222',w:1.8,p:Y.filter((_,i)=>i%2===0)}]});
+      const pc=100*(1-1/R0), eq=sirs&&N>u?ga*(N-u)/(nu+ga):0;
+      a.r.innerHTML=`R₀ = ${num(R0,2)}, y ν/β = ${num(u)} susceptibles.${V>0?` Con los vacunados, cada infectado contagia al comienzo a ${num(Re,2)}.`:''}<br>`
+        +(Re<=1?(sirs&&N>u&&V>0?'Al comienzo no hay epidemia, pero cuando los vacunados pierden la inmunidad la enfermedad puede volver.':'No hay epidemia: cada infectado contagia en promedio a uno o menos.')
+          :`Hay epidemia. El pico es el día ${num(pico*dt)}, con ${num(Y[pico][1])} infectados.`+(sirs?` A la larga la enfermedad se mantiene con cerca de ${num(eq,eq<10?1:0)} infectados.`
+            :fin[1]>1?' A los 300 días la epidemia todavía no ha terminado.':` En total se infectan ${num(inf+1)} individuos y ${num(fin[0])} susceptibles nunca se enferman.`))
+        +(R0>1&&Re>1&&!sirs?` Para evitarla hay que vacunar al ${num(Math.ceil(pc-1e-9))}%.`:''); };
+    c=controles(a.s,[{id:'N',t:'Tamaño de la población (N)',min:50,max:2000,paso:50,ini:1000},{id:'b',t:'Tasa de infección (β × 10 000, por día)',min:1,max:20,paso:.5,ini:5,dec:1},
+      {id:'D',t:'Duración de la infección (1/ν, días)',min:2,max:20,paso:1,ini:5},{id:'V',t:'Vacunados antes de la epidemia (%)',min:0,max:95,paso:1,ini:0},
+      {id:'L',t:'Duración de la inmunidad (1/γ, días)',min:10,max:200,paso:10,ini:60}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 1: mutualismo ---------- */
+{ const a=armar('sim-mutualismo');
+  if(a){ const c0=.005, h=50, T=200, dt=.05, TOPE=1e4; let c, modo='sat', ini=[30,60];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['sat','Los beneficios se saturan'],['lin','Los beneficios no tienen límite']].map(([k,t])=>`<label><input type="radio" name="mutualismo" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las poblaciones'), g2=grafica(a.g,'Las poblaciones en el tiempo');
+    const pinta=()=>{ const v=c.v, sat=modo==='sat'; for(const k of ['b1','b2'])c.el[k].caja.hidden=!sat; for(const k of ['a21','a12'])c.el[k].caja.hidden=sat;
+      const g=sat?[n=>v.b1*n/(h+n),n=>v.b2*n/(h+n)]:[n=>c0*v.a21*n,n=>c0*v.a12*n], r=[v.r1,v.r2];
+      const iso=[n=>(r[0]+g[0](n))/c0, n=>(r[1]+g[1](n))/c0];
+      const f=([x,y])=>[x*(r[0]-c0*x+g[0](y)), y*(r[1]-c0*y+g[1](x))], mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      let y=ini.slice(); const Y=[y]; let sin=false;
+      for(let i=1;i<=T/dt;i++){const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        y=[0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); Y.push(y); if(Math.max(...y)>TOPE){sin=true;break;}}
+      // Cruces de las isoclinas: raíces de N1 = iso1(iso2(N1))
+      const eq=[], F=x=>{const m=iso[1](x);return m<0?NaN:iso[0](m)-x}, mx=3000; let x0=.013,f0=F(x0);
+      for(let x=.513;x<=mx;x+=.5){const f1=F(x);
+        if(f0*f1<0){let l=x0,u=x;for(let k=0;k<40;k++){const m=(l+u)/2;if(F(l)*F(m)<=0)u=m;else l=m}
+          const n=(l+u)/2; eq.push({x:n,y:iso[1](n),est:f0>0});} x0=x;f0=f1;}
+      const est=eq.find(e=>e.est), k=r.map(q=>Math.max(0,q/c0));
+      let M=sat?Math.max(60,...ini,...(est?[est.x,est.y]:[]),...k)*1.25:Math.max(100,...ini,...(est?[est.x,est.y]:[400]),...k)*1.25; M=Math.min(M,4000);
+      const pts=[...Array(161)].map((_,i)=>i*M/160), m=[...eq.map(e=>({x:e.x,y:e.y,lleno:e.est}))];
+      // Equilibrios en los ejes: estables si la especie ausente no puede invadir
+      if(r[0]<0&&r[1]<0)m.push({x:0,y:0,lleno:1});
+      if(r[0]>0&&r[1]+g[1](k[0])<0)m.push({x:k[0],y:0,lleno:1}); if(r[1]>0&&r[0]+g[0](k[1])<0)m.push({x:0,y:k[1],lleno:1});
+      g1.dibujar({x:[0,M],y:[0,M],ejex:'Especie 1 (N₁)',ejey:'Especie 2 (N₂)',leyenda:[{c:AZUL,t:'Isoclina de la especie 1'},{c:NARANJA,raya:1,t:'Isoclina de la especie 2'}],
+        series:[{c:AZUL,p:pts.map(n=>[iso[0](n),n])},{c:NARANJA,raya:1,p:pts.map(n=>[n,iso[1](n)])},{c:'#222',w:1.6,p:Y.filter((_,i)=>i%4===0)}],marcas:[...m,{x:ini[0],y:ini[1],c:VERDE}]});
+      const t2=sin?(Y.length-1)*dt:T, Q=Y.filter((_,i)=>i%10===0), top=sin?M*2:Math.max(...Q.map(q=>Math.max(...q)))*1.1;
+      g2.dibujar({x:[0,t2],y:[0,top],ejex:'Tiempo',ejey:'Número de individuos',leyenda:[{c:AZUL,t:'Especie 1'},{c:NARANJA,raya:1,t:'Especie 2'}],
+        series:[{c:AZUL,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,raya:1,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:x=>{const q=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(10*dt))))];return `Tiempo ${num(x)}<br>Especie 1: ${num(q[0])}<br>Especie 2: ${num(q[1])}`}});
+      const fin=Y[Y.length-1], tipo=r.map(q=>q<0?'obligatorio':'facultativo'), sola=r.map(q=>num(Math.max(0,q/c0)));
+      a.r.innerHTML=`El mutualismo es ${tipo[0]} para la especie 1 y ${tipo[1]} para la especie 2. Solas llegarían a ${sola[0]} y ${sola[1]} individuos.${sat?'':` α₁₂α₂₁ = ${num(v.a12*v.a21,2)}.`}<br>`
+        +(sin?'Las dos poblaciones crecen sin límite.':fin[0]<1&&fin[1]<1?'Las dos especies se extinguen.'+(est?` Con poblaciones iniciales más grandes llegarían a ${num(est.x)} y ${num(est.y)}.`:' No hay ningún equilibrio donde puedan vivir juntas.')
+          :fin[0]<1||fin[1]<1?`Solo sobrevive la especie ${fin[0]<1?2:1}.`:`Juntas llegan a ${num(fin[0])} y ${num(fin[1])} individuos.`)
+        +(!sin&&eq.some(e=>!e.est)?' El punto blanco es un equilibrio inestable: marca el umbral.':''); };
+    c=controles(a.s,[{id:'r1',t:'Tasa de crecimiento de la especie 1 sola (r₁)',min:-.5,max:.5,paso:.05,ini:.2,dec:2},{id:'r2',t:'Tasa de crecimiento de la especie 2 sola (r₂)',min:-.5,max:.5,paso:.05,ini:.2,dec:2},
+      {id:'b1',t:'Beneficio máximo para la especie 1 (b₁)',min:0,max:1.5,paso:.05,ini:1,dec:2},{id:'b2',t:'Beneficio máximo para la especie 2 (b₂)',min:0,max:1.5,paso:.05,ini:1,dec:2},
+      {id:'a21',t:'Efecto de la especie 2 sobre la 1 (α₂₁)',min:0,max:2,paso:.05,ini:.5,dec:2},{id:'a12',t:'Efecto de la especie 1 sobre la 2 (α₁₂)',min:0,max:2,paso:.05,ini:.5,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    g1.svg.style.cursor='crosshair'; g1.svg.addEventListener('click',e=>{ini=[Math.max(1,g1.valorX(e)),Math.max(1,g1.valorY(e))];pinta()});
+    a.fin(()=>{ini=[30,60];c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 2: módulos de tres especies ---------- */
+{ const a=armar('sim-modulos');
+  if(a){ const T=400, T0=200, dt=.05, be=.5; let c, modo='apa';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['apa','Competencia aparente'],['cas','Cascada trófica'],['cla','Depredador clave']].map(([k,t])=>`<label><input type="radio" name="modulos" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Las poblaciones en el tiempo'), g2=grafica(a.g,'Abundancia antes y después');
+    const ver={apa:['r1','r2','a1','a2'],cas:['K','aV','mu'],cla:['p1','p2','c12','mu']};
+    const noms={apa:['Presa 1','Presa 2','Depredador'],cas:['Plantas','Herbívoros','Depredadores'],cla:['Presa 1','Presa 2','Depredador']};
+    const cols={apa:[AZUL,NARANJA,GRIS],cas:[VERDE,AZUL,NARANJA],cla:[AZUL,NARANJA,GRIS]}, ray={apa:[0,1,0],cas:[0,0,1],cla:[0,1,0]};
+    const pinta=()=>{ const v=c.v; for(const k in c.el)c.el[k].caja.hidden=!ver[modo].includes(k);
+      const mu=modo==='apa'?.3:v.mu;
+      const f=modo==='apa'?y=>[v.r1*y[0]*(1-y[0]/100)-v.a1*y[0]*y[2], v.r2*y[1]*(1-y[1]/100)-v.a2*y[1]*y[2], y[2]*(be*(v.a1*y[0]+v.a2*y[1])-mu)]
+        :modo==='cas'?y=>[.8*y[0]*(1-y[0]/v.K)-.02*y[0]*y[1], y[1]*(be*.02*y[0]-.2-v.aV*y[2]), y[2]*(be*v.aV*y[1]-mu)]
+        :y=>[.5*y[0]*(100-y[0]-.7*y[1])/100-v.p1*y[0]*y[2], .5*y[1]*(80-y[1]-v.c12*y[0])/80-v.p2*y[1]*y[2], y[2]*(be*(v.p1*y[0]+v.p2*y[1])-mu)];
+      const mas=(y,d,s)=>y.map((q,j)=>q+s*d[j]);
+      let y=modo==='apa'?[0,30,10]:modo==='cas'?[v.K*.6,10,5]:[30,30,10]; const Y=[y]; let antes; const N=T/dt, N0=T0/dt;
+      for(let i=1;i<=N;i++){ if(i===N0){antes=[0,1,2].map(j=>{let s=0;for(let k=N0-1000;k<N0;k++)s+=Y[k][j];return s/1000}); y=y.slice(); if(modo==='apa')y[0]=2; else y[2]=0;}
+        const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        y=y.map((z,j)=>Math.max(0,z+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); if(y[1]<1e-3&&modo!=='cas')y[1]=0; Y.push(y);}
+      const desp=[0,1,2].map(j=>{let s=0;for(let k=N-1000;k<N;k++)s+=Y[k][j];return s/1000}), Q=Y.filter((_,i)=>i%10===0);
+      const n=noms[modo],C=cols[modo],ra=ray[modo], top=Math.max(20,...Q.map(q=>Math.max(...q)))*1.08;
+      g1.dibujar({x:[0,T],y:[0,top],ejex:'Tiempo',ejey:'Número de individuos',vert:[{x:T0,raya:1}],leyenda:n.map((t,j)=>({t,c:C[j],raya:ra[j]})),
+        series:n.map((_,j)=>({c:C[j],raya:ra[j],p:Q.map((q,i)=>[i*10*dt,q[j]])})),
+        info:x=>{const q=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(10*dt))))];return `Tiempo ${num(x)}<br>`+n.map((t,j)=>`${t}: ${num(q[j])}`).join('<br>')}});
+      barras(n,C,antes,desp);
+      const vive=x=>x>=.5;
+      let m='';
+      if(modo==='apa'){ const R=[v.r1/v.a1,v.r2/v.a2];
+        m=`La presa 1 soporta hasta r₁/α₁ = ${num(R[0])} depredadores, y la presa 2 hasta r₂/α₂ = ${num(R[1])}.<br>`
+          +(!vive(desp[0])?`La presa 1 no logra establecerse, pues la presa 2 ya mantiene ${num(antes[2])} depredadores.`:vive(desp[1])?`Las dos presas sobreviven, pero la presa 2 pasa de ${num(antes[1])} a ${num(desp[1])} individuos sin que haya competencia entre ellas.`
+            :`Con la presa 1 los depredadores pasan de ${num(antes[2])} a ${num(desp[2])} y la presa 2 se extingue, aunque las dos presas no compiten.`); }
+      else if(modo==='cas'){ const niv=vive(antes[2])?3:vive(antes[1])?2:1;
+        m=niv===3?`Con tres niveles hay ${num(antes[0])} plantas y ${num(antes[1])} herbívoros. Sin depredadores los herbívoros llegan a ${num(desp[1])} y las plantas ${desp[0]<antes[0]?'disminuyen':'pasan'} a ${num(desp[0])}.`
+          :niv===2?'El ambiente no es suficientemente productivo para mantener depredadores. Eliminarlos no cambia nada.':'El ambiente no es suficientemente productivo para mantener herbívoros. Solo hay plantas.'; }
+      else { const d=j=>vive(desp[j]), A=[0,1].filter(j=>vive(antes[j])), D=[0,1].filter(d);
+        const q=x=>x.length===2?'las dos presas coexisten':x.length?`solo sobrevive la presa ${x[0]+1}`:'no sobrevive ninguna presa';
+        m=`Con el depredador ${q(A)}. Sin él ${q(D)}.<br>`+(!vive(antes[2])?'El depredador no logra mantenerse con estos valores.':A.length>D.length?'En este caso es un depredador clave: permite que haya más especies.':A.length<D.length?'En este caso el depredador disminuye el número de especies.':'En este caso el depredador no cambia el número de presas.'); }
+      a.r.innerHTML=m; };
+    function barras(n,C,p,q){ const M=Math.max(20,...p,...q)*1.15;
+      const s=g2.svg, W=s.clientWidth||300, H=260, i=52, b=40, ey=v=>H-b-v/M*(H-b-8), an=(W-i-12)/3;
+      let h=''; const e=marcas(0,M,5); for(const v of e.m)h+=`<line x1="${i}" x2="${W-12}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,e.d)}</text>`;
+      n.forEach((t,j)=>{ const x=i+an*j, w=an*.3; [[p[j],.17,.4],[q[j],.53,1]].forEach(([v,d,o])=>{h+=`<rect x="${x+an*d}" width="${w}" y="${ey(v)}" height="${Math.max(0,ey(0)-ey(v))}" fill="${C[j]}" fill-opacity="${o}"/><text x="${x+an*d+w/2}" y="${ey(v)-4}" text-anchor="middle">${num(v)}</text>`});
+        h+=`<text x="${x+an/2}" y="${H-b+16}" text-anchor="middle">${t}</text>`; });
+      h+=`<line x1="${i}" x2="${W-12}" y1="${ey(0)}" y2="${ey(0)}" stroke="#999"/><text x="${(i+W-12)/2}" y="${H-5}" text-anchor="middle">Barra clara: antes; barra oscura: después</text><text transform="translate(11 ${(H-b+8)/2}) rotate(-90)" text-anchor="middle">Número de individuos</text>`;
+      s.innerHTML=h; }
+    c=controles(a.s,[{id:'r1',t:'Tasa de crecimiento de la presa 1 (r₁)',min:.1,max:1,paso:.05,ini:.8,dec:2},{id:'r2',t:'Tasa de crecimiento de la presa 2 (r₂)',min:.1,max:1,paso:.05,ini:.4,dec:2},
+      {id:'a1',t:'Encuentro con la presa 1 (α₁)',min:.01,max:.05,paso:.002,ini:.02,dec:3},{id:'a2',t:'Encuentro con la presa 2 (α₂)',min:.01,max:.05,paso:.002,ini:.02,dec:3},
+      {id:'K',t:'Capacidad de carga de las plantas (K)',min:10,max:150,paso:5,ini:80},{id:'aV',t:'Encuentro entre depredador y herbívoro (α)',min:.01,max:.05,paso:.002,ini:.02,dec:3},
+      {id:'p1',t:'Encuentro con la presa 1 (α₁)',min:.002,max:.02,paso:.001,ini:.01,dec:3},{id:'p2',t:'Encuentro con la presa 2 (α₂)',min:.002,max:.02,paso:.001,ini:.005,dec:3},
+      {id:'c12',t:'Competencia de la presa 1 sobre la 2 (α₁₂)',min:0,max:1.5,paso:.05,ini:.9,dec:2},{id:'mu',t:'Mortalidad del depredador (μ)',min:.05,max:.4,paso:.01,ini:.15,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    new ResizeObserver(()=>pinta()).observe(g2.svg.parentNode);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 3: la pregunta de May ---------- */
+{ const a=armar('sim-may');
+  if(a){ const T=12, h=.05; let c, modo='azar', sem=7, espera;
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['azar','Al azar'],['dep','Depredador y presa'],['com','Competencia'],['mut','Mutualismo']].map(([k,t])=>`<label><input type="radio" name="may" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Distancia de cada especie a su equilibrio'), g2=grafica(a.g,'Comunidades estables de cada 10');
+    const azar=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    // Comunidad al azar, guardada como lista de enlaces
+    function comunidad(S,C,sg,u){ const I=[],J=[],M=[], z=()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u())*sg;
+      for(let i=0;i<S;i++)for(let j=0;j<i;j++)if(u()<C){ let p=z(),q=z();
+        if(modo!=='azar'){p=Math.abs(p);q=Math.abs(q)} if(modo==='com'){p=-p;q=-q} if(modo==='dep'){if(u()<.5)p=-p;else q=-q}
+        I.push(i,j);J.push(j,i);M.push(p,q);}
+      return {S,I:Int16Array.from(I),J:Int16Array.from(J),M:Float64Array.from(M)}; }
+    const der=(k,x)=>{const d=new Float64Array(k.S);for(let i=0;i<k.S;i++)d[i]=-x[i];for(let e=0;e<k.M.length;e++)d[k.I[e]]+=k.M[e]*x[k.J[e]];return d};
+    const paso=(k,x,h)=>{const m=(d,s)=>x.map((v,i)=>v+s*d[i]),p=der(k,x),q=der(k,m(p,h/2)),r=der(k,m(q,h/2)),s=der(k,m(r,h));return x.map((v,i)=>v+h*(p[i]+2*q[i]+2*r[i]+s[i])/6)};
+    const norma=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0));
+    // Estable si la perturbación termina disminuyendo (tasa promedio en la segunda mitad)
+    function tasa(k,u){ let x=Float64Array.from({length:k.S},()=>u()-.5), l=0; const h=.25,n=240;
+      for(let i=0;i<n;i++){x=paso(k,x,h);const m=norma(x);if(i>=n/2)l+=Math.log(m);x=x.map(v=>v/m);} return l/(n/2*h); }
+    const curva=()=>{ const {C,s}=c.v, lim=1/(s*s*C), p=[], sp=[5,10,20,30,40,50,60,70,80];
+      for(const S of sp){const u=azar(sem*1000+S);let n=0;for(let i=0;i<10;i++)if(tasa(comunidad(S,C,s,u),u)<0)n++;p.push([S,n]);}
+      g2.dibujar({x:[0,82],y:[0,10.5],ejex:'Número de especies (S)',ejey:'Comunidades estables',leyenda:[{c:AZUL,t:'Estables de cada 10'},{c:GRIS,raya:1,t:'Límite de May (al azar)'}],
+        vert:[...(lim<82?[{x:lim,raya:1}]:[]),{x:c.v.S,c:VERDE,w:2}],series:[{c:AZUL,p,puntos:1}],info:x=>{const q=p.reduce((m,e)=>Math.abs(e[0]-x)<Math.abs(m[0]-x)?e:m);return `${q[0]} especies<br>${q[1]} de 10 estables`}}); };
+    const pinta=()=>{ const {S,C,s}=c.v, u=azar(sem), k=comunidad(S,C,s,u), v=azar(sem+99), l=tasa(k,v);
+      let x=Float64Array.from({length:S},()=>(v()-.5)*2); const X=[x], n=T/h; for(let i=1;i<=n;i++){x=paso(k,x,h);X.push(x);}
+      const P=[AZUL,NARANJA,VERDE,MORADO,GRIS];
+      g1.dibujar({x:[0,T],y:[-2,2],ejex:'Tiempo',ejey:'Distancia al equilibrio',series:[...Array(S)].map((_,i)=>({c:P[i%5],w:1,p:X.filter((_,j)=>j%2===0).map((q,j)=>[j*2*h,q[i]])}))});
+      const m=s*Math.sqrt(S*C);
+      a.r.innerHTML=`Esta comunidad es <strong>${l<0?'estable':'inestable'}</strong>: ${l<0?'la perturbación termina por desaparecer.':'la perturbación crece y las especies se alejan del equilibrio.'}<br>σ√(SC) = ${num(m,2)}. Según el criterio de May, una comunidad grande al azar es estable si este valor es menor que 1.`;
+      clearTimeout(espera); espera=setTimeout(curva,150); };
+    c=controles(a.s,[{id:'S',t:'Número de especies (S)',min:3,max:80,paso:1,ini:20},{id:'C',t:'Conectancia (C)',min:.05,max:1,paso:.05,ini:.3,dec:2},{id:'s',t:'Fuerza de las interacciones (σ)',min:.05,max:.6,paso:.05,ini:.25,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{sem=7;c.reiniciar()});
+    const b=document.createElement('button'); b.type='button'; b.textContent='Otra comunidad'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
+    pinta(); } }
+
+/* ---------- Capítulo 10, simulación 1: metapoblación ---------- */
+{ const a=armar('sim-metapoblacion');
+  if(a){ const T=200, TD=100; let c, modo='interna', sem=3;
+    const azar=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['lluvia','Lluvia de propágulos'],['interna','Colonización interna'],['rescate','Lluvia y efecto rescate'],['ambos','Colonización interna y rescate']].map(([k,t])=>`<label><input type="radio" name="metapoblacion" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Los fragmentos'), g2=grafica(a.g,'Fragmentos ocupados en el tiempo');
+    const pinta=()=>{ const v=c.v, N=v.N, r=azar(sem*7919+N), h=1-v.d/100;
+      const pi=f=>modo==='interna'||modo==='ambos'?v.i*f:v.i, pe=f=>modo==='rescate'||modo==='ambos'?v.e*(1-f):v.e;
+      // Posición de los fragmentos: una cuadrícula con algo de desorden
+      const col=Math.ceil(Math.sqrt(N*1.3)), fil=Math.ceil(N/col), pos=[...Array(N)].map((_,k)=>[(k%col+.5+(r()-.5)*.5)/col,(Math.floor(k/col)+.5+(r()-.5)*.5)/fil,.7+.5*r()]);
+      const orden=pos.map((_,k)=>[r(),k]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]), nd=Math.round(N*v.d/100), destr=new Set(orden.slice(0,nd));
+      let oc=pos.map((_,k)=>orden.indexOf(k)%2===0), F=oc.filter(Boolean).length/N; const H=[oc], P=[F], Q=[F]; let q=F;
+      for(let t=1;t<=T;t++){ const f=P[t-1], ci=pi(f), ce=pe(f), D=t>=TD;
+        oc=oc.map((o,k)=>D&&destr.has(k)?false:o?r()>=ce:r()<ci); H.push(oc); P.push(oc.filter(Boolean).length/N);
+        const hh=D?1-nd/N:1; if(t===TD)q*=hh; q=Math.max(0,Math.min(hh,q+pi(q)*(hh-q)-pe(q)*q)); Q.push(q); }
+      const W=g1.svg.clientWidth, Al=260; if(W){ const R=Math.min(W/col,(Al-10)/fil)*.36, y=v.t;
+        g1.svg.innerHTML=pos.map(([x,z,k],j)=>{const X=(6+x*(W-12)).toFixed(1),Y=(5+z*(Al-10)).toFixed(1);
+          return y>=TD&&destr.has(j)?`<path d="M${X-4} ${Y-4}l8 8m0 -8l-8 8" stroke="#aaa" stroke-width="1.6"/>`:`<circle cx="${X}" cy="${Y}" r="${(R*k).toFixed(1)}" fill="${H[y][j]?AZUL:'#fff'}" stroke="#333" stroke-width="1.2"/>`}).join('');
+        g1.svg.setAttribute('aria-label',`Mapa de los fragmentos en el año ${y}: ${Math.round(P[y]*N)} ocupados de ${N}`); }
+      const ley=g1.svg.parentNode.querySelector('.leyenda'); ley.innerHTML=`<span>Año ${v.t}. Azul: ocupado; blanco: desocupado${nd&&v.t>=TD?'; ×: destruido':''}</span>`;
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Años',ejey:'Proporción ocupada',leyenda:[{c:AZUL,t:'Simulación'},{c:NARANJA,raya:1,t:'Predicción del modelo'}],
+        vert:[...(nd?[{x:TD,raya:1}]:[]),{x:v.t,c:'#ccc'}],series:[{c:AZUL,w:1.8,p:P.map((f,t)=>[t,f])},{c:NARANJA,raya:1,p:Q.map((f,t)=>[t,f])}],
+        info:x=>{const t=Math.max(0,Math.min(T,Math.round(x)));return `Año ${t}<br>Ocupados: ${num(P[t]*N)} de ${N}<br>Predicción: ${num(Q[t]*N,1)}`}});
+      const ext=P.findIndex(f=>f===0), med=P.slice(151).reduce((x,y)=>x+y,0)/50, sinp=modo==='interna'||modo==='ambos';
+      a.r.innerHTML=(sinp&&ext>0?`La metapoblación se extinguió en el año ${ext}${nd&&ext>=TD?`, ${ext-TD} años después de la destrucción`:''}.`:`En los últimos 50 años estuvo ocupado en promedio el ${num(med*100)}% de los fragmentos originales.`)
+        +` El modelo predice ${num(Q[T]*100)}% en el año ${T}${nd?`; quedan ${N-nd} de los ${N} fragmentos`:''}.`; };
+    c=controles(a.s,[{id:'N',t:'Número de fragmentos (N)',min:10,max:100,paso:10,ini:50},{id:'i',t:'Colonización (pᵢ o i)',min:0,max:1,paso:.05,ini:.5,dec:2},
+      {id:'e',t:'Extinción (pₑ o e)',min:0,max:1,paso:.05,ini:.2,dec:2},{id:'d',t:'Fragmentos destruidos en el año 100 (%)',min:0,max:90,paso:5,ini:0},{id:'t',t:'Año que muestra el mapa',min:0,max:T,paso:1,ini:T}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{sem=3;c.reiniciar()});
+    const b=document.createElement('button'); b.type='button'; b.textContent='Repetir con otro azar'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
+    new ResizeObserver(()=>pinta()).observe(g1.svg.parentNode);
+    pinta(); } }
+
+/* ---------- Capítulo 10, simulación 2: dos islas ---------- */
+{ const a=armar('sim-islas');
+  if(a){ const K=100, T=50; let c;
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['blanco','Efecto blanco'],['rescate','Efecto rescate']].map(([k,t])=>`<label><input type="checkbox" value="${k}"> ${t}</label>`).join('');
+    a.s.append(fs); const [bl,re]=fs.querySelectorAll('input');
+    const g1=grafica(a.g,'Colonización y extinción'), g2=grafica(a.g,'Las especies en el tiempo');
+    const pinta=()=>{ const v=c.v, C=[AZUL,NARANJA];
+      // I baja con la distancia y E con el área; los dos efectos cambian una tasa cada uno
+      const L=[[v.A1,v.D1],[v.A2,v.D2]].map(([A,D])=>{ const I=20*Math.exp(-D/100)*(bl.checked?(A/10)**.4:1), E=60*A**-.5*(re.checked?1-.9*Math.exp(-D/100):1);
+        return {I,E,S:K*I/(I+E),T:I*E/(I+E),k:(I+E)/K}; });
+      const M=Math.max(...L.flatMap(l=>[l.I,Math.min(l.E,l.T*4)]))*1.1;
+      g1.dibujar({x:[0,K],y:[0,M],ejex:'Especies en la isla (S)',ejey:'Especies por año',leyenda:[{c:AZUL,t:'Isla 1'},{c:NARANJA,raya:1,t:'Isla 2'}],
+        series:L.flatMap((l,j)=>[{c:C[j],raya:j,p:[[0,l.I],[K,0]]},{c:C[j],raya:j,p:[[0,0],[K,l.E]]}]),marcas:L.map((l,j)=>({x:l.S,y:l.T,c:C[j],lleno:1})),
+        info:x=>`${num(x)} especies<br>`+L.map((l,j)=>`Isla ${j+1}: llegan ${num(l.I*(1-x/K),1)}, se extinguen ${num(l.E*x/K,1)}`).join('<br>')});
+      const Y=l=>t=>l.S*(1-Math.exp(-l.k*t));
+      g2.dibujar({x:[0,T],y:[0,K],ejex:'Años',ejey:'Número de especies',leyenda:[{c:AZUL,t:'Isla 1'},{c:NARANJA,raya:1,t:'Isla 2'}],
+        series:L.map((l,j)=>({c:C[j],raya:j,p:[...Array(101)].map((_,i)=>[i*T/100,Y(l)(i*T/100)])})),info:t=>`Año ${num(t)}<br>Isla 1: ${num(Y(L[0])(t))}<br>Isla 2: ${num(Y(L[1])(t))}`});
+      a.r.innerHTML=L.map((l,j)=>`Isla ${j+1}: ${num(l.S)} especies en el equilibrio, recambio de ${num(l.T,1)} especies por año; llega al 90% de su equilibrio en ${num(Math.log(10)/l.k)} años.`).join('<br>'); };
+    const km=x=>num(x)+' km', km2=x=>num(x)+' km²';
+    c=controles(a.s,[{id:'A1',t:'Área de la isla 1',min:1,max:100,paso:1,ini:50,ver:km2},{id:'A2',t:'Área de la isla 2',min:1,max:100,paso:1,ini:5,ver:km2},
+      {id:'D1',t:'Distancia de la isla 1 al continente',min:0,max:300,paso:10,ini:100,ver:km},{id:'D2',t:'Distancia de la isla 2 al continente',min:0,max:300,paso:10,ini:100,ver:km}],()=>pinta());
+    fs.addEventListener('change',()=>pinta());
+    a.fin(()=>{bl.checked=re.checked=false;c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 2, simulación 1: ajustar una recta ---------- */
+{ const a=armar('sim-recta');
+  if(a){ const X=[7,10.5,15,20,25,29], Y=[53,99,146,199,300,380], n=X.length; let c;
+    const mx=X.reduce((p,q)=>p+q)/n, my=Y.reduce((p,q)=>p+q)/n, A=X.reduce((s,x,i)=>s+(x-mx)*(Y[i]-my),0)/X.reduce((s,x)=>s+(x-mx)**2,0), B=my-A*mx;
+    const sc=(a,b)=>X.reduce((s,x,i)=>s+(Y[i]-a*x-b)**2,0), signo=b=>(b<0?'− ':'+ ')+num(Math.abs(b),1);
+    const fs=document.createElement('fieldset'); fs.innerHTML='<label><input type="checkbox"> Mostrar la mejor recta</label>'; a.s.append(fs); const ver=fs.querySelector('input');
+    const g=grafica(a.g,'Consumo de oxígeno y temperatura'), g2=grafica(a.g,'Suma de cuadrados según a y b');
+    // Curvas de igual suma de cuadrados: elipses alrededor de la mejor recta
+    const Sx=X.reduce((s,x)=>s+(x-mx)**2,0), S2=X.reduce((s,x)=>s+x*x,0), NIV=[200,100,50,20,5], TONO=['#e6f0fc','#c9dff8','#a3c8f3','#76a9ea','#4a86d8'];
+    const elipse=k=>{const r=Math.sqrt(k*1000-sc(A,B));return [...Array(121)].map((_,i)=>{const t=i*Math.PI/60,d=r*Math.cos(t)/Math.sqrt(Sx);return [A+d,B+r*Math.sin(t)/Math.sqrt(n)-mx*d]})};
+    const pinta=()=>{ const {a:p,b:q}=c.v;
+      g.dibujar({x:[0,35],y:[-50,450],ejex:'Temperatura (°C)',ejey:'Consumo de oxígeno',leyenda:[{c:AZUL,t:'Su recta'},...(ver.checked?[{c:NARANJA,raya:1,t:'Mejor recta'}]:[])],
+        series:[...X.map((x,i)=>({c:'#aaa',w:1.5,p:[[x,Y[i]],[x,p*x+q]]})),{c:AZUL,p:[[0,q],[35,35*p+q]]},...(ver.checked?[{c:NARANJA,raya:1,p:[[0,B],[35,35*A+B]]}]:[])],
+        marcas:X.map((x,i)=>({x,y:Y[i],c:'#222',lleno:1})),info:x=>`${num(x,1)} °C<br>Su recta predice ${num(p*x+q)}`});
+      g2.dibujar({x:[0,25],y:[-150,150],ejex:'Pendiente (a)',ejey:'Consumo a 0 °C (b)',leyenda:[{c:TONO[3],t:'En miles; centro: menos de 5'}],
+        series:NIV.map((k,i)=>({c:'#fff',w:1,f:TONO[i],p:elipse(k)})),textos:NIV.slice(0,4).map(k=>({x:A+Math.sqrt((k*1000-sc(A,B))/S2),y:B,t:k})),
+        marcas:[...(ver.checked?[{x:A,y:B,c:NARANJA}]:[]),{x:p,y:q,c:AZUL}]});
+      a.r.innerHTML=`Su recta: O = ${num(p,1)} T ${signo(q)}. Suma de cuadrados: ${num(sc(p,q))}.`+(p>0&&q<0?` Predice un consumo negativo por debajo de ${num(-q/p,1)} °C.`:'')
+        +(ver.checked?`<br>Mejor recta: O = ${num(A,1)} T ${signo(B)}. Suma de cuadrados: ${num(sc(A,B))}.`:''); };
+    c=controles(a.s,[{id:'a',t:'Pendiente (a)',min:0,max:25,paso:.5,ini:8,dec:1},{id:'b',t:'Consumo a 0 °C (b)',min:-150,max:150,paso:5,ini:0}],()=>pinta());
+    g2.svg.style.cursor='pointer'; g2.svg.addEventListener('click',e=>{const x=g2.valorX(e),y=g2.valorY(e);if(x>=0&&x<=25&&y>=-150&&y<=150){c.el.a.poner(x);c.el.b.poner(y);pinta()}});
+    ver.addEventListener('change',()=>pinta()); a.fin(()=>{ver.checked=false;c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 2, simulación 2: aprender de los datos ---------- */
+{ const a=armar('sim-bayes');
+  if(a){ const D=[1,1,1,0,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1], M=400; let c, modo='nada';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['nada','No sabemos nada'],['raras','Son raras'],['comunes','Son comunes']].map(([k,t])=>`<label><input type="radio" name="bayes" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Lo que sabemos de p'), g2=grafica(a.g,'Después de cada isla'), P=[...Array(M)].map((_,i)=>(i+.5)/M);
+    // Densidad proporcional a p^(u-1) (1-p)^(v-1), calculada en una cuadrícula
+    const dens=(u,v)=>{const l=P.map(p=>(u-1)*Math.log(p)+(v-1)*Math.log(1-p)), m=Math.max(...l), w=l.map(x=>Math.exp(x-m)), s=w.reduce((x,y)=>x+y,0); return w.map(x=>x/s*M)};
+    const res=(u,v)=>{const d=dens(u,v); let s=0,lo=null,hi=null; d.forEach((x,i)=>{s+=x/M; if(lo===null&&s>=.025)lo=P[i]; if(hi===null&&s>=.975)hi=P[i]}); return [u/(u+v),lo,hi]};
+    const pinta=()=>{ const {n,f}=c.v, m=modo==='raras'?.2:.8, [u,v]=modo==='nada'?[1,1]:[m*f,(1-m)*f]; c.el.f.caja.hidden=modo==='nada';
+      const si=k=>D.slice(0,k).reduce((x,y)=>x+y,0), k=si(n), pre=dens(u,v), pos=dens(u+k,v+n-k), R=[...Array(n+1)].map((_,j)=>res(u+si(j),v+j-si(j))), r=R[n];
+      g1.dibujar({x:[0,1],y:[0,Math.max(2,...pre,...pos)*1.08],ejex:'Proporción de islas con lagartijas (p)',ejey:'Densidad',leyenda:[{c:NARANJA,raya:1,t:'Previa'},{c:AZUL,t:'Posterior'}],
+        series:[{c:NARANJA,raya:1,p:P.map((p,i)=>[p,pre[i]])},{c:AZUL,p:P.map((p,i)=>[p,pos[i]])}]});
+      g2.dibujar({x:[0,19],y:[0,1],ejex:'Islas estudiadas',ejey:'p',leyenda:[{c:AZUL,t:'Promedio e intervalo del 95%'}],
+        series:[...R.map(([,l,h],j)=>({c:'#a9cbf5',w:3,p:[[j,l],[j,h]]})),{c:AZUL,w:2,p:R.map(([q],j)=>[j,q])}],marcas:[{x:n,y:r[0],c:AZUL,lleno:1}],
+        info:x=>{const j=Math.max(0,Math.min(n,Math.round(x)));return `${j} islas, ${si(j)} con lagartijas<br>Promedio: ${num(R[j][0],2)}<br>Intervalo: ${num(R[j][1],2)} a ${num(R[j][2],2)}`}});
+      a.r.innerHTML=(n?`Lagartijas en ${k} de ${n} ${n===1?'isla':'islas'}.`:'Todavía no hay datos.')+` El promedio de p es ${num(r[0],2)} y su intervalo de credibilidad del 95% va de ${num(r[1],2)} a ${num(r[2],2)}.`; };
+    c=controles(a.s,[{id:'n',t:'Número de islas estudiadas',min:0,max:19,paso:1,ini:3},{id:'f',t:'Seguridad en la creencia previa (equivale a este número de islas)',min:3,max:60,paso:1,ini:10}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{modo='nada';fs.querySelector('input').checked=true;c.reiniciar()}); pinta(); } }
+}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./Introduccion.html" class="pagination-link" aria-label="Introducción">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./Ind_Pob_Dist.html" class="pagination-link" aria-label="Individuos, Poblaciones, Ciclos de Vida y Distribución">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Individuos, Poblaciones, Ciclos de Vida y Distribución</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
