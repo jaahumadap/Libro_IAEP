@@ -1,1 +1,508 @@
-# Metapoblaciones
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Metapoblaciones y biogeografía de islas
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+library(patchwork)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+verde   <- "#00b894"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          strip.text       = element_text(hjust = 0, face = "bold"),
+          legend.position  = "top",
+          legend.title     = element_blank())
+)
+
+punta <- arrow(length = unit(0.18, "cm"), type = "closed")
+
+# Un esquema sin cuadrícula ni números en los ejes
+esquema <- function(xmax, ymax, x, y) list(
+  coord_cartesian(xlim = c(0, xmax), ylim = c(0, ymax), expand = FALSE, clip = "off"),
+  labs(x = x, y = y),
+  theme(panel.grid.major = element_blank(), legend.position = "none",
+        axis.text = element_text(size = 11, colour = "#333333"), plot.margin = margin(8, 14, 4, 4)))
+
+flecha <- function(x, y, xend, yend, col = "#333333", ancho = 0.7)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linewidth = ancho, arrow = punta)
+
+recta <- function(x, y, xend, yend, col, tipo = "solid", ancho = 1.1)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linetype = tipo, linewidth = ancho)
+
+# Un equilibrio: punto lleno si es estable, blanco si no
+equilibrio <- function(x, y, estable = TRUE)
+  annotate("point", x = x, y = y, size = 3.4, shape = 21, stroke = 1, colour = "#222222", fill = if (estable) "#222222" else "white")
+
+# Una mancha irregular: un fragmento, una isla o un continente
+mancha <- function(x, y, r, semilla, relleno) {
+  set.seed(semilla); a <- seq(0, 2 * pi, length.out = 60); k <- 1
+  for (j in 2:5) k <- k + runif(1, -0.22, 0.22) / j^0.6 * sin(j * a + runif(1, 0, 6))
+  annotate("polygon", x = x + r * k * cos(a), y = y + r * k * sin(a), fill = relleno, colour = "#333333", linewidth = 0.7)
+}
+```
+
+Hasta este punto, el libro se ha basado en los procesos que ocurren en una población o en el resultado de la interacción de dos o más poblaciones que viven en un mismo lugar. En este último capítulo consideraremos procesos que ocurren a un nivel más alto de organización: la **metapoblación**. Una metapoblación es básicamente una población fragmentada en el espacio. Muchas poblaciones se encuentran naturalmente en esta forma y los fragmentos intercambian individuos entre sí. Sin embargo, en otros casos las poblaciones han sido llevadas a un estado metapoblacional por procesos antrópicos tales como la destrucción y posterior fragmentación del hábitat. Es importante estudiar los efectos de estos procesos en la persistencia de la metapoblación como un todo, es decir, en la probabilidad de que por lo menos uno de los fragmentos esté ocupado por la especie de interés.
+
+En los modelos que exploraremos a continuación únicamente se considerará si la población está presente en un fragmento o no, ignorando por completo su tamaño. El estado de la metapoblación está dado por la proporción de fragmentos ocupados, y si ésta no cambia podemos hablar de un equilibrio a nivel **regional**.
+
+## Persistencia local y regional
+
+Podemos definir la probabilidad de que la población de un fragmento se extinga como la probabilidad de extinción a nivel **local**. Esta medida se hace en alguna escala de tiempo definida. Si $p_e$ es la probabilidad de extinción a nivel local por año, la probabilidad de que la población de un fragmento persista por dos años es:
+
+$$
+P_2=(1-p_e)(1-p_e)
+$$
+
+ya que $(1-p_e)$ es la probabilidad de persistencia de la población en un año. En general, para $T$ unidades de tiempo la probabilidad de persistencia es
+
+$$
+P_T=(1-p_e)^T
+$$ {#eq-local}
+
+Por ejemplo, una población con una probabilidad de extinción de 0.1 por año tiene una probabilidad de persistir diez años de $0.9^{10}=0.35$.
+
+Pero ¿qué sucede si queremos calcular la probabilidad de persistencia de una metapoblación con $N$ fragmentos? Supongamos una metapoblación con dos fragmentos, cada uno con una probabilidad $p_e$ de extinción local, y que las extinciones de los dos son independientes. La probabilidad de persistencia regional en un año estaría dada por
+
+$$
+P^{(2)}=1-(p_e)(p_e)
+$$
+
+es decir, 1 − (probabilidad de que ambos fragmentos se extingan). En general, la probabilidad de persistencia regional para $N$ fragmentos está dada por
+
+$$
+P^{(N)}=1-(p_e)^N
+$$ {#eq-regional}
+
+La @fig-persistencia muestra cómo varía la probabilidad de persistencia regional con la probabilidad de extinción local en metapoblaciones con diferente número de fragmentos.
+
+```{r}
+#| label: fig-persistencia
+#| fig-cap: "Variación de la persistencia regional con la extinción local para metapoblaciones con diferente número de fragmentos ($N$), según la @eq-regional."
+#| fig-width: 6
+#| fig-height: 3.9
+
+d <- expand.grid(p = seq(0, 1, 0.005), N = c(1, 2, 5, 10)); d$P <- 1 - d$p^d$N
+ggplot(d, aes(p, P, group = N)) + geom_line(colour = azul, linewidth = 1.1) +
+  annotate("label", x = c(0.5, 0.5, 0.684, 0.827), y = c(0.5, 0.75, 0.85, 0.85), label = paste("N =", c(1, 2, 5, 10)), size = 4, colour = "#222222", fill = "white", label.size = NA) +
+  labs(x = "Probabilidad de extinción local", y = "Probabilidad de persistencia regional")
+```
+
+Obsérvese cómo a mayor número de fragmentos, mayor es la probabilidad de persistencia regional en una gama amplia de valores de extinción local. Es decir, es más difícil que la metapoblación desaparezca como un todo cuando está compuesta por un gran número de fragmentos. Con una probabilidad de extinción local de 0.5, por ejemplo, una población única tiene la mitad de las posibilidades de sobrevivir un año, mientras que la probabilidad de que sobreviva por lo menos una de diez es de 0.999.
+
+El supuesto de que las extinciones son independientes es importante. Si una sequía, un incendio o una enfermedad afecta a todos los fragmentos al mismo tiempo, tener muchos fragmentos ofrece mucha menos protección.
+
+## Dinámica de los fragmentos
+
+Una de las preguntas más interesantes de analizar a nivel de metapoblaciones es la dinámica de los fragmentos ocupados. ¿Cómo cambia esta proporción? ¿Existen equilibrios estables en la cantidad de fragmentos ocupados? Esta pregunta la podemos explorar construyendo un modelo muy simple:
+
+$$
+\frac{df}{dt}=I-E
+$$ {#eq-fragmentos}
+
+Es decir, que el cambio en la proporción de fragmentos ocupados ($f$) por unidad de tiempo depende de dos variables: la colonización de fragmentos desocupados por inmigrantes ($I$) y la extinción de poblaciones locales ($E$). El sistema alcanzaría el equilibrio cuando $I=E$. ¿Cómo podemos escribir expresiones para $I$ y $E$?
+
+Consideremos primero $I$. Ésta va a depender de la probabilidad de que un fragmento desocupado sea colonizado por inmigrantes ($p_i$) multiplicada por la proporción de fragmentos desocupados:
+
+$$
+I=p_i(1-f)
+$$
+
+De manera similar, podemos calcular la tasa de extinción de los fragmentos como la probabilidad de extinción de la población en un fragmento ($p_e$) multiplicada por la proporción de fragmentos ocupados ($f$):
+
+$$
+E=p_ef
+$$
+
+Reemplazando estas dos expresiones en la @eq-fragmentos resulta en
+
+$$
+\frac{df}{dt}=p_i(1-f)-p_ef
+$$ {#eq-general}
+
+A partir de esta ecuación se pueden construir varios modelos, dependiendo de lo que se suponga sobre $p_i$ y $p_e$. Veremos los cuatro más sencillos [@Gotelli1991].
+
+### Modelo de lluvia de propágulos
+
+Supongamos primero que tanto $p_i$ como $p_e$ son constantes. Igualando la @eq-general a cero (condición de equilibrio) y despejando el valor de $f$ nos resulta en
+
+$$
+\hat{f}=\frac{p_i}{p_i+p_e}
+$$
+
+Es decir, que la metapoblación va a persistir, porque $\hat{f}$ siempre es positivo si $p_i>0$. Nótese que estamos asumiendo que la probabilidad de inmigración es constante e independiente de $f$. Este es el llamado modelo de **lluvia de propágulos**, donde la metapoblación recibe individuos constantemente de una zona aledaña (@fig-inmigracion, izquierda).
+
+### Modelo de colonización interna
+
+Sin embargo, ¿qué sucede si consideramos una metapoblación aislada, sin un área relativamente grande que la supla? En este caso la probabilidad de inmigración va a depender de los fragmentos que estén ocupados:
+
+$$
+p_i=if
+$$
+
+donde $i$ mide la "fuerza" de la inmigración al aumentar la proporción de fragmentos ocupados. Nótese que si $f=0$ la probabilidad de inmigración es cero, pues la única fuente de individuos para los fragmentos desocupados son los fragmentos ocupados (@fig-inmigracion, derecha).
+
+```{r}
+#| label: fig-inmigracion
+#| fig-cap: "Dos orígenes de los inmigrantes. Izquierda: modelo de lluvia de propágulos, donde la inmigración es constante y proviene de un área de mayor tamaño. Derecha: modelo de colonización interna, donde los inmigrantes provienen de los fragmentos ocupados. Azul: fragmentos ocupados; blanco: desocupados."
+#| fig-width: 8
+#| fig-height: 3.4
+
+paisaje <- function(titulo) list(coord_equal(xlim = c(0, 10), ylim = c(0, 7), expand = FALSE, clip = "off"), theme_void(base_size = 13),
+  ggtitle(titulo), theme(plot.title = element_text(size = 13, hjust = 0.5), plot.margin = margin(4, 10, 4, 10)))
+g1 <- ggplot() + mancha(8, 3.5, 2.2, 3, "#9cc4f3") + mancha(1.3, 3.3, 0.8, 5, azul) + mancha(3.6, 5.6, 0.75, 8, azul) + mancha(3.8, 1.2, 0.75, 11, "white") +
+  flecha(5.7, 4.6, 4.6, 5.3) + flecha(5.6, 3.4, 2.4, 3.35) + flecha(5.8, 2.3, 4.8, 1.6) + paisaje("Lluvia de propágulos")
+g2 <- ggplot() + mancha(1.5, 4.6, 0.85, 5, azul) + mancha(5, 5.6, 0.85, 8, azul) + mancha(8.6, 2, 0.95, 9, azul) + mancha(8.4, 5.6, 0.85, 13, "white") + mancha(4.3, 1.6, 0.95, 11, "white") +
+  flecha(2.2, 3.7, 3.5, 2.4) + flecha(4.9, 4.5, 4.5, 2.8) + flecha(6.1, 5.65, 7.3, 5.65) + flecha(7.5, 1.9, 5.5, 1.65) + flecha(8.6, 3.1, 8.5, 4.5) + paisaje("Colonización interna")
+g1 + g2
+```
+
+Reemplazando esta expresión en la @eq-general resulta en
+
+$$
+\frac{df}{dt}=if(1-f)-p_ef
+$$ {#eq-levins}
+
+Igualando a cero y encontrando el valor de $f$ resulta en
+
+$$
+\hat{f}=1-\frac{p_e}{i}
+$$
+
+La proporción de fragmentos ocupados en el equilibrio ya no es necesariamente positiva; solo lo es si
+
+$$
+i>p_e
+$$
+
+Este es el primer modelo de metapoblaciones que se propuso, y se conoce como el modelo de Levins [-@Levins1969]. Nótese su parecido con los modelos de epidemias del capítulo sobre parásitos: los fragmentos ocupados son equivalentes a los hospederos infectados y los desocupados a los susceptibles, por lo que la condición $i>p_e$ es equivalente a que el número reproductivo básico de una enfermedad ($R_0$) sea mayor que 1. Nótese también que en el equilibrio siempre hay fragmentos desocupados, aunque sean adecuados para la especie. Por lo tanto, el hecho de no encontrar la especie en un fragmento no significa que éste no sea importante para ella.
+
+### El efecto rescate
+
+En los modelos anteriores se asume que la probabilidad de extinción es independiente de la fracción de fragmentos ocupados. Pero entre más fragmentos ocupados, mayor es el número de inmigrantes que llegan también a los otros fragmentos ocupados. Estos inmigrantes aumentan el tamaño de las poblaciones pequeñas y de esta manera disminuyen su probabilidad de extinción [@BrownKodricBrown1977]. Podemos escribir $p_e$ como
+
+$$
+p_e=e(1-f)
+$$
+
+Es decir, que entre mayor sea la proporción de fragmentos ocupados ($f$), menor es la probabilidad de extinción en un fragmento dado. Incorporando esta expresión dentro de la @eq-general resulta en
+
+$$
+\frac{df}{dt}=p_i(1-f)-ef(1-f)
+$$
+
+Igualando a cero y despejando $f$ resulta en
+
+$$
+\hat{f}=\frac{p_i}{e}
+$$
+
+siempre que $p_i$ sea menor que $e$. De nuevo, $\hat{f}$ es un número positivo si la probabilidad de inmigración es diferente de cero. Si $p_i$ es mayor o igual que $e$, todos los fragmentos terminan ocupados y $\hat{f}=1$.
+
+### Combinando la colonización interna y el efecto rescate
+
+Finalmente, podemos combinar estos modelos en uno solo. Reemplazando las expresiones para $p_i$ y para $p_e$ de ambos modelos en la @eq-general resulta en la siguiente expresión:
+
+$$
+\frac{df}{dt}=if(1-f)-ef(1-f)=(i-e)f(1-f)
+$$
+
+Igualando a cero esta expresión resulta en dos puntos de equilibrio, $\hat{f}=0$ y $\hat{f}=1$, y cuál de ellos es estable depende de los valores de $i$ y $e$:
+
+$$
+\begin{aligned}
+\hat{f}&=0 \quad \text{si } i<e \\
+\hat{f}&=1 \quad \text{si } i>e
+\end{aligned}
+$$
+
+Cuando la fuerza de inmigración es menor que la de extinción, los fragmentos se van a desocupar más rápido de lo que se ocupan y todos los fragmentos se desocuparán eventualmente. Si la fuerza de inmigración es mayor que la de extinción, todos los fragmentos estarán ocupados eventualmente y $f=1$. La @fig-modelos compara los cuatro modelos.
+
+```{r}
+#| label: fig-modelos
+#| fig-cap: "Tasas de colonización (azul) y de extinción (naranja, línea cortada) de los fragmentos según la proporción que está ocupada, en los cuatro modelos. Punto negro: equilibrio estable; punto blanco: equilibrio inestable. $p_i=0.2$, $i=0.5$, $p_e=0.2$ y $e=0.35$."
+#| fig-width: 8
+#| fig-height: 5.6
+
+f <- seq(0, 1, 0.005); m <- c("Lluvia de propágulos", "Colonización interna", "Efecto rescate", "Colonización interna y rescate")
+d <- data.frame(f, m = factor(rep(m, each = length(f)), m),
+                I = c(0.2 * (1 - f), 0.5 * f * (1 - f), 0.2 * (1 - f), 0.5 * f * (1 - f)), E = c(0.2 * f, 0.2 * f, 0.35 * f * (1 - f), 0.35 * f * (1 - f)))
+q <- data.frame(m = factor(m[c(1, 2, 2, 3, 3, 4, 4)], m), f = c(0.5, 0, 0.6, 0.2 / 0.35, 1, 0, 1), y = c(0.1, 0, 0.12, 0.2 * (1 - 0.2 / 0.35), 0, 0, 0), e = c(TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE))
+ggplot(d, aes(f)) + geom_line(aes(y = I, colour = "Colonización", linetype = "Colonización"), linewidth = 1.1) +
+  geom_line(aes(y = E, colour = "Extinción", linetype = "Extinción"), linewidth = 1.1) +
+  geom_point(aes(f, y), subset(q, e), size = 3.2) + geom_point(aes(f, y), subset(q, !e), size = 3, shape = 21, fill = "white", stroke = 1) +
+  facet_wrap(~m) + scale_colour_manual(values = c(azul, naranja)) + scale_linetype_manual(values = c("solid", "42")) +
+  labs(x = "Proporción de fragmentos ocupados (f)", y = "Tasa", colour = NULL, linetype = NULL) + coord_cartesian(clip = "off") + theme(panel.spacing = unit(1.2, "lines"), legend.key.width = unit(1.2, "cm"))
+```
+
+## Destrucción del hábitat
+
+Los modelos anteriores asumen que todos los fragmentos son adecuados para la especie. ¿Qué sucede si una parte de ellos se destruye? Supongamos que solamente queda una proporción $h$ de los fragmentos originales. En el modelo de colonización interna, los únicos fragmentos que se pueden colonizar son los que no han sido destruidos y no están ocupados, es decir, $h-f$. La @eq-levins se convierte en [@NeeMay1992]
+
+$$
+\frac{df}{dt}=if(h-f)-p_ef
+$$
+
+y la proporción de fragmentos ocupados en el equilibrio es ahora
+
+$$
+\hat{f}=h-\frac{p_e}{i}
+$$ {#eq-destruccion}
+
+De aquí se deduce un resultado muy importante para la conservación. La metapoblación se extingue cuando $h$ es igual a $p_e/i$, y no cuando $h$ es igual a cero. Es decir, no es necesario destruir todo el hábitat para extinguir a la especie. Si $p_e=0.2$ e $i=0.5$, por ejemplo, la metapoblación desaparece cuando todavía queda el 40% de los fragmentos (@fig-destruccion). Esto sucede porque al destruir fragmentos no solamente se pierden las poblaciones que vivían en ellos, sino también los individuos que estas poblaciones enviaban a los demás.
+
+```{r}
+#| label: fig-destruccion
+#| fig-cap: "Fragmentos ocupados en el equilibrio según la proporción de hábitat destruido ($1-h$) en el modelo de colonización interna (@eq-destruccion). Línea gris: fragmentos que quedan. $p_e=0.2$ e $i=0.5$."
+#| fig-width: 6
+#| fig-height: 3.9
+
+d <- data.frame(x = seq(0, 1, 0.005)); d$f <- pmax(0, 1 - d$x - 0.4)
+ggplot(d, aes(x)) + geom_line(aes(y = 1 - x), colour = gris, linewidth = 0.9) + geom_line(aes(y = f), colour = azul, linewidth = 1.2) +
+  recta(0.6, 0, 0.6, 0.4, gris, "dotted", 0.7) + equilibrio(0.6, 0) +
+  annotate("text", x = 0.52, y = 0.6, label = "Fragmentos que quedan", hjust = 0, size = 4.2, colour = "#333333") +
+  annotate("text", x = 0.03, y = 0.2, label = "Fragmentos\nocupados", hjust = 0, size = 4.2, colour = "#333333", lineheight = 0.95) +
+  labs(x = "Proporción de hábitat destruido", y = "Proporción de los fragmentos originales") + coord_cartesian(ylim = c(0, 1), clip = "off")
+```
+
+Hay que tener en cuenta además que la metapoblación no llega a su nuevo equilibrio inmediatamente. Después de la destrucción del hábitat pueden pasar muchos años antes de que las poblaciones locales se extingan sin ser reemplazadas. A estas extinciones que ya son inevitables pero que todavía no han ocurrido se les denomina la **deuda de extinción** [@Tilman1994]. Por esta razón, la presencia de una especie en un paisaje fragmentado recientemente no garantiza que pueda persistir en él.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 1: una metapoblación en el tiempo
+
+A diferencia de las ecuaciones, en esta simulación el azar decide cada año cuáles fragmentos se colonizan y en cuáles se extingue la población. La línea cortada es lo que predice el modelo. En el año 100 se destruye una parte de los fragmentos, si así se escoge.
+
+1.  Con el modelo de lluvia de propágulos, compare metapoblaciones de 10 y de 100 fragmentos. ¿En cuál de las dos se parece más la simulación a la predicción?
+2.  Con la colonización interna y 10 fragmentos, repita la simulación varias veces. ¿Se extingue alguna vez la metapoblación, aunque $i$ sea mayor que $p_e$? ¿Por qué no lo predice el modelo?
+3.  Con la colonización interna y 100 fragmentos, aumente poco a poco los fragmentos destruidos. ¿Con qué porcentaje desaparece la metapoblación? Compárelo con la @eq-destruccion. ¿Por qué puede desaparecer con menos destrucción de la que predice el modelo?
+4.  Destruya un poco más de hábitat del necesario para la extinción. ¿Cuántos años pasan entre la destrucción y la desaparición de la metapoblación?
+
+```{=html}
+<div class="sim" id="sim-metapoblacion"></div>
+```
+:::
+:::
+
+## Metapoblaciones en la naturaleza
+
+La metapoblación mejor estudiada es la de la mariposa *Melitaea cinxia* en las islas Åland, en Finlandia, que ya mencionamos al hablar del efecto Allee. Desde 1991 Ilkka Hanski y sus colaboradores han visitado cada año una red de cerca de 4000 praderas secas en un área de 50 por 70 km [@Ojanen2013]. Todos los años desaparecen muchas de las poblaciones locales y se establecen otras nuevas, pero el tamaño de la metapoblación completa no ha mostrado una tendencia a aumentar o disminuir, tal como lo esperaríamos en un equilibrio regional. Sin embargo, las fluctuaciones de las diferentes poblaciones se han vuelto más sincrónicas con los años, posiblemente debido a condiciones climáticas extremas, lo cual aumenta el riesgo para la metapoblación.
+
+Este estudio también permitió construir modelos más realistas. En los modelos que hemos visto todos los fragmentos son iguales y cualquiera de ellos puede ser colonizado desde cualquier otro. Hanski [-@Hanski1994] incorporó el área de cada fragmento, que determina su probabilidad de extinción, y su distancia a los fragmentos ocupados, que determina su probabilidad de colonización. Con esta información es posible calcular la capacidad de un paisaje para mantener una metapoblación, y estimar qué sucedería si se elimina o se agrega un fragmento en particular [@HanskiOvaskainen2000].
+
+Un ejemplo más cercano es el del tití león dorado (*Leontopithecus rosalia*), un primate que solamente vive en la Mata Atlántica de Brasil. La deforestación y la captura para el comercio de mascotas lo redujeron a unos pocos cientos de individuos en fragmentos aislados. Gracias a la reintroducción de animales nacidos en zoológicos y a otras medidas, en 2014 había cerca de 3700. Después llegó la epidemia de fiebre amarilla que mencionamos en el capítulo sobre parásitos, que redujo dos de las poblaciones más grandes en más del 90%. Un censo realizado en 2023 mostró que estas poblaciones se están recuperando, en parte por la inmigración desde fragmentos vecinos, y que ninguna población local se extinguió. En total se estimaron cerca de 4800 individuos [@Dietz2024]. La llegada de inmigrantes a poblaciones muy reducidas, antes de que desaparezcan, es un ejemplo del efecto rescate.
+
+Esta sección representa tan solo una introducción al estudio de las metapoblaciones. Existen modelos mucho más complicados que no solamente tienen en cuenta la presencia de las poblaciones locales sino su tamaño. Desde el punto de vista de la conservación es importante hacer este tipo de consideraciones, pues muchas poblaciones se encuentran fragmentadas por la acción humana. Los modelos nos permiten comparar las probabilidades de persistencia de una población bajo diferentes condiciones en un hábitat fragmentado. Esto es especialmente útil en el diseño y manejo de áreas protegidas que han sido previamente intervenidas por el hombre.
+
+## Biogeografía de islas
+
+Aunque los modelos de metapoblaciones son muy útiles como herramienta cuantitativa en el entendimiento de la dinámica de una población fragmentada, su uso está restringido a una sola especie. Pero ¿cuáles son los factores que determinan la diversidad de especies en un fragmento dado? Este tema se sale un poco del marco conceptual de la ecología de poblaciones, pues no involucra interacciones entre poblaciones explícitamente. Sin embargo, es incluido en este libro pues incluye procesos poblacionales tales como la extinción y colonización de poblaciones individuales.
+
+¿Qué es una isla? Desde el punto de vista del geógrafo es simplemente una formación terrestre separada del continente y rodeada por agua. Los geógrafos y geólogos distinguen entre islas **continentales** e islas **oceánicas**. Las primeras son formaciones de tierra que tienen su origen en la plataforma continental y están generalmente cerca del continente. Las segundas tienen un origen independiente de la plataforma (generalmente volcánico) y se encuentran bastante más alejadas del continente. Las islas representan una situación interesante para el biólogo, pues las poblaciones de animales y plantas que se encuentran allí están relativamente aisladas.
+
+La teoría de biogeografía de islas fue propuesta por R. MacArthur y E. O. Wilson en un libro clásico de la ecología [@MacArthurWilson1967]. Los datos empíricos muestran que el número de especies presentes en una isla aumenta con su área, pero cada vez más lentamente. Esta relación normalmente se describe con la ecuación
+
+$$
+S=cA^z
+$$ {#eq-area}
+
+donde $S$ es el número de especies, $A$ es el área de la isla y $c$ y $z$ son constantes. Sacando el logaritmo a ambos lados obtenemos una línea recta con pendiente $z$, $\log S=\log c+z\log A$. La @fig-galapagos muestra esta relación para las plantas de las islas Galápagos [@JohnsonRaven1973]. En este caso $z=0.39$, lo que quiere decir que al multiplicar el área por diez el número de especies se multiplica por $10^{0.39}\approx2.4$. De igual manera, existe una relación inversa entre el número de especies presentes en una isla y su distancia al continente.
+
+```{r}
+#| label: fig-galapagos
+#| fig-cap: "Número de especies de plantas en 30 islas del archipiélago de las Galápagos según su área. Los dos ejes están en escala logarítmica. La línea es la @eq-area con $c=18$ y $z=0.39$. Datos de Johnson y Raven (1973), distribuidos con el paquete *faraway* de R."
+#| fig-width: 6.5
+#| fig-height: 4.2
+
+# Área (km2) y número de especies de cada isla
+area <- c(4669.32, 903.82, 634.49, 572.33, 551.62, 170.92, 129.49, 59.56, 58.27, 25.09, 24.08, 17.95, 17.35, 4.89, 2.85, 2.33, 1.84, 1.24, 1.24, 0.78, 0.57, 0.34, 0.23, 0.21, 0.18, 0.1, 0.08, 0.05, 0.03, 0.01)
+especies <- c(347, 444, 93, 237, 280, 285, 51, 104, 97, 58, 62, 108, 40, 70, 21, 10, 44, 31, 16, 5, 58, 18, 12, 3, 2, 25, 24, 2, 8, 2)
+recta_sa <- lm(log10(especies) ~ log10(area))
+ggplot(data.frame(area, especies), aes(area, especies)) + geom_point(colour = azul, size = 2.4) +
+  geom_line(aes(y = 10^fitted(recta_sa)), colour = naranja, linewidth = 1.1) +
+  scale_x_log10(breaks = 10^(-2:3), labels = c("0.01", "0.1", "1", "10", "100", "1000")) + scale_y_log10(breaks = c(2, 5, 10, 20, 50, 100, 200, 400)) +
+  annotate("text", x = c(4669, 904, 0.01), y = c(347, 444, 2), label = c("Isabela", "Santa Cruz", "Onslow"), size = 4, colour = "#333333", vjust = c(1.9, -0.8, -1), hjust = c(0.75, 0.9, 0.1)) +
+  labs(x = expression("Área (km"^2 * ")"), y = "Especies de plantas")
+```
+
+¿Cómo explicar estas relaciones? MacArthur y Wilson proponen que la colonización y la extinción de especies en una isla son los procesos claves que determinan el número de especies presentes. Podemos describir el cambio en el número de especies de una isla por unidad de tiempo como una ecuación diferencial que depende de estos dos procesos:
+
+$$
+\frac{dS}{dt}=\lambda_S-\mu_S
+$$ {#eq-islas}
+
+donde $S$ es el número de especies, $\lambda_S$ es la tasa de colonización y $\mu_S$ es la tasa de extinción de especies. Estamos asumiendo que las especies llegan a la isla provenientes del continente y se extinguen en la isla. Hay que tener cuidado con la notación, pues $\lambda_S$ no es la tasa finita de aumento que vimos en capítulos anteriores.
+
+Sin embargo, necesitamos expresiones para estas dos cantidades; en realidad necesitamos ecuaciones de la tasa de colonización y la tasa de extinción en función del número de especies. Asumiendo que la tasa de colonización disminuye de manera lineal con el número de especies presentes (@fig-tasas, izquierda), la ecuación de esta recta es:
+
+$$
+\lambda_S=I-\frac{I}{K}S
+$$ {#eq-colonizacion}
+
+Nótese que la tasa de colonización máxima ($I$) se da cuando la isla está vacía (cero especies). A medida que se va llenando la isla la tasa de colonización disminuye de manera lineal, pues cada vez son menos las especies del continente que faltan por llegar. La tasa de colonización es cero cuando el número de especies en la isla es igual al número de especies en el continente ($K$).
+
+De manera similar, podemos asumir que la tasa de extinción de especies dentro de la isla es directamente proporcional al número de especies en ella (@fig-tasas, derecha). Esta recta tiene la ecuación:
+
+$$
+\mu_S=\frac{E}{K}S
+$$ {#eq-extincion}
+
+```{r}
+#| label: fig-tasas
+#| fig-cap: "Tasas de colonización ($\\lambda_S$) y de extinción ($\\mu_S$) de especies en una isla según el número de especies presentes ($S$). $K$: número de especies en el continente."
+#| fig-width: 7.5
+#| fig-height: 2.9
+
+eje <- function(brx, lbx, bry, lby, y, xmax = 11, ymax = 11) list(
+  scale_x_continuous(breaks = brx, labels = lbx), scale_y_continuous(breaks = bry, labels = lby), esquema(xmax, ymax, "S", y))
+a <- ggplot() + recta(0, 9, 10, 0, azul) + eje(10, "K", 9, "I", expression(lambda[S]))
+b <- ggplot() + recta(0, 0, 10, 8, naranja, "42") + recta(10, 0, 10, 8, gris, "dotted", 0.6) + recta(0, 8, 10, 8, gris, "dotted", 0.6) + eje(10, "K", 8, "E", expression(mu[S]))
+a + b
+```
+
+Cuando el número de especies en la isla es cero, la tasa de extinción es cero. A medida que aumenta el número de especies la tasa de extinción aumenta linealmente hasta llegar al valor $E$. Este valor corresponde a la tasa de extinción cuando el número de especies es igual a $K$ (número de especies presentes en el continente). Al reemplazar las ecuaciones [-@eq-colonizacion] y [-@eq-extincion] en la @eq-islas, el cambio en el número de especies es
+
+$$
+\frac{dS}{dt}=I-\frac{I}{K}S-\frac{E}{K}S
+$$
+
+Estamos interesados en el número de especies en la isla a largo plazo (es decir, en el equilibrio, cuando el cambio en el número de especies por unidad de tiempo es cero). Igualando a cero y despejando $S$ resulta en
+
+$$
+0=I-\hat{S}\left(\frac{I+E}{K}\right)\quad\Rightarrow\quad\hat{S}=\frac{IK}{I+E}
+$$ {#eq-equilibrio}
+
+Nótese que en estas condiciones el número de especies en el equilibrio va a ser positivo siempre y cuando la tasa máxima de colonización sea diferente de cero. Otra manera de visualizar el número de especies en el equilibrio es cuando la tasa de extinción y la de colonización son iguales, es decir, en la intersección de las dos rectas (@fig-equilibrio).
+
+```{r}
+#| label: fig-equilibrio
+#| fig-cap: "Manera en que la tasa de colonización (azul) y la de extinción (naranja, línea cortada) determinan el número de especies en el equilibrio ($\\hat{S}$) y la tasa de recambio de especies ($\\hat{T}$)."
+#| fig-width: 5
+#| fig-height: 3.6
+
+# Dibuja las rectas de una isla y marca su equilibrio
+isla <- function(I, E, grueso = 1.1) { s <- 10 * I / (I + E); t <- I * E / (I + E); list(
+  recta(0, I, 10, 0, azul, ancho = grueso), recta(0, 0, 10, E, naranja, "42", grueso),
+  recta(s, 0, s, t, gris, "dotted", 0.6), recta(0, t, s, t, gris, "dotted", 0.6), equilibrio(s, t)) }
+sq <- function(I, E) 10 * I / (I + E); tq <- function(I, E) I * E / (I + E)
+ggplot() + isla(9, 7) + annotate("text", x = 10.4, y = 7, label = "E", size = 4.6) +
+  eje(c(sq(9, 7), 10), expression(hat(S), K), c(tq(9, 7), 9), expression(hat(T), I), "Tasa")
+```
+
+Usando simple geometría podemos despejar la tasa de recambio de especies en el equilibrio ($\hat{T}$):
+
+$$
+\frac{\hat{T}}{\hat{S}}=\frac{E}{K}\quad\Rightarrow\quad\hat{T}=\frac{IE}{I+E}
+$$ {#eq-recambio}
+
+Aunque el modelo de biogeografía de islas predice un punto de equilibrio en el número de especies, esto no significa que la identidad misma de las especies no cambie. En realidad hay una tasa de recambio de especies (colonización y extinción) constante dada por la @eq-recambio.
+
+Pero ¿cómo explica este modelo el hecho de que el número de especies aumente con el área de la isla? ¿O que disminuya a medida que nos alejamos del continente? Visualicemos los siguientes escenarios.
+
+### Escenario 1: dos islas de áreas diferentes a la misma distancia del continente
+
+Este escenario está ilustrado en la @fig-area. La teoría de la biogeografía de islas asume que las dos islas van a tener la misma tasa de colonización, debido a que están a la misma distancia del continente. Por otro lado, la tasa de extinción es mayor en la isla pequeña, ya que asumimos que las dos islas tienen la misma densidad de individuos. En la isla pequeña habrá por lo tanto poblaciones más pequeñas, las cuales son más susceptibles a procesos de extinción por estocasticidad demográfica y genética.
+
+```{r}
+#| label: fig-area
+#| fig-cap: "Número de especies en el equilibrio en dos islas de áreas distintas, $P$ (pequeña) y $G$ (grande), según el modelo de MacArthur y Wilson. Azul: colonización; naranja, línea cortada: extinción."
+#| fig-width: 8
+#| fig-height: 3.5
+
+mapa <- function() list(coord_equal(xlim = c(-1, 11), ylim = c(0, 8), expand = FALSE, clip = "off"), theme_void(), mancha(2, 4.3, 2.3, 3, "#777777"),
+  annotate("text", x = 2, y = 0.9, label = "Continente", size = 4.4, colour = "#222222"))
+a <- ggplot() + mapa() + mancha(7.5, 6.3, 0.6, 5, verde) + mancha(7.8, 2.8, 1.5, 9, verde) + annotate("text", x = c(8.7, 9.75), y = c(6.3, 2.8), label = c("P", "G"), size = 5)
+b <- ggplot() + isla(8, 9) + isla(8, 3.5) + annotate("text", x = 10.5, y = c(9, 3.5), label = c("E[P]", "E[G]"), size = 4.6, parse = TRUE) +
+  eje(c(sq(8, 9), sq(8, 3.5), 10), expression(hat(S)[P], hat(S)[G], K), c(tq(8, 3.5), tq(8, 9), 8), expression(hat(T)[G], hat(T)[P], I), "Tasa")
+a + b
+```
+
+Al calcular el número de especies en el equilibrio para cada isla, la isla grande resulta con mayor número de especies que la isla pequeña. De esta manera, la teoría explica por qué las islas grandes tienen más especies que las islas pequeñas. Nótese también que la tasa de recambio de especies es mayor en la isla pequeña que en la isla grande.
+
+### Escenario 2: dos islas de áreas similares a distancias diferentes del continente
+
+Este escenario se ilustra en la @fig-distancia. En este caso las dos islas van a tener la misma tasa de extinción de especies, ya que poseen áreas similares. Sin embargo, la tasa de colonización es mucho mayor para la isla que está más cercana al continente. Esto es bajo el supuesto de que la probabilidad de colonización de una especie es mucho mayor entre más cercana esté la isla del continente.
+
+```{r}
+#| label: fig-distancia
+#| fig-cap: "Efecto de la distancia de dos islas al continente en el número de especies en el equilibrio. $C$: isla cercana; $L$: isla lejana. Azul: colonización; naranja, línea cortada: extinción."
+#| fig-width: 8
+#| fig-height: 3.5
+
+a <- ggplot() + mapa() + mancha(5.6, 6.2, 0.9, 5, verde) + mancha(9, 2.6, 0.9, 5, verde) + annotate("text", x = c(7.4, 9), y = c(6.2, 1.2), label = c("C", "L"), size = 5)
+b <- ggplot() + isla(9, 7) + isla(2.8, 7) + annotate("text", x = 10.4, y = 7, label = "E", size = 4.6) +
+  eje(c(sq(2.8, 7), sq(9, 7), 10), expression(hat(S)[L], hat(S)[C], K), c(tq(2.8, 7), 2.8, tq(9, 7), 9), expression(hat(T)[L], I[L], hat(T)[C], I[C]), "Tasa")
+a + b
+```
+
+Comparando el número de especies en el equilibrio para cada isla, se observa que la isla más cercana tiene mayor número de especies que la isla más alejada. Sin embargo, a diferencia del escenario anterior, la isla con más especies es también la que tiene la mayor tasa de recambio. Esta parte de la teoría explica por qué las islas más alejadas del continente presentan menor número de especies (controlando el efecto del área).
+
+### Modificaciones del modelo
+
+El modelo de biogeografía de islas únicamente considera que la tasa de colonización se ve afectada por la distancia al continente y que la tasa de extinción únicamente depende del área de la isla. Pero es posible que la tasa de colonización dependa del área y que la distancia al continente tenga un efecto sobre la tasa de extinción. El primer caso lo denominaremos el **efecto blanco** y el segundo el **efecto rescate**.
+
+*El efecto blanco.* Las islas más grandes poseen un perímetro mayor que las islas más pequeñas. Por lo tanto es más probable que una especie colonice una isla grande que una isla pequeña, simplemente porque es más fácil encontrársela en el camino. Si incorporamos esta modificación dentro del escenario 1, la tasa de colonización (antes igual para ambas islas) ahora es mayor para la isla grande que para la isla pequeña (@fig-modificaciones, izquierda). Esto no cambia las predicciones que hace el modelo original en cuanto al número de especies (todavía la isla grande tiene mayor número de especies), pero sí modifica las tasas de recambio. Ahora la isla grande puede tener la mayor tasa de recambio de especies, si su tasa de colonización es suficientemente alta.
+
+*El efecto rescate.* En los modelos de metapoblaciones vimos cómo la llegada de inmigrantes puede disminuir la probabilidad de extinción de una población. En este modelo insular podemos hacer una consideración similar: entre más alejada esté una isla del continente, menor es la probabilidad de recibir inmigrantes que amortigüen los procesos de extinción [@BrownKodricBrown1977]. Es decir, entre más alejada esté la isla del continente, mayor es la probabilidad de que una especie que vive en esa isla se extinga. Si incorporamos esta modificación en el escenario 2 (controlando el efecto del área), las tasas de colonización son iguales a las de antes, pero la tasa de extinción es mayor para la isla alejada (@fig-modificaciones, derecha). Aún la isla alejada tiene el menor número de especies, pero ahora ésta puede ser la que tiene la mayor tasa de recambio, debido a que las extinciones son más frecuentes allí.
+
+```{r}
+#| label: fig-modificaciones
+#| fig-cap: "Dos modificaciones del modelo. Izquierda: efecto blanco, donde la isla grande ($G$) recibe más colonizadores que la pequeña ($P$). Derecha: efecto rescate, donde la tasa de extinción es mayor en la isla lejana ($L$) que en la cercana ($C$). Azul: colonización; naranja, línea cortada: extinción."
+#| fig-width: 8.5
+#| fig-height: 3.7
+
+a <- ggplot() + isla(9.5, 6) + isla(4, 9) + annotate("text", x = 10.5, y = c(9, 6), label = c("E[P]", "E[G]"), size = 4.6, parse = TRUE) + ggtitle("Efecto blanco") +
+  eje(c(sq(4, 9), sq(9.5, 6), 10), expression(hat(S)[P], hat(S)[G], K), c(tq(4, 9), tq(9.5, 6), 9.5), expression(hat(T)[P], hat(T)[G], I[G]), "Tasa") + annotate("text", x = 0.45, y = 4.35, label = "I[P]", parse = TRUE, size = 4.4)
+b <- ggplot() + isla(9.5, 3.4) + isla(5.8, 9) + annotate("text", x = 10.5, y = c(9, 3.4), label = c("E[L]", "E[C]"), size = 4.6, parse = TRUE) + ggtitle("Efecto rescate") +
+  eje(c(sq(5.8, 9), sq(9.5, 3.4), 10), expression(hat(S)[L], hat(S)[C], K), c(tq(9.5, 3.4), tq(5.8, 9), 5.8, 9.5), expression(hat(T)[C], hat(T)[L], I[L], I[C]), "Tasa")
+(a + b) & theme(plot.title = element_text(size = 13))
+```
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 2: dos islas
+
+Escoja el área y la distancia al continente de dos islas. El continente tiene 100 especies. En la gráfica de la izquierda, las rectas que bajan son las tasas de colonización y las que suben las de extinción. La gráfica de la derecha muestra cómo se llenan las islas si comienzan vacías.
+
+1.  Deje las dos islas a la misma distancia y cambie el área de una de ellas. ¿Cuál tiene más especies? ¿Cuál tiene la mayor tasa de recambio?
+2.  Ahora use áreas iguales y distancias diferentes. ¿Cuál de las dos llega más rápido a su equilibrio?
+3.  ¿Es posible que una isla pequeña y cercana tenga el mismo número de especies que una grande y lejana? ¿En qué se diferenciarían las dos?
+4.  Repita la pregunta 1 con el efecto blanco, y la pregunta 2 con el efecto rescate y dos islas de 100 km². ¿Qué predicciones cambian y cuáles no?
+
+```{=html}
+<div class="sim" id="sim-islas"></div>
+```
+:::
+:::
+
+## ¿Funciona el modelo? ¿Y qué?
+
+Además de explicar muchos de los patrones observados en la diversidad de varias islas en todas partes del mundo, la teoría fue probada experimentalmente por E. O. Wilson y uno de sus estudiantes, D. Simberloff [@SimberloffWilson1969]. El trabajo fue desarrollado en los cayos de Florida, donde se localizaron islas muy pequeñas de manglar a diferentes distancias de la fuente de colonizadores. En cada una de estas islas se realizó un censo de insectos y otros artrópodos, y se encontraron entre 20 y 50 especies en cada isla. A continuación se realizó una fumigación total en cada isla, eliminando los artrópodos en cada una de ellas, y se realizaron censos periódicos durante el año siguiente. Los resultados mostraron que después de unos 250 días todas las islas, con excepción de la más alejada, habían recuperado un número de especies similar al original, aunque la identidad de las especies después de la fumigación difería de la fauna original. Esta es una de las predicciones del modelo de MacArthur y Wilson: debido a la tasa de recambio, la identidad de las especies en la isla cambia aunque el número de especies sea constante.
+
+Un reanálisis de estos datos por Simberloff [-@Simberloff1976] mostró, sin embargo, que lo que ellos llamaron colonizaciones en el trabajo original se pudo deber en gran parte a movimientos de individuos de una isla a otra. Probar cuidadosamente la teoría de la biogeografía de islas requiere pues definir claramente lo que representa un evento de colonización (del continente o de otras islas).
+
+### Islas y fragmentos de hábitat
+
+Las islas y los fragmentos de hábitat generados por las actividades humanas son muy similares desde el punto de vista ecológico. Los fragmentos son como islas rodeadas por un mar de hábitat pobre para muchas especies (cultivos, pastizales). De ahí que la teoría de la biogeografía de islas se ha utilizado mucho para predecir el número de especies en un fragmento de cierta área. Las consideraciones en general son las mismas: tasas de colonización de especies provenientes de hábitats más diversos (más grandes en general), tasas de extinción y recambio de especies en los fragmentos.
+
+El experimento más conocido sobre este tema se realiza en la Amazonia, cerca de Manaos, donde se aislaron fragmentos de bosque de 1, 10 y 100 hectáreas. Con los datos de 13 años de capturas de aves del sotobosque se estimó que un fragmento de 100 hectáreas pierde la mitad de sus especies en menos de 15 años, y que para que esta pérdida sea diez veces más lenta se necesita un fragmento mil veces más grande [@Ferraz2003]. Una síntesis de experimentos de fragmentación en cinco continentes encontró que ésta reduce la diversidad entre el 13 y el 75%, y que los efectos son mayores en los fragmentos más pequeños y aislados y aumentan con el tiempo [@Haddad2015], tal como lo predice la teoría.
+
+La teoría también sugiere una solución, que es aumentar la colonización conectando los fragmentos. En un experimento de 18 años con fragmentos de sabana de pinos en Carolina del Sur, los fragmentos unidos por corredores tuvieron tasas de colonización de plantas más altas y tasas de extinción más bajas que los fragmentos aislados, y al final tenían un 14% más de especies [@Damschen2019].
+
+Sin embargo, un fragmento no es exactamente igual a una isla. El hábitat que lo rodea no es un mar, pues muchas especies pueden utilizarlo o atravesarlo, y su calidad afecta tanto la colonización como la extinción. Además, no es fácil separar el efecto de la fragmentación del efecto de la pérdida de hábitat, pues generalmente ocurren al mismo tiempo. Fahrig [-@Fahrig2013] propuso que lo que determina el número de especies en un sitio es la cantidad total de hábitat que hay a su alrededor, sin importar si está dividida en muchos fragmentos o en pocos. Este tema todavía se discute. Un análisis reciente de 37 estudios en seis continentes encontró que los paisajes fragmentados tienen menos especies que los paisajes continuos, tanto en cada fragmento como en todo el paisaje [@GoncalvesSouza2025]. De cualquier manera, la pérdida de hábitat y la fragmentación casi siempre van juntas, y es importante tener en cuenta estas consideraciones a la hora de tomar decisiones que afecten la diversidad en hábitats fragmentados.

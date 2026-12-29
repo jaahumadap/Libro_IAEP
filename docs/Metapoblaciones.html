@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>10&nbsp; Metapoblaciones – Introducción a la Ecología de Poblaciones</title>
+<title>10&nbsp; Metapoblaciones y biogeografía de islas – Introducción a la Ecología de Poblaciones</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,7 +26,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -75,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -87,7 +170,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Metapoblaciones.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Metapoblaciones.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones y biogeografía de islas</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -188,7 +271,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Metapoblaciones.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones y biogeografía de islas</span></span></a>
   </div>
 </li>
     </ul>
@@ -196,15 +279,40 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#persistencia-local-y-regional" id="toc-persistencia-local-y-regional" class="nav-link active" data-scroll-target="#persistencia-local-y-regional"><span class="header-section-number">10.1</span> Persistencia local y regional</a></li>
+  <li><a href="#dinámica-de-los-fragmentos" id="toc-dinámica-de-los-fragmentos" class="nav-link" data-scroll-target="#dinámica-de-los-fragmentos"><span class="header-section-number">10.2</span> Dinámica de los fragmentos</a>
+  <ul class="collapse">
+  <li><a href="#modelo-de-lluvia-de-propágulos" id="toc-modelo-de-lluvia-de-propágulos" class="nav-link" data-scroll-target="#modelo-de-lluvia-de-propágulos"><span class="header-section-number">10.2.1</span> Modelo de lluvia de propágulos</a></li>
+  <li><a href="#modelo-de-colonización-interna" id="toc-modelo-de-colonización-interna" class="nav-link" data-scroll-target="#modelo-de-colonización-interna"><span class="header-section-number">10.2.2</span> Modelo de colonización interna</a></li>
+  <li><a href="#el-efecto-rescate" id="toc-el-efecto-rescate" class="nav-link" data-scroll-target="#el-efecto-rescate"><span class="header-section-number">10.2.3</span> El efecto rescate</a></li>
+  <li><a href="#combinando-la-colonización-interna-y-el-efecto-rescate" id="toc-combinando-la-colonización-interna-y-el-efecto-rescate" class="nav-link" data-scroll-target="#combinando-la-colonización-interna-y-el-efecto-rescate"><span class="header-section-number">10.2.4</span> Combinando la colonización interna y el efecto rescate</a></li>
+  </ul></li>
+  <li><a href="#destrucción-del-hábitat" id="toc-destrucción-del-hábitat" class="nav-link" data-scroll-target="#destrucción-del-hábitat"><span class="header-section-number">10.3</span> Destrucción del hábitat</a></li>
+  <li><a href="#metapoblaciones-en-la-naturaleza" id="toc-metapoblaciones-en-la-naturaleza" class="nav-link" data-scroll-target="#metapoblaciones-en-la-naturaleza"><span class="header-section-number">10.4</span> Metapoblaciones en la naturaleza</a></li>
+  <li><a href="#biogeografía-de-islas" id="toc-biogeografía-de-islas" class="nav-link" data-scroll-target="#biogeografía-de-islas"><span class="header-section-number">10.5</span> Biogeografía de islas</a>
+  <ul class="collapse">
+  <li><a href="#escenario-1-dos-islas-de-áreas-diferentes-a-la-misma-distancia-del-continente" id="toc-escenario-1-dos-islas-de-áreas-diferentes-a-la-misma-distancia-del-continente" class="nav-link" data-scroll-target="#escenario-1-dos-islas-de-áreas-diferentes-a-la-misma-distancia-del-continente"><span class="header-section-number">10.5.1</span> Escenario 1: dos islas de áreas diferentes a la misma distancia del continente</a></li>
+  <li><a href="#escenario-2-dos-islas-de-áreas-similares-a-distancias-diferentes-del-continente" id="toc-escenario-2-dos-islas-de-áreas-similares-a-distancias-diferentes-del-continente" class="nav-link" data-scroll-target="#escenario-2-dos-islas-de-áreas-similares-a-distancias-diferentes-del-continente"><span class="header-section-number">10.5.2</span> Escenario 2: dos islas de áreas similares a distancias diferentes del continente</a></li>
+  <li><a href="#modificaciones-del-modelo" id="toc-modificaciones-del-modelo" class="nav-link" data-scroll-target="#modificaciones-del-modelo"><span class="header-section-number">10.5.3</span> Modificaciones del modelo</a></li>
+  </ul></li>
+  <li><a href="#funciona-el-modelo-y-qué" id="toc-funciona-el-modelo-y-qué" class="nav-link" data-scroll-target="#funciona-el-modelo-y-qué"><span class="header-section-number">10.6</span> ¿Funciona el modelo? ¿Y qué?</a>
+  <ul class="collapse">
+  <li><a href="#islas-y-fragmentos-de-hábitat" id="toc-islas-y-fragmentos-de-hábitat" class="nav-link" data-scroll-target="#islas-y-fragmentos-de-hábitat"><span class="header-section-number">10.6.1</span> Islas y fragmentos de hábitat</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></h1>
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones y biogeografía de islas</span></h1>
 </div>
 
 
@@ -221,10 +329,1296 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Hasta este punto, el libro se ha basado en los procesos que ocurren en una población o en el resultado de la interacción de dos o más poblaciones que viven en un mismo lugar. En este último capítulo consideraremos procesos que ocurren a un nivel más alto de organización: la <strong>metapoblación</strong>. Una metapoblación es básicamente una población fragmentada en el espacio. Muchas poblaciones se encuentran naturalmente en esta forma y los fragmentos intercambian individuos entre sí. Sin embargo, en otros casos las poblaciones han sido llevadas a un estado metapoblacional por procesos antrópicos tales como la destrucción y posterior fragmentación del hábitat. Es importante estudiar los efectos de estos procesos en la persistencia de la metapoblación como un todo, es decir, en la probabilidad de que por lo menos uno de los fragmentos esté ocupado por la especie de interés.</p>
+<p>En los modelos que exploraremos a continuación únicamente se considerará si la población está presente en un fragmento o no, ignorando por completo su tamaño. El estado de la metapoblación está dado por la proporción de fragmentos ocupados, y si ésta no cambia podemos hablar de un equilibrio a nivel <strong>regional</strong>.</p>
+<section id="persistencia-local-y-regional" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="persistencia-local-y-regional"><span class="header-section-number">10.1</span> Persistencia local y regional</h2>
+<p>Podemos definir la probabilidad de que la población de un fragmento se extinga como la probabilidad de extinción a nivel <strong>local</strong>. Esta medida se hace en alguna escala de tiempo definida. Si <span class="math inline">\(p_e\)</span> es la probabilidad de extinción a nivel local por año, la probabilidad de que la población de un fragmento persista por dos años es:</p>
+<p><span class="math display">\[
+P_2=(1-p_e)(1-p_e)
+\]</span></p>
+<p>ya que <span class="math inline">\((1-p_e)\)</span> es la probabilidad de persistencia de la población en un año. En general, para <span class="math inline">\(T\)</span> unidades de tiempo la probabilidad de persistencia es</p>
+<p><span id="eq-local"><span class="math display">\[
+P_T=(1-p_e)^T
+\tag{10.1}\]</span></span></p>
+<p>Por ejemplo, una población con una probabilidad de extinción de 0.1 por año tiene una probabilidad de persistir diez años de <span class="math inline">\(0.9^{10}=0.35\)</span>.</p>
+<p>Pero ¿qué sucede si queremos calcular la probabilidad de persistencia de una metapoblación con <span class="math inline">\(N\)</span> fragmentos? Supongamos una metapoblación con dos fragmentos, cada uno con una probabilidad <span class="math inline">\(p_e\)</span> de extinción local, y que las extinciones de los dos son independientes. La probabilidad de persistencia regional en un año estaría dada por</p>
+<p><span class="math display">\[
+P^{(2)}=1-(p_e)(p_e)
+\]</span></p>
+<p>es decir, 1 − (probabilidad de que ambos fragmentos se extingan). En general, la probabilidad de persistencia regional para <span class="math inline">\(N\)</span> fragmentos está dada por</p>
+<p><span id="eq-regional"><span class="math display">\[
+P^{(N)}=1-(p_e)^N
+\tag{10.2}\]</span></span></p>
+<p>La <a href="#fig-persistencia" class="quarto-xref">Figura&nbsp;<span>10.1</span></a> muestra cómo varía la probabilidad de persistencia regional con la probabilidad de extinción local en metapoblaciones con diferente número de fragmentos.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">p =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.005</span>), <span class="at">N =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)); d<span class="sc">$</span>P <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> d<span class="sc">$</span>p<span class="sc">^</span>d<span class="sc">$</span>N</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(p, P, <span class="at">group =</span> N)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"label"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.684</span>, <span class="fl">0.827</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.85</span>, <span class="fl">0.85</span>), <span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"N ="</span>, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)), <span class="at">size =</span> <span class="dv">4</span>, <span class="at">colour =</span> <span class="st">"#222222"</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">label.size =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Probabilidad de extinción local"</span>, <span class="at">y =</span> <span class="st">"Probabilidad de persistencia regional"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in annotate("label", x = c(0.5, 0.5, 0.684, 0.827), y = c(0.5, 0.75, :
+Ignoring unknown parameters: `label.size`</code></pre>
+</div>
+<div class="cell-output-display">
+<div id="fig-persistencia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-persistencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-persistencia-1.png" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-persistencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.1: Variación de la persistencia regional con la extinción local para metapoblaciones con diferente número de fragmentos (<span class="math inline">\(N\)</span>), según la <a href="#eq-regional" class="quarto-xref">Ecuación&nbsp;<span>10.2</span></a>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Obsérvese cómo a mayor número de fragmentos, mayor es la probabilidad de persistencia regional en una gama amplia de valores de extinción local. Es decir, es más difícil que la metapoblación desaparezca como un todo cuando está compuesta por un gran número de fragmentos. Con una probabilidad de extinción local de 0.5, por ejemplo, una población única tiene la mitad de las posibilidades de sobrevivir un año, mientras que la probabilidad de que sobreviva por lo menos una de diez es de 0.999.</p>
+<p>El supuesto de que las extinciones son independientes es importante. Si una sequía, un incendio o una enfermedad afecta a todos los fragmentos al mismo tiempo, tener muchos fragmentos ofrece mucha menos protección.</p>
+</section>
+<section id="dinámica-de-los-fragmentos" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="dinámica-de-los-fragmentos"><span class="header-section-number">10.2</span> Dinámica de los fragmentos</h2>
+<p>Una de las preguntas más interesantes de analizar a nivel de metapoblaciones es la dinámica de los fragmentos ocupados. ¿Cómo cambia esta proporción? ¿Existen equilibrios estables en la cantidad de fragmentos ocupados? Esta pregunta la podemos explorar construyendo un modelo muy simple:</p>
+<p><span id="eq-fragmentos"><span class="math display">\[
+\frac{df}{dt}=I-E
+\tag{10.3}\]</span></span></p>
+<p>Es decir, que el cambio en la proporción de fragmentos ocupados (<span class="math inline">\(f\)</span>) por unidad de tiempo depende de dos variables: la colonización de fragmentos desocupados por inmigrantes (<span class="math inline">\(I\)</span>) y la extinción de poblaciones locales (<span class="math inline">\(E\)</span>). El sistema alcanzaría el equilibrio cuando <span class="math inline">\(I=E\)</span>. ¿Cómo podemos escribir expresiones para <span class="math inline">\(I\)</span> y <span class="math inline">\(E\)</span>?</p>
+<p>Consideremos primero <span class="math inline">\(I\)</span>. Ésta va a depender de la probabilidad de que un fragmento desocupado sea colonizado por inmigrantes (<span class="math inline">\(p_i\)</span>) multiplicada por la proporción de fragmentos desocupados:</p>
+<p><span class="math display">\[
+I=p_i(1-f)
+\]</span></p>
+<p>De manera similar, podemos calcular la tasa de extinción de los fragmentos como la probabilidad de extinción de la población en un fragmento (<span class="math inline">\(p_e\)</span>) multiplicada por la proporción de fragmentos ocupados (<span class="math inline">\(f\)</span>):</p>
+<p><span class="math display">\[
+E=p_ef
+\]</span></p>
+<p>Reemplazando estas dos expresiones en la <a href="#eq-fragmentos" class="quarto-xref">Ecuación&nbsp;<span>10.3</span></a> resulta en</p>
+<p><span id="eq-general"><span class="math display">\[
+\frac{df}{dt}=p_i(1-f)-p_ef
+\tag{10.4}\]</span></span></p>
+<p>A partir de esta ecuación se pueden construir varios modelos, dependiendo de lo que se suponga sobre <span class="math inline">\(p_i\)</span> y <span class="math inline">\(p_e\)</span>. Veremos los cuatro más sencillos <span class="citation" data-cites="Gotelli1991">(<a href="#ref-Gotelli1991" role="doc-biblioref">Gotelli 1991</a>)</span>.</p>
+<section id="modelo-de-lluvia-de-propágulos" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="modelo-de-lluvia-de-propágulos"><span class="header-section-number">10.2.1</span> Modelo de lluvia de propágulos</h3>
+<p>Supongamos primero que tanto <span class="math inline">\(p_i\)</span> como <span class="math inline">\(p_e\)</span> son constantes. Igualando la <a href="#eq-general" class="quarto-xref">Ecuación&nbsp;<span>10.4</span></a> a cero (condición de equilibrio) y despejando el valor de <span class="math inline">\(f\)</span> nos resulta en</p>
+<p><span class="math display">\[
+\hat{f}=\frac{p_i}{p_i+p_e}
+\]</span></p>
+<p>Es decir, que la metapoblación va a persistir, porque <span class="math inline">\(\hat{f}\)</span> siempre es positivo si <span class="math inline">\(p_i&gt;0\)</span>. Nótese que estamos asumiendo que la probabilidad de inmigración es constante e independiente de <span class="math inline">\(f\)</span>. Este es el llamado modelo de <strong>lluvia de propágulos</strong>, donde la metapoblación recibe individuos constantemente de una zona aledaña (<a href="#fig-inmigracion" class="quarto-xref">Figura&nbsp;<span>10.2</span></a>, izquierda).</p>
+</section>
+<section id="modelo-de-colonización-interna" class="level3" data-number="10.2.2">
+<h3 data-number="10.2.2" class="anchored" data-anchor-id="modelo-de-colonización-interna"><span class="header-section-number">10.2.2</span> Modelo de colonización interna</h3>
+<p>Sin embargo, ¿qué sucede si consideramos una metapoblación aislada, sin un área relativamente grande que la supla? En este caso la probabilidad de inmigración va a depender de los fragmentos que estén ocupados:</p>
+<p><span class="math display">\[
+p_i=if
+\]</span></p>
+<p>donde <span class="math inline">\(i\)</span> mide la “fuerza” de la inmigración al aumentar la proporción de fragmentos ocupados. Nótese que si <span class="math inline">\(f=0\)</span> la probabilidad de inmigración es cero, pues la única fuente de individuos para los fragmentos desocupados son los fragmentos ocupados (<a href="#fig-inmigracion" class="quarto-xref">Figura&nbsp;<span>10.2</span></a>, derecha).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>paisaje <span class="ot">&lt;-</span> <span class="cf">function</span>(titulo) <span class="fu">list</span>(<span class="fu">coord_equal</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">7</span>), <span class="at">expand =</span> <span class="cn">FALSE</span>, <span class="at">clip =</span> <span class="st">"off"</span>), <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">13</span>),</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(titulo), <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">13</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>), <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">4</span>, <span class="dv">10</span>, <span class="dv">4</span>, <span class="dv">10</span>)))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">mancha</span>(<span class="dv">8</span>, <span class="fl">3.5</span>, <span class="fl">2.2</span>, <span class="dv">3</span>, <span class="st">"#9cc4f3"</span>) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">1.3</span>, <span class="fl">3.3</span>, <span class="fl">0.8</span>, <span class="dv">5</span>, azul) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">3.6</span>, <span class="fl">5.6</span>, <span class="fl">0.75</span>, <span class="dv">8</span>, azul) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">3.8</span>, <span class="fl">1.2</span>, <span class="fl">0.75</span>, <span class="dv">11</span>, <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">5.7</span>, <span class="fl">4.6</span>, <span class="fl">4.6</span>, <span class="fl">5.3</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">5.6</span>, <span class="fl">3.4</span>, <span class="fl">2.4</span>, <span class="fl">3.35</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">5.8</span>, <span class="fl">2.3</span>, <span class="fl">4.8</span>, <span class="fl">1.6</span>) <span class="sc">+</span> <span class="fu">paisaje</span>(<span class="st">"Lluvia de propágulos"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">1.5</span>, <span class="fl">4.6</span>, <span class="fl">0.85</span>, <span class="dv">5</span>, azul) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="dv">5</span>, <span class="fl">5.6</span>, <span class="fl">0.85</span>, <span class="dv">8</span>, azul) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">8.6</span>, <span class="dv">2</span>, <span class="fl">0.95</span>, <span class="dv">9</span>, azul) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">8.4</span>, <span class="fl">5.6</span>, <span class="fl">0.85</span>, <span class="dv">13</span>, <span class="st">"white"</span>) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">4.3</span>, <span class="fl">1.6</span>, <span class="fl">0.95</span>, <span class="dv">11</span>, <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flecha</span>(<span class="fl">2.2</span>, <span class="fl">3.7</span>, <span class="fl">3.5</span>, <span class="fl">2.4</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">4.9</span>, <span class="fl">4.5</span>, <span class="fl">4.5</span>, <span class="fl">2.8</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">6.1</span>, <span class="fl">5.65</span>, <span class="fl">7.3</span>, <span class="fl">5.65</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">7.5</span>, <span class="fl">1.9</span>, <span class="fl">5.5</span>, <span class="fl">1.65</span>) <span class="sc">+</span> <span class="fu">flecha</span>(<span class="fl">8.6</span>, <span class="fl">3.1</span>, <span class="fl">8.5</span>, <span class="fl">4.5</span>) <span class="sc">+</span> <span class="fu">paisaje</span>(<span class="st">"Colonización interna"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>g1 <span class="sc">+</span> g2</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-inmigracion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-inmigracion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-inmigracion-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inmigracion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.2: Dos orígenes de los inmigrantes. Izquierda: modelo de lluvia de propágulos, donde la inmigración es constante y proviene de un área de mayor tamaño. Derecha: modelo de colonización interna, donde los inmigrantes provienen de los fragmentos ocupados. Azul: fragmentos ocupados; blanco: desocupados.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Reemplazando esta expresión en la <a href="#eq-general" class="quarto-xref">Ecuación&nbsp;<span>10.4</span></a> resulta en</p>
+<p><span id="eq-levins"><span class="math display">\[
+\frac{df}{dt}=if(1-f)-p_ef
+\tag{10.5}\]</span></span></p>
+<p>Igualando a cero y encontrando el valor de <span class="math inline">\(f\)</span> resulta en</p>
+<p><span class="math display">\[
+\hat{f}=1-\frac{p_e}{i}
+\]</span></p>
+<p>La proporción de fragmentos ocupados en el equilibrio ya no es necesariamente positiva; solo lo es si</p>
+<p><span class="math display">\[
+i&gt;p_e
+\]</span></p>
+<p>Este es el primer modelo de metapoblaciones que se propuso, y se conoce como el modelo de Levins <span class="citation" data-cites="Levins1969">(<a href="#ref-Levins1969" role="doc-biblioref">1969</a>)</span>. Nótese su parecido con los modelos de epidemias del capítulo sobre parásitos: los fragmentos ocupados son equivalentes a los hospederos infectados y los desocupados a los susceptibles, por lo que la condición <span class="math inline">\(i&gt;p_e\)</span> es equivalente a que el número reproductivo básico de una enfermedad (<span class="math inline">\(R_0\)</span>) sea mayor que 1. Nótese también que en el equilibrio siempre hay fragmentos desocupados, aunque sean adecuados para la especie. Por lo tanto, el hecho de no encontrar la especie en un fragmento no significa que éste no sea importante para ella.</p>
+</section>
+<section id="el-efecto-rescate" class="level3" data-number="10.2.3">
+<h3 data-number="10.2.3" class="anchored" data-anchor-id="el-efecto-rescate"><span class="header-section-number">10.2.3</span> El efecto rescate</h3>
+<p>En los modelos anteriores se asume que la probabilidad de extinción es independiente de la fracción de fragmentos ocupados. Pero entre más fragmentos ocupados, mayor es el número de inmigrantes que llegan también a los otros fragmentos ocupados. Estos inmigrantes aumentan el tamaño de las poblaciones pequeñas y de esta manera disminuyen su probabilidad de extinción <span class="citation" data-cites="BrownKodricBrown1977">(<a href="#ref-BrownKodricBrown1977" role="doc-biblioref">Brown y Kodric-Brown 1977</a>)</span>. Podemos escribir <span class="math inline">\(p_e\)</span> como</p>
+<p><span class="math display">\[
+p_e=e(1-f)
+\]</span></p>
+<p>Es decir, que entre mayor sea la proporción de fragmentos ocupados (<span class="math inline">\(f\)</span>), menor es la probabilidad de extinción en un fragmento dado. Incorporando esta expresión dentro de la <a href="#eq-general" class="quarto-xref">Ecuación&nbsp;<span>10.4</span></a> resulta en</p>
+<p><span class="math display">\[
+\frac{df}{dt}=p_i(1-f)-ef(1-f)
+\]</span></p>
+<p>Igualando a cero y despejando <span class="math inline">\(f\)</span> resulta en</p>
+<p><span class="math display">\[
+\hat{f}=\frac{p_i}{e}
+\]</span></p>
+<p>siempre que <span class="math inline">\(p_i\)</span> sea menor que <span class="math inline">\(e\)</span>. De nuevo, <span class="math inline">\(\hat{f}\)</span> es un número positivo si la probabilidad de inmigración es diferente de cero. Si <span class="math inline">\(p_i\)</span> es mayor o igual que <span class="math inline">\(e\)</span>, todos los fragmentos terminan ocupados y <span class="math inline">\(\hat{f}=1\)</span>.</p>
+</section>
+<section id="combinando-la-colonización-interna-y-el-efecto-rescate" class="level3" data-number="10.2.4">
+<h3 data-number="10.2.4" class="anchored" data-anchor-id="combinando-la-colonización-interna-y-el-efecto-rescate"><span class="header-section-number">10.2.4</span> Combinando la colonización interna y el efecto rescate</h3>
+<p>Finalmente, podemos combinar estos modelos en uno solo. Reemplazando las expresiones para <span class="math inline">\(p_i\)</span> y para <span class="math inline">\(p_e\)</span> de ambos modelos en la <a href="#eq-general" class="quarto-xref">Ecuación&nbsp;<span>10.4</span></a> resulta en la siguiente expresión:</p>
+<p><span class="math display">\[
+\frac{df}{dt}=if(1-f)-ef(1-f)=(i-e)f(1-f)
+\]</span></p>
+<p>Igualando a cero esta expresión resulta en dos puntos de equilibrio, <span class="math inline">\(\hat{f}=0\)</span> y <span class="math inline">\(\hat{f}=1\)</span>, y cuál de ellos es estable depende de los valores de <span class="math inline">\(i\)</span> y <span class="math inline">\(e\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{f}&amp;=0 \quad \text{si } i&lt;e \\
+\hat{f}&amp;=1 \quad \text{si } i&gt;e
+\end{aligned}
+\]</span></p>
+<p>Cuando la fuerza de inmigración es menor que la de extinción, los fragmentos se van a desocupar más rápido de lo que se ocupan y todos los fragmentos se desocuparán eventualmente. Si la fuerza de inmigración es mayor que la de extinción, todos los fragmentos estarán ocupados eventualmente y <span class="math inline">\(f=1\)</span>. La <a href="#fig-modelos" class="quarto-xref">Figura&nbsp;<span>10.3</span></a> compara los cuatro modelos.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.005</span>); m <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Lluvia de propágulos"</span>, <span class="st">"Colonización interna"</span>, <span class="st">"Efecto rescate"</span>, <span class="st">"Colonización interna y rescate"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(f, <span class="at">m =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(m, <span class="at">each =</span> <span class="fu">length</span>(f)), m),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">I =</span> <span class="fu">c</span>(<span class="fl">0.2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> f), <span class="fl">0.5</span> <span class="sc">*</span> f <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> f), <span class="fl">0.2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> f), <span class="fl">0.5</span> <span class="sc">*</span> f <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> f)), <span class="at">E =</span> <span class="fu">c</span>(<span class="fl">0.2</span> <span class="sc">*</span> f, <span class="fl">0.2</span> <span class="sc">*</span> f, <span class="fl">0.35</span> <span class="sc">*</span> f <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> f), <span class="fl">0.35</span> <span class="sc">*</span> f <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> f)))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">m =</span> <span class="fu">factor</span>(m[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>)], m), <span class="at">f =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">0</span>, <span class="fl">0.6</span>, <span class="fl">0.2</span> <span class="sc">/</span> <span class="fl">0.35</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="dv">0</span>, <span class="fl">0.12</span>, <span class="fl">0.2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.2</span> <span class="sc">/</span> <span class="fl">0.35</span>), <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">e =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(f)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> I, <span class="at">colour =</span> <span class="st">"Colonización"</span>, <span class="at">linetype =</span> <span class="st">"Colonización"</span>), <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> E, <span class="at">colour =</span> <span class="st">"Extinción"</span>, <span class="at">linetype =</span> <span class="st">"Extinción"</span>), <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(f, y), <span class="fu">subset</span>(q, e), <span class="at">size =</span> <span class="fl">3.2</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="fu">aes</span>(f, y), <span class="fu">subset</span>(q, <span class="sc">!</span>e), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">stroke =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>m) <span class="sc">+</span> <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(azul, naranja)) <span class="sc">+</span> <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"42"</span>)) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Proporción de fragmentos ocupados (f)"</span>, <span class="at">y =</span> <span class="st">"Tasa"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">panel.spacing =</span> <span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"lines"</span>), <span class="at">legend.key.width =</span> <span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"cm"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-modelos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modelos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-modelos-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modelos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.3: Tasas de colonización (azul) y de extinción (naranja, línea cortada) de los fragmentos según la proporción que está ocupada, en los cuatro modelos. Punto negro: equilibrio estable; punto blanco: equilibrio inestable. <span class="math inline">\(p_i=0.2\)</span>, <span class="math inline">\(i=0.5\)</span>, <span class="math inline">\(p_e=0.2\)</span> y <span class="math inline">\(e=0.35\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="destrucción-del-hábitat" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="destrucción-del-hábitat"><span class="header-section-number">10.3</span> Destrucción del hábitat</h2>
+<p>Los modelos anteriores asumen que todos los fragmentos son adecuados para la especie. ¿Qué sucede si una parte de ellos se destruye? Supongamos que solamente queda una proporción <span class="math inline">\(h\)</span> de los fragmentos originales. En el modelo de colonización interna, los únicos fragmentos que se pueden colonizar son los que no han sido destruidos y no están ocupados, es decir, <span class="math inline">\(h-f\)</span>. La <a href="#eq-levins" class="quarto-xref">Ecuación&nbsp;<span>10.5</span></a> se convierte en <span class="citation" data-cites="NeeMay1992">(<a href="#ref-NeeMay1992" role="doc-biblioref">Nee y May 1992</a>)</span></p>
+<p><span class="math display">\[
+\frac{df}{dt}=if(h-f)-p_ef
+\]</span></p>
+<p>y la proporción de fragmentos ocupados en el equilibrio es ahora</p>
+<p><span id="eq-destruccion"><span class="math display">\[
+\hat{f}=h-\frac{p_e}{i}
+\tag{10.6}\]</span></span></p>
+<p>De aquí se deduce un resultado muy importante para la conservación. La metapoblación se extingue cuando <span class="math inline">\(h\)</span> es igual a <span class="math inline">\(p_e/i\)</span>, y no cuando <span class="math inline">\(h\)</span> es igual a cero. Es decir, no es necesario destruir todo el hábitat para extinguir a la especie. Si <span class="math inline">\(p_e=0.2\)</span> e <span class="math inline">\(i=0.5\)</span>, por ejemplo, la metapoblación desaparece cuando todavía queda el 40% de los fragmentos (<a href="#fig-destruccion" class="quarto-xref">Figura&nbsp;<span>10.4</span></a>). Esto sucede porque al destruir fragmentos no solamente se pierden las poblaciones que vivían en ellos, sino también los individuos que estas poblaciones enviaban a los demás.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.005</span>)); d<span class="sc">$</span>f <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> d<span class="sc">$</span>x <span class="sc">-</span> <span class="fl">0.4</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(x)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="dv">1</span> <span class="sc">-</span> x), <span class="at">colour =</span> gris, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> f), <span class="at">colour =</span> azul, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="fl">0.6</span>, <span class="dv">0</span>, <span class="fl">0.6</span>, <span class="fl">0.4</span>, gris, <span class="st">"dotted"</span>, <span class="fl">0.7</span>) <span class="sc">+</span> <span class="fu">equilibrio</span>(<span class="fl">0.6</span>, <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.52</span>, <span class="at">y =</span> <span class="fl">0.6</span>, <span class="at">label =</span> <span class="st">"Fragmentos que quedan"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">4.2</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.03</span>, <span class="at">y =</span> <span class="fl">0.2</span>, <span class="at">label =</span> <span class="st">"Fragmentos</span><span class="sc">\n</span><span class="st">ocupados"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">4.2</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>, <span class="at">lineheight =</span> <span class="fl">0.95</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Proporción de hábitat destruido"</span>, <span class="at">y =</span> <span class="st">"Proporción de los fragmentos originales"</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">clip =</span> <span class="st">"off"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-destruccion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-destruccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-destruccion-1.png" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-destruccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.4: Fragmentos ocupados en el equilibrio según la proporción de hábitat destruido (<span class="math inline">\(1-h\)</span>) en el modelo de colonización interna (<a href="#eq-destruccion" class="quarto-xref">Ecuación&nbsp;<span>10.6</span></a>). Línea gris: fragmentos que quedan. <span class="math inline">\(p_e=0.2\)</span> e <span class="math inline">\(i=0.5\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Hay que tener en cuenta además que la metapoblación no llega a su nuevo equilibrio inmediatamente. Después de la destrucción del hábitat pueden pasar muchos años antes de que las poblaciones locales se extingan sin ser reemplazadas. A estas extinciones que ya son inevitables pero que todavía no han ocurrido se les denomina la <strong>deuda de extinción</strong> <span class="citation" data-cites="Tilman1994">(<a href="#ref-Tilman1994" role="doc-biblioref">Tilman et&nbsp;al. 1994</a>)</span>. Por esta razón, la presencia de una especie en un paisaje fragmentado recientemente no garantiza que pueda persistir en él.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 1: una metapoblación en el tiempo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A diferencia de las ecuaciones, en esta simulación el azar decide cada año cuáles fragmentos se colonizan y en cuáles se extingue la población. La línea cortada es lo que predice el modelo. En el año 100 se destruye una parte de los fragmentos, si así se escoge.</p>
+<ol type="1">
+<li>Con el modelo de lluvia de propágulos, compare metapoblaciones de 10 y de 100 fragmentos. ¿En cuál de las dos se parece más la simulación a la predicción?</li>
+<li>Con la colonización interna y 10 fragmentos, repita la simulación varias veces. ¿Se extingue alguna vez la metapoblación, aunque <span class="math inline">\(i\)</span> sea mayor que <span class="math inline">\(p_e\)</span>? ¿Por qué no lo predice el modelo?</li>
+<li>Con la colonización interna y 100 fragmentos, aumente poco a poco los fragmentos destruidos. ¿Con qué porcentaje desaparece la metapoblación? Compárelo con la <a href="#eq-destruccion" class="quarto-xref">Ecuación&nbsp;<span>10.6</span></a>. ¿Por qué puede desaparecer con menos destrucción de la que predice el modelo?</li>
+<li>Destruya un poco más de hábitat del necesario para la extinción. ¿Cuántos años pasan entre la destrucción y la desaparición de la metapoblación?</li>
+</ol>
+<div class="sim" id="sim-metapoblacion"></div>
+</div>
+</div>
+</section>
+<section id="metapoblaciones-en-la-naturaleza" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="metapoblaciones-en-la-naturaleza"><span class="header-section-number">10.4</span> Metapoblaciones en la naturaleza</h2>
+<p>La metapoblación mejor estudiada es la de la mariposa <em>Melitaea cinxia</em> en las islas Åland, en Finlandia, que ya mencionamos al hablar del efecto Allee. Desde 1991 Ilkka Hanski y sus colaboradores han visitado cada año una red de cerca de 4000 praderas secas en un área de 50 por 70 km <span class="citation" data-cites="Ojanen2013">(<a href="#ref-Ojanen2013" role="doc-biblioref">Ojanen et&nbsp;al. 2013</a>)</span>. Todos los años desaparecen muchas de las poblaciones locales y se establecen otras nuevas, pero el tamaño de la metapoblación completa no ha mostrado una tendencia a aumentar o disminuir, tal como lo esperaríamos en un equilibrio regional. Sin embargo, las fluctuaciones de las diferentes poblaciones se han vuelto más sincrónicas con los años, posiblemente debido a condiciones climáticas extremas, lo cual aumenta el riesgo para la metapoblación.</p>
+<p>Este estudio también permitió construir modelos más realistas. En los modelos que hemos visto todos los fragmentos son iguales y cualquiera de ellos puede ser colonizado desde cualquier otro. Hanski <span class="citation" data-cites="Hanski1994">(<a href="#ref-Hanski1994" role="doc-biblioref">1994</a>)</span> incorporó el área de cada fragmento, que determina su probabilidad de extinción, y su distancia a los fragmentos ocupados, que determina su probabilidad de colonización. Con esta información es posible calcular la capacidad de un paisaje para mantener una metapoblación, y estimar qué sucedería si se elimina o se agrega un fragmento en particular <span class="citation" data-cites="HanskiOvaskainen2000">(<a href="#ref-HanskiOvaskainen2000" role="doc-biblioref">Hanski y Ovaskainen 2000</a>)</span>.</p>
+<p>Un ejemplo más cercano es el del tití león dorado (<em>Leontopithecus rosalia</em>), un primate que solamente vive en la Mata Atlántica de Brasil. La deforestación y la captura para el comercio de mascotas lo redujeron a unos pocos cientos de individuos en fragmentos aislados. Gracias a la reintroducción de animales nacidos en zoológicos y a otras medidas, en 2014 había cerca de 3700. Después llegó la epidemia de fiebre amarilla que mencionamos en el capítulo sobre parásitos, que redujo dos de las poblaciones más grandes en más del 90%. Un censo realizado en 2023 mostró que estas poblaciones se están recuperando, en parte por la inmigración desde fragmentos vecinos, y que ninguna población local se extinguió. En total se estimaron cerca de 4800 individuos <span class="citation" data-cites="Dietz2024">(<a href="#ref-Dietz2024" role="doc-biblioref">Dietz et&nbsp;al. 2024</a>)</span>. La llegada de inmigrantes a poblaciones muy reducidas, antes de que desaparezcan, es un ejemplo del efecto rescate.</p>
+<p>Esta sección representa tan solo una introducción al estudio de las metapoblaciones. Existen modelos mucho más complicados que no solamente tienen en cuenta la presencia de las poblaciones locales sino su tamaño. Desde el punto de vista de la conservación es importante hacer este tipo de consideraciones, pues muchas poblaciones se encuentran fragmentadas por la acción humana. Los modelos nos permiten comparar las probabilidades de persistencia de una población bajo diferentes condiciones en un hábitat fragmentado. Esto es especialmente útil en el diseño y manejo de áreas protegidas que han sido previamente intervenidas por el hombre.</p>
+</section>
+<section id="biogeografía-de-islas" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="biogeografía-de-islas"><span class="header-section-number">10.5</span> Biogeografía de islas</h2>
+<p>Aunque los modelos de metapoblaciones son muy útiles como herramienta cuantitativa en el entendimiento de la dinámica de una población fragmentada, su uso está restringido a una sola especie. Pero ¿cuáles son los factores que determinan la diversidad de especies en un fragmento dado? Este tema se sale un poco del marco conceptual de la ecología de poblaciones, pues no involucra interacciones entre poblaciones explícitamente. Sin embargo, es incluido en este libro pues incluye procesos poblacionales tales como la extinción y colonización de poblaciones individuales.</p>
+<p>¿Qué es una isla? Desde el punto de vista del geógrafo es simplemente una formación terrestre separada del continente y rodeada por agua. Los geógrafos y geólogos distinguen entre islas <strong>continentales</strong> e islas <strong>oceánicas</strong>. Las primeras son formaciones de tierra que tienen su origen en la plataforma continental y están generalmente cerca del continente. Las segundas tienen un origen independiente de la plataforma (generalmente volcánico) y se encuentran bastante más alejadas del continente. Las islas representan una situación interesante para el biólogo, pues las poblaciones de animales y plantas que se encuentran allí están relativamente aisladas.</p>
+<p>La teoría de biogeografía de islas fue propuesta por R. MacArthur y E. O. Wilson en un libro clásico de la ecología <span class="citation" data-cites="MacArthurWilson1967">(<a href="#ref-MacArthurWilson1967" role="doc-biblioref">MacArthur y Wilson 1967</a>)</span>. Los datos empíricos muestran que el número de especies presentes en una isla aumenta con su área, pero cada vez más lentamente. Esta relación normalmente se describe con la ecuación</p>
+<p><span id="eq-area"><span class="math display">\[
+S=cA^z
+\tag{10.7}\]</span></span></p>
+<p>donde <span class="math inline">\(S\)</span> es el número de especies, <span class="math inline">\(A\)</span> es el área de la isla y <span class="math inline">\(c\)</span> y <span class="math inline">\(z\)</span> son constantes. Sacando el logaritmo a ambos lados obtenemos una línea recta con pendiente <span class="math inline">\(z\)</span>, <span class="math inline">\(\log S=\log c+z\log A\)</span>. La <a href="#fig-galapagos" class="quarto-xref">Figura&nbsp;<span>10.5</span></a> muestra esta relación para las plantas de las islas Galápagos <span class="citation" data-cites="JohnsonRaven1973">(<a href="#ref-JohnsonRaven1973" role="doc-biblioref">Johnson y Raven 1973</a>)</span>. En este caso <span class="math inline">\(z=0.39\)</span>, lo que quiere decir que al multiplicar el área por diez el número de especies se multiplica por <span class="math inline">\(10^{0.39}\approx2.4\)</span>. De igual manera, existe una relación inversa entre el número de especies presentes en una isla y su distancia al continente.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Área (km2) y número de especies de cada isla</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>area <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">4669.32</span>, <span class="fl">903.82</span>, <span class="fl">634.49</span>, <span class="fl">572.33</span>, <span class="fl">551.62</span>, <span class="fl">170.92</span>, <span class="fl">129.49</span>, <span class="fl">59.56</span>, <span class="fl">58.27</span>, <span class="fl">25.09</span>, <span class="fl">24.08</span>, <span class="fl">17.95</span>, <span class="fl">17.35</span>, <span class="fl">4.89</span>, <span class="fl">2.85</span>, <span class="fl">2.33</span>, <span class="fl">1.84</span>, <span class="fl">1.24</span>, <span class="fl">1.24</span>, <span class="fl">0.78</span>, <span class="fl">0.57</span>, <span class="fl">0.34</span>, <span class="fl">0.23</span>, <span class="fl">0.21</span>, <span class="fl">0.18</span>, <span class="fl">0.1</span>, <span class="fl">0.08</span>, <span class="fl">0.05</span>, <span class="fl">0.03</span>, <span class="fl">0.01</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>especies <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">347</span>, <span class="dv">444</span>, <span class="dv">93</span>, <span class="dv">237</span>, <span class="dv">280</span>, <span class="dv">285</span>, <span class="dv">51</span>, <span class="dv">104</span>, <span class="dv">97</span>, <span class="dv">58</span>, <span class="dv">62</span>, <span class="dv">108</span>, <span class="dv">40</span>, <span class="dv">70</span>, <span class="dv">21</span>, <span class="dv">10</span>, <span class="dv">44</span>, <span class="dv">31</span>, <span class="dv">16</span>, <span class="dv">5</span>, <span class="dv">58</span>, <span class="dv">18</span>, <span class="dv">12</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">25</span>, <span class="dv">24</span>, <span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">2</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>recta_sa <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log10</span>(especies) <span class="sc">~</span> <span class="fu">log10</span>(area))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(area, especies), <span class="fu">aes</span>(area, especies)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">colour =</span> azul, <span class="at">size =</span> <span class="fl">2.4</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">fitted</span>(recta_sa)), <span class="at">colour =</span> naranja, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>(<span class="at">breaks =</span> <span class="dv">10</span><span class="sc">^</span>(<span class="sc">-</span><span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0.01"</span>, <span class="st">"0.1"</span>, <span class="st">"1"</span>, <span class="st">"10"</span>, <span class="st">"100"</span>, <span class="st">"1000"</span>)) <span class="sc">+</span> <span class="fu">scale_y_log10</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">400</span>)) <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">4669</span>, <span class="dv">904</span>, <span class="fl">0.01</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">347</span>, <span class="dv">444</span>, <span class="dv">2</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Isabela"</span>, <span class="st">"Santa Cruz"</span>, <span class="st">"Onslow"</span>), <span class="at">size =</span> <span class="dv">4</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>, <span class="at">vjust =</span> <span class="fu">c</span>(<span class="fl">1.9</span>, <span class="sc">-</span><span class="fl">0.8</span>, <span class="sc">-</span><span class="dv">1</span>), <span class="at">hjust =</span> <span class="fu">c</span>(<span class="fl">0.75</span>, <span class="fl">0.9</span>, <span class="fl">0.1</span>)) <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Área (km"</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="st">")"</span>), <span class="at">y =</span> <span class="st">"Especies de plantas"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-galapagos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-galapagos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-galapagos-1.png" class="img-fluid figure-img" width="624">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-galapagos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.5: Número de especies de plantas en 30 islas del archipiélago de las Galápagos según su área. Los dos ejes están en escala logarítmica. La línea es la <a href="#eq-area" class="quarto-xref">Ecuación&nbsp;<span>10.7</span></a> con <span class="math inline">\(c=18\)</span> y <span class="math inline">\(z=0.39\)</span>. Datos de Johnson y Raven (1973), distribuidos con el paquete <em>faraway</em> de R.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>¿Cómo explicar estas relaciones? MacArthur y Wilson proponen que la colonización y la extinción de especies en una isla son los procesos claves que determinan el número de especies presentes. Podemos describir el cambio en el número de especies de una isla por unidad de tiempo como una ecuación diferencial que depende de estos dos procesos:</p>
+<p><span id="eq-islas"><span class="math display">\[
+\frac{dS}{dt}=\lambda_S-\mu_S
+\tag{10.8}\]</span></span></p>
+<p>donde <span class="math inline">\(S\)</span> es el número de especies, <span class="math inline">\(\lambda_S\)</span> es la tasa de colonización y <span class="math inline">\(\mu_S\)</span> es la tasa de extinción de especies. Estamos asumiendo que las especies llegan a la isla provenientes del continente y se extinguen en la isla. Hay que tener cuidado con la notación, pues <span class="math inline">\(\lambda_S\)</span> no es la tasa finita de aumento que vimos en capítulos anteriores.</p>
+<p>Sin embargo, necesitamos expresiones para estas dos cantidades; en realidad necesitamos ecuaciones de la tasa de colonización y la tasa de extinción en función del número de especies. Asumiendo que la tasa de colonización disminuye de manera lineal con el número de especies presentes (<a href="#fig-tasas" class="quarto-xref">Figura&nbsp;<span>10.6</span></a>, izquierda), la ecuación de esta recta es:</p>
+<p><span id="eq-colonizacion"><span class="math display">\[
+\lambda_S=I-\frac{I}{K}S
+\tag{10.9}\]</span></span></p>
+<p>Nótese que la tasa de colonización máxima (<span class="math inline">\(I\)</span>) se da cuando la isla está vacía (cero especies). A medida que se va llenando la isla la tasa de colonización disminuye de manera lineal, pues cada vez son menos las especies del continente que faltan por llegar. La tasa de colonización es cero cuando el número de especies en la isla es igual al número de especies en el continente (<span class="math inline">\(K\)</span>).</p>
+<p>De manera similar, podemos asumir que la tasa de extinción de especies dentro de la isla es directamente proporcional al número de especies en ella (<a href="#fig-tasas" class="quarto-xref">Figura&nbsp;<span>10.6</span></a>, derecha). Esta recta tiene la ecuación:</p>
+<p><span id="eq-extincion"><span class="math display">\[
+\mu_S=\frac{E}{K}S
+\tag{10.10}\]</span></span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>eje <span class="ot">&lt;-</span> <span class="cf">function</span>(brx, lbx, bry, lby, y, <span class="at">xmax =</span> <span class="dv">11</span>, <span class="at">ymax =</span> <span class="dv">11</span>) <span class="fu">list</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> brx, <span class="at">labels =</span> lbx), <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> bry, <span class="at">labels =</span> lby), <span class="fu">esquema</span>(xmax, ymax, <span class="st">"S"</span>, y))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">0</span>, azul) <span class="sc">+</span> <span class="fu">eje</span>(<span class="dv">10</span>, <span class="st">"K"</span>, <span class="dv">9</span>, <span class="st">"I"</span>, <span class="fu">expression</span>(lambda[S]))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">8</span>, naranja, <span class="st">"42"</span>) <span class="sc">+</span> <span class="fu">recta</span>(<span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">8</span>, gris, <span class="st">"dotted"</span>, <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">8</span>, gris, <span class="st">"dotted"</span>, <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fu">eje</span>(<span class="dv">10</span>, <span class="st">"K"</span>, <span class="dv">8</span>, <span class="st">"E"</span>, <span class="fu">expression</span>(mu[S]))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>a <span class="sc">+</span> b</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-tasas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tasas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-tasas-1.png" class="img-fluid figure-img" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tasas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.6: Tasas de colonización (<span class="math inline">\(\lambda_S\)</span>) y de extinción (<span class="math inline">\(\mu_S\)</span>) de especies en una isla según el número de especies presentes (<span class="math inline">\(S\)</span>). <span class="math inline">\(K\)</span>: número de especies en el continente.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Cuando el número de especies en la isla es cero, la tasa de extinción es cero. A medida que aumenta el número de especies la tasa de extinción aumenta linealmente hasta llegar al valor <span class="math inline">\(E\)</span>. Este valor corresponde a la tasa de extinción cuando el número de especies es igual a <span class="math inline">\(K\)</span> (número de especies presentes en el continente). Al reemplazar las ecuaciones <a href="#eq-colonizacion" class="quarto-xref"><span>10.9</span></a> y <a href="#eq-extincion" class="quarto-xref"><span>10.10</span></a> en la <a href="#eq-islas" class="quarto-xref">Ecuación&nbsp;<span>10.8</span></a>, el cambio en el número de especies es</p>
+<p><span class="math display">\[
+\frac{dS}{dt}=I-\frac{I}{K}S-\frac{E}{K}S
+\]</span></p>
+<p>Estamos interesados en el número de especies en la isla a largo plazo (es decir, en el equilibrio, cuando el cambio en el número de especies por unidad de tiempo es cero). Igualando a cero y despejando <span class="math inline">\(S\)</span> resulta en</p>
+<p><span id="eq-equilibrio"><span class="math display">\[
+0=I-\hat{S}\left(\frac{I+E}{K}\right)\quad\Rightarrow\quad\hat{S}=\frac{IK}{I+E}
+\tag{10.11}\]</span></span></p>
+<p>Nótese que en estas condiciones el número de especies en el equilibrio va a ser positivo siempre y cuando la tasa máxima de colonización sea diferente de cero. Otra manera de visualizar el número de especies en el equilibrio es cuando la tasa de extinción y la de colonización son iguales, es decir, en la intersección de las dos rectas (<a href="#fig-equilibrio" class="quarto-xref">Figura&nbsp;<span>10.7</span></a>).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dibuja las rectas de una isla y marca su equilibrio</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>isla <span class="ot">&lt;-</span> <span class="cf">function</span>(I, E, <span class="at">grueso =</span> <span class="fl">1.1</span>) { s <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> I <span class="sc">/</span> (I <span class="sc">+</span> E); t <span class="ot">&lt;-</span> I <span class="sc">*</span> E <span class="sc">/</span> (I <span class="sc">+</span> E); <span class="fu">list</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(<span class="dv">0</span>, I, <span class="dv">10</span>, <span class="dv">0</span>, azul, <span class="at">ancho =</span> grueso), <span class="fu">recta</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">10</span>, E, naranja, <span class="st">"42"</span>, grueso),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recta</span>(s, <span class="dv">0</span>, s, t, gris, <span class="st">"dotted"</span>, <span class="fl">0.6</span>), <span class="fu">recta</span>(<span class="dv">0</span>, t, s, t, gris, <span class="st">"dotted"</span>, <span class="fl">0.6</span>), <span class="fu">equilibrio</span>(s, t)) }</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>sq <span class="ot">&lt;-</span> <span class="cf">function</span>(I, E) <span class="dv">10</span> <span class="sc">*</span> I <span class="sc">/</span> (I <span class="sc">+</span> E); tq <span class="ot">&lt;-</span> <span class="cf">function</span>(I, E) I <span class="sc">*</span> E <span class="sc">/</span> (I <span class="sc">+</span> E)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">isla</span>(<span class="dv">9</span>, <span class="dv">7</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">10.4</span>, <span class="at">y =</span> <span class="dv">7</span>, <span class="at">label =</span> <span class="st">"E"</span>, <span class="at">size =</span> <span class="fl">4.6</span>) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">eje</span>(<span class="fu">c</span>(<span class="fu">sq</span>(<span class="dv">9</span>, <span class="dv">7</span>), <span class="dv">10</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(S), K), <span class="fu">c</span>(<span class="fu">tq</span>(<span class="dv">9</span>, <span class="dv">7</span>), <span class="dv">9</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(T), I), <span class="st">"Tasa"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-equilibrio" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-equilibrio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-equilibrio-1.png" class="img-fluid figure-img" width="480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-equilibrio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.7: Manera en que la tasa de colonización (azul) y la de extinción (naranja, línea cortada) determinan el número de especies en el equilibrio (<span class="math inline">\(\hat{S}\)</span>) y la tasa de recambio de especies (<span class="math inline">\(\hat{T}\)</span>).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Usando simple geometría podemos despejar la tasa de recambio de especies en el equilibrio (<span class="math inline">\(\hat{T}\)</span>):</p>
+<p><span id="eq-recambio"><span class="math display">\[
+\frac{\hat{T}}{\hat{S}}=\frac{E}{K}\quad\Rightarrow\quad\hat{T}=\frac{IE}{I+E}
+\tag{10.12}\]</span></span></p>
+<p>Aunque el modelo de biogeografía de islas predice un punto de equilibrio en el número de especies, esto no significa que la identidad misma de las especies no cambie. En realidad hay una tasa de recambio de especies (colonización y extinción) constante dada por la <a href="#eq-recambio" class="quarto-xref">Ecuación&nbsp;<span>10.12</span></a>.</p>
+<p>Pero ¿cómo explica este modelo el hecho de que el número de especies aumente con el área de la isla? ¿O que disminuya a medida que nos alejamos del continente? Visualicemos los siguientes escenarios.</p>
+<section id="escenario-1-dos-islas-de-áreas-diferentes-a-la-misma-distancia-del-continente" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="escenario-1-dos-islas-de-áreas-diferentes-a-la-misma-distancia-del-continente"><span class="header-section-number">10.5.1</span> Escenario 1: dos islas de áreas diferentes a la misma distancia del continente</h3>
+<p>Este escenario está ilustrado en la <a href="#fig-area" class="quarto-xref">Figura&nbsp;<span>10.8</span></a>. La teoría de la biogeografía de islas asume que las dos islas van a tener la misma tasa de colonización, debido a que están a la misma distancia del continente. Por otro lado, la tasa de extinción es mayor en la isla pequeña, ya que asumimos que las dos islas tienen la misma densidad de individuos. En la isla pequeña habrá por lo tanto poblaciones más pequeñas, las cuales son más susceptibles a procesos de extinción por estocasticidad demográfica y genética.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mapa <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">list</span>(<span class="fu">coord_equal</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">11</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>), <span class="at">expand =</span> <span class="cn">FALSE</span>, <span class="at">clip =</span> <span class="st">"off"</span>), <span class="fu">theme_void</span>(), <span class="fu">mancha</span>(<span class="dv">2</span>, <span class="fl">4.3</span>, <span class="fl">2.3</span>, <span class="dv">3</span>, <span class="st">"#777777"</span>),</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">2</span>, <span class="at">y =</span> <span class="fl">0.9</span>, <span class="at">label =</span> <span class="st">"Continente"</span>, <span class="at">size =</span> <span class="fl">4.4</span>, <span class="at">colour =</span> <span class="st">"#222222"</span>))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">mapa</span>() <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">7.5</span>, <span class="fl">6.3</span>, <span class="fl">0.6</span>, <span class="dv">5</span>, verde) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">7.8</span>, <span class="fl">2.8</span>, <span class="fl">1.5</span>, <span class="dv">9</span>, verde) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">8.7</span>, <span class="fl">9.75</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">6.3</span>, <span class="fl">2.8</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"P"</span>, <span class="st">"G"</span>), <span class="at">size =</span> <span class="dv">5</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">isla</span>(<span class="dv">8</span>, <span class="dv">9</span>) <span class="sc">+</span> <span class="fu">isla</span>(<span class="dv">8</span>, <span class="fl">3.5</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">10.5</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="fl">3.5</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"E[P]"</span>, <span class="st">"E[G]"</span>), <span class="at">size =</span> <span class="fl">4.6</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">eje</span>(<span class="fu">c</span>(<span class="fu">sq</span>(<span class="dv">8</span>, <span class="dv">9</span>), <span class="fu">sq</span>(<span class="dv">8</span>, <span class="fl">3.5</span>), <span class="dv">10</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(S)[P], <span class="fu">hat</span>(S)[G], K), <span class="fu">c</span>(<span class="fu">tq</span>(<span class="dv">8</span>, <span class="fl">3.5</span>), <span class="fu">tq</span>(<span class="dv">8</span>, <span class="dv">9</span>), <span class="dv">8</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(T)[G], <span class="fu">hat</span>(T)[P], I), <span class="st">"Tasa"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>a <span class="sc">+</span> b</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-area" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-area-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.8: Número de especies en el equilibrio en dos islas de áreas distintas, <span class="math inline">\(P\)</span> (pequeña) y <span class="math inline">\(G\)</span> (grande), según el modelo de MacArthur y Wilson. Azul: colonización; naranja, línea cortada: extinción.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Al calcular el número de especies en el equilibrio para cada isla, la isla grande resulta con mayor número de especies que la isla pequeña. De esta manera, la teoría explica por qué las islas grandes tienen más especies que las islas pequeñas. Nótese también que la tasa de recambio de especies es mayor en la isla pequeña que en la isla grande.</p>
+</section>
+<section id="escenario-2-dos-islas-de-áreas-similares-a-distancias-diferentes-del-continente" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="escenario-2-dos-islas-de-áreas-similares-a-distancias-diferentes-del-continente"><span class="header-section-number">10.5.2</span> Escenario 2: dos islas de áreas similares a distancias diferentes del continente</h3>
+<p>Este escenario se ilustra en la <a href="#fig-distancia" class="quarto-xref">Figura&nbsp;<span>10.9</span></a>. En este caso las dos islas van a tener la misma tasa de extinción de especies, ya que poseen áreas similares. Sin embargo, la tasa de colonización es mucho mayor para la isla que está más cercana al continente. Esto es bajo el supuesto de que la probabilidad de colonización de una especie es mucho mayor entre más cercana esté la isla del continente.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">mapa</span>() <span class="sc">+</span> <span class="fu">mancha</span>(<span class="fl">5.6</span>, <span class="fl">6.2</span>, <span class="fl">0.9</span>, <span class="dv">5</span>, verde) <span class="sc">+</span> <span class="fu">mancha</span>(<span class="dv">9</span>, <span class="fl">2.6</span>, <span class="fl">0.9</span>, <span class="dv">5</span>, verde) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">7.4</span>, <span class="dv">9</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">6.2</span>, <span class="fl">1.2</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"C"</span>, <span class="st">"L"</span>), <span class="at">size =</span> <span class="dv">5</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">isla</span>(<span class="dv">9</span>, <span class="dv">7</span>) <span class="sc">+</span> <span class="fu">isla</span>(<span class="fl">2.8</span>, <span class="dv">7</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">10.4</span>, <span class="at">y =</span> <span class="dv">7</span>, <span class="at">label =</span> <span class="st">"E"</span>, <span class="at">size =</span> <span class="fl">4.6</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">eje</span>(<span class="fu">c</span>(<span class="fu">sq</span>(<span class="fl">2.8</span>, <span class="dv">7</span>), <span class="fu">sq</span>(<span class="dv">9</span>, <span class="dv">7</span>), <span class="dv">10</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(S)[L], <span class="fu">hat</span>(S)[C], K), <span class="fu">c</span>(<span class="fu">tq</span>(<span class="fl">2.8</span>, <span class="dv">7</span>), <span class="fl">2.8</span>, <span class="fu">tq</span>(<span class="dv">9</span>, <span class="dv">7</span>), <span class="dv">9</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(T)[L], I[L], <span class="fu">hat</span>(T)[C], I[C]), <span class="st">"Tasa"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>a <span class="sc">+</span> b</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-distancia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-distancia-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.9: Efecto de la distancia de dos islas al continente en el número de especies en el equilibrio. <span class="math inline">\(C\)</span>: isla cercana; <span class="math inline">\(L\)</span>: isla lejana. Azul: colonización; naranja, línea cortada: extinción.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Comparando el número de especies en el equilibrio para cada isla, se observa que la isla más cercana tiene mayor número de especies que la isla más alejada. Sin embargo, a diferencia del escenario anterior, la isla con más especies es también la que tiene la mayor tasa de recambio. Esta parte de la teoría explica por qué las islas más alejadas del continente presentan menor número de especies (controlando el efecto del área).</p>
+</section>
+<section id="modificaciones-del-modelo" class="level3" data-number="10.5.3">
+<h3 data-number="10.5.3" class="anchored" data-anchor-id="modificaciones-del-modelo"><span class="header-section-number">10.5.3</span> Modificaciones del modelo</h3>
+<p>El modelo de biogeografía de islas únicamente considera que la tasa de colonización se ve afectada por la distancia al continente y que la tasa de extinción únicamente depende del área de la isla. Pero es posible que la tasa de colonización dependa del área y que la distancia al continente tenga un efecto sobre la tasa de extinción. El primer caso lo denominaremos el <strong>efecto blanco</strong> y el segundo el <strong>efecto rescate</strong>.</p>
+<p><em>El efecto blanco.</em> Las islas más grandes poseen un perímetro mayor que las islas más pequeñas. Por lo tanto es más probable que una especie colonice una isla grande que una isla pequeña, simplemente porque es más fácil encontrársela en el camino. Si incorporamos esta modificación dentro del escenario 1, la tasa de colonización (antes igual para ambas islas) ahora es mayor para la isla grande que para la isla pequeña (<a href="#fig-modificaciones" class="quarto-xref">Figura&nbsp;<span>10.10</span></a>, izquierda). Esto no cambia las predicciones que hace el modelo original en cuanto al número de especies (todavía la isla grande tiene mayor número de especies), pero sí modifica las tasas de recambio. Ahora la isla grande puede tener la mayor tasa de recambio de especies, si su tasa de colonización es suficientemente alta.</p>
+<p><em>El efecto rescate.</em> En los modelos de metapoblaciones vimos cómo la llegada de inmigrantes puede disminuir la probabilidad de extinción de una población. En este modelo insular podemos hacer una consideración similar: entre más alejada esté una isla del continente, menor es la probabilidad de recibir inmigrantes que amortigüen los procesos de extinción <span class="citation" data-cites="BrownKodricBrown1977">(<a href="#ref-BrownKodricBrown1977" role="doc-biblioref">Brown y Kodric-Brown 1977</a>)</span>. Es decir, entre más alejada esté la isla del continente, mayor es la probabilidad de que una especie que vive en esa isla se extinga. Si incorporamos esta modificación en el escenario 2 (controlando el efecto del área), las tasas de colonización son iguales a las de antes, pero la tasa de extinción es mayor para la isla alejada (<a href="#fig-modificaciones" class="quarto-xref">Figura&nbsp;<span>10.10</span></a>, derecha). Aún la isla alejada tiene el menor número de especies, pero ahora ésta puede ser la que tiene la mayor tasa de recambio, debido a que las extinciones son más frecuentes allí.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver el código en R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">isla</span>(<span class="fl">9.5</span>, <span class="dv">6</span>) <span class="sc">+</span> <span class="fu">isla</span>(<span class="dv">4</span>, <span class="dv">9</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">10.5</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">6</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"E[P]"</span>, <span class="st">"E[G]"</span>), <span class="at">size =</span> <span class="fl">4.6</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Efecto blanco"</span>) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">eje</span>(<span class="fu">c</span>(<span class="fu">sq</span>(<span class="dv">4</span>, <span class="dv">9</span>), <span class="fu">sq</span>(<span class="fl">9.5</span>, <span class="dv">6</span>), <span class="dv">10</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(S)[P], <span class="fu">hat</span>(S)[G], K), <span class="fu">c</span>(<span class="fu">tq</span>(<span class="dv">4</span>, <span class="dv">9</span>), <span class="fu">tq</span>(<span class="fl">9.5</span>, <span class="dv">6</span>), <span class="fl">9.5</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(T)[P], <span class="fu">hat</span>(T)[G], I[G]), <span class="st">"Tasa"</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.45</span>, <span class="at">y =</span> <span class="fl">4.35</span>, <span class="at">label =</span> <span class="st">"I[P]"</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="fl">4.4</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">isla</span>(<span class="fl">9.5</span>, <span class="fl">3.4</span>) <span class="sc">+</span> <span class="fu">isla</span>(<span class="fl">5.8</span>, <span class="dv">9</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">10.5</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="fl">3.4</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"E[L]"</span>, <span class="st">"E[C]"</span>), <span class="at">size =</span> <span class="fl">4.6</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Efecto rescate"</span>) <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">eje</span>(<span class="fu">c</span>(<span class="fu">sq</span>(<span class="fl">5.8</span>, <span class="dv">9</span>), <span class="fu">sq</span>(<span class="fl">9.5</span>, <span class="fl">3.4</span>), <span class="dv">10</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(S)[L], <span class="fu">hat</span>(S)[C], K), <span class="fu">c</span>(<span class="fu">tq</span>(<span class="fl">9.5</span>, <span class="fl">3.4</span>), <span class="fu">tq</span>(<span class="fl">5.8</span>, <span class="dv">9</span>), <span class="fl">5.8</span>, <span class="fl">9.5</span>), <span class="fu">expression</span>(<span class="fu">hat</span>(T)[C], <span class="fu">hat</span>(T)[L], I[L], I[C]), <span class="st">"Tasa"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>(a <span class="sc">+</span> b) <span class="sc">&amp;</span> <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">13</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-modificaciones" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modificaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Metapoblaciones_files/figure-html/fig-modificaciones-1.png" class="img-fluid figure-img" width="816">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modificaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.10: Dos modificaciones del modelo. Izquierda: efecto blanco, donde la isla grande (<span class="math inline">\(G\)</span>) recibe más colonizadores que la pequeña (<span class="math inline">\(P\)</span>). Derecha: efecto rescate, donde la tasa de extinción es mayor en la isla lejana (<span class="math inline">\(L\)</span>) que en la cercana (<span class="math inline">\(C\)</span>). Azul: colonización; naranja, línea cortada: extinción.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Simulación 2: dos islas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Escoja el área y la distancia al continente de dos islas. El continente tiene 100 especies. En la gráfica de la izquierda, las rectas que bajan son las tasas de colonización y las que suben las de extinción. La gráfica de la derecha muestra cómo se llenan las islas si comienzan vacías.</p>
+<ol type="1">
+<li>Deje las dos islas a la misma distancia y cambie el área de una de ellas. ¿Cuál tiene más especies? ¿Cuál tiene la mayor tasa de recambio?</li>
+<li>Ahora use áreas iguales y distancias diferentes. ¿Cuál de las dos llega más rápido a su equilibrio?</li>
+<li>¿Es posible que una isla pequeña y cercana tenga el mismo número de especies que una grande y lejana? ¿En qué se diferenciarían las dos?</li>
+<li>Repita la pregunta 1 con el efecto blanco, y la pregunta 2 con el efecto rescate y dos islas de 100 km². ¿Qué predicciones cambian y cuáles no?</li>
+</ol>
+<div class="sim" id="sim-islas"></div>
+</div>
+</div>
+</section>
+</section>
+<section id="funciona-el-modelo-y-qué" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="funciona-el-modelo-y-qué"><span class="header-section-number">10.6</span> ¿Funciona el modelo? ¿Y qué?</h2>
+<p>Además de explicar muchos de los patrones observados en la diversidad de varias islas en todas partes del mundo, la teoría fue probada experimentalmente por E. O. Wilson y uno de sus estudiantes, D. Simberloff <span class="citation" data-cites="SimberloffWilson1969">(<a href="#ref-SimberloffWilson1969" role="doc-biblioref">Simberloff y Wilson 1969</a>)</span>. El trabajo fue desarrollado en los cayos de Florida, donde se localizaron islas muy pequeñas de manglar a diferentes distancias de la fuente de colonizadores. En cada una de estas islas se realizó un censo de insectos y otros artrópodos, y se encontraron entre 20 y 50 especies en cada isla. A continuación se realizó una fumigación total en cada isla, eliminando los artrópodos en cada una de ellas, y se realizaron censos periódicos durante el año siguiente. Los resultados mostraron que después de unos 250 días todas las islas, con excepción de la más alejada, habían recuperado un número de especies similar al original, aunque la identidad de las especies después de la fumigación difería de la fauna original. Esta es una de las predicciones del modelo de MacArthur y Wilson: debido a la tasa de recambio, la identidad de las especies en la isla cambia aunque el número de especies sea constante.</p>
+<p>Un reanálisis de estos datos por Simberloff <span class="citation" data-cites="Simberloff1976">(<a href="#ref-Simberloff1976" role="doc-biblioref">1976</a>)</span> mostró, sin embargo, que lo que ellos llamaron colonizaciones en el trabajo original se pudo deber en gran parte a movimientos de individuos de una isla a otra. Probar cuidadosamente la teoría de la biogeografía de islas requiere pues definir claramente lo que representa un evento de colonización (del continente o de otras islas).</p>
+<section id="islas-y-fragmentos-de-hábitat" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="islas-y-fragmentos-de-hábitat"><span class="header-section-number">10.6.1</span> Islas y fragmentos de hábitat</h3>
+<p>Las islas y los fragmentos de hábitat generados por las actividades humanas son muy similares desde el punto de vista ecológico. Los fragmentos son como islas rodeadas por un mar de hábitat pobre para muchas especies (cultivos, pastizales). De ahí que la teoría de la biogeografía de islas se ha utilizado mucho para predecir el número de especies en un fragmento de cierta área. Las consideraciones en general son las mismas: tasas de colonización de especies provenientes de hábitats más diversos (más grandes en general), tasas de extinción y recambio de especies en los fragmentos.</p>
+<p>El experimento más conocido sobre este tema se realiza en la Amazonia, cerca de Manaos, donde se aislaron fragmentos de bosque de 1, 10 y 100 hectáreas. Con los datos de 13 años de capturas de aves del sotobosque se estimó que un fragmento de 100 hectáreas pierde la mitad de sus especies en menos de 15 años, y que para que esta pérdida sea diez veces más lenta se necesita un fragmento mil veces más grande <span class="citation" data-cites="Ferraz2003">(<a href="#ref-Ferraz2003" role="doc-biblioref">Ferraz et&nbsp;al. 2003</a>)</span>. Una síntesis de experimentos de fragmentación en cinco continentes encontró que ésta reduce la diversidad entre el 13 y el 75%, y que los efectos son mayores en los fragmentos más pequeños y aislados y aumentan con el tiempo <span class="citation" data-cites="Haddad2015">(<a href="#ref-Haddad2015" role="doc-biblioref"><span class="nocase">Haddad et&nbsp;al.</span> 2015</a>)</span>, tal como lo predice la teoría.</p>
+<p>La teoría también sugiere una solución, que es aumentar la colonización conectando los fragmentos. En un experimento de 18 años con fragmentos de sabana de pinos en Carolina del Sur, los fragmentos unidos por corredores tuvieron tasas de colonización de plantas más altas y tasas de extinción más bajas que los fragmentos aislados, y al final tenían un 14% más de especies <span class="citation" data-cites="Damschen2019">(<a href="#ref-Damschen2019" role="doc-biblioref">Damschen et&nbsp;al. 2019</a>)</span>.</p>
+<p>Sin embargo, un fragmento no es exactamente igual a una isla. El hábitat que lo rodea no es un mar, pues muchas especies pueden utilizarlo o atravesarlo, y su calidad afecta tanto la colonización como la extinción. Además, no es fácil separar el efecto de la fragmentación del efecto de la pérdida de hábitat, pues generalmente ocurren al mismo tiempo. Fahrig <span class="citation" data-cites="Fahrig2013">(<a href="#ref-Fahrig2013" role="doc-biblioref">2013</a>)</span> propuso que lo que determina el número de especies en un sitio es la cantidad total de hábitat que hay a su alrededor, sin importar si está dividida en muchos fragmentos o en pocos. Este tema todavía se discute. Un análisis reciente de 37 estudios en seis continentes encontró que los paisajes fragmentados tienen menos especies que los paisajes continuos, tanto en cada fragmento como en todo el paisaje <span class="citation" data-cites="GoncalvesSouza2025">(<a href="#ref-GoncalvesSouza2025" role="doc-biblioref"><span class="nocase">Gonçalves-Souza et&nbsp;al.</span> 2025</a>)</span>. De cualquier manera, la pérdida de hábitat y la fragmentación casi siempre van juntas, y es importante tener en cuenta estas consideraciones a la hora de tomar decisiones que afecten la diversidad en hábitats fragmentados.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-BrownKodricBrown1977" class="csl-entry" role="listitem">
+Brown, James H., y Astrid Kodric-Brown. 1977. <span>«Turnover rates in insular biogeography: Effect of immigration on extinction»</span>. <em>Ecology</em> 58: 445-49.
+</div>
+<div id="ref-Damschen2019" class="csl-entry" role="listitem">
+Damschen, Ellen I., Lars A. Brudvig, Melissa A. Burt, et&nbsp;al. 2019. <span>«Ongoing accumulation of plant diversity through habitat connectivity in an 18-year experiment»</span>. <em>Science</em> 365: 1478-80. <a href="https://doi.org/10.1126/science.aax8992">https://doi.org/10.1126/science.aax8992</a>.
+</div>
+<div id="ref-Dietz2024" class="csl-entry" role="listitem">
+Dietz, James M., Jennifer Mickelberg, Kathy Traylor-Holzer, Andréia F. Martins, Mateus N. Souza, y Sarah J. Hankerson. 2024. <span>«Golden lion tamarin metapopulation dynamics five years after heavy losses to yellow fever»</span>. <em>American Journal of Primatology</em> 86: e23635. <a href="https://doi.org/10.1002/ajp.23635">https://doi.org/10.1002/ajp.23635</a>.
+</div>
+<div id="ref-Fahrig2013" class="csl-entry" role="listitem">
+Fahrig, Lenore. 2013. <span>«Rethinking patch size and isolation effects: The habitat amount hypothesis»</span>. <em>Journal of Biogeography</em> 40: 1649-63. <a href="https://doi.org/10.1111/jbi.12130">https://doi.org/10.1111/jbi.12130</a>.
+</div>
+<div id="ref-Ferraz2003" class="csl-entry" role="listitem">
+Ferraz, Gonçalo, Gareth J. Russell, Philip C. Stouffer, Richard O. Bierregaard, Stuart L. Pimm, y Thomas E. Lovejoy. 2003. <span>«Rates of species loss from <span>Amazonian</span> forest fragments»</span>. <em>Proceedings of the National Academy of Sciences</em> 100: 14069-73. <a href="https://doi.org/10.1073/pnas.2336195100">https://doi.org/10.1073/pnas.2336195100</a>.
+</div>
+<div id="ref-GoncalvesSouza2025" class="csl-entry" role="listitem">
+<span class="nocase">Gonçalves-Souza, Thiago, Jonathan M. Chase, Nick M. Haddad, et&nbsp;al.</span> 2025. <span>«Species turnover does not rescue biodiversity in fragmented landscapes»</span>. <em>Nature</em> 640: 702-6. <a href="https://doi.org/10.1038/s41586-025-08688-7">https://doi.org/10.1038/s41586-025-08688-7</a>.
+</div>
+<div id="ref-Gotelli1991" class="csl-entry" role="listitem">
+Gotelli, Nicholas J. 1991. <span>«Metapopulation models: The rescue effect, the propagule rain, and the core-satellite hypothesis»</span>. <em>The American Naturalist</em> 138: 768-76.
+</div>
+<div id="ref-Haddad2015" class="csl-entry" role="listitem">
+<span class="nocase">Haddad, Nick M., Lars A. Brudvig, Jean Clobert, et&nbsp;al.</span> 2015. <span>«Habitat fragmentation and its lasting impact on <span>Earth</span>’s ecosystems»</span>. <em>Science Advances</em> 1: e1500052. <a href="https://doi.org/10.1126/sciadv.1500052">https://doi.org/10.1126/sciadv.1500052</a>.
+</div>
+<div id="ref-Hanski1994" class="csl-entry" role="listitem">
+Hanski, Ilkka. 1994. <span>«A practical model of metapopulation dynamics»</span>. <em>Journal of Animal Ecology</em> 63: 151-62.
+</div>
+<div id="ref-HanskiOvaskainen2000" class="csl-entry" role="listitem">
+Hanski, Ilkka, y Otso Ovaskainen. 2000. <span>«The metapopulation capacity of a fragmented landscape»</span>. <em>Nature</em> 404: 755-58. <a href="https://doi.org/10.1038/35008063">https://doi.org/10.1038/35008063</a>.
+</div>
+<div id="ref-JohnsonRaven1973" class="csl-entry" role="listitem">
+Johnson, Michael P., y Peter H. Raven. 1973. <span>«Species number and endemism: The <span>Gal<span>á</span>pagos</span> <span>Archipelago</span> revisited»</span>. <em>Science</em> 179: 893-95. <a href="https://doi.org/10.1126/science.179.4076.893">https://doi.org/10.1126/science.179.4076.893</a>.
+</div>
+<div id="ref-Levins1969" class="csl-entry" role="listitem">
+Levins, Richard. 1969. <span>«Some demographic and genetic consequences of environmental heterogeneity for biological control»</span>. <em>Bulletin of the Entomological Society of America</em> 15: 237-40.
+</div>
+<div id="ref-MacArthurWilson1967" class="csl-entry" role="listitem">
+MacArthur, Robert H., y Edward O. Wilson. 1967. <em>The theory of island biogeography</em>. Princeton University Press.
+</div>
+<div id="ref-NeeMay1992" class="csl-entry" role="listitem">
+Nee, Sean, y Robert M. May. 1992. <span>«Dynamics of metapopulations: Habitat destruction and competitive coexistence»</span>. <em>Journal of Animal Ecology</em> 61: 37-40.
+</div>
+<div id="ref-Ojanen2013" class="csl-entry" role="listitem">
+Ojanen, Sami P., Marko Nieminen, Evgeniy Meyke, Juha Pöyry, y Ilkka Hanski. 2013. <span>«Long-term metapopulation study of the <span>Glanville</span> fritillary butterfly (<em>Melitaea cinxia</em>): Survey methods, data management, and long-term population trends»</span>. <em>Ecology and Evolution</em> 3: 3713-37. <a href="https://doi.org/10.1002/ece3.733">https://doi.org/10.1002/ece3.733</a>.
+</div>
+<div id="ref-Simberloff1976" class="csl-entry" role="listitem">
+Simberloff, Daniel S. 1976. <span>«Species turnover and equilibrium island biogeography»</span>. <em>Science</em> 194: 572-78. <a href="https://doi.org/10.1126/science.194.4265.572">https://doi.org/10.1126/science.194.4265.572</a>.
+</div>
+<div id="ref-SimberloffWilson1969" class="csl-entry" role="listitem">
+Simberloff, Daniel S., y Edward O. Wilson. 1969. <span>«Experimental zoogeography of islands: The colonization of empty islands»</span>. <em>Ecology</em> 50: 278-96. <a href="https://doi.org/10.2307/1934856">https://doi.org/10.2307/1934856</a>.
+</div>
+<div id="ref-Tilman1994" class="csl-entry" role="listitem">
+Tilman, David, Robert M. May, Clarence L. Lehman, y Martin A. Nowak. 1994. <span>«Habitat destruction and the extinction debt»</span>. <em>Nature</em> 371: 65-66. <a href="https://doi.org/10.1038/371065a0">https://doi.org/10.1038/371065a0</a>.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
+<!-- Simulaciones de los capítulos 3 a 10. No dependen de ninguna librería externa. -->
+<style>
+.quarto-float-tbl > div { overflow-x: auto; }
+.csl-entry a { overflow-wrap: anywhere; }
+.math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.sim{--azul:#257de0;--naranja:#f47230;--gris:#666;--linea:#999;--rejilla:#ececec;--fondo:#fff;--tinta:#222;
+  background:var(--fondo);color:var(--tinta);border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0 4px;font-size:15px}
+.sim .controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-bottom:12px}
+.sim label{display:block;font-weight:600}
+.sim label output{float:right;font-weight:400;font-variant-numeric:tabular-nums}
+.sim input[type=range]{width:100%;height:28px;accent-color:var(--azul)}
+.sim fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.sim fieldset label{font-weight:400;min-height:32px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.sim .graficas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.sim .graficas{grid-template-columns:minmax(0,1fr)}}
+.sim figure{margin:0;position:relative}
+.sim figcaption{font-weight:600;font-size:14px;margin-bottom:2px;color:var(--tinta)}
+.sim svg{display:block;width:100%;height:260px;overflow:visible}
+.sim svg text{font-size:12px;fill:var(--gris)}
+.sim .leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;min-height:22px;color:var(--gris)}
+.sim .leyenda i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.sim .leyenda i.raya{border-top-style:dashed}
+.sim .resultado{margin:12px 0 0;padding:9px 12px;background:#f3f6fa;border-radius:6px;line-height:1.45}
+.sim .nota{position:absolute;pointer-events:none;background:#fff;border:1px solid #ccc;border-radius:5px;padding:4px 8px;font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:0 1px 5px #0002;z-index:3}
+.sim button{font:inherit;font-size:14px;padding:5px 12px;min-height:34px;border:1px solid #bbb;border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer;margin-top:10px}
+.sim button:hover{background:#f3f6fa}
+.sim table{border-collapse:collapse;margin:0 0 6px;font-variant-numeric:tabular-nums;width:100%;max-width:520px}
+.sim .tabla{overflow-x:auto;margin-bottom:10px}
+.sim th,.sim td{padding:3px 6px;text-align:right;border-bottom:1px solid #e3e3e3}
+.sim th:first-child,.sim td:first-child{text-align:center}
+.sim input[type=number]{font:inherit;width:4.8em;max-width:100%;min-height:34px;padding:2px 5px;text-align:right;border:1px solid #bbb;border-radius:5px;background:#fff;color:var(--tinta)}
+@media(max-width:480px){.sim th,.sim td{padding:3px 2px;font-size:14px}.sim input[type=number]{width:4em}}
+.sim button+button{margin-left:8px}
+</style>
+<script>
+{
+const AZUL='#257de0', NARANJA='#f47230', GRIS='#666', VERDE='#00b894', MORADO='#8e44ad';
+const num=(x,d=0)=>{ if(!isFinite(x))return '∞';
+  const [e,f]=Math.abs(x).toFixed(d).split('.');
+  const s=e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e;
+  return (x<0&&+x.toFixed(d)!==0?'−':'')+s+(f?'.'+f:''); };
+
+// Escoge marcas "redondas" para un eje
+function marcas(a,b,n){ const paso0=(b-a)/n, p=10**Math.floor(Math.log10(paso0));
+  const paso=[1,2,5,10].map(k=>k*p).find(k=>k>=paso0*0.99), m=[];
+  for(let v=Math.ceil(a/paso-1e-9)*paso;v<=b+paso*1e-6;v+=paso)m.push(Math.abs(v)<paso*1e-6?0:v);
+  return {m,d:Math.max(0,-Math.floor(Math.log10(paso)+1e-9))}; }
+
+// Una gráfica: figura con título, leyenda, svg y recuadro al pasar el cursor
+function grafica(cont,titulo){
+  const fig=document.createElement('figure');
+  fig.innerHTML='<figcaption></figcaption><div class="leyenda"></div><svg role="img"></svg><div class="nota" hidden></div>';
+  fig.firstChild.textContent=titulo; cont.append(fig);
+  const svg=fig.querySelector('svg'), ley=fig.querySelector('.leyenda'), nota=fig.querySelector('.nota');
+  svg.setAttribute('aria-label',titulo);
+  const M={i:52,d:12,s:8,b:40}; let o=null, ex, ey, inv, invY, guia;
+  function dibujar(op){ if(op)o=op; if(!o)return;
+    const W=svg.clientWidth, H=260; if(!W)return;
+    const [x0,x1]=o.x,[y0,y1]=o.y;
+    ex=v=>M.i+(v-x0)/(x1-x0)*(W-M.i-M.d); ey=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.b-M.s);
+    inv=p=>x0+(p-M.i)/(W-M.i-M.d)*(x1-x0); invY=p=>y0+(H-M.b-p)/(H-M.b-M.s)*(y1-y0);
+    let h='';
+    const mx=marcas(x0,x1,W<330?4:5), my=marcas(y0,y1,5);
+    for(const v of my.m)h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${M.i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,my.d)}</text>`;
+    for(const v of mx.m)h+=`<text x="${ex(v)}" y="${H-M.b+16}" text-anchor="middle">${num(v,mx.d)}</text>`;
+    h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(Math.max(y0,0))}" y2="${ey(Math.max(y0,0))}" stroke="#999"/><line x1="${M.i}" x2="${M.i}" y1="${M.s}" y2="${H-M.b}" stroke="#999"/>`;
+    h+=`<text x="${(M.i+W-M.d)/2}" y="${H-5}" text-anchor="middle">${o.ejex}</text><text transform="translate(11 ${(H-M.b+M.s)/2}) rotate(-90)" text-anchor="middle">${o.ejey}</text>`;
+    const id='c'+Math.random().toString(36).slice(2);
+    h+=`<clipPath id="${id}"><rect x="${M.i}" y="${M.s}" width="${W-M.i-M.d}" height="${H-M.b-M.s}"/></clipPath><g clip-path="url(#${id})">`;
+    if(o.nube)h+=`<path d="${o.nube.map(([a,b])=>`M${ex(a).toFixed(1)} ${ey(b).toFixed(1)}h1`).join('')}" stroke="${AZUL}" stroke-opacity=".5" fill="none"/>`;
+    if(o.banda)h+=`<path d="${o.banda.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(b).toFixed(1)).join('')}Z" fill="#ddd" fill-opacity=".7"/>`;
+    for(const v of o.malla||[])h+=`<path d="M${ex(v)} ${ey(y0)}V${ey(y1)}M${ex(x0)} ${ey(v)}H${ex(x1)}" stroke="#bbb" stroke-width=".8"/>`;
+    if(o.disp)h+=o.disp.map(([a,b])=>`<circle cx="${ex(a).toFixed(1)}" cy="${ey(b).toFixed(1)}" r="2" fill="${AZUL}"/>`).join('');
+    for(const v of o.vert||[])h+=`<line x1="${ex(v.x)}" x2="${ex(v.x)}" y1="${M.s}" y2="${H-M.b}" stroke="${v.c||GRIS}" stroke-width="${v.w||1}" ${v.raya?'stroke-dasharray="4 4"':''}/>`;
+    for(const v of o.horiz||[])h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="${GRIS}" stroke-dasharray="4 4"/>`;
+    for(const s of o.series||[]){
+      h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(y0-9*(y1-y0),Math.min(y1+9*(y1-y0),b))).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
+      if(s.puntos)h+=s.p.map(([a,b])=>`<circle cx="${ex(a)}" cy="${ey(b)}" r="2.3" fill="${s.c}"/>`).join(''); }
+    for(const f of o.flechas||[]){ const X=ex(f.x+f.dx),Y=ey(f.y+f.dy),g=Math.atan2(Y-ey(f.y),X-ex(f.x))*180/Math.PI;
+      h+=`<path d="M${ex(f.x)} ${ey(f.y)}L${X} ${Y}" stroke="${f.c}" stroke-width="2.5"/><path d="M4 0L-5 -5V5Z" fill="${f.c}" transform="translate(${X} ${Y}) rotate(${g})"/>`; }
+    h+='</g>';
+    for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.c||(q.lleno?'#222':'#fff')}" stroke="#222" stroke-width="1.8"/>`;
+    svg.innerHTML=h+`<line class="guia" y1="${M.s}" y2="${H-M.b}" stroke="#aaa" visibility="hidden"/>`;
+    guia=svg.querySelector('.guia');
+    ley.innerHTML=(o.leyenda||[]).map(l=>`<span><i style="border-color:${l.c}" class="${l.raya?'raya':''}"></i>${l.t}</span>`).join('');
+  }
+  svg.addEventListener('pointermove',e=>{ if(!o||!o.info)return;
+    const r=svg.getBoundingClientRect(), px=e.clientX-r.left; let v=inv(px);
+    if(v<o.x[0]||v>o.x[1]){nota.hidden=true;guia.setAttribute('visibility','hidden');return;}
+    if(o.entero)v=Math.round(v);
+    nota.innerHTML=o.info(v); nota.hidden=false;
+    guia.setAttribute('x1',ex(v));guia.setAttribute('x2',ex(v));guia.setAttribute('visibility','visible');
+    const izq=ex(v)+12+nota.offsetWidth>r.width?ex(v)-12-nota.offsetWidth:ex(v)+12;
+    nota.style.left=Math.max(0,izq)+'px'; nota.style.top=(svg.offsetTop+14)+'px'; });
+  svg.addEventListener('pointerleave',()=>{nota.hidden=true;guia&&guia.setAttribute('visibility','hidden')});
+  new ResizeObserver(()=>dibujar()).observe(svg);
+  return {dibujar,svg,valorX:e=>inv(e.clientX-svg.getBoundingClientRect().left),valorY:e=>invY(e.clientY-svg.getBoundingClientRect().top)};
+}
+
+// Controles deslizantes. Devuelve los valores y avisa cuando cambian
+function controles(cont,lista,alCambiar){
+  const caja=document.createElement('div'); caja.className='controles'; cont.append(caja);
+  const v={}, el={};
+  for(const c of lista){
+    const d=document.createElement('div'), id=cont.id+'-'+c.id;
+    d.innerHTML=`<label for="${id}">${c.t}<output for="${id}"></output></label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.paso}" value="${c.ini}">`;
+    caja.append(d); const i=d.querySelector('input'), o=d.querySelector('output');
+    const leer=()=>{v[c.id]=c.f?c.f(+i.value):+i.value; o.textContent=c.ver?c.ver(v[c.id]):num(v[c.id],c.dec||0);
+      i.setAttribute('aria-valuetext',o.textContent)};
+    i.addEventListener('input',()=>{leer();alCambiar()}); leer(); el[c.id]={caja:d,poner:x=>{i.value=x;leer()}};
+  }
+  return {v,el,reiniciar(){for(const c of lista)el[c.id].poner(c.ini);alCambiar()}};
+}
+function armar(id){ const s=document.getElementById(id); if(!s)return null;
+  const g=document.createElement('div'), r=document.createElement('p'); g.className='graficas'; r.className='resultado'; r.setAttribute('aria-live','polite');
+  return {s,g,r,fin(rein){const b=document.createElement('button');b.type='button';b.textContent='Reiniciar';b.onclick=rein;s.append(g,r,b)}}; }
+
+/* ---------- Capítulo 3, simulación 1: tabla de vida ---------- */
+{ const a=armar('sim-tabla');
+  if(a){ const EJ={
+      caracoles:{t:'Caracoles',s:[.8,.1,0,0,0],m:[0,2.5,3,0,0,0]},
+      larga:{t:'Vida larga, pocos bebés',s:[.6,.9,.9,.9,.5],m:[0,0,.6,.6,.6,.6]},
+      muchos:{t:'Muchos bebés, pocos sobreviven',s:[.01,.5,.5,.5,.5],m:[0,100,150,150,150,150]}};
+    let ej='caracoles';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="tabla" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    caja.innerHTML='<table><thead><tr><th>Edad (x)</th><th>s<sub>x</sub></th><th>m<sub>x</sub></th><th>l<sub>x</sub></th><th>l<sub>x</sub>m<sub>x</sub></th></tr></thead><tbody>'
+      +[0,1,2,3,4,5].map(x=>`<tr><td>${x}</td><td>${x<5?`<input type="number" id="sim-tabla-s${x}" min="0" max="1" step="0.05" aria-label="Sobrevivencia de la edad ${x} a la ${x+1}">`:'0'}</td><td>${x?`<input type="number" id="sim-tabla-m${x}" min="0" step="0.1" aria-label="Bebés por individuo de edad ${x}">`:'0'}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Curva de sobrevivencia'), g2=grafica(a.g,'Crecimiento de la población');
+    const S=[0,1,2,3,4].map(x=>caja.querySelector('#sim-tabla-s'+x)), M=[1,2,3,4,5].map(x=>caja.querySelector('#sim-tabla-m'+x)), filas=caja.querySelectorAll('tbody tr');
+    const lim=(v,b)=>Math.min(b,Math.max(0,isFinite(v)?v:0));
+    const pinta=()=>{ const s=S.map(i=>lim(+i.value,1)), m=[0,...M.map(i=>lim(+i.value,1e6))], l=[1];
+      s.forEach((v,x)=>l.push(l[x]*v));
+      const lm=l.map((v,x)=>v*m[x]), R0=lm.reduce((p,q)=>p+q,0), T=15;
+      filas.forEach((f,x)=>{f.cells[3].textContent=num(l[x],l[x]&&l[x]<.01?4:3);f.cells[4].textContent=num(lm[x],3)});
+      const vivos=l.map((v,x)=>[x,v*1000]).filter(p=>p[1]>0).map(([x,v])=>[x,Math.log10(v)]);
+      g1.dibujar({x:[0,5],y:[Math.min(0,Math.floor(vivos[vivos.length-1][1])),3],ejex:'Edad',ejey:'log₁₀ (sobrevivientes)',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:vivos}],
+        info:x=>`Edad ${x}<br>De 1 000 quedan ${num(l[x]*1000,l[x]&&l[x]*1000<10?1:0)}`});
+      // Proyección: cada año todos envejecen (o mueren) y luego se reproducen
+      let n=[100,0,0,0,0,0]; const suma=()=>n.reduce((p,q)=>p+q,0), P=[[0,100]];
+      for(let t=1;t<=T;t++){ n=[0,...s.map((v,x)=>v*n[x])]; n[0]=n.reduce((p,q,x)=>p+q*m[x],0); P.push([t,suma()]); }
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.map(p=>p[1]))*1.1],ejex:'Años',ejey:'N',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:P}],info:t=>`Año ${t}<br>N = ${num(P[t][1],P[t][1]<10?1:0)}`});
+      if(R0<=0){a.r.textContent='R₀ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const G=lm.reduce((p,q,x)=>p+x*q,0)/R0, ra=Math.log(R0)/G;
+      let lo=-60,hi=60; for(let i=0;i<200;i++){const r=(lo+hi)/2; lm.reduce((p,q,x)=>p+q*Math.exp(-r*x),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, que=Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.';
+      a.r.innerHTML=`R₀ = ${num(R0,2)} &nbsp; G = ${num(G,2)} años<br>r aproximado = ${num(ra,3)} &nbsp; r exacto = ${num(r,3)} &nbsp; λ = ${num(Math.exp(r),2)}<br>${que}`; };
+    const cargar=()=>{EJ[ej].s.forEach((v,i)=>S[i].value=v);EJ[ej].m.slice(1).forEach((v,i)=>M[i].value=v);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 3, simulación 2: tamaño de las parcelas ---------- */
+{ const a=armar('sim-parcelas');
+  if(a){ const L=100, NI=400, LADOS=[2,4,5,10,20,25]; let c, tipo='Agregada', P=[], I=[];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=['Azarosa','Regular','Agregada'].map(t=>`<label><input type="radio" name="parcelas" value="${t}" ${t===tipo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Mapa de los individuos'), g2=grafica(a.g,'Varianza / promedio');
+    const U=Math.random, normal=()=>Math.sqrt(-2*Math.log(1-U()))*Math.cos(2*Math.PI*U()), dar=v=>((v%L)+L)%L;
+    const cociente=d=>{ const k=L/d, n=new Array(k*k).fill(0); for(const [x,y] of P)n[Math.floor(x/d)*k+Math.floor(y/d)]++;
+      const m=NI/n.length; return n.reduce((s,v)=>s+(v-m)**2,0)/(n.length-1)/m; };
+    const margen=d=>2*Math.sqrt(2/((L/d)**2-1));
+    const pinta=()=>{ const d=c.v.d, q=I[LADOS.indexOf(d)], e=margen(d);
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'Metros',ejey:'Metros',disp:P,malla:Array.from({length:L/d+1},(_,i)=>i*d)});
+      g2.dibujar({x:[0,26],y:[0,Math.max(2.5,...I)*1.1],ejex:'Lado de la parcela (m)',ejey:'σ² / promedio',horiz:[1],
+        banda:[...LADOS.map(v=>[v,1+margen(v)]),...[...LADOS].reverse().map(v=>[v,Math.max(0,1-margen(v))])],
+        series:[{c:AZUL,puntos:1,p:LADOS.map((v,i)=>[v,I[i]])}],marcas:[{x:d,y:q,lleno:1}]});
+      const que=q>1+e?'La distribución parece agregada.':q<1-e?'La distribución parece regular.':'El resultado es compatible con una distribución azarosa.';
+      a.r.textContent=`Con ${(L/d)**2} parcelas de ${d} × ${d} m hay en promedio ${num(NI*d*d/L/L,2)} individuos por parcela y la varianza es ${num(q*NI*d*d/L/L,2)}. Varianza / promedio = ${num(q,2)}. ${que}`; };
+    const nueva=()=>{ if(tipo==='Azarosa')P=Array.from({length:NI},()=>[U()*L,U()*L]);
+      else if(tipo==='Regular'){ // cada individuo nuevo se ubica, entre 15 sitios al azar, en el más alejado de los demás
+        const w=v=>{v=Math.abs(v);return Math.min(v,L-v)}; P=[];
+        while(P.length<NI){ let mejor=null, dm=-1;
+          for(let k=0;k<15;k++){ const q=[U()*L,U()*L]; let m=1e9; for(const p of P){const e=w(p[0]-q[0])**2+w(p[1]-q[1])**2; if(e<m)m=e}
+            if(m>dm){dm=m;mejor=q} } P.push(mejor); } }
+      else { const g=Array.from({length:20},()=>[U()*L,U()*L]); P=Array.from({length:NI},(_,i)=>[dar(g[i%20][0]+4*normal()),dar(g[i%20][1]+4*normal())]); }
+      I=LADOS.map(cociente); pinta(); };
+    c=controles(a.s,[{id:'d',t:'Lado de la parcela',min:0,max:5,paso:1,ini:3,f:i=>LADOS[i],ver:d=>d+' m'}],()=>pinta());
+    fs.addEventListener('change',e=>{tipo=e.target.value;nueva()});
+    a.fin(()=>c.reiniciar());
+    const b=document.createElement('button'); b.type='button'; b.textContent='Nueva muestra'; b.onclick=nueva; a.s.append(b);
+    nueva(); } }
+
+/* ---------- Capítulo 4, simulación 1: exponencial y logístico ---------- */
+{ const a=armar('sim-crecimiento');
+  if(a){ const T=50; let c;
+    const g1=grafica(a.g,'Tamaño de la población'), g2=grafica(a.g,'Crecimiento por individuo');
+    const pinta=()=>{ const {r,K,N0}=c.v;
+      const E=t=>N0*Math.exp(r*t), L=t=>K/(1+(K/N0-1)*Math.exp(-r*t));
+      const ts=Array.from({length:251},(_,i)=>i*T/250), ymax=Math.max(K,N0)*1.3;
+      const ley=[{c:NARANJA,t:'Exponencial'},{c:AZUL,t:'Logístico'}];
+      g1.dibujar({x:[0,T],y:[0,ymax],ejex:'Tiempo',ejey:'N',horiz:[K],
+        leyenda:[...ley,{c:GRIS,raya:1,t:'K'}],
+        series:[{c:NARANJA,p:ts.map(t=>[t,E(t)])},{c:AZUL,w:2.5,p:ts.map(t=>[t,L(t)])}],
+        info:t=>`Tiempo ${num(t,1)}<br>Exponencial: ${num(E(t))}<br>Logístico: ${num(L(t))}`});
+      const lo=Math.min(0,r*(1-ymax/K),r)*1.1, hi=Math.max(0,r,r*(1-ymax/K))*1.25||0.1;
+      g2.dibujar({x:[0,ymax],y:[lo,hi],ejex:'N',ejey:'(dN/dt) / N',leyenda:ley,vert:[{x:K,raya:1}],
+        series:[{c:NARANJA,p:[[0,r],[ymax,r]]},{c:AZUL,w:2.5,p:[[0,r],[ymax,r*(1-ymax/K)]]}],
+        info:n=>`N = ${num(n)}<br>Exponencial: ${num(r,3)}<br>Logístico: ${num(r*(1-n/K),3)}`});
+      a.r.textContent=`Tiempo de duplicación del modelo exponencial: ${num(Math.LN2/r,1)} unidades de tiempo. El crecimiento máximo del modelo logístico es de ${num(r*K/4,1)} individuos por unidad de tiempo, cuando N = ${num(K/2)}.`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.02,max:.6,paso:.01,ini:.24,dec:2},
+      {id:'K',t:'Capacidad de carga (K)',min:50,max:500,paso:10,ini:200},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:600,paso:1,ini:5}],pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 2: caos ---------- */
+{ const a=armar('sim-caos');
+  if(a){ const K=100, paso=(n,r)=>n+r*n*(1-n/K); let c;
+    const g1=grafica(a.g,'Dos poblaciones casi iguales'), g2=grafica(a.g,'Valores de N a largo plazo');
+    const nube=[]; for(let i=0;i<=340;i++){ const r=1.5+1.5*i/340; let n=37;
+      for(let k=0;k<600;k++)n=paso(n,r); const ya=new Set();
+      for(let k=0;k<70;k++){n=paso(n,r);const y=Math.round(n*2)/2;if(!ya.has(y)){ya.add(y);nube.push([r,n])}} }
+    // Comportamiento a largo plazo: exponente de Lyapunov y periodo del ciclo
+    const largo=r=>{ let n=37,L=0; for(let i=0;i<20000;i++)n=paso(n,r);
+      const n0=n; for(let i=0;i<4000;i++){L+=Math.log(Math.abs(1+r-2*r*n/K)+1e-300);n=paso(n,r)}
+      if(L/4000>0.005)return 'caos';
+      n=n0; for(let p=1;p<=64;p++){n=paso(n,r);if(Math.abs(n-n0)<1e-2)return p} return 'ciclo largo'; };
+    const pinta=()=>{ const {r,N0,dif}=c.v, T=50, A=[N0],B=[N0+dif];
+      for(let t=1;t<=T;t++){A.push(paso(A[t-1],r));B.push(paso(B[t-1],r))}
+      g1.dibujar({x:[0,T],y:[0,140],ejex:'Tiempo',ejey:'N',entero:1,
+        leyenda:[{c:NARANJA,t:`N₀ = ${N0+dif}`},{c:AZUL,t:`N₀ = ${N0}`}],
+        series:[{c:NARANJA,w:1.5,puntos:1,p:B.map((n,t)=>[t,n])},{c:AZUL,w:1.5,puntos:1,p:A.map((n,t)=>[t,n])}],
+        info:t=>`Tiempo ${t}<br>N₀ = ${N0+dif}: ${num(B[t],1)}<br>N₀ = ${N0}: ${num(A[t],1)}`});
+      g2.dibujar({x:[1.5,3],y:[0,140],ejex:'r',ejey:'N',nube,vert:r>=1.5?[{x:r,c:NARANJA,w:2}]:[],
+        leyenda:[{c:NARANJA,t:'valor actual de r'}],info:v=>`r = ${num(v,2)}<br>clic para escoger`});
+      const p=largo(r), sep=A.findIndex((n,t)=>Math.abs(n-B[t])>10);
+      const que=p==='caos'?'Hay caos: la población nunca se repite.':p===1?(r>1?'La población oscila cada vez menos y se estabiliza en K.':'La población se estabiliza en K sin oscilar.')
+        :p==='ciclo largo'?'La población entra en un ciclo de muchos valores.':`La población entra en un ciclo que se repite cada ${p} unidades de tiempo.`;
+      a.r.textContent=`${que} ${p!=='caos'?'':sep<0?`Las dos poblaciones no se separan en más de 10 individuos en estas ${T} unidades de tiempo.`:`Las dos poblaciones se diferencian en más de 10 individuos por primera vez en el tiempo ${sep}.`}`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.1,max:3,paso:.01,ini:2.8,dec:2},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:90,paso:1,ini:10},
+      {id:'dif',t:'Diferencia inicial',min:-6,max:0,paso:1,ini:-2,f:x=>10**x,ver:x=>String(+x.toFixed(6))}],pinta);
+    g2.svg.style.cursor='pointer';
+    g2.svg.addEventListener('click',e=>{const v=g2.valorX(e);if(v>=1.5&&v<=3){c.el.r.poner(v);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 3: cosecha ---------- */
+{ const a=armar('sim-cosecha');
+  if(a){ const K=1000, T=100, INI=10, MAL=40; let c, modo='cuota';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="cosecha" value="cuota" checked> Cuota fija</label><label><input type="radio" name="cosecha" value="esfuerzo"> Esfuerzo constante</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Productividad y cosecha'), g2=grafica(a.g,'Tamaño de la población');
+    const pinta=()=>{ const {r,H,E,mal}=c.v, cuota=modo==='cuota', max=r*K/4;
+      c.el.H.caja.hidden=!cuota; c.el.E.caja.hidden=cuota;
+      const G=n=>r*n*(1-n/K), C=n=>cuota?H:E*n;
+      const eq=[]; if(cuota){const D=1-H/max; if(H===0)eq.push({x:K,lleno:1}); else if(D>1e-9)eq.push({x:K/2*(1-Math.sqrt(D))},{x:K/2*(1+Math.sqrt(D)),lleno:1}); else if(D>-1e-9)eq.push({x:K/2});}
+      else if(E<r)eq.push({x:K*(1-E/r),lleno:1});
+      for(const q of eq)q.y=C(q.x);
+      const ns=Array.from({length:101},(_,i)=>i*K/100), tope=max*1.35;
+      g1.dibujar({x:[0,K],y:[0,tope],ejex:'N',ejey:'Individuos por año',marcas:eq.filter(q=>q.y<=tope),
+        leyenda:[{c:AZUL,t:'Productividad'},{c:NARANJA,t:'Cosecha'}],
+        series:[{c:AZUL,w:2.5,p:ns.map(n=>[n,G(n)])},{c:NARANJA,p:[[0,C(0)],[K,C(K)]]}],
+        info:n=>`N = ${num(n)}<br>Productividad: ${num(G(n))}<br>Cosecha: ${num(C(n))}`});
+      const dt=.05, P=[[0,K]]; let n=K, ext=null, total=0;
+      for(let i=1;i<=T/dt;i++){ const t=i*dt, cos=t>INI, f=x=>x<=0?0:G(x)-(cos?C(x):0);
+        const k1=f(n),k2=f(n+dt*k1/2),k3=f(n+dt*k2/2),k4=f(n+dt*k3); if(cos&&n>0)total+=C(n)*dt;
+        n=Math.max(0,n+dt*(k1+2*k2+2*k3+k4)/6);
+        if(Math.abs(t-MAL)<dt/2)n*=1-mal/100;
+        if(n<1&&ext===null){ext=t;n=0} if(ext!==null)n=0; P.push([t,n]); }
+      g2.dibujar({x:[0,T],y:[0,K*1.1],ejex:'Años',ejey:'N',leyenda:[{c:AZUL,t:'Población'},{c:GRIS,raya:1,t:'comienza la cosecha'+(mal?' / mal año':'')}],
+        vert:[{x:INI,raya:1},...(mal?[{x:MAL,raya:1}]:[])],series:[{c:AZUL,w:2.5,p:P}],
+        info:t=>`Año ${num(t)}<br>N = ${num(P[Math.round(t/dt)][1])}`});
+      const fin=P[P.length-1][1], y=C(fin);
+      const baja=ext===null&&P[P.length-1][1]<P[P.length-201][1]-1;
+      a.r.textContent=(ext!==null?`La población se extingue en el año ${num(ext)}.`
+        :`En el año ${T} quedan ${num(fin)} individuos y se cosechan ${num(y)} por año${baja?', pero la población sigue disminuyendo':''}.`)
+        +` La cosecha máxima sostenible de esta población es de ${num(max)} individuos por año. Cosecha total: ${num(total)}.`; };
+    c=controles(a.s,[{id:'H',t:'Cuota (individuos por año)',min:0,max:160,paso:1,ini:90},
+      {id:'E',t:'Esfuerzo (fracción cosechada por año)',min:0,max:.6,paso:.01,ini:.18,dec:2},
+      {id:'r',t:'Tasa de crecimiento (r)',min:.1,max:.6,paso:.02,ini:.4,dec:2},
+      {id:'mal',t:'Mortalidad en el mal año',min:0,max:80,paso:5,ini:0,ver:x=>x+'%'}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+/* ---------- Capítulo 5, simulación 1: matriz de Leslie ---------- */
+{ const a=armar('sim-leslie');
+  if(a){ const EJ={
+      texto:{t:'Ejemplo del texto',F:[1.6,1.5,.25,0],P:[.8,.5,.25],N:[200,0,0,0]},
+      una:{t:'Una sola reproducción',F:[0,3,0,0],P:[.4,0,0],N:[200,0,0,0]},
+      baja:{t:'Población que disminuye',F:[0,0,.9,.9],P:[.6,.85,.9],N:[200,200,200,200]}};
+    const COL=[AZUL,NARANJA,VERDE,MORADO], K=[0,1,2,3], T=20; let ej='texto';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="leslie" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    const campo=(id,i,max,paso,que)=>`<input type="number" id="sim-leslie-${id}${i+1}" min="0" ${max?`max="${max}"`:''} step="${paso}" aria-label="${que} ${i+1}">`;
+    caja.innerHTML='<table><thead><tr><th>Clase</th><th>F<sub>i</sub></th><th>P<sub>i</sub></th><th>N<sub>i</sub>(0)</th><th>n<sub>i</sub></th><th>v<sub>i</sub></th></tr></thead><tbody>'
+      +K.map(i=>`<tr><td>${i+1}</td><td>${campo('F',i,0,.1,'Fertilidad de la clase')}</td><td>${i<3?campo('P',i,1,.05,'Probabilidad de pasar a la siguiente clase desde la clase'):'0'}</td><td>${campo('N',i,0,50,'Número inicial de individuos de la clase')}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Individuos de cada clase'), g2=grafica(a.g,'Proporción de cada clase');
+    const E=(id,n)=>K.slice(0,n).map(i=>caja.querySelector(`#sim-leslie-${id}${i+1}`)), EF=E('F',4), EP=E('P',3), EN=E('N',4), filas=caja.querySelectorAll('tbody tr');
+    const lee=(i,b)=>Math.min(b,Math.max(0,+i.value||0));
+    const pinta=()=>{ const F=EF.map(i=>lee(i,1e4)), P=[...EP.map(i=>lee(i,1)),0], N0=EN.map(i=>lee(i,1e6));
+      const l=[1,P[0],P[0]*P[1],P[0]*P[1]*P[2]], fl=F.map((f,i)=>f*l[i]), R0=fl.reduce((p,q)=>p+q,0);
+      // Autovalor dominante con la ecuación de Euler-Lotka: suma de F_i l_i / λ^i = 1
+      let lo=-40,hi=40; if(R0>0)for(let k=0;k<200;k++){const r=(lo+hi)/2; fl.reduce((p,q,i)=>p+q*Math.exp(-r*(i+1)),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, L=R0>0?Math.exp(r):0;
+      let w=null,v=null;
+      if(R0>0){ w=l.map((x,i)=>x/L**i); const s=w.reduce((p,q)=>p+q,0); w=w.map(x=>x/s);
+        v=[0,0,0,0]; v[3]=F[3]/L; for(let i=2;i>=0;i--)v[i]=(F[i]+P[i]*v[i+1])/L; }
+      filas.forEach((f,i)=>{f.cells[4].textContent=w?num(w[i]*100,1)+'%':'–';f.cells[5].textContent=v?num(v[i],2):'–'});
+      const X=[N0]; for(let t=1;t<=T;t++){const n=X[t-1];X.push([F.reduce((p,f,i)=>p+f*n[i],0),P[0]*n[0],P[1]*n[1],P[2]*n[2]])}
+      const tot=X.map(n=>n.reduce((p,q)=>p+q,0)), logs=X.flat().filter(x=>x>0).map(Math.log10);
+      const y0=Math.max(-3,Math.min(0,Math.floor(Math.min(0,...logs)))), y1=Math.max(1,Math.ceil(Math.max(0,...logs)));
+      const ley=K.map(i=>({c:COL[i],t:'Clase '+(i+1)}));
+      g1.dibujar({x:[0,T],y:[y0,y1],ejex:'Tiempo',ejey:'log₁₀ (individuos)',entero:1,leyenda:ley,
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,n[i]]).filter(q=>q[1]>0).map(([t,n])=>[t,Math.log10(n)])})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+K.map(i=>`Clase ${i+1}: ${num(X[t][i],X[t][i]<10?1:0)}`).join('<br>')});
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Tiempo',ejey:'Proporción',entero:1,leyenda:[...ley,{c:GRIS,raya:1,t:'Estable'}],horiz:w?w.filter(x=>x>0):[],
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,tot[t]>0?n[i]/tot[t]:NaN]).filter(q=>isFinite(q[1]))})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+(tot[t]>0?K.map(i=>`Clase ${i+1}: ${num(X[t][i]/tot[t]*100,1)}%`).join('<br>'):'No quedan individuos')});
+      if(R0<=0){a.r.textContent='λ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const mcd=(p,q)=>q?mcd(q,p%q):p, per=fl.reduce((p,q,i)=>q>0?mcd(i+1,p):p,0);
+      const extinta=tot[T]<=0, que=extinta?'Los individuos iniciales ya no van a tener más crías, así que esta población se extingue aunque λ no sea cero.'
+        :(Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.')
+        +(per>1?` La estructura de edades no se estabiliza: oscila cada ${per} unidades de tiempo.`:'');
+      a.r.innerHTML=`λ = ${num(L,2)} &nbsp; r = ${num(r,2)} &nbsp; R₀ = ${num(R0,2)} &nbsp; Total en el tiempo ${T}: ${num(tot[T],tot[T]>0&&tot[T]<10?1:0)}<br>${que}`; };
+    const cargar=()=>{const e=EJ[ej];e.F.forEach((x,i)=>EF[i].value=x);e.P.forEach((x,i)=>EP[i].value=x);e.N.forEach((x,i)=>EN[i].value=x);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 5, simulación 2: tortugas (datos de Crouse y colaboradores, 1987) ---------- */
+{ const a=armar('sim-tortugas');
+  if(a){ const S=[.6747,.7857,.6758,.7425,.8091,.8091,.8091], D=[1,7,8,6,1,1,32], H=[0,0,0,0,127,4,80], T=60;
+    const GR=[{id:'h',t:'Huevos y recién nacidos',e:[0],c:NARANJA},{id:'p',t:'Juveniles pequeños',e:[1],c:VERDE},{id:'g',t:'Juveniles grandes',e:[2],c:AZUL},{id:'s',t:'Subadultos',e:[3],c:MORADO},{id:'a',t:'Hembras adultas',e:[4,5,6],c:'#333333'}];
+    // red[i] = fracción de la mortalidad del estado i que se evita
+    const matriz=red=>{ const M=H.map(()=>Array(7).fill(0)); M[0]=[...H];
+      S.forEach((s,i)=>{ const p=1-(1-s)*(1-red[i]), d=D[i], pasa=d===1?p:p>1-1e-9?1/d:p**d*(1-p)/(1-p**d);
+        M[i][i]+=p-pasa; if(i<6)M[i+1][i]=pasa; }); return M; };
+    const por=(M,n)=>M.map(f=>f.reduce((p,q,j)=>p+q*n[j],0));
+    const dom=M=>{ let n=Array(7).fill(1),L=1; for(let k=0;k<3000;k++){n=por(M,n);const s=n.reduce((p,q)=>p+q,0);n=n.map(x=>x/s);if(k>50&&Math.abs(s-L)<1e-12){L=s;break}L=s;} return {L,n}; };
+    const red=f=>{const x=Array(7).fill(0);GR.forEach(g=>g.e.forEach(i=>x[i]=f(g)));return x};
+    const base=dom(matriz(red(()=>0))), ad=n=>n[4]+n[5]+n[6], ini=base.n.map(x=>x*1000/ad(base.n)), M0=matriz(red(()=>0));
+    const XS=Array.from({length:21},(_,i)=>i*5), CUR=GR.map(g=>XS.map(x=>dom(matriz(red(q=>q===g?x/100:0))).L));
+    let c; const g1=grafica(a.g,'Hembras adultas'), g2=grafica(a.g,'λ si se protege un solo estado');
+    const pinta=()=>{ const M=matriz(red(g=>c.v[g.id]/100)), {L}=dom(M); let n=ini,m=ini; const A=[ad(n)],B=[ad(m)];
+      for(let t=1;t<=T;t++){n=por(M,n);m=por(M0,m);A.push(ad(n));B.push(ad(m))}
+      g1.dibujar({x:[0,T],y:[0,Math.min(1e4,Math.max(1100,...A)*1.05)],ejex:'Años',ejey:'Hembras adultas',entero:1,
+        leyenda:[{c:AZUL,t:'Con protección'},{c:GRIS,raya:1,t:'Sin cambios'}],
+        series:[{c:GRIS,raya:1,p:B.map((v,t)=>[t,v])},{c:AZUL,w:2.5,p:A.map((v,t)=>[t,v])}],
+        info:t=>`Año ${t}<br>Con protección: ${num(A[t])}<br>Sin cambios: ${num(B[t])}`});
+      g2.dibujar({x:[0,100],y:[.9,Math.ceil(Math.max(...CUR.flat())*20)/20],ejex:'Reducción de la mortalidad (%)',ejey:'λ',horiz:[1],
+        leyenda:GR.map(g=>({c:g.c,t:g.t})),series:GR.map((g,k)=>({c:g.c,p:XS.map((x,i)=>[x,CUR[k][i]])})),
+        info:x=>{const i=Math.round(x/5);return `Reducción de ${XS[i]}%<br>`+GR.map((g,k)=>`${g.t}: ${num(CUR[k][i],3)}`).join('<br>')}});
+      const cambio=(L-1)*100;
+      a.r.innerHTML=`λ = ${num(L,3)}. A largo plazo la población ${Math.abs(cambio)<.05?'se mantiene casi constante':`${cambio>0?'aumenta':'disminuye'} ${num(Math.abs(cambio),1)}% por año`}.<br>`
+        +`En el año ${T} hay ${num(A[T])} hembras adultas`+'.'; };
+    c=controles(a.s,GR.map(g=>({id:g.id,t:g.t,min:0,max:100,paso:5,ini:0,ver:x=>`−${x}% (sobrevive ${num(1-(1-S[g.e[0]])*(1-x/100),2)})`.replace('−0%','0%')})),pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 1: competencia de Lotka-Volterra ---------- */
+{ const a=armar('sim-competencia');
+  if(a){ const R=.5, T=60, CASOS={ // K1, K2, α21 (efecto de 2 en 1), α12 (efecto de 1 en 2)
+      1:{t:'Caso 1: gana la especie 1',K1:200,K2:120,a21:.8,a12:.9}, 2:{t:'Caso 2: gana la especie 2',K1:120,K2:200,a21:.9,a12:.8},
+      3:{t:'Caso 3: coexisten',K1:150,K2:150,a21:.6,a12:.5}, 4:{t:'Caso 4: depende del comienzo',K1:150,K2:150,a21:1.6,a12:1.5}};
+    let c, caso='3';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(CASOS).map(([k,e])=>`<label><input type="radio" name="competencia" value="${k}" ${k===caso?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const {K1,K2,a21,a12,n1,n2}=c.v, dt=.1;
+      const f=(x,y)=>[R*x*(K1-x-a21*y)/K1,R*y*(K2-y-a12*x)/K2];
+      const paso=([x,y])=>{ const p=f(x,y),q=f(x+dt*p[0]/2,y+dt*p[1]/2),s=f(x+dt*q[0]/2,y+dt*q[1]/2),u=f(x+dt*s[0],y+dt*s[1]);
+        return [x+dt*(p[0]+2*q[0]+2*s[0]+u[0])/6,y+dt*(p[1]+2*q[1]+2*s[1]+u[1])/6].map(v=>Math.max(0,v)); };
+      const P=[[n1,n2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      const inv1=K1-a21*K2, inv2=K2-a12*K1, tope=3*Math.max(K1,K2), cero=1e-6;
+      const X=Math.min(tope,Math.max(K1,a12?K2/a12:0,n1))*1.08, Y=Math.min(tope,Math.max(K2,a21?K1/a21:0,n2))*1.08;
+      const eq=[{x:K1,y:0,lleno:inv2<-cero},{x:0,y:K2,lleno:inv1<-cero}];
+      if(inv1*inv2>cero){const D=1-a21*a12; eq.push({x:inv1/D,y:inv2/D,lleno:inv1>0});}
+      g1.dibujar({x:[0,X],y:[0,Y],ejex:'N₁',ejey:'N₂',marcas:[...eq,{x:n1,y:n2,c:VERDE}],
+        leyenda:[{c:AZUL,t:'Isoclina de 1'},{c:NARANJA,raya:1,t:'Isoclina de 2'},{c:'#222',t:'Camino'}],
+        series:[{c:AZUL,w:2.5,p:a21?[[0,K1/a21],[K1,0]]:[[K1,0],[K1,Y*1.1]]},{c:NARANJA,w:2.5,raya:1,p:a12?[[0,K2],[K2/a12,0]]:[[0,K2],[X*1.1,K2]]},{c:'#222',w:1.8,p:P}]});
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.flat())*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie 1'},{c:NARANJA,t:'Especie 2'}],
+        series:[{c:AZUL,w:2.5,p:P.map((v,i)=>[i*dt,v[0]])},{c:NARANJA,w:2.5,p:P.map((v,i)=>[i*dt,v[1]])}],
+        info:t=>{const v=P[Math.round(t/dt)];return `Tiempo ${num(t)}<br>Especie 1: ${num(v[0])}<br>Especie 2: ${num(v[1])}`}});
+      let que;
+      if(Math.abs(inv1)<=cero||Math.abs(inv2)<=cero)que='Los parámetros están justo en el límite entre dos casos.';
+      else if(inv1>0&&inv2>0)que=`Las dos especies coexisten. A largo plazo hay ${num(eq[2].x)} individuos de la especie 1 y ${num(eq[2].y)} de la especie 2.`;
+      else if(inv1>0)que='La especie 1 desplaza a la especie 2, sin importar cómo comiencen.';
+      else if(inv2>0)que='La especie 2 desplaza a la especie 1, sin importar cómo comiencen.';
+      else { let v=P[P.length-1]; for(let i=0;i<2e5&&v[0]>1&&v[1]>1;i++)v=paso(v);
+        que=v[0]>1&&v[1]>1?'El resultado depende de las condiciones iniciales, y aquí comienzan justo en la frontera.':`El resultado depende de las condiciones iniciales. Desde este punto gana la especie ${v[0]>v[1]?1:2}.`; }
+      const cmp=d=>Math.abs(d)<=cero?'=':d>0?'&gt;':'&lt;', rho=Math.sqrt(a21*a12);
+      a.r.innerHTML=`${que}<br>K₁ = ${K1} ${cmp(inv1)} α₂₁K₂ = ${num(a21*K2,1)} &nbsp; K₂ = ${K2} ${cmp(inv2)} α₁₂K₁ = ${num(a12*K1,1)}`
+        +(rho>0?`<br>Sobreposición de nichos ρ = ${num(rho,2)} &nbsp; κ₁/κ₂ = ${num(K1/K2*Math.sqrt(a12/a21),2)}`:''); };
+    const ini=CASOS[caso];
+    c=controles(a.s,[{id:'K1',t:'K₁',min:50,max:300,paso:10,ini:ini.K1},{id:'K2',t:'K₂',min:50,max:300,paso:10,ini:ini.K2},
+      {id:'a21',t:'α₂₁ (efecto de 2 en 1)',min:0,max:3,paso:.05,ini:ini.a21,dec:2},{id:'a12',t:'α₁₂ (efecto de 1 en 2)',min:0,max:3,paso:.05,ini:ini.a12,dec:2},
+      {id:'n1',t:'N₁ inicial',min:1,max:300,paso:1,ini:10},{id:'n2',t:'N₂ inicial',min:1,max:300,paso:1,ini:30}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.n1.poner(x);c.el.n2.poner(y);pinta()}});
+    const cargar=()=>{for(const k of ['K1','K2','a21','a12'])c.el[k].poner(CASOS[caso][k]);pinta()};
+    fs.addEventListener('change',e=>{caso=e.target.value;cargar()});
+    a.fin(()=>{c.el.n1.poner(10);c.el.n2.poner(30);cargar()}); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 2: competencia por dos recursos (Tilman, 1982) ---------- */
+{ const a=armar('sim-recursos');
+  if(a){ const r=1, m=.25, ab=.25, T=150, dt=.05, L=8, PEND=2.8;
+    const REQ=[[1,2],[2,1]], k=REQ.map(q=>q.map(x=>x*(r-m)/m)); // requerimientos mínimos R* de A y de B
+    const CONS={si:[[.1,.1*PEND],[.1*PEND,.1]],no:[[.1*PEND,.1],[.1,.1*PEND]]};
+    let c, modo='si';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="recursos" value="si" checked> Cada especie consume más del recurso que más la limita</label><label><input type="radio" name="recursos" value="no"> Consume más del recurso que limita a la otra</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Recursos'), g2=grafica(a.g,'Poblaciones');
+    const pinta=()=>{ const {S1,S2,nA,nB}=c.v, S=[S1,S2], C=CONS[modo];
+      const f=v=>{ const g=k.map(q=>r*Math.min(v[2]/(v[2]+q[0]),v[3]/(v[3]+q[1])));
+        return [v[0]*(g[0]-m),v[1]*(g[1]-m),...[0,1].map(j=>ab*(S[j]-v[2+j])-v[0]*C[0][j]*g[0]-v[1]*C[1][j]*g[1])]; };
+      const mas=(v,d,h)=>v.map((x,i)=>Math.max(0,x+h*d[i]));
+      const paso=v=>{ const p=f(v),q=f(mas(v,p,dt/2)),s=f(mas(v,q,dt/2)),u=f(mas(v,s,dt)); return mas(v,p.map((x,i)=>x+2*q[i]+2*s[i]+u[i]),dt/6); };
+      const P=[[nA,nB,S1,S2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      // Resultado a largo plazo: sigue hasta que algo se decide o ya no cambia
+      let v=P[P.length-1]; for(let i=0;i<4e4;i++)v=paso(v);
+      const igual=modo==='no'&&S1===S2&&nA===nB, entre=S2-2>(S1-2)/PEND&&S1-2>(S2-2)/PEND;
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'R₁',ejey:'R₂',marcas:[{x:S1,y:S2,c:VERDE},...(igual?[]:[{x:v[2],y:v[3],lleno:1}])],
+        leyenda:[{c:AZUL,t:'Isoclina de A'},{c:NARANJA,raya:1,t:'Isoclina de B'},{c:'#222',t:'Camino de los recursos'}],
+        series:[{c:'#bbb',w:1,p:[[2,2],[2+6/PEND,L]]},{c:'#bbb',w:1,p:[[2,2],[L,2+6/PEND]]},
+          {c:AZUL,w:2.5,p:[[1,L],[1,2],[L,2]]},{c:NARANJA,w:2.5,raya:1,p:[[2,L],[2,1],[L,1]]},{c:'#222',w:1.8,p:P.filter((_,i)=>i%4===0).map(q=>[q[2],q[3]])}],
+        flechas:[{x:1,y:2,dx:-C[0][0]*3.4,dy:-C[0][1]*3.4,c:AZUL},{x:2,y:1,dx:-C[1][0]*3.4,dy:-C[1][1]*3.4,c:NARANJA}]});
+      const Q=P.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,...Q.map(q=>Math.max(q[0],q[1])))*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie A'},{c:NARANJA,t:'Especie B'}],
+        series:[{c:AZUL,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:t=>{const q=Q[Math.round(t/(10*dt))];return `Tiempo ${num(t)}<br>Especie A: ${num(q[0],1)}<br>Especie B: ${num(q[1],1)}`}});
+      const A=v[0]>.05||igual&&entre, B=v[1]>.05||igual&&entre;
+      const que=A&&B?(modo==='si'||!entre?'Las dos especies coexisten.':'Comienzan justo en la frontera entre los dos resultados.')
+        :A||B?`${modo==='no'&&entre?'El resultado depende de las condiciones iniciales. Desde este punto g':'G'}ana la especie ${A?'A':'B'}.`:'Ninguna de las dos especies sobrevive.';
+      a.r.innerHTML=`${que}<br>Punto de abastecimiento: R₁ = ${num(S1,1)}, R₂ = ${num(S2,1)}. ${igual&&entre?'':`Los recursos terminan en R₁ = ${num(v[2],2)}, R₂ = ${num(v[3],2)}.`}`; };
+    c=controles(a.s,[{id:'S1',t:'Abastecimiento de R₁',min:0,max:L,paso:.1,ini:2,dec:1},{id:'S2',t:'Abastecimiento de R₂',min:0,max:L,paso:.1,ini:3,dec:1},
+      {id:'nA',t:'Población inicial de A',min:1,max:30,paso:1,ini:1},{id:'nB',t:'Población inicial de B',min:1,max:30,paso:1,ini:1}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&x<=L&&y>=0&&y<=L){c.el.S1.poner(x);c.el.S2.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 7, simulación 1: depredador y presa ---------- */
+{ const a=armar('sim-depredador');
+  if(a){ const R=.5, AL=.02, BE=.01, T=200, dt=.05;
+    const MOD={lv:{t:'Lotka-Volterra'},k:{t:'Denso-dependencia en la presa',k:1},h:{t:'Respuesta funcional',h:1},kh:{t:'Las dos cosas',k:1,h:1}};
+    let c, modo='lv';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(MOD).map(([k,e])=>`<label><input type="radio" name="depredador" value="${k}" ${k===modo?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const m=MOD[modo], {mu,V0,P0}=c.v, K=m.k?c.v.K:Infinity, h=m.h?c.v.h:0;
+      c.el.K.caja.hidden=!m.k; c.el.h.caja.hidden=!m.h;
+      const f=([v,p])=>{const n=AL*v/(1+AL*h*v); return [R*v*(1-v/K)-n*p,p*(BE/AL*n-mu)]};
+      const mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      const paso=y=>{ const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        return [0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); };
+      const Y=[[V0,P0]]; for(let i=1;i<=T/dt;i++){const y=paso(Y[i-1]);Y.push(y);if(y[0]>1e5||y[1]>1e5)break;}
+      const D=BE-mu*AL*h, Ve=D>0?mu/D:Infinity, iso=v=>R/AL*(1-v/K)*(1+AL*h*v), Pe=iso(Ve);
+      const vive=Ve<K, joroba=h>0?(K-1/(AL*h))/2:-1, crece=vive&&h>0&&(K===Infinity||Ve<joroba-1e-9);
+      const vs=Y.map(y=>y[0]), ps=Y.map(y=>y[1]), MAX=modo==='h'?Math.max(300,V0*1.5):600;
+      const X=Math.min(MAX,Math.max(isFinite(K)?K:0,isFinite(Ve)?Ve*1.6:0,V0,...vs)*1.08), Z=Math.min(MAX,Math.max(40,P0,...ps)*1.08);
+      const xs=Array.from({length:101},(_,i)=>i*Math.min(X,K)/100), fin=(Y.length-1)*dt;
+      g1.dibujar({x:[0,X],y:[0,Z],ejex:'Presas (V)',ejey:'Depredadores (P)',marcas:[...(vive&&Pe<=Z?[{x:Ve,y:Pe,lleno:!crece,c:modo==='lv'?'#bbb':undefined}]:[]),{x:V0,y:P0,c:VERDE}],
+        leyenda:[{c:AZUL,t:'Isoclina de la presa'},{c:NARANJA,raya:1,t:'Isoclina del depredador'}],
+        vert:isFinite(Ve)&&Ve<=X?[{x:Ve,c:NARANJA,raya:1,w:2.5}]:[],
+        series:[{c:AZUL,w:2.5,p:xs.map(v=>[v,iso(v)])},{c:'#222',w:1.4,p:Y.filter((_,i)=>i%4===0)}]});
+      const Q=Y.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.min(MAX,Math.max(X,Z))],ejex:'Tiempo',ejey:'Individuos',leyenda:[{c:AZUL,t:'Presas'},{c:NARANJA,t:'Depredadores'}],
+        series:[{c:AZUL,p:Q.map((y,i)=>[i*10*dt,y[0]])},{c:NARANJA,p:Q.map((y,i)=>[i*10*dt,y[1]])}],
+        info:t=>{const y=Q[Math.min(Q.length-1,Math.round(t/(10*dt)))];return t>fin+1?'Fuera de la gráfica':`Tiempo ${num(t)}<br>Presas: ${num(y[0],y[0]<10?1:0)}<br>Depredadores: ${num(y[1],y[1]<10?1:0)}`}});
+      const n=x=>num(x,x<.1?3:x<10?1:0); let que;
+      if(!isFinite(Ve))que='El depredador no puede vivir ni con un número infinito de presas: se demora demasiado manipulando cada una.';
+      else if(!vive)que=`El depredador desaparece. Necesita ${num(Ve)} presas para mantenerse y el ambiente solo soporta ${num(K)}.`;
+      else if(modo==='lv'){ const quieto=Math.abs(V0-Ve)<.5&&Math.abs(P0-R/AL)<.5;
+        que=quieto?'Las dos poblaciones están en equilibrio y no cambian.':`Ciclos neutrales: su tamaño depende de dónde comienzan. Las presas varían entre ${n(Math.min(...vs))} y ${n(Math.max(...vs))}, y los depredadores entre ${n(Math.min(...ps))} y ${n(Math.max(...ps))}.`; }
+      else if(modo==='h')que='El equilibrio es inestable. '+(Y.length<=T/dt?'Las presas aumentan tanto que los depredadores ya no las pueden controlar.':'Los ciclos son cada vez más amplios.');
+      else if(crece){ let y=Y[Y.length-1], lo=1e9, hi=0; for(let i=0;i<4e4;i++)y=paso(y); for(let i=0;i<8000;i++){y=paso(y);lo=Math.min(lo,y[0]);hi=Math.max(hi,y[0])}
+        que=`El equilibrio es inestable y el sistema llega a un ciclo límite, sin importar dónde comience. A largo plazo las presas varían entre ${n(lo)} y ${n(hi)}.${lo<1?' Con tan pocas presas, en la naturaleza sería fácil que alguna de las dos se extinguiera.':''}`; }
+      else que=`El sistema llega a un equilibrio estable con ${num(Ve)} presas y ${num(Pe)} depredadores.`;
+      a.r.innerHTML=que+(vive&&isFinite(Ve)?`<br>Isoclina del depredador: V = ${num(Ve,1)}.${modo==='kh'?(joroba>0?` Punto más alto de la isoclina de la presa: V = ${num(joroba,1)}.`:' La isoclina de la presa no tiene joroba.'):''}`:''); };
+    c=controles(a.s,[{id:'K',t:'Capacidad de carga (K)',min:40,max:300,paso:5,ini:90},{id:'h',t:'Tiempo de manipulación (h)',min:.2,max:2,paso:.1,ini:1,dec:1},
+      {id:'mu',t:'Mortalidad del depredador (μ)',min:.05,max:.45,paso:.01,ini:.2,dec:2},
+      {id:'V0',t:'Presas al comienzo',min:1,max:300,paso:1,ini:40},{id:'P0',t:'Depredadores al comienzo',min:1,max:150,paso:1,ini:15}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.V0.poner(x);c.el.P0.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 7, simulación 2: el teorema del valor marginal ---------- */
+{ const a=armar('sim-parche');
+  if(a){ const T=30; let c;
+    const g1=grafica(a.g,'Energía en cada parche'), g2=grafica(a.g,'Ganancia promedio, contando el viaje');
+    const pinta=()=>{ const {G,b,v,t}=c.v, g=x=>x<0?0:G*(1-Math.exp(-b*x)), tasa=x=>g(x)/(x+v);
+      let lo=0,hi=400; for(let i=0;i<100;i++){const m=(lo+hi)/2; G*b*Math.exp(-b*m)*(m+v)>g(m)?lo=m:hi=m;}
+      const op=(lo+hi)/2, xs=Array.from({length:201},(_,i)=>i*T/200), m=tasa(t);
+      g1.dibujar({x:[-20,T],y:[0,220],ejex:'Tiempo en el parche',ejey:'Energía (calorías)',vert:[{x:0}],marcas:[{x:t,y:g(t),lleno:1}],
+        leyenda:[{c:AZUL,t:'Energía acumulada'},{c:NARANJA,t:'Ganancia promedio (pendiente)'}],
+        series:[{c:AZUL,w:2.5,p:xs.map(x=>[x,g(x)])},{c:NARANJA,p:[[-v,0],[T,m*(T+v)]]}],
+        info:x=>x<0?`Viajando`:`Tiempo ${num(x,1)}<br>Energía: ${num(g(x))}`});
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,tasa(op)*1.2)],ejex:'Tiempo en el parche',ejey:'Calorías por minuto',marcas:[{x:t,y:m,lleno:1}],vert:op<=T?[{x:op,raya:1}]:[],
+        leyenda:[{c:NARANJA,t:'Ganancia promedio'},{c:GRIS,raya:1,t:'Tiempo óptimo'}],series:[{c:NARANJA,w:2.5,p:xs.map(x=>[x,tasa(x)])}],
+        info:x=>`Tiempo ${num(x,1)}<br>${num(tasa(x),2)} calorías por minuto`});
+      const dif=t-op, cerca=m/tasa(op)>.999;
+      a.r.innerHTML=`Si se queda ${num(t,1)} minutos en cada parche gana ${num(m,2)} calorías por minuto. En el momento de irse estaba ganando ${num(G*b*Math.exp(-b*t),2)}.<br>`
+        +(cerca?'Este es el tiempo óptimo: las dos cantidades son casi iguales.':dif<0?'Se va demasiado pronto: todavía está ganando más que el promedio.':'Se queda demasiado tiempo: ya está ganando menos que el promedio.')
+        +` La máxima ganancia posible es de ${num(tasa(op),2)}.`; };
+    c=controles(a.s,[{id:'t',t:'Tiempo en el parche (minutos)',min:.5,max:T,paso:.1,ini:20,dec:1},{id:'v',t:'Tiempo de viaje (minutos)',min:.5,max:20,paso:.5,ini:5,dec:1},
+      {id:'G',t:'Energía en cada parche (calorías)',min:40,max:200,paso:10,ini:100},{id:'b',t:'Rapidez con la que se agota',min:.05,max:.5,paso:.01,ini:.18,dec:2}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e);if(x>=0&&x<=T){c.el.t.poner(x);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 8, simulación 1: el lagópodo y su nemátodo ---------- */
+{ const a=armar('sim-gusanos');
+  if(a){ const A=1.8,B=1.05,C=.004,AL=.0003,LA=11,BE=.11,W=15, T0=160, T=40, dt=.005, NI=T/.1; let c;
+    const g1=grafica(a.g,'Aves'), g2=grafica(a.g,'Gusanos por ave');
+    const pinta=()=>{ const k=c.v.k, de=c.v.de/1e4, mu=1+c.v.tr, q=AL*(k+1)/k;
+      const f=([H,P,L])=>H<1e-6?[0,0,0]:[(A-B)*H-C*H*H-(AL+de)*P, BE*L*H-(mu+B+AL)*P-q*P*P/H, LA*P-W*L-BE*L*H];
+      const mas=(y,d,s)=>y.map((v,i)=>v+s*d[i]);
+      const paso=y=>{const p=f(y),r=f(mas(y,p,dt/2)),s=f(mas(y,r,dt/2)),u=f(mas(y,s,dt));return y.map((v,i)=>Math.max(1e-9,v+dt*(p[i]+2*r[i]+2*s[i]+u[i])/6))};
+      let y=[60,15000,8000]; for(let i=0;i<T0/dt;i++)y=paso(y);
+      const Y=[y]; for(let i=0;i<NI;i++){for(let j=0;j<20;j++)y=paso(y);Y.push(y)}
+      const g=y=>y[1]/y[0], hs=Y.map(y=>y[0]), gs=Y.map(g), m=Math.min(...hs), M=Math.max(...hs), G=Math.max(...gs), Hu=W*(mu+B+AL)/(BE*(LA-mu-B-AL));
+      const info=(fn,t,d)=>x=>{const v=fn(Y[Math.max(0,Math.min(NI,Math.round(x*10)))]);return `Año ${num(x,1)}<br>${t}: ${num(v,v<10?1:d)}`};
+      g1.dibujar({x:[0,T],y:[0,Math.max(100,M*1.1)],ejex:'Años',ejey:'Aves por km²',series:[{c:AZUL,w:2.5,p:Y.map((y,i)=>[i/10,y[0]])}],info:info(y=>y[0],'Aves',0)});
+      g2.dibujar({x:[0,T],y:[0,Math.max(500,G*1.1)],ejex:'Años',ejey:'Gusanos por ave',series:[{c:NARANJA,w:2.5,p:Y.map((y,i)=>[i/10,g(y)])}],info:info(g,'Gusanos por ave',0)});
+      const n=x=>num(x,x<10?1:0);
+      a.r.innerHTML=(G<1?(Hu>0?`El parásito desaparece. Necesita al menos ${num(Hu)} aves por km² para mantenerse y el ambiente solo soporta ${num((A-B)/C)}.`:'El parásito desaparece: los gusanos mueren antes de poder reemplazarse, sin importar cuántas aves haya.')
+        :M-m>.05*M?`Hay ciclos: las aves varían entre ${n(m)} y ${n(M)}, y los gusanos entre ${n(Math.min(...gs))} y ${n(G)} por ave.${m<2?' Con tan pocas aves, en la naturaleza la población se podría extinguir.':''}`
+        :`Las dos poblaciones llegan a un equilibrio, con cerca de ${num((m+M)/2)} aves y ${num(gs.reduce((s,x)=>s+x)/gs.length)} gusanos por ave.`)
+        +`<br>Sin gusanos habría ${num((A-B)/C)} aves por kilómetro cuadrado.`; };
+    c=controles(a.s,[{id:'k',t:'Parámetro de agregación (k)',min:.2,max:1.2,paso:.05,ini:1,dec:2},{id:'de',t:'Efecto en la reproducción (δ × 10 000)',min:0,max:6,paso:.5,ini:5,dec:1},
+      {id:'tr',t:'Tratamiento (mortalidad adicional de los gusanos por año)',min:0,max:10,paso:.25,ini:0,dec:2}],()=>pinta());
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 8, simulación 2: una epidemia ---------- */
+{ const a=armar('sim-epidemia');
+  if(a){ const T=300, dt=.1; let c, modo='sir';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['sir','La inmunidad dura para siempre (SIR)'],['sirs','La inmunidad se pierde (SIRS)']].map(([k,t])=>`<label><input type="radio" name="epidemia" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'La epidemia en el tiempo'), g2=grafica(a.g,'Susceptibles e infectados');
+    const pinta=()=>{ const {N,D,V,L}=c.v, b=c.v.b/1e4, nu=1/D, sirs=modo==='sirs', ga=sirs?1/L:0; c.el.L.caja.hidden=!sirs;
+      const S0=(N-1)*(1-V/100), R0=b*N/nu, Re=b*S0/nu, u=nu/b;
+      const f=([S,I])=>[-b*S*I+ga*(N-S-I), b*S*I-nu*I], mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      let y=[S0,1]; const Y=[y]; let inf=0;
+      for(let i=1;i<=T/dt;i++){const p=f(y),q=f(mas(y,p,dt/2)),r=f(mas(y,q,dt/2)),s=f(mas(y,r,dt)),z=y;
+        y=[0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*r[j]+s[j])/6)); inf+=dt*b*(z[0]*z[1]+y[0]*y[1])/2; Y.push(y);}
+      const Q=Y.filter((_,i)=>i%5===0), t=i=>i*5*dt, pico=Y.reduce((m,y,i)=>y[1]>Y[m][1]?i:m,0), fin=Y[Y.length-1];
+      g1.dibujar({x:[0,T],y:[0,N*1.05],ejex:'Días',ejey:'Individuos',leyenda:[{c:AZUL,t:'Susceptibles'},{c:NARANJA,t:'Infectados'},{c:VERDE,t:'Recuperados o vacunados'}],
+        series:[{c:AZUL,p:Q.map((y,i)=>[t(i),y[0]])},{c:VERDE,p:Q.map((y,i)=>[t(i),N-y[0]-y[1]])},{c:NARANJA,w:2.5,p:Q.map((y,i)=>[t(i),y[1]])}],
+        info:x=>{const y=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(5*dt))))];return `Día ${num(x)}<br>Susceptibles: ${num(y[0])}<br>Infectados: ${num(y[1])}<br>Recuperados o vacunados: ${num(N-y[0]-y[1])}`}});
+      g2.dibujar({x:[0,N*1.05],y:[0,Math.max(10,Y[pico][1]*1.15)],ejex:'Susceptibles (S)',ejey:'Infectados (I)',leyenda:[{c:'#222',t:'Camino de la epidemia'},{c:GRIS,raya:1,t:'ν/β'}],
+        vert:u<=N*1.05?[{x:u,raya:1}]:[],marcas:[{x:S0,y:1,c:VERDE}],series:[{c:'#222',w:1.8,p:Y.filter((_,i)=>i%2===0)}]});
+      const pc=100*(1-1/R0), eq=sirs&&N>u?ga*(N-u)/(nu+ga):0;
+      a.r.innerHTML=`R₀ = ${num(R0,2)}, y ν/β = ${num(u)} susceptibles.${V>0?` Con los vacunados, cada infectado contagia al comienzo a ${num(Re,2)}.`:''}<br>`
+        +(Re<=1?(sirs&&N>u&&V>0?'Al comienzo no hay epidemia, pero cuando los vacunados pierden la inmunidad la enfermedad puede volver.':'No hay epidemia: cada infectado contagia en promedio a uno o menos.')
+          :`Hay epidemia. El pico es el día ${num(pico*dt)}, con ${num(Y[pico][1])} infectados.`+(sirs?` A la larga la enfermedad se mantiene con cerca de ${num(eq,eq<10?1:0)} infectados.`
+            :fin[1]>1?' A los 300 días la epidemia todavía no ha terminado.':` En total se infectan ${num(inf+1)} individuos y ${num(fin[0])} susceptibles nunca se enferman.`))
+        +(R0>1&&Re>1&&!sirs?` Para evitarla hay que vacunar al ${num(Math.ceil(pc-1e-9))}%.`:''); };
+    c=controles(a.s,[{id:'N',t:'Tamaño de la población (N)',min:50,max:2000,paso:50,ini:1000},{id:'b',t:'Tasa de infección (β × 10 000, por día)',min:1,max:20,paso:.5,ini:5,dec:1},
+      {id:'D',t:'Duración de la infección (1/ν, días)',min:2,max:20,paso:1,ini:5},{id:'V',t:'Vacunados antes de la epidemia (%)',min:0,max:95,paso:1,ini:0},
+      {id:'L',t:'Duración de la inmunidad (1/γ, días)',min:10,max:200,paso:10,ini:60}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 1: mutualismo ---------- */
+{ const a=armar('sim-mutualismo');
+  if(a){ const c0=.005, h=50, T=200, dt=.05, TOPE=1e4; let c, modo='sat', ini=[30,60];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['sat','Los beneficios se saturan'],['lin','Los beneficios no tienen límite']].map(([k,t])=>`<label><input type="radio" name="mutualismo" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las poblaciones'), g2=grafica(a.g,'Las poblaciones en el tiempo');
+    const pinta=()=>{ const v=c.v, sat=modo==='sat'; for(const k of ['b1','b2'])c.el[k].caja.hidden=!sat; for(const k of ['a21','a12'])c.el[k].caja.hidden=sat;
+      const g=sat?[n=>v.b1*n/(h+n),n=>v.b2*n/(h+n)]:[n=>c0*v.a21*n,n=>c0*v.a12*n], r=[v.r1,v.r2];
+      const iso=[n=>(r[0]+g[0](n))/c0, n=>(r[1]+g[1](n))/c0];
+      const f=([x,y])=>[x*(r[0]-c0*x+g[0](y)), y*(r[1]-c0*y+g[1](x))], mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      let y=ini.slice(); const Y=[y]; let sin=false;
+      for(let i=1;i<=T/dt;i++){const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        y=[0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); Y.push(y); if(Math.max(...y)>TOPE){sin=true;break;}}
+      // Cruces de las isoclinas: raíces de N1 = iso1(iso2(N1))
+      const eq=[], F=x=>{const m=iso[1](x);return m<0?NaN:iso[0](m)-x}, mx=3000; let x0=.013,f0=F(x0);
+      for(let x=.513;x<=mx;x+=.5){const f1=F(x);
+        if(f0*f1<0){let l=x0,u=x;for(let k=0;k<40;k++){const m=(l+u)/2;if(F(l)*F(m)<=0)u=m;else l=m}
+          const n=(l+u)/2; eq.push({x:n,y:iso[1](n),est:f0>0});} x0=x;f0=f1;}
+      const est=eq.find(e=>e.est), k=r.map(q=>Math.max(0,q/c0));
+      let M=sat?Math.max(60,...ini,...(est?[est.x,est.y]:[]),...k)*1.25:Math.max(100,...ini,...(est?[est.x,est.y]:[400]),...k)*1.25; M=Math.min(M,4000);
+      const pts=[...Array(161)].map((_,i)=>i*M/160), m=[...eq.map(e=>({x:e.x,y:e.y,lleno:e.est}))];
+      // Equilibrios en los ejes: estables si la especie ausente no puede invadir
+      if(r[0]<0&&r[1]<0)m.push({x:0,y:0,lleno:1});
+      if(r[0]>0&&r[1]+g[1](k[0])<0)m.push({x:k[0],y:0,lleno:1}); if(r[1]>0&&r[0]+g[0](k[1])<0)m.push({x:0,y:k[1],lleno:1});
+      g1.dibujar({x:[0,M],y:[0,M],ejex:'Especie 1 (N₁)',ejey:'Especie 2 (N₂)',leyenda:[{c:AZUL,t:'Isoclina de la especie 1'},{c:NARANJA,raya:1,t:'Isoclina de la especie 2'}],
+        series:[{c:AZUL,p:pts.map(n=>[iso[0](n),n])},{c:NARANJA,raya:1,p:pts.map(n=>[n,iso[1](n)])},{c:'#222',w:1.6,p:Y.filter((_,i)=>i%4===0)}],marcas:[...m,{x:ini[0],y:ini[1],c:VERDE}]});
+      const t2=sin?(Y.length-1)*dt:T, Q=Y.filter((_,i)=>i%10===0), top=sin?M*2:Math.max(...Q.map(q=>Math.max(...q)))*1.1;
+      g2.dibujar({x:[0,t2],y:[0,top],ejex:'Tiempo',ejey:'Número de individuos',leyenda:[{c:AZUL,t:'Especie 1'},{c:NARANJA,raya:1,t:'Especie 2'}],
+        series:[{c:AZUL,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,raya:1,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:x=>{const q=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(10*dt))))];return `Tiempo ${num(x)}<br>Especie 1: ${num(q[0])}<br>Especie 2: ${num(q[1])}`}});
+      const fin=Y[Y.length-1], tipo=r.map(q=>q<0?'obligatorio':'facultativo'), sola=r.map(q=>num(Math.max(0,q/c0)));
+      a.r.innerHTML=`El mutualismo es ${tipo[0]} para la especie 1 y ${tipo[1]} para la especie 2. Solas llegarían a ${sola[0]} y ${sola[1]} individuos.${sat?'':` α₁₂α₂₁ = ${num(v.a12*v.a21,2)}.`}<br>`
+        +(sin?'Las dos poblaciones crecen sin límite.':fin[0]<1&&fin[1]<1?'Las dos especies se extinguen.'+(est?` Con poblaciones iniciales más grandes llegarían a ${num(est.x)} y ${num(est.y)}.`:' No hay ningún equilibrio donde puedan vivir juntas.')
+          :fin[0]<1||fin[1]<1?`Solo sobrevive la especie ${fin[0]<1?2:1}.`:`Juntas llegan a ${num(fin[0])} y ${num(fin[1])} individuos.`)
+        +(!sin&&eq.some(e=>!e.est)?' El punto blanco es un equilibrio inestable: marca el umbral.':''); };
+    c=controles(a.s,[{id:'r1',t:'Tasa de crecimiento de la especie 1 sola (r₁)',min:-.5,max:.5,paso:.05,ini:.2,dec:2},{id:'r2',t:'Tasa de crecimiento de la especie 2 sola (r₂)',min:-.5,max:.5,paso:.05,ini:.2,dec:2},
+      {id:'b1',t:'Beneficio máximo para la especie 1 (b₁)',min:0,max:1.5,paso:.05,ini:1,dec:2},{id:'b2',t:'Beneficio máximo para la especie 2 (b₂)',min:0,max:1.5,paso:.05,ini:1,dec:2},
+      {id:'a21',t:'Efecto de la especie 2 sobre la 1 (α₂₁)',min:0,max:2,paso:.05,ini:.5,dec:2},{id:'a12',t:'Efecto de la especie 1 sobre la 2 (α₁₂)',min:0,max:2,paso:.05,ini:.5,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    g1.svg.style.cursor='crosshair'; g1.svg.addEventListener('click',e=>{ini=[Math.max(1,g1.valorX(e)),Math.max(1,g1.valorY(e))];pinta()});
+    a.fin(()=>{ini=[30,60];c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 2: módulos de tres especies ---------- */
+{ const a=armar('sim-modulos');
+  if(a){ const T=400, T0=200, dt=.05, be=.5; let c, modo='apa';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['apa','Competencia aparente'],['cas','Cascada trófica'],['cla','Depredador clave']].map(([k,t])=>`<label><input type="radio" name="modulos" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Las poblaciones en el tiempo'), g2=grafica(a.g,'Abundancia antes y después');
+    const ver={apa:['r1','r2','a1','a2'],cas:['K','aV','mu'],cla:['p1','p2','c12','mu']};
+    const noms={apa:['Presa 1','Presa 2','Depredador'],cas:['Plantas','Herbívoros','Depredadores'],cla:['Presa 1','Presa 2','Depredador']};
+    const cols={apa:[AZUL,NARANJA,GRIS],cas:[VERDE,AZUL,NARANJA],cla:[AZUL,NARANJA,GRIS]}, ray={apa:[0,1,0],cas:[0,0,1],cla:[0,1,0]};
+    const pinta=()=>{ const v=c.v; for(const k in c.el)c.el[k].caja.hidden=!ver[modo].includes(k);
+      const mu=modo==='apa'?.3:v.mu;
+      const f=modo==='apa'?y=>[v.r1*y[0]*(1-y[0]/100)-v.a1*y[0]*y[2], v.r2*y[1]*(1-y[1]/100)-v.a2*y[1]*y[2], y[2]*(be*(v.a1*y[0]+v.a2*y[1])-mu)]
+        :modo==='cas'?y=>[.8*y[0]*(1-y[0]/v.K)-.02*y[0]*y[1], y[1]*(be*.02*y[0]-.2-v.aV*y[2]), y[2]*(be*v.aV*y[1]-mu)]
+        :y=>[.5*y[0]*(100-y[0]-.7*y[1])/100-v.p1*y[0]*y[2], .5*y[1]*(80-y[1]-v.c12*y[0])/80-v.p2*y[1]*y[2], y[2]*(be*(v.p1*y[0]+v.p2*y[1])-mu)];
+      const mas=(y,d,s)=>y.map((q,j)=>q+s*d[j]);
+      let y=modo==='apa'?[0,30,10]:modo==='cas'?[v.K*.6,10,5]:[30,30,10]; const Y=[y]; let antes; const N=T/dt, N0=T0/dt;
+      for(let i=1;i<=N;i++){ if(i===N0){antes=[0,1,2].map(j=>{let s=0;for(let k=N0-1000;k<N0;k++)s+=Y[k][j];return s/1000}); y=y.slice(); if(modo==='apa')y[0]=2; else y[2]=0;}
+        const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        y=y.map((z,j)=>Math.max(0,z+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); if(y[1]<1e-3&&modo!=='cas')y[1]=0; Y.push(y);}
+      const desp=[0,1,2].map(j=>{let s=0;for(let k=N-1000;k<N;k++)s+=Y[k][j];return s/1000}), Q=Y.filter((_,i)=>i%10===0);
+      const n=noms[modo],C=cols[modo],ra=ray[modo], top=Math.max(20,...Q.map(q=>Math.max(...q)))*1.08;
+      g1.dibujar({x:[0,T],y:[0,top],ejex:'Tiempo',ejey:'Número de individuos',vert:[{x:T0,raya:1}],leyenda:n.map((t,j)=>({t,c:C[j],raya:ra[j]})),
+        series:n.map((_,j)=>({c:C[j],raya:ra[j],p:Q.map((q,i)=>[i*10*dt,q[j]])})),
+        info:x=>{const q=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(10*dt))))];return `Tiempo ${num(x)}<br>`+n.map((t,j)=>`${t}: ${num(q[j])}`).join('<br>')}});
+      barras(n,C,antes,desp);
+      const vive=x=>x>=.5;
+      let m='';
+      if(modo==='apa'){ const R=[v.r1/v.a1,v.r2/v.a2];
+        m=`La presa 1 soporta hasta r₁/α₁ = ${num(R[0])} depredadores, y la presa 2 hasta r₂/α₂ = ${num(R[1])}.<br>`
+          +(!vive(desp[0])?`La presa 1 no logra establecerse, pues la presa 2 ya mantiene ${num(antes[2])} depredadores.`:vive(desp[1])?`Las dos presas sobreviven, pero la presa 2 pasa de ${num(antes[1])} a ${num(desp[1])} individuos sin que haya competencia entre ellas.`
+            :`Con la presa 1 los depredadores pasan de ${num(antes[2])} a ${num(desp[2])} y la presa 2 se extingue, aunque las dos presas no compiten.`); }
+      else if(modo==='cas'){ const niv=vive(antes[2])?3:vive(antes[1])?2:1;
+        m=niv===3?`Con tres niveles hay ${num(antes[0])} plantas y ${num(antes[1])} herbívoros. Sin depredadores los herbívoros llegan a ${num(desp[1])} y las plantas ${desp[0]<antes[0]?'disminuyen':'pasan'} a ${num(desp[0])}.`
+          :niv===2?'El ambiente no es suficientemente productivo para mantener depredadores. Eliminarlos no cambia nada.':'El ambiente no es suficientemente productivo para mantener herbívoros. Solo hay plantas.'; }
+      else { const d=j=>vive(desp[j]), A=[0,1].filter(j=>vive(antes[j])), D=[0,1].filter(d);
+        const q=x=>x.length===2?'las dos presas coexisten':x.length?`solo sobrevive la presa ${x[0]+1}`:'no sobrevive ninguna presa';
+        m=`Con el depredador ${q(A)}. Sin él ${q(D)}.<br>`+(!vive(antes[2])?'El depredador no logra mantenerse con estos valores.':A.length>D.length?'En este caso es un depredador clave: permite que haya más especies.':A.length<D.length?'En este caso el depredador disminuye el número de especies.':'En este caso el depredador no cambia el número de presas.'); }
+      a.r.innerHTML=m; };
+    function barras(n,C,p,q){ const M=Math.max(20,...p,...q)*1.15;
+      const s=g2.svg, W=s.clientWidth||300, H=260, i=52, b=40, ey=v=>H-b-v/M*(H-b-8), an=(W-i-12)/3;
+      let h=''; const e=marcas(0,M,5); for(const v of e.m)h+=`<line x1="${i}" x2="${W-12}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,e.d)}</text>`;
+      n.forEach((t,j)=>{ const x=i+an*j, w=an*.3; [[p[j],.17,.4],[q[j],.53,1]].forEach(([v,d,o])=>{h+=`<rect x="${x+an*d}" width="${w}" y="${ey(v)}" height="${Math.max(0,ey(0)-ey(v))}" fill="${C[j]}" fill-opacity="${o}"/><text x="${x+an*d+w/2}" y="${ey(v)-4}" text-anchor="middle">${num(v)}</text>`});
+        h+=`<text x="${x+an/2}" y="${H-b+16}" text-anchor="middle">${t}</text>`; });
+      h+=`<line x1="${i}" x2="${W-12}" y1="${ey(0)}" y2="${ey(0)}" stroke="#999"/><text x="${(i+W-12)/2}" y="${H-5}" text-anchor="middle">Barra clara: antes; barra oscura: después</text><text transform="translate(11 ${(H-b+8)/2}) rotate(-90)" text-anchor="middle">Número de individuos</text>`;
+      s.innerHTML=h; }
+    c=controles(a.s,[{id:'r1',t:'Tasa de crecimiento de la presa 1 (r₁)',min:.1,max:1,paso:.05,ini:.8,dec:2},{id:'r2',t:'Tasa de crecimiento de la presa 2 (r₂)',min:.1,max:1,paso:.05,ini:.4,dec:2},
+      {id:'a1',t:'Encuentro con la presa 1 (α₁)',min:.01,max:.05,paso:.002,ini:.02,dec:3},{id:'a2',t:'Encuentro con la presa 2 (α₂)',min:.01,max:.05,paso:.002,ini:.02,dec:3},
+      {id:'K',t:'Capacidad de carga de las plantas (K)',min:10,max:150,paso:5,ini:80},{id:'aV',t:'Encuentro entre depredador y herbívoro (α)',min:.01,max:.05,paso:.002,ini:.02,dec:3},
+      {id:'p1',t:'Encuentro con la presa 1 (α₁)',min:.002,max:.02,paso:.001,ini:.01,dec:3},{id:'p2',t:'Encuentro con la presa 2 (α₂)',min:.002,max:.02,paso:.001,ini:.005,dec:3},
+      {id:'c12',t:'Competencia de la presa 1 sobre la 2 (α₁₂)',min:0,max:1.5,paso:.05,ini:.9,dec:2},{id:'mu',t:'Mortalidad del depredador (μ)',min:.05,max:.4,paso:.01,ini:.15,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    new ResizeObserver(()=>pinta()).observe(g2.svg.parentNode);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 3: la pregunta de May ---------- */
+{ const a=armar('sim-may');
+  if(a){ const T=12, h=.05; let c, modo='azar', sem=7, espera;
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['azar','Al azar'],['dep','Depredador y presa'],['com','Competencia'],['mut','Mutualismo']].map(([k,t])=>`<label><input type="radio" name="may" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Distancia de cada especie a su equilibrio'), g2=grafica(a.g,'Comunidades estables de cada 10');
+    const azar=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    // Comunidad al azar, guardada como lista de enlaces
+    function comunidad(S,C,sg,u){ const I=[],J=[],M=[], z=()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u())*sg;
+      for(let i=0;i<S;i++)for(let j=0;j<i;j++)if(u()<C){ let p=z(),q=z();
+        if(modo!=='azar'){p=Math.abs(p);q=Math.abs(q)} if(modo==='com'){p=-p;q=-q} if(modo==='dep'){if(u()<.5)p=-p;else q=-q}
+        I.push(i,j);J.push(j,i);M.push(p,q);}
+      return {S,I:Int16Array.from(I),J:Int16Array.from(J),M:Float64Array.from(M)}; }
+    const der=(k,x)=>{const d=new Float64Array(k.S);for(let i=0;i<k.S;i++)d[i]=-x[i];for(let e=0;e<k.M.length;e++)d[k.I[e]]+=k.M[e]*x[k.J[e]];return d};
+    const paso=(k,x,h)=>{const m=(d,s)=>x.map((v,i)=>v+s*d[i]),p=der(k,x),q=der(k,m(p,h/2)),r=der(k,m(q,h/2)),s=der(k,m(r,h));return x.map((v,i)=>v+h*(p[i]+2*q[i]+2*r[i]+s[i])/6)};
+    const norma=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0));
+    // Estable si la perturbación termina disminuyendo (tasa promedio en la segunda mitad)
+    function tasa(k,u){ let x=Float64Array.from({length:k.S},()=>u()-.5), l=0; const h=.25,n=240;
+      for(let i=0;i<n;i++){x=paso(k,x,h);const m=norma(x);if(i>=n/2)l+=Math.log(m);x=x.map(v=>v/m);} return l/(n/2*h); }
+    const curva=()=>{ const {C,s}=c.v, lim=1/(s*s*C), p=[], sp=[5,10,20,30,40,50,60,70,80];
+      for(const S of sp){const u=azar(sem*1000+S);let n=0;for(let i=0;i<10;i++)if(tasa(comunidad(S,C,s,u),u)<0)n++;p.push([S,n]);}
+      g2.dibujar({x:[0,82],y:[0,10.5],ejex:'Número de especies (S)',ejey:'Comunidades estables',leyenda:[{c:AZUL,t:'Estables de cada 10'},{c:GRIS,raya:1,t:'Límite de May (al azar)'}],
+        vert:[...(lim<82?[{x:lim,raya:1}]:[]),{x:c.v.S,c:VERDE,w:2}],series:[{c:AZUL,p,puntos:1}],info:x=>{const q=p.reduce((m,e)=>Math.abs(e[0]-x)<Math.abs(m[0]-x)?e:m);return `${q[0]} especies<br>${q[1]} de 10 estables`}}); };
+    const pinta=()=>{ const {S,C,s}=c.v, u=azar(sem), k=comunidad(S,C,s,u), v=azar(sem+99), l=tasa(k,v);
+      let x=Float64Array.from({length:S},()=>(v()-.5)*2); const X=[x], n=T/h; for(let i=1;i<=n;i++){x=paso(k,x,h);X.push(x);}
+      const P=[AZUL,NARANJA,VERDE,MORADO,GRIS];
+      g1.dibujar({x:[0,T],y:[-2,2],ejex:'Tiempo',ejey:'Distancia al equilibrio',series:[...Array(S)].map((_,i)=>({c:P[i%5],w:1,p:X.filter((_,j)=>j%2===0).map((q,j)=>[j*2*h,q[i]])}))});
+      const m=s*Math.sqrt(S*C);
+      a.r.innerHTML=`Esta comunidad es <strong>${l<0?'estable':'inestable'}</strong>: ${l<0?'la perturbación termina por desaparecer.':'la perturbación crece y las especies se alejan del equilibrio.'}<br>σ√(SC) = ${num(m,2)}. Según el criterio de May, una comunidad grande al azar es estable si este valor es menor que 1.`;
+      clearTimeout(espera); espera=setTimeout(curva,150); };
+    c=controles(a.s,[{id:'S',t:'Número de especies (S)',min:3,max:80,paso:1,ini:20},{id:'C',t:'Conectancia (C)',min:.05,max:1,paso:.05,ini:.3,dec:2},{id:'s',t:'Fuerza de las interacciones (σ)',min:.05,max:.6,paso:.05,ini:.25,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{sem=7;c.reiniciar()});
+    const b=document.createElement('button'); b.type='button'; b.textContent='Otra comunidad'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
+    pinta(); } }
+
+/* ---------- Capítulo 10, simulación 1: metapoblación ---------- */
+{ const a=armar('sim-metapoblacion');
+  if(a){ const T=200, TD=100; let c, modo='interna', sem=3;
+    const azar=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['lluvia','Lluvia de propágulos'],['interna','Colonización interna'],['rescate','Lluvia y efecto rescate'],['ambos','Colonización interna y rescate']].map(([k,t])=>`<label><input type="radio" name="metapoblacion" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Los fragmentos'), g2=grafica(a.g,'Fragmentos ocupados en el tiempo');
+    const pinta=()=>{ const v=c.v, N=v.N, r=azar(sem*7919+N), h=1-v.d/100;
+      const pi=f=>modo==='interna'||modo==='ambos'?v.i*f:v.i, pe=f=>modo==='rescate'||modo==='ambos'?v.e*(1-f):v.e;
+      // Posición de los fragmentos: una cuadrícula con algo de desorden
+      const col=Math.ceil(Math.sqrt(N*1.3)), fil=Math.ceil(N/col), pos=[...Array(N)].map((_,k)=>[(k%col+.5+(r()-.5)*.5)/col,(Math.floor(k/col)+.5+(r()-.5)*.5)/fil,.7+.5*r()]);
+      const orden=pos.map((_,k)=>[r(),k]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]), nd=Math.round(N*v.d/100), destr=new Set(orden.slice(0,nd));
+      let oc=pos.map((_,k)=>orden.indexOf(k)%2===0), F=oc.filter(Boolean).length/N; const H=[oc], P=[F], Q=[F]; let q=F;
+      for(let t=1;t<=T;t++){ const f=P[t-1], ci=pi(f), ce=pe(f), D=t>=TD;
+        oc=oc.map((o,k)=>D&&destr.has(k)?false:o?r()>=ce:r()<ci); H.push(oc); P.push(oc.filter(Boolean).length/N);
+        const hh=D?1-nd/N:1; if(t===TD)q*=hh; q=Math.max(0,Math.min(hh,q+pi(q)*(hh-q)-pe(q)*q)); Q.push(q); }
+      const W=g1.svg.clientWidth, Al=260; if(W){ const R=Math.min(W/col,(Al-10)/fil)*.36, y=v.t;
+        g1.svg.innerHTML=pos.map(([x,z,k],j)=>{const X=(6+x*(W-12)).toFixed(1),Y=(5+z*(Al-10)).toFixed(1);
+          return y>=TD&&destr.has(j)?`<path d="M${X-4} ${Y-4}l8 8m0 -8l-8 8" stroke="#aaa" stroke-width="1.6"/>`:`<circle cx="${X}" cy="${Y}" r="${(R*k).toFixed(1)}" fill="${H[y][j]?AZUL:'#fff'}" stroke="#333" stroke-width="1.2"/>`}).join('');
+        g1.svg.setAttribute('aria-label',`Mapa de los fragmentos en el año ${y}: ${Math.round(P[y]*N)} ocupados de ${N}`); }
+      const ley=g1.svg.parentNode.querySelector('.leyenda'); ley.innerHTML=`<span>Año ${v.t}. Azul: ocupado; blanco: desocupado${nd&&v.t>=TD?'; ×: destruido':''}</span>`;
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Años',ejey:'Proporción ocupada',leyenda:[{c:AZUL,t:'Simulación'},{c:NARANJA,raya:1,t:'Predicción del modelo'}],
+        vert:[...(nd?[{x:TD,raya:1}]:[]),{x:v.t,c:'#ccc'}],series:[{c:AZUL,w:1.8,p:P.map((f,t)=>[t,f])},{c:NARANJA,raya:1,p:Q.map((f,t)=>[t,f])}],
+        info:x=>{const t=Math.max(0,Math.min(T,Math.round(x)));return `Año ${t}<br>Ocupados: ${num(P[t]*N)} de ${N}<br>Predicción: ${num(Q[t]*N,1)}`}});
+      const ext=P.findIndex(f=>f===0), med=P.slice(151).reduce((x,y)=>x+y,0)/50, sinp=modo==='interna'||modo==='ambos';
+      a.r.innerHTML=(sinp&&ext>0?`La metapoblación se extinguió en el año ${ext}${nd&&ext>=TD?`, ${ext-TD} años después de la destrucción`:''}.`:`En los últimos 50 años estuvo ocupado en promedio el ${num(med*100)}% de los fragmentos originales.`)
+        +` El modelo predice ${num(Q[T]*100)}% en el año ${T}${nd?`; quedan ${N-nd} de los ${N} fragmentos`:''}.`; };
+    c=controles(a.s,[{id:'N',t:'Número de fragmentos (N)',min:10,max:100,paso:10,ini:50},{id:'i',t:'Colonización (pᵢ o i)',min:0,max:1,paso:.05,ini:.5,dec:2},
+      {id:'e',t:'Extinción (pₑ o e)',min:0,max:1,paso:.05,ini:.2,dec:2},{id:'d',t:'Fragmentos destruidos en el año 100 (%)',min:0,max:90,paso:5,ini:0},{id:'t',t:'Año que muestra el mapa',min:0,max:T,paso:1,ini:T}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{sem=3;c.reiniciar()});
+    const b=document.createElement('button'); b.type='button'; b.textContent='Repetir con otro azar'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
+    new ResizeObserver(()=>pinta()).observe(g1.svg.parentNode);
+    pinta(); } }
+
+/* ---------- Capítulo 10, simulación 2: dos islas ---------- */
+{ const a=armar('sim-islas');
+  if(a){ const K=100, T=50; let c;
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['blanco','Efecto blanco'],['rescate','Efecto rescate']].map(([k,t])=>`<label><input type="checkbox" value="${k}"> ${t}</label>`).join('');
+    a.s.append(fs); const [bl,re]=fs.querySelectorAll('input');
+    const g1=grafica(a.g,'Colonización y extinción'), g2=grafica(a.g,'Las especies en el tiempo');
+    const pinta=()=>{ const v=c.v, C=[AZUL,NARANJA];
+      // I baja con la distancia y E con el área; los dos efectos cambian una tasa cada uno
+      const L=[[v.A1,v.D1],[v.A2,v.D2]].map(([A,D])=>{ const I=20*Math.exp(-D/100)*(bl.checked?(A/10)**.4:1), E=60*A**-.5*(re.checked?1-.9*Math.exp(-D/100):1);
+        return {I,E,S:K*I/(I+E),T:I*E/(I+E),k:(I+E)/K}; });
+      const M=Math.max(...L.flatMap(l=>[l.I,Math.min(l.E,l.T*4)]))*1.1;
+      g1.dibujar({x:[0,K],y:[0,M],ejex:'Especies en la isla (S)',ejey:'Especies por año',leyenda:[{c:AZUL,t:'Isla 1'},{c:NARANJA,raya:1,t:'Isla 2'}],
+        series:L.flatMap((l,j)=>[{c:C[j],raya:j,p:[[0,l.I],[K,0]]},{c:C[j],raya:j,p:[[0,0],[K,l.E]]}]),marcas:L.map((l,j)=>({x:l.S,y:l.T,c:C[j],lleno:1})),
+        info:x=>`${num(x)} especies<br>`+L.map((l,j)=>`Isla ${j+1}: llegan ${num(l.I*(1-x/K),1)}, se extinguen ${num(l.E*x/K,1)}`).join('<br>')});
+      const Y=l=>t=>l.S*(1-Math.exp(-l.k*t));
+      g2.dibujar({x:[0,T],y:[0,K],ejex:'Años',ejey:'Número de especies',leyenda:[{c:AZUL,t:'Isla 1'},{c:NARANJA,raya:1,t:'Isla 2'}],
+        series:L.map((l,j)=>({c:C[j],raya:j,p:[...Array(101)].map((_,i)=>[i*T/100,Y(l)(i*T/100)])})),info:t=>`Año ${num(t)}<br>Isla 1: ${num(Y(L[0])(t))}<br>Isla 2: ${num(Y(L[1])(t))}`});
+      a.r.innerHTML=L.map((l,j)=>`Isla ${j+1}: ${num(l.S)} especies en el equilibrio, recambio de ${num(l.T,1)} especies por año; llega al 90% de su equilibrio en ${num(Math.log(10)/l.k)} años.`).join('<br>'); };
+    const km=x=>num(x)+' km', km2=x=>num(x)+' km²';
+    c=controles(a.s,[{id:'A1',t:'Área de la isla 1',min:1,max:100,paso:1,ini:50,ver:km2},{id:'A2',t:'Área de la isla 2',min:1,max:100,paso:1,ini:5,ver:km2},
+      {id:'D1',t:'Distancia de la isla 1 al continente',min:0,max:300,paso:10,ini:100,ver:km},{id:'D2',t:'Distancia de la isla 2 al continente',min:0,max:300,paso:10,ini:100,ver:km}],()=>pinta());
+    fs.addEventListener('change',()=>pinta());
+    a.fin(()=>{bl.checked=re.checked=false;c.reiniciar()}); pinta(); } }
+}
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

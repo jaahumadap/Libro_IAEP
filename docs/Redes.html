@@ -272,7 +272,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Metapoblaciones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones y biogeografía de islas</span></span></a>
   </div>
 </li>
     </ul>
@@ -991,7 +991,7 @@ Vázquez, Diego P., y Daniel Simberloff. 2003. <span>«Changes in interaction bi
 </section>
 
 </main> <!-- /main -->
-<!-- Simulaciones de los capítulos 3 a 9. No dependen de ninguna librería externa. -->
+<!-- Simulaciones de los capítulos 3 a 10. No dependen de ninguna librería externa. -->
 <style>
 .quarto-float-tbl > div { overflow-x: auto; }
 .csl-entry a { overflow-wrap: anywhere; }
@@ -1689,6 +1689,67 @@ function armar(id){ const s=document.getElementById(id); if(!s)return null;
     a.fin(()=>{sem=7;c.reiniciar()});
     const b=document.createElement('button'); b.type='button'; b.textContent='Otra comunidad'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
     pinta(); } }
+
+/* ---------- Capítulo 10, simulación 1: metapoblación ---------- */
+{ const a=armar('sim-metapoblacion');
+  if(a){ const T=200, TD=100; let c, modo='interna', sem=3;
+    const azar=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['lluvia','Lluvia de propágulos'],['interna','Colonización interna'],['rescate','Lluvia y efecto rescate'],['ambos','Colonización interna y rescate']].map(([k,t])=>`<label><input type="radio" name="metapoblacion" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Los fragmentos'), g2=grafica(a.g,'Fragmentos ocupados en el tiempo');
+    const pinta=()=>{ const v=c.v, N=v.N, r=azar(sem*7919+N), h=1-v.d/100;
+      const pi=f=>modo==='interna'||modo==='ambos'?v.i*f:v.i, pe=f=>modo==='rescate'||modo==='ambos'?v.e*(1-f):v.e;
+      // Posición de los fragmentos: una cuadrícula con algo de desorden
+      const col=Math.ceil(Math.sqrt(N*1.3)), fil=Math.ceil(N/col), pos=[...Array(N)].map((_,k)=>[(k%col+.5+(r()-.5)*.5)/col,(Math.floor(k/col)+.5+(r()-.5)*.5)/fil,.7+.5*r()]);
+      const orden=pos.map((_,k)=>[r(),k]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]), nd=Math.round(N*v.d/100), destr=new Set(orden.slice(0,nd));
+      let oc=pos.map((_,k)=>orden.indexOf(k)%2===0), F=oc.filter(Boolean).length/N; const H=[oc], P=[F], Q=[F]; let q=F;
+      for(let t=1;t<=T;t++){ const f=P[t-1], ci=pi(f), ce=pe(f), D=t>=TD;
+        oc=oc.map((o,k)=>D&&destr.has(k)?false:o?r()>=ce:r()<ci); H.push(oc); P.push(oc.filter(Boolean).length/N);
+        const hh=D?1-nd/N:1; if(t===TD)q*=hh; q=Math.max(0,Math.min(hh,q+pi(q)*(hh-q)-pe(q)*q)); Q.push(q); }
+      const W=g1.svg.clientWidth, Al=260; if(W){ const R=Math.min(W/col,(Al-10)/fil)*.36, y=v.t;
+        g1.svg.innerHTML=pos.map(([x,z,k],j)=>{const X=(6+x*(W-12)).toFixed(1),Y=(5+z*(Al-10)).toFixed(1);
+          return y>=TD&&destr.has(j)?`<path d="M${X-4} ${Y-4}l8 8m0 -8l-8 8" stroke="#aaa" stroke-width="1.6"/>`:`<circle cx="${X}" cy="${Y}" r="${(R*k).toFixed(1)}" fill="${H[y][j]?AZUL:'#fff'}" stroke="#333" stroke-width="1.2"/>`}).join('');
+        g1.svg.setAttribute('aria-label',`Mapa de los fragmentos en el año ${y}: ${Math.round(P[y]*N)} ocupados de ${N}`); }
+      const ley=g1.svg.parentNode.querySelector('.leyenda'); ley.innerHTML=`<span>Año ${v.t}. Azul: ocupado; blanco: desocupado${nd&&v.t>=TD?'; ×: destruido':''}</span>`;
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Años',ejey:'Proporción ocupada',leyenda:[{c:AZUL,t:'Simulación'},{c:NARANJA,raya:1,t:'Predicción del modelo'}],
+        vert:[...(nd?[{x:TD,raya:1}]:[]),{x:v.t,c:'#ccc'}],series:[{c:AZUL,w:1.8,p:P.map((f,t)=>[t,f])},{c:NARANJA,raya:1,p:Q.map((f,t)=>[t,f])}],
+        info:x=>{const t=Math.max(0,Math.min(T,Math.round(x)));return `Año ${t}<br>Ocupados: ${num(P[t]*N)} de ${N}<br>Predicción: ${num(Q[t]*N,1)}`}});
+      const ext=P.findIndex(f=>f===0), med=P.slice(151).reduce((x,y)=>x+y,0)/50, sinp=modo==='interna'||modo==='ambos';
+      a.r.innerHTML=(sinp&&ext>0?`La metapoblación se extinguió en el año ${ext}${nd&&ext>=TD?`, ${ext-TD} años después de la destrucción`:''}.`:`En los últimos 50 años estuvo ocupado en promedio el ${num(med*100)}% de los fragmentos originales.`)
+        +` El modelo predice ${num(Q[T]*100)}% en el año ${T}${nd?`; quedan ${N-nd} de los ${N} fragmentos`:''}.`; };
+    c=controles(a.s,[{id:'N',t:'Número de fragmentos (N)',min:10,max:100,paso:10,ini:50},{id:'i',t:'Colonización (pᵢ o i)',min:0,max:1,paso:.05,ini:.5,dec:2},
+      {id:'e',t:'Extinción (pₑ o e)',min:0,max:1,paso:.05,ini:.2,dec:2},{id:'d',t:'Fragmentos destruidos en el año 100 (%)',min:0,max:90,paso:5,ini:0},{id:'t',t:'Año que muestra el mapa',min:0,max:T,paso:1,ini:T}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{sem=3;c.reiniciar()});
+    const b=document.createElement('button'); b.type='button'; b.textContent='Repetir con otro azar'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
+    new ResizeObserver(()=>pinta()).observe(g1.svg.parentNode);
+    pinta(); } }
+
+/* ---------- Capítulo 10, simulación 2: dos islas ---------- */
+{ const a=armar('sim-islas');
+  if(a){ const K=100, T=50; let c;
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['blanco','Efecto blanco'],['rescate','Efecto rescate']].map(([k,t])=>`<label><input type="checkbox" value="${k}"> ${t}</label>`).join('');
+    a.s.append(fs); const [bl,re]=fs.querySelectorAll('input');
+    const g1=grafica(a.g,'Colonización y extinción'), g2=grafica(a.g,'Las especies en el tiempo');
+    const pinta=()=>{ const v=c.v, C=[AZUL,NARANJA];
+      // I baja con la distancia y E con el área; los dos efectos cambian una tasa cada uno
+      const L=[[v.A1,v.D1],[v.A2,v.D2]].map(([A,D])=>{ const I=20*Math.exp(-D/100)*(bl.checked?(A/10)**.4:1), E=60*A**-.5*(re.checked?1-.9*Math.exp(-D/100):1);
+        return {I,E,S:K*I/(I+E),T:I*E/(I+E),k:(I+E)/K}; });
+      const M=Math.max(...L.flatMap(l=>[l.I,Math.min(l.E,l.T*4)]))*1.1;
+      g1.dibujar({x:[0,K],y:[0,M],ejex:'Especies en la isla (S)',ejey:'Especies por año',leyenda:[{c:AZUL,t:'Isla 1'},{c:NARANJA,raya:1,t:'Isla 2'}],
+        series:L.flatMap((l,j)=>[{c:C[j],raya:j,p:[[0,l.I],[K,0]]},{c:C[j],raya:j,p:[[0,0],[K,l.E]]}]),marcas:L.map((l,j)=>({x:l.S,y:l.T,c:C[j],lleno:1})),
+        info:x=>`${num(x)} especies<br>`+L.map((l,j)=>`Isla ${j+1}: llegan ${num(l.I*(1-x/K),1)}, se extinguen ${num(l.E*x/K,1)}`).join('<br>')});
+      const Y=l=>t=>l.S*(1-Math.exp(-l.k*t));
+      g2.dibujar({x:[0,T],y:[0,K],ejex:'Años',ejey:'Número de especies',leyenda:[{c:AZUL,t:'Isla 1'},{c:NARANJA,raya:1,t:'Isla 2'}],
+        series:L.map((l,j)=>({c:C[j],raya:j,p:[...Array(101)].map((_,i)=>[i*T/100,Y(l)(i*T/100)])})),info:t=>`Año ${num(t)}<br>Isla 1: ${num(Y(L[0])(t))}<br>Isla 2: ${num(Y(L[1])(t))}`});
+      a.r.innerHTML=L.map((l,j)=>`Isla ${j+1}: ${num(l.S)} especies en el equilibrio, recambio de ${num(l.T,1)} especies por año; llega al 90% de su equilibrio en ${num(Math.log(10)/l.k)} años.`).join('<br>'); };
+    const km=x=>num(x)+' km', km2=x=>num(x)+' km²';
+    c=controles(a.s,[{id:'A1',t:'Área de la isla 1',min:1,max:100,paso:1,ini:50,ver:km2},{id:'A2',t:'Área de la isla 2',min:1,max:100,paso:1,ini:5,ver:km2},
+      {id:'D1',t:'Distancia de la isla 1 al continente',min:0,max:300,paso:10,ini:100,ver:km},{id:'D2',t:'Distancia de la isla 2 al continente',min:0,max:300,paso:10,ini:100,ver:km}],()=>pinta());
+    fs.addEventListener('change',()=>pinta());
+    a.fin(()=>{bl.checked=re.checked=false;c.reiniciar()}); pinta(); } }
 }
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
@@ -2098,8 +2159,8 @@ function armar(id){ const s=document.getElementById(id); if(!s)return null;
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./Metapoblaciones.html" class="pagination-link" aria-label="Metapoblaciones">
-        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./Metapoblaciones.html" class="pagination-link" aria-label="Metapoblaciones y biogeografía de islas">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones y biogeografía de islas</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
