@@ -106,7 +106,7 @@ N_4(t+1) &= P_3 N_3(t)
 \end{aligned}
 $$
 
-La primera ecuación solamente tiene tres términos pues estamos asumiendo que la clase 1 no se reproduce. Las siguientes tres ecuaciones describen las probabilidades de transición de una clase de edad a la otra. Todo esto lo podemos escribir de una manera más simplificada utilizando notación de matrices:
+La primera ecuación solamente tiene tres términos pues estamos asumiendo que la clase 1 no se reproduce. Las siguientes tres ecuaciones describen las probabilidades de transición de una clase de edad a la otra. Todo esto lo podemos escribir de una manera más simplificada utilizando notación de matrices (ver el [apéndice A](Apendice.qmd) para un repaso):
 
 $$
 \begin{bmatrix} N_1 \\ N_2 \\ N_3 \\ N_4 \end{bmatrix}_{t+1} =

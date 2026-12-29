@@ -66,7 +66,7 @@ $$
 \frac{dN}{dt} = rN
 $$ {#eq-exp}
 
-Este es el modelo más sencillo de crecimiento poblacional que podemos construir. El cambio en el número de individuos por unidad de tiempo es directamente proporcional al número de individuos en la población multiplicado por la tasa intrínseca de crecimiento natural ($r$). Cuando $r > 0$ la población crece y cuando $r < 0$ la población se extingue. Cuando $r = 0$ la población no crece ni decrece; se mantiene constante. Esta es una ecuación diferencial; en realidad no nos muestra cómo cambia $N$ a través del tiempo. Para lograr esta expresión integramos a ambos lados:
+Este es el modelo más sencillo de crecimiento poblacional que podemos construir. El cambio en el número de individuos por unidad de tiempo es directamente proporcional al número de individuos en la población multiplicado por la tasa intrínseca de crecimiento natural ($r$). Cuando $r > 0$ la población crece y cuando $r < 0$ la población se extingue. Cuando $r = 0$ la población no crece ni decrece; se mantiene constante. Esta es una ecuación diferencial; en realidad no nos muestra cómo cambia $N$ a través del tiempo. Para lograr esta expresión integramos a ambos lados (el [apéndice A](Apendice.qmd) contiene un repaso de derivadas, integrales y logaritmos):
 
 $$
 \int_{N(0)}^{N(t)}\frac{dN}{N} = \int_0^t r\,dt \;\Rightarrow\; \ln N(t) - \ln N(0) = rt

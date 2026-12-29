@@ -1,0 +1,508 @@
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Algunas herramientas analíticas {#sec-herramientas}
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+library(patchwork)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+verde   <- "#00b894"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          strip.text       = element_text(hjust = 0, face = "bold"),
+          legend.position  = "top",
+          legend.title     = element_blank())
+)
+
+punta <- arrow(length = unit(0.18, "cm"), type = "closed")
+
+# Un esquema sin cuadrícula ni números en los ejes
+esquema <- function(xmax, ymax, x, y) list(
+  coord_cartesian(xlim = c(0, xmax), ylim = c(0, ymax), expand = FALSE, clip = "off"),
+  labs(x = x, y = y),
+  theme(panel.grid.major = element_blank(), legend.position = "none",
+        axis.text = element_text(size = 11, colour = "#333333"), plot.margin = margin(8, 14, 4, 4)))
+
+flecha <- function(x, y, xend, yend, col = "#333333", ancho = 0.7)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linewidth = ancho, arrow = punta)
+
+recta <- function(x, y, xend, yend, col, tipo = "solid", ancho = 1.1)
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linetype = tipo, linewidth = ancho)
+```
+
+Por su naturaleza básicamente analítica (y no meramente descriptiva) la ecología de poblaciones recurre a modelos matemáticos con frecuencia. En este apéndice se repasan algunos conceptos básicos que son utilizados una y otra vez a lo largo del libro. El propósito no es enseñar cálculo, sino simplemente refrescar los conceptos de función, derivada, integral y logaritmo, y presentar lo mínimo que se necesita saber sobre ecuaciones diferenciales, matrices y probabilidad para seguir los capítulos. El lector que quiera profundizar en estos temas encontrará una excelente introducción, escrita para biólogos, en el libro de Otto y Day [-@OttoDay2007].
+
+## Funciones
+
+Una función es simplemente una regla de juego que asigna a cada elemento de un conjunto de números un elemento de otro conjunto de números. La función establece una **relación fija** entre estos dos conjuntos. Las funciones generalmente tienen la siguiente nomenclatura:
+
+$$
+f(x) = \text{algún tipo de operación que se realiza a } x
+$$
+
+Normalmente también se utiliza $y$ en vez de $f(x)$. La relación funcional entre $f(x)$ y $x$ significa que el valor de $f(x)$ depende de una transformación que se le hace a la variable $x$. Las funciones se pueden escribir como ecuaciones o visualizar a través de gráficas. La más sencilla de todas es la línea recta (@fig-funcion, izquierda):
+
+$$
+f(x) = mx + b
+$$
+
+Tanto $f(x)$ como $x$ se denominan **variables**, pues como lo ilustra la figura su valor no es fijo. La variable dependiente es $f(x)$, el resultado de la transformación, y la variable independiente es $x$. Las cantidades que permanecen fijas en la ecuación, en este caso $m$ y $b$, se denominan **parámetros**. El parámetro $b$ es el valor de la función cuando $x$ es cero, y $m$ es la **pendiente**, es decir, lo que aumenta $f(x)$ cuando $x$ aumenta una unidad.
+
+```{r}
+#| label: fig-funcion
+#| fig-cap: "Izquierda: gráfica de la función $f(x) = mx + b$. Derecha: gráfica de la ecuación $y = \\pm\\sqrt{25 - x^2}$, que no es una función. La línea vertical corta la curva en dos puntos, pues a $x = 3$ le corresponden dos valores de $y$."
+#| fig-width: 8
+#| fig-height: 3.8
+
+p1 <- ggplot() + annotate("segment", x = 0, y = 2, xend = 9, yend = 6.5, colour = azul, linewidth = 1.2) +
+  annotate("segment", x = c(5, 7), y = c(4.5, 4.5), xend = c(7, 7), yend = c(4.5, 5.5), colour = gris, linetype = "dashed") +
+  annotate("text", x = c(6, 7.4), y = c(4.1, 5), label = c("1", "m"), fontface = c("plain", "italic"), size = 4.5) +
+  scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = 2, labels = "b") + esquema(10, 8, "x", "f(x)")
+a <- seq(0, 2 * pi, length.out = 200)
+p2 <- ggplot(data.frame(x = 5 * cos(a), y = 5 * sin(a)), aes(x, y)) +
+  geom_hline(yintercept = 0, colour = "#999999", linewidth = 0.4) + geom_vline(xintercept = 0, colour = "#999999", linewidth = 0.4) +
+  geom_path(colour = azul, linewidth = 1.2) + geom_vline(xintercept = 3, colour = naranja, linetype = "dashed", linewidth = 0.9) +
+  annotate("point", x = 3, y = c(-4, 4), size = 2.8, colour = "#222222") + coord_fixed(xlim = c(-6.5, 6.5), ylim = c(-6, 6)) +
+  scale_x_continuous(breaks = c(-5, 0, 3, 5)) + scale_y_continuous(breaks = c(-4, 0, 4)) + theme(axis.line = element_blank())
+p1 + p2
+```
+
+Otra característica importante de una función es que a cada elemento de $x$ corresponde **uno y solo un** elemento de $f(x)$. Consideremos la ecuación de un círculo de radio 5 (@fig-funcion, derecha):
+
+$$
+y = \pm\sqrt{25 - x^2}
+$$
+
+En este caso $y$ no es una función de $x$, pues a cada valor de $x$ entre $-5$ y $5$ le corresponden dos valores de $y$. Una manera sencilla de saber si una curva representa una función es trazar una línea vertical sobre la gráfica. Si para algún valor de $x$ la línea corta la curva en más de un punto, **no** es una función de $x$. Nótese que lo contrario sí es posible: dos valores diferentes de $x$ pueden tener el mismo valor de $f(x)$.
+
+## Derivada de una función
+
+A veces es interesante conocer no solamente el valor de $f(x)$, sino también el cambio en $f(x)$ por unidad de $x$. Para tomar un ejemplo concreto (y biológico), consideremos la distancia que ha recorrido un escarabajo a medida que cae de un árbol de 50 m de altura. Si ignoramos la resistencia del aire, esta distancia es aproximadamente
+
+$$
+x(t) = 5t^2
+$$
+
+donde $x$ está dado en metros y $t$ en segundos. La @fig-escarabajo ilustra cómo cambia la distancia recorrida por el escarabajo a medida que cae del árbol. Lo que vemos es que la distancia aumenta con el cuadrado del tiempo. Sin embargo, nos interesa calcular cuál fue el cambio en la distancia recorrida en una unidad de tiempo, es decir, la velocidad, y en particular la velocidad en el tiempo $t=2$. Una manera de hacer esto es calculando la pendiente de la recta tangente a la curva en ese punto. Para hacer más fácil el cálculo vamos a dibujar primero una recta parecida (pero no exactamente igual), que pasa por los puntos de la curva en $t=2$ y $t=3$.
+
+```{r}
+#| label: fig-escarabajo
+#| fig-cap: "Distancia recorrida por un escarabajo que cae de un árbol de 50 m (azul). Naranja, línea cortada: recta que pasa por los puntos de la curva en $t = 2$ y $t = 3$. Verde: recta tangente a la curva en $t = 2$. La línea punteada marca el suelo."
+#| fig-width: 6.5
+#| fig-height: 4.2
+
+t <- seq(0, sqrt(10), length.out = 200)
+ggplot(data.frame(t, x = 5 * t^2), aes(t, x)) + geom_hline(yintercept = 50, colour = gris, linetype = "dotted") +
+  annotate("segment", x = 1, y = 0, xend = 3.5, yend = 50, colour = verde, linewidth = 1) +
+  annotate("segment", x = 1.2, y = 0, xend = 3.2, yend = 50, colour = naranja, linewidth = 1, linetype = "42") +
+  geom_line(colour = azul, linewidth = 1.2) + annotate("point", x = 2:3, y = c(20, 45), size = 3, colour = "#222222") +
+  scale_y_continuous(breaks = c(0, 20, 45, 50)) + labs(x = "Tiempo (segundos)", y = "Distancia recorrida (m)")
+```
+
+Es fácil calcular la pendiente de esta recta exactamente:
+
+$$
+\text{pendiente} = \frac{x(3)-x(2)}{3-2} = \frac{45-20}{1} = 25 \text{ m/s}
+$$
+
+Si llamamos $h$ al intervalo de tiempo entre 2 y 3 podemos escribir esta ecuación de manera más general como
+
+$$
+\text{pendiente} = \frac{x(2+h)-x(2)}{h}
+$$
+
+Esta es, sin embargo, la velocidad **promedio** entre $t=2$ y $t=3$ segundos. Si queremos conocer la velocidad exactamente en $t=2$ tenemos que hacer $h$ cada vez más pequeño, hasta que la recta sea tangente a la curva. Veamos qué sucede en nuestro ejemplo:
+
+$$
+\frac{5(2+h)^2-5(2)^2}{h} = \frac{20h+5h^2}{h} = 20 + 5h
+$$
+
+Con $h=1$ obtenemos los 25 m/s que ya habíamos calculado, con $h=0.1$ obtenemos 20.5 y con $h=0.01$ obtenemos 20.05. Es fácil ver que a medida que $h$ se acerca a cero la pendiente se acerca a 20 m/s, y esta es la velocidad instantánea del escarabajo en $t=2$. En términos generales, la pendiente de la recta tangente a una función en el punto $x$ es
+
+$$
+\frac{df(x)}{dx} = \lim_{h\to 0} \frac{f(x+h)-f(x)}{h}
+$$ {#eq-derivada}
+
+Esta cantidad se denomina la **derivada** de $f(x)$ con respecto a $x$ y representa el **cambio instantáneo** en la función. En nuestro ejemplo la derivada se escribe $dx/dt$, pues la variable que cambia es la distancia ($x$) y lo hace con respecto al tiempo ($t$). De la misma manera, en el resto del libro $dN/dt$ es el cambio instantáneo en el número de individuos de una población.
+
+Calcular la derivada utilizando la @eq-derivada puede ser dispendioso; afortunadamente existen reglas para calcular la derivada de diversas funciones. Dos de las más útiles son
+
+$$
+\begin{aligned}
+x &= kt^n, & \frac{dx}{dt} &= nkt^{n-1} \\
+x &= k, & \frac{dx}{dt} &= 0
+\end{aligned}
+$$
+
+donde $k$ y $n$ son constantes. La segunda regla simplemente dice que algo que no cambia tiene una tasa de cambio igual a cero. En el caso de nuestro ejemplo la derivada de $x$ con respecto a $t$ es
+
+$$
+\frac{dx}{dt} = 10t
+$$
+
+y para $t=2$ el resultado es $10(2)=20$ m/s, el mismo que obtuvimos antes. La derivada de una recta es siempre una constante, pues su pendiente es la misma en todos los puntos:
+
+$$
+f(x) = mx+b, \qquad \frac{df(x)}{dx} = m
+$$
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación: de la velocidad promedio a la instantánea
+
+La gráfica de la izquierda muestra la caída del escarabajo y la recta que pasa por los puntos $t$ y $t+h$. La de la derecha muestra la pendiente de esta recta, es decir la velocidad promedio, para todos los valores de $h$. El punto blanco es el valor al que se acerca cuando $h$ tiende a cero.
+
+1.  Con $t=2$, disminuya poco a poco el valor de $h$. ¿A qué valor se acerca la velocidad promedio?
+2.  Repita el ejercicio con $t=1$ y compare el resultado con la derivada, $10t$.
+3.  Ponga $t$ en cero. ¿Cuál es la velocidad del escarabajo en el momento en que comienza a caer? ¿Por qué la velocidad promedio no es cero?
+
+```{=html}
+<div class="sim" id="sim-derivada"></div>
+```
+:::
+:::
+
+### Máximos y mínimos
+
+La derivada también es muy útil para encontrar el valor más alto o más bajo de una función. Cuando la función aumenta su derivada es positiva, y cuando disminuye es negativa. Por lo tanto, en el punto más alto de una curva suave, donde deja de aumentar y comienza a disminuir, la derivada debe ser igual a cero. Tomemos como ejemplo la ecuación logística (@eq-log). El crecimiento de la población es $rN(1-N/K)=rN-rN^2/K$, y su derivada con respecto a $N$ es
+
+$$
+\frac{d}{dN}\left(rN-\frac{r}{K}N^2\right) = r-\frac{2r}{K}N
+$$
+
+Al igualar esta expresión a cero y despejar $N$ obtenemos $N=K/2$. Es decir, la población crece más rápidamente cuando se encuentra en la mitad de su capacidad de carga, un resultado fundamental en los modelos de cosecha del [capítulo 4](Modelos1pob.qmd).
+
+## Integrales
+
+Otra operación que es de interés en algunas funciones es conocer el valor del área debajo de la curva. Supongamos que tenemos datos sobre el número de huevos producidos por una hembra de escarabajo durante cada uno de sus cuatro meses de vida (@fig-huevos, izquierda). Durante el primer mes produce 5 huevos, durante el segundo produce 10, etc. Si queremos conocer el número total de huevos sumamos las barras de la gráfica:
+
+$$
+\sum_{i=1}^{4} h_i = 5+10+8+3 = 26 \text{ huevos}
+$$
+
+donde $h_i$ es el número de huevos producidos durante el mes $i$ y el símbolo $\sum$ (sumatoria) indica que debemos sumar los valores de $h_i$ desde $i=1$ hasta $i=4$.
+
+```{r}
+#| label: fig-huevos
+#| fig-cap: "Producción de huevos de una hembra de escarabajo (datos hipotéticos) medida en intervalos de un mes, de quince días y de manera continua. El eje vertical es siempre el número de huevos por mes, y por lo tanto el área azul es igual a 26 huevos en los tres casos."
+#| fig-width: 8.5
+#| fig-height: 3.5
+
+quincena <- c(2, 3, 4, 6, 4, 4, 2, 1)                       # huevos en cada quincena
+mes <- colSums(matrix(quincena, 2))                         # huevos en cada mes: 5, 10, 8 y 3
+curva <- lm(log(quincena / 0.5) ~ poly(edad, 3), data.frame(edad = seq(0.25, 4, 0.5)))
+tasa <- function(edad) exp(predict(curva, data.frame(edad)))
+total <- integrate(tasa, 0, 4)$value                        # para que el área sea exactamente 26
+edad <- seq(0, 4, length.out = 300)
+base <- list(coord_cartesian(ylim = c(0, 13), expand = FALSE), labs(x = "Edad (meses)", y = NULL), theme(plot.title = element_text(size = 12)))
+barras <- function(h, ancho) ggplot(data.frame(x = seq(ancho / 2, 4, ancho), y = h / ancho), aes(x, y)) +
+  geom_col(width = ancho, fill = azul, alpha = 0.55, colour = "white") + base
+p1 <- barras(mes, 1) + labs(y = "Huevos por mes", title = "Un mes")
+p2 <- barras(quincena, 0.5) + labs(title = "Quince días")
+p3 <- ggplot(data.frame(edad, h = 26 * tasa(edad) / total), aes(edad, h)) + geom_area(fill = azul, alpha = 0.55) +
+  geom_line(colour = azul, linewidth = 1.1) + base + labs(title = "Continuo")
+p1 + p2 + p3
+```
+
+Supongamos que ya no contamos los huevos cada mes sino cada quince días. El número de barras en la gráfica va a ser 8 en vez de 4 y cada una va a contener menos huevos: 2, 3, 4, 6, 4, 4, 2 y 1. El total sigue siendo 26. Sin embargo, para poder comparar las dos gráficas es necesario expresar la altura de las barras en las mismas unidades, por ejemplo en huevos por mes. Una hembra que produce 6 huevos en quince días lo está haciendo a una tasa de 12 huevos por mes. Para recuperar el número de huevos multiplicamos la altura de cada barra por su ancho, $12 \times 0.5=6$, es decir, calculamos su área. El total de huevos es entonces la suma de las áreas de las barras:
+
+$$
+\sum_{i=1}^{8} h_i\,\Delta t = 26 \text{ huevos}
+$$
+
+donde $h_i$ es ahora la tasa de producción de huevos por mes y $\Delta t$ es la duración del intervalo, en este caso medio mes. Si medimos la producción de huevos en intervalos de tiempo cada vez más pequeños las barras se vuelven tan delgadas que forman una curva continua (@fig-huevos, derecha). En este caso la sumatoria se convierte en una **integral**:
+
+$$
+\int_0^4 h(t)\,dt = 26 \text{ huevos}
+$$
+
+El símbolo $\int$ es una S alargada, de suma, y $dt$ representa un intervalo de tiempo muy pequeño. Los números 0 y 4 son los límites entre los cuales se hace la suma. Nótese que la integral corresponde al área debajo de la curva.
+
+Integrar una función es lo opuesto de encontrar la derivada. En términos generales,
+
+$$
+\int f(x)\,dx = g(x)+k, \quad \text{donde } g(x) \text{ es una función tal que } \frac{dg(x)}{dx}=f(x)
+$$
+
+y $k$ es una constante. Por ejemplo, $\int x^2dx=x^3/3+k$, pues la derivada de $x^3/3+k$ es $x^2$. La constante aparece porque su derivada es cero, y por lo tanto no hay manera de saber su valor a partir de $f(x)$. Cuando la integral tiene límites la constante desaparece, y el área entre $a$ y $b$ es simplemente $g(b)-g(a)$. En el caso del escarabajo que cae del árbol, si integramos su velocidad ($10t$) entre 0 y 2 segundos obtenemos $5(2)^2-5(0)^2=20$ m, la distancia que recorrió en ese tiempo.
+
+Algunas integrales útiles son
+
+$$
+\begin{aligned}
+\int x^n\,dx &= \frac{x^{n+1}}{n+1}+c \quad (\text{para } n\neq -1) \\
+\int k\,dx &= kx+c
+\end{aligned}
+$$
+
+donde $k$ y $n$ son constantes conocidas y $c$ es la constante de integración.
+
+## Logaritmos y exponenciales
+
+La regla anterior no sirve cuando $n=-1$, pues tendríamos que dividir por cero. ¿Cuál es entonces la integral de la función $1/x$? Es claro que la curva tiene un área debajo de ella (@fig-logaritmo, izquierda), pero ésta no se puede expresar como una potencia de $x$. Ante este problema los matemáticos definieron una función nueva, el **logaritmo natural** de $x$, que se denota como $\ln(x)$ y que es precisamente el área debajo de la curva $1/t$ entre 1 y $x$:
+
+$$
+\ln(x) = \int_1^x \frac{1}{t}\,dt \quad (\text{para } x>0)
+$$
+
+De esta definición se desprende que la derivada de $\ln(x)$ es $1/x$. El logaritmo tiene además varias propiedades interesantes:
+
+$$
+\begin{aligned}
+\ln(1) &= 0 \\
+\ln(x) &< 0 \quad \text{si } 0<x<1 \\
+\ln(x) &> 0 \quad \text{si } x>1 \\
+\ln(ab) &= \ln a+\ln b \\
+\ln(a/b) &= \ln a-\ln b \\
+\ln(a^r) &= r\ln a
+\end{aligned}
+$$
+
+Es decir, los logaritmos convierten las multiplicaciones en sumas y las potencias en multiplicaciones. El logaritmo de cero y el de los números negativos no están definidos.
+
+Existe un valor para el cual el logaritmo es igual a 1. Este número corresponde a 2.71828... y es conocido normalmente como $e$:
+
+$$
+\ln(e) = 1
+$$
+
+Esto nos permite definir una función que tenga que ver con $e$ y $x$, y que al sacarle el logaritmo nos dé $x$:
+
+$$
+\ln(e^x) = x\ln(e) = x
+$$
+
+y de manera inversa,
+
+$$
+e^{\ln(x)} = x
+$$
+
+Es decir, la función exponencial y la logarítmica se neutralizan la una a la otra. Otra manera de decir esto es que la función exponencial es la **inversa** del logaritmo, y por esta razón sus gráficas son la imagen en un espejo la una de la otra (@fig-logaritmo, derecha).
+
+```{r}
+#| label: fig-logaritmo
+#| fig-cap: "Izquierda: el logaritmo natural como el área debajo de la curva $1/t$. El área entre 1 y $e$ es igual a 1. Derecha: gráficas de las funciones $e^x$ (naranja, línea cortada) y $\\ln(x)$ (azul). La línea punteada es $y = x$."
+#| fig-width: 8
+#| fig-height: 3.9
+
+e <- exp(1); d <- data.frame(t = seq(0.2, 5, 0.01)); d$y <- 1 / d$t
+p1 <- ggplot(d, aes(t, y)) + geom_area(data = subset(d, t >= 1 & t <= e), fill = azul, alpha = 0.3) + geom_line(colour = azul, linewidth = 1.2) +
+  annotate("text", x = 1.75, y = 0.25, label = "área = 1", size = 4.2) + coord_cartesian(ylim = c(0, 3), expand = FALSE) +
+  scale_x_continuous(breaks = c(1, e, 4), labels = c("1", "e", "4")) + labs(x = "t", y = "1/t")
+x <- seq(-3, 4, 0.01); w <- seq(0.04, 4, 0.01)
+p2 <- ggplot() + geom_hline(yintercept = 0, colour = "#999999", linewidth = 0.4) + geom_vline(xintercept = 0, colour = "#999999", linewidth = 0.4) +
+  geom_abline(colour = gris, linetype = "dotted") + geom_line(aes(x, exp(x)), colour = naranja, linewidth = 1.2, linetype = "42") +
+  geom_line(aes(w, log(w)), colour = azul, linewidth = 1.2) + annotate("text", x = c(0.45, 3.4), y = c(3.4, 0.75), label = c("exp(x)", "ln(x)"), size = 4.2) +
+  coord_fixed(xlim = c(-3, 4), ylim = c(-3, 4), expand = FALSE) + theme(axis.line = element_blank()) + labs(x = "x", y = NULL)
+p1 + p2
+```
+
+La función exponencial tiene propiedades parecidas a la logarítmica pero exactamente al revés, pues convierte las sumas en multiplicaciones:
+
+$$
+\begin{aligned}
+e^{a+b} &= e^a e^b \\
+e^{a-b} &= \frac{e^a}{e^b}
+\end{aligned}
+$$
+
+Otra propiedad de la función exponencial es que su derivada es ella misma. Más en general, la derivada de $e^{kx}$ es $ke^{kx}$: su tasa de cambio es siempre proporcional a su valor. Esto es exactamente lo que sucede en una población en la que cada individuo produce, en promedio, el mismo número de bebés por unidad de tiempo, y por eso la función exponencial aparece con tanta frecuencia en ecología de poblaciones.
+
+La @tbl-derivadas resume las derivadas e integrales de las funciones que se utilizan con más frecuencia en el libro.
+
+::: {#tbl-derivadas}
+| Función | Derivada | Integral |
+|:-------:|:--------:|:--------:|
+| $k$ | $0$ | $kx$ |
+| $x^n$ | $nx^{n-1}$ | $\dfrac{x^{n+1}}{n+1}$ (si $n\neq -1$) |
+| $\dfrac{1}{x}$ | $-\dfrac{1}{x^2}$ | $\ln(x)$ (si $x>0$) |
+| $e^{kx}$ | $ke^{kx}$ | $\dfrac{e^{kx}}{k}$ (si $k\neq 0$) |
+| $\ln(x)$ | $\dfrac{1}{x}$ | $x\ln(x)-x$ |
+
+Derivadas e integrales con respecto a $x$ de algunas funciones; $k$ y $n$ son constantes. A todas las integrales se les debe sumar una constante.
+:::
+
+Los logaritmos también son útiles para examinar datos. Si sacamos el logaritmo de la ecuación del crecimiento exponencial (@eq-expsol) obtenemos $\ln N(t)=\ln N(0)+rt$, que es la ecuación de una recta con pendiente $r$. Por lo tanto, si al graficar el logaritmo del número de individuos contra el tiempo los puntos se encuentran sobre una recta, la población está creciendo de manera exponencial. Además, la pendiente de esta recta tiene una interpretación muy útil:
+
+$$
+\frac{d\ln N}{dt} = \frac{1}{N}\frac{dN}{dt}
+$$
+
+Es decir, el cambio en el logaritmo de $N$ es la tasa de crecimiento **por individuo**. Nótese que en R la función `log()` calcula el logaritmo natural, mientras que en muchas calculadoras la tecla *log* calcula el logaritmo en base 10.
+
+## Ecuaciones de diferencia y ecuaciones diferenciales
+
+En la sección sobre los [tipos de modelos](Modelos.qmd#tipos-de-modelos) vimos que para los procesos que ocurren a ciertos intervalos de tiempo se utilizan ecuaciones de diferencia, $N_{t+1}=f(N_t)$, y para los que ocurren de manera continua se utilizan ecuaciones diferenciales, $dN/dt=f(N)$. En los dos casos lo que se busca es una **solución**, es decir, una expresión que nos permita conocer el valor de $N$ después de cierto tiempo, dadas las condiciones iniciales del sistema ($N_0$).
+
+Veamos primero una ecuación de diferencia muy sencilla, en la que cada año la población se multiplica por un número constante $\lambda$:
+
+$$
+N_{t+1} = \lambda N_t
+$$
+
+Si comenzamos con $N_0$ individuos, después de un año tenemos $\lambda N_0$, después de dos tenemos $\lambda(\lambda N_0)=\lambda^2N_0$, y en general
+
+$$
+N_t = \lambda^t N_0
+$$
+
+La ecuación diferencial equivalente es $dN/dt=rN$. En este caso necesitamos una función cuya derivada sea igual a ella misma multiplicada por $r$, y ya vimos que la función exponencial cumple con esta condición. La solución es por lo tanto
+
+$$
+N(t) = N_0e^{rt}
+$$
+
+Comparando las dos soluciones es fácil ver que $\lambda=e^r$, o lo que es lo mismo, $r=\ln(\lambda)$. En el [capítulo 4](Modelos1pob.qmd) se llega a este mismo resultado integrando la ecuación.
+
+Son pocas las ecuaciones que se pueden resolver de esta manera. En la mayoría de los casos es necesario calcular la solución en el computador, avanzando en pasos de tiempo muy pequeños. Conocemos el valor de $N$ en el momento $t$, y la ecuación diferencial nos dice a qué tasa está cambiando. Por lo tanto, después de un tiempo muy corto $\Delta t$,
+
+$$
+N(t+\Delta t) \approx N(t)+\frac{dN}{dt}\,\Delta t
+$$
+
+y a partir de este nuevo valor podemos calcular el siguiente. Este es el método de Euler. Varias de las figuras del libro utilizan una versión más precisa del mismo procedimiento, conocida como el método de Runge-Kutta.
+
+### Equilibrio y estabilidad
+
+Aunque no podamos resolver una ecuación, es posible averiguar mucho sobre el comportamiento de la población. En primer lugar podemos buscar los **equilibrios**, es decir, los valores de $N$ en los que la población no cambia. En una ecuación diferencial estos son los valores para los cuales $dN/dt=0$, y en una ecuación de diferencia son aquellos en los que $N_{t+1}=N_t$. Para la ecuación logística,
+
+$$
+rN\left(1-\frac{N}{K}\right) = 0
+$$
+
+y esto se cumple en dos casos: cuando $N=0$ y cuando $N=K$.
+
+En segundo lugar podemos preguntarnos qué sucede si la población se aleja un poco del equilibrio. Si regresa a él decimos que el equilibrio es **estable**, y si se aleja cada vez más decimos que es **inestable**. La situación es similar a la de una bola en el fondo de un tazón y otra en la punta de una montaña: las dos están quietas, pero solamente la primera regresa a su sitio después de un pequeño empujón.
+
+```{r}
+#| label: fig-equilibrios
+#| fig-cap: "Equilibrios de la ecuación logística con $r = 0.5$ y $K = 100$. Izquierda: tasa de crecimiento de la población en función de su tamaño. Las flechas indican si la población aumenta o disminuye; el punto lleno es el equilibrio estable y el blanco el inestable. Derecha: cambio en el tiempo de poblaciones que comienzan con 2, 40, 80 y 130 individuos."
+#| fig-width: 8.5
+#| fig-height: 3.8
+
+r <- 0.5; K <- 100; N <- 0:130
+p1 <- ggplot(data.frame(N, y = r * N * (1 - N / K)), aes(N, y)) + geom_hline(yintercept = 0, colour = "#999999", linewidth = 0.4) +
+  geom_line(colour = azul, linewidth = 1.2) + flecha(c(12, 45, 128), 0, c(35, 82, 108), 0, naranja, 1.1) +
+  annotate("point", x = c(0, 100), y = 0, shape = 21, size = 3.8, fill = c("white", "#222222"), colour = "#222222", stroke = 1) +
+  labs(x = "Número de individuos (N)", y = "dN/dt")
+t <- seq(0, 15, 0.1)
+d <- do.call(rbind, lapply(c(2, 40, 80, 130), function(n) data.frame(t, n, N = K / (1 + (K / n - 1) * exp(-r * t)))))
+p2 <- ggplot(d, aes(t, N, group = n)) + geom_hline(yintercept = K, colour = gris, linetype = "dotted") + geom_line(colour = azul, linewidth = 1.1) +
+  scale_y_continuous(limits = c(0, 135), breaks = c(0, 50, 100)) + labs(x = "Tiempo", y = "Número de individuos (N)")
+p1 + p2
+```
+
+Para saber si un equilibrio es estable basta con mirar el signo de $dN/dt$ a cada lado (@fig-equilibrios). Si la población tiene un poco menos de $K$ individuos $dN/dt$ es positivo y por lo tanto aumenta; si tiene un poco más, $dN/dt$ es negativo y disminuye. En ambos casos regresa a $K$, que es entonces un equilibrio estable. Cerca de $N=0$, por el contrario, cualquier población por pequeña que sea aumenta y se aleja del equilibrio. Nótese que en el equilibrio estable la curva de $dN/dt$ tiene una pendiente negativa y en el inestable una pendiente positiva. Esto es cierto en general, y nos permite determinar la estabilidad calculando la derivada de $f(N)$ en el equilibrio. Para la ecuación logística ya encontramos que esta derivada es $r-2rN/K$, y su valor es $r$ cuando $N=0$ y $-r$ cuando $N=K$.
+
+En las ecuaciones de diferencia la condición es distinta, pues la población cambia a saltos y puede pasar de un lado al otro del equilibrio. En este caso el equilibrio es estable si la derivada de $f(N_t)$ se encuentra entre $-1$ y $1$. Cuando no se cumple esta condición se pueden presentar los ciclos y el caos que se discuten en el [capítulo 4](Modelos1pob.qmd).
+
+## Vectores y matrices
+
+En muchos casos no es suficiente un solo número para describir una población. En los modelos con estructura de edad del [capítulo 5](Poblacion_est_edades.qmd), por ejemplo, es necesario saber cuántos individuos hay en cada clase. Un **vector** es simplemente una lista ordenada de números, y una **matriz** es una tabla de números con filas y columnas. Supongamos una población con dos clases, jóvenes ($N_1$) y adultos ($N_2$), que cambia de un año al siguiente de acuerdo con las siguientes ecuaciones:
+
+$$
+\begin{aligned}
+N_1(t+1) &= 0.5\,N_1(t)+3\,N_2(t) \\
+N_2(t+1) &= 0.5\,N_1(t)
+\end{aligned}
+$$
+
+La primera ecuación nos dice que el próximo año habrá en promedio 0.5 jóvenes por cada joven actual y 3 por cada adulto. La segunda nos dice que la mitad de los jóvenes sobrevive y se convierte en adulto. Utilizando matrices podemos escribir lo mismo de manera más compacta:
+
+$$
+\begin{bmatrix} N_1 \\ N_2 \end{bmatrix}_{t+1} =
+\begin{bmatrix} 0.5 & 3 \\ 0.5 & 0 \end{bmatrix}
+\begin{bmatrix} N_1 \\ N_2 \end{bmatrix}_{t}
+$$
+
+Para multiplicar una matriz por un vector se toma cada fila de la matriz, se multiplica cada uno de sus elementos por el elemento correspondiente del vector y se suman los resultados. Si comenzamos con 10 jóvenes y 10 adultos,
+
+$$
+\begin{bmatrix} 0.5 & 3 \\ 0.5 & 0 \end{bmatrix}
+\begin{bmatrix} 10 \\ 10 \end{bmatrix} =
+\begin{bmatrix} 0.5\times 10+3\times 10 \\ 0.5\times 10+0\times 10 \end{bmatrix} =
+\begin{bmatrix} 35 \\ 5 \end{bmatrix}
+$$
+
+Es decir, el siguiente año habrá 35 jóvenes y 5 adultos. En R esta operación se escribe `A %*% n`. Para conocer la población dos años después volvemos a multiplicar la matriz por este nuevo vector, y así sucesivamente.
+
+Veamos ahora qué sucede si comenzamos con 30 jóvenes y 10 adultos:
+
+$$
+\begin{bmatrix} 0.5 & 3 \\ 0.5 & 0 \end{bmatrix}
+\begin{bmatrix} 30 \\ 10 \end{bmatrix} =
+\begin{bmatrix} 45 \\ 15 \end{bmatrix} =
+1.5\begin{bmatrix} 30 \\ 10 \end{bmatrix}
+$$
+
+En este caso hay tres jóvenes por cada adulto antes y después de la multiplicación, y lo único que cambia es el tamaño de la población, que aumenta 1.5 veces. Cuando esto sucede decimos que el vector es un **autovector** de la matriz y que el número por el cual se multiplica es su **autovalor** (también se les llama vector propio y valor propio). El autovalor es entonces la tasa finita de aumento de la población ($\lambda$) y el autovector es su estructura de edades estable. Esta matriz tiene un segundo autovalor, $-1$, pero a largo plazo la población crece de acuerdo con el más grande, que se denomina el autovalor **dominante**.
+
+```{r}
+#| label: autovalor-ejemplo
+
+A <- matrix(c(0.5, 3,
+              0.5, 0), nrow = 2, byrow = TRUE)
+eigen(A)$values
+```
+
+Los autovalores también sirven para determinar la estabilidad de un sistema de varias especies, como lo veremos en el [capítulo 9](Redes.qmd). En este caso los elementos de la matriz son los efectos de cada especie sobre las demás cerca del equilibrio, y para que éste sea estable la parte real de todos los autovalores debe ser negativa. Nótese que esta es la misma condición que encontramos para una sola especie, donde la derivada debía ser negativa.
+
+## Probabilidad
+
+La **probabilidad** de un evento es un número entre 0 y 1 que indica qué tan posible es que ocurra: 0 quiere decir que es imposible y 1 que ocurre siempre. Si observamos muchos individuos, la probabilidad de sobrevivir un año es aproximadamente la proporción de individuos que sobrevive. En el libro se utilizan con frecuencia tres reglas.
+
+La primera es que la probabilidad de que un evento **no** ocurra es uno menos la probabilidad de que ocurra. Si la probabilidad de que una población se extinga en un año es 0.1, la probabilidad de que persista es $1-0.1=0.9$.
+
+La segunda es que si dos eventos son **independientes**, es decir, si el resultado de uno no afecta el del otro, la probabilidad de que ocurran ambos es el producto de sus probabilidades:
+
+$$
+P(A \text{ y } B) = P(A)\,P(B)
+$$
+
+La probabilidad de que la población anterior persista dos años seguidos es entonces $0.9\times 0.9=0.81$. Combinando estas dos reglas podemos calcular la probabilidad de que ocurra **por lo menos uno** de varios eventos. Si tenemos tres poblaciones independientes, cada una con una probabilidad de extinguirse de 0.1, la probabilidad de que se extingan todas es $0.1^3=0.001$, y la probabilidad de que persista por lo menos una es $1-0.001=0.999$. Este es el razonamiento detrás de la persistencia de las metapoblaciones (@eq-regional).
+
+La tercera es que si dos eventos son **excluyentes**, es decir, si no pueden ocurrir al mismo tiempo, la probabilidad de que ocurra uno o el otro es la suma de sus probabilidades:
+
+$$
+P(A \text{ o } B) = P(A)+P(B)
+$$
+
+Por ejemplo, si un joven tiene una probabilidad de 0.6 de seguir siendo joven y una de 0.1 de convertirse en adulto, su probabilidad de sobrevivir es 0.7.
+
+Por otro lado, hay situaciones en las que la probabilidad de un evento depende de que haya ocurrido otro. A esto se le denomina **probabilidad condicional** y se escribe $P(A\,|\,B)$, que se lee "la probabilidad de $A$ dado $B$". En una tabla de vida, por ejemplo, la probabilidad de estar vivo a los dos años es la probabilidad de llegar al primero multiplicada por la probabilidad de llegar al segundo dado que se llegó al primero:
+
+$$
+P(A \text{ y } B) = P(B)\,P(A\,|\,B)
+$$
+
+Nótese que cuando los eventos son independientes $P(A\,|\,B)=P(A)$ y regresamos a la segunda regla. Las probabilidades condicionales son la base de la estadística bayesiana que se introduce en el [capítulo 2](Modelos.qmd) (@eq-bayes).
+
+### Promedio y varianza
+
+Cuando una cantidad varía al azar, como el número de bebés que produce cada hembra, es útil resumirla con dos números. El **promedio** ($\bar{x}$) nos dice alrededor de qué valor se encuentran los datos, y la **varianza** ($\sigma^2$) nos dice qué tan dispersos están:
+
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n}x_i, \qquad \sigma^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2
+$$
+
+Es decir, la varianza es, aproximadamente, el promedio de las diferencias al cuadrado entre cada dato y el promedio. Se divide por $n-1$ y no por $n$ porque el promedio también se calculó a partir de los mismos datos, y de lo contrario la varianza quedaría subestimada. Su raíz cuadrada ($\sigma$) es la **desviación estándar**, que tiene la ventaja de estar en las mismas unidades que los datos.
+
+Supongamos que en una población cinco hembras producen 2 bebés cada una, y en otra producen 0, 0, 0, 0 y 10. El promedio es 2 en ambos casos, pero la varianza es 0 en la primera y 20 en la segunda. Estas dos poblaciones pueden tener destinos muy diferentes, pues en la segunda todo depende de la suerte de una sola hembra. Como se discute en el [capítulo 4](Modelos1pob.qmd), esta variación es muy importante para entender la extinción de las poblaciones pequeñas.

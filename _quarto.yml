@@ -22,6 +22,8 @@ book:
     - Parasitos.qmd
     - Redes.qmd
     - Metapoblaciones.qmd
+  appendices:
+    - Apendice.qmd
   cover-image: owl.png
 
 bibliography: references.bib
