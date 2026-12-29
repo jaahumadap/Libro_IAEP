@@ -27,7 +27,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,7 +56,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./Prefacio.html" rel="next">
+<link href="./Introduccion.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -128,12 +147,6 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Prefacio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Nota del autor</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./Introduccion.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span></a>
   </div>
@@ -220,7 +233,12 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#bienvenidos" id="toc-bienvenidos" class="nav-link active" data-scroll-target="#bienvenidos">Bienvenidos</a></li>
-  <li><a href="#licencia-de-uso" id="toc-licencia-de-uso" class="nav-link" data-scroll-target="#licencia-de-uso">Licencia de uso</a></li>
+  <li><a href="#por-qué-este-libro" id="toc-por-qué-este-libro" class="nav-link" data-scroll-target="#por-qué-este-libro">Por qué este libro</a></li>
+  <li><a href="#historia-del-libro" id="toc-historia-del-libro" class="nav-link" data-scroll-target="#historia-del-libro">Historia del libro</a></li>
+  <li><a href="#para-quién-es-y-cómo-usarlo" id="toc-para-quién-es-y-cómo-usarlo" class="nav-link" data-scroll-target="#para-quién-es-y-cómo-usarlo">Para quién es y cómo usarlo</a></li>
+  <li><a href="#agradecimientos" id="toc-agradecimientos" class="nav-link" data-scroll-target="#agradecimientos">Agradecimientos</a></li>
+  <li><a href="#licencia-y-cita" id="toc-licencia-y-cita" class="nav-link" data-scroll-target="#licencia-y-cita">Licencia y cita</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -255,26 +273,56 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="bienvenidos" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="bienvenidos">Bienvenidos</h2><p><img src="owl.png" title="Introducción a la Ecología de Poblaciones" class="quarto-cover-image nolightbox img-fluid"></p>
-<p>Muchas cosas han cambiado desde que escribí este libro en 1996. Las amenazas antrópicas a nuestras especies, bosques y clima, aunque ya presentes, no tenían la misma intensidad y protagonismo que tienen ahora. A la fecha hemos rebasado <a href="https://www.stockholmresilience.org/research/planetary-boundaries/the-nine-planetary-boundaries.html">cinco de los nueve límites planetarios</a> –físicos, biogeoquímicos y biológicos– que aseguran la persistencia a largo plaza de la vida en nuestra pequeña esfera azul. La ciencia de la ecología de las poblaciones no ha cambiado de manera substancial, y los conceptos en este libro siguen siendo fundamentales para entender, manejar, y conservar las especies que nos rodean. Pero ahora hay muchos más en juego: la sobrevivencia de nuestra especie depende de la persistencia de estos sistemas naturales.</p>
-<p>Esta es una re-edición del libro de texto <strong>Introducción a la Ecología de Poblaciones</strong> que desarrollé en 1996-1997 como Profesor Asociado en el Departamento de Biología de la Pontificia Universidad Javeriana en Bogotá, Colombia. A pesar de varios intentos por mi parte, el libro nunca fue publicado formalmente, pero si utilizado como <em>fotocopias de fotocopias de fotocopias del original</em> por profesores y estudiantes en cursos de ecología en Colombia y en otros países. Dos de ellos, Orlando Acevedo-Charry y Andrea Morales me expresaron la importancia que el libro ha tenido en la formación de una nueva generación de biólogos en Colombia y Latino América.</p>
-<p>Es por esto que he decidido <strong>re-encauchar</strong> el libro para una nueva generación de biólogos y ecológos que están enfocando sus carreras de manera más aplicada en conservación. He actualizado muchos de los ejemplos y he creado nuevas maneras de interactuar con los modelos y los datos. Tambien incluyo en esta nueva versión mucho del código en R que utilize para ilustrar muchos de los conceptos e ideas de la ecología de poblaciones</p>
+<p>Muchas cosas han cambiado desde que escribí este libro en 1996. Las amenazas antrópicas a nuestras especies, bosques y clima, aunque ya presentes, no tenían la misma intensidad y protagonismo que tienen ahora. A la fecha hemos rebasado <a href="https://www.stockholmresilience.org/research/planetary-boundaries.html">siete de los nueve límites planetarios</a> –físicos, biogeoquímicos y biológicos– que aseguran la persistencia a largo plazo de la vida en nuestra pequeña esfera azul. La ciencia de la ecología de las poblaciones no ha cambiado de manera substancial, y los conceptos en este libro siguen siendo fundamentales para entender, manejar y conservar las especies que nos rodean. Pero ahora hay mucho más en juego: la sobrevivencia de nuestra especie depende de la persistencia de estos sistemas naturales.</p>
+</section>
+<section id="por-qué-este-libro" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="por-qué-este-libro">Por qué este libro</h2>
+<p>La ecología, el estudio de las interacciones entre los organismos y su medio ambiente, es una de las áreas del saber menos entendidas por el público pero cuya popularidad ha crecido en los últimos años. Esto se debe a que, en general, se asocia la ecología con el ambientalismo, los movimientos conservacionistas y la preservación del medio ambiente. Aunque estas actividades son importantes dentro de una sociedad como la nuestra en medio de una crisis ambiental, poco o nada tienen que ver con la ecología como ciencia. La ecología de poblaciones (la interacción entre las poblaciones y el medio ambiente) surge de la fusión de dos corrientes de conocimiento principales: un trabajo netamente teórico que comenzó hacia principios del siglo XX en varios sitios en Europa (principalmente Italia) y Estados Unidos y una corriente empírica desarrollada por biólogos a lo largo de todo el mundo. La ecología de poblaciones es pues una ciencia, con un bagaje teórico extenso y unos datos que lo corroboran.</p>
+<p>Sin embargo, para el estudiante de biología que quiere aprender ecología de poblaciones la teoría es un aspecto altamente obscuro y muchas veces ausente de los varios textos presentes en el mercado. Esto es culpa de una falsa idea de que la ecología debe ser enseñada sin matemáticas, pues en realidad los supuestos de los modelos casi nunca se cumplen. Esto ha llevado a que muchos biólogos jóvenes (y algunos no tanto) tengan una idea casi anecdótica de lo que es la ecología como ciencia, sin ninguna base conceptual y teórica que la sostenga.</p>
+<p>En los momentos de crisis ambiental en que viven actualmente varios países de América Latina, el ecólogo tiene la importante función de no sólo alertar al público y a las instituciones pertinentes de estos problemas, sino de contribuir con soluciones claras. Pero sin tener una idea clara de cómo aproximarse a los problemas básicos de la ecología de poblaciones y de comunidades, nuestras soluciones a muchos de ellos pueden asemejarse al ensayo y error.</p>
+<p>Este libro surge de estas inquietudes. Son pocos los libros de ecología de poblaciones en español que sopesan la teoría y los datos empíricos de igual manera y que muestran los campos concretos donde el biólogo y el ecólogo pueden ser útiles a la sociedad. Algunos de los tópicos más importantes en la ecología de poblaciones como la depredación, herbivoría y demografía tienen aplicaciones concretas a problemas comunes en nuestras sociedades, tales como el control de plagas, el manejo óptimo de cosechas y los modelos de desarrollo sostenible.</p>
+<p>La misión principal de este libro es desmitificar el uso de los modelos matemáticos en ecología y mostrar cómo la interacción entre teoría y datos enriquece el conocimiento y nos ilumina sobre los procesos subyacentes en muchos de los fenómenos ecológicos que observamos en nuestros sistemas tropicales.</p>
+</section>
+<section id="historia-del-libro" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="historia-del-libro">Historia del libro</h2>
+<p>Esta es una re-edición del libro de texto <strong>Introducción a la Ecología de Poblaciones</strong> que desarrollé en 1996-1997 como Profesor Asociado en el Departamento de Biología de la Pontificia Universidad Javeriana en Bogotá, Colombia, como material de lectura para el curso de ecología de poblaciones que dicté allí entre 1996 y 1999. Muchos de los ejemplos vienen de las zonas tropicales del mundo, y algunos directamente del trabajo de campo realizado con los estudiantes durante el curso.</p>
+<p>A pesar de varios intentos por mi parte, el libro nunca fue publicado formalmente, pero sí utilizado ampliamente por estudiantes y profesores en cursos de ecología en Colombia y en otros países. Dos de ellos me expresaron la importancia que el libro ha tenido en la formación de biólogos en Colombia y Latinoamérica. Es por esto que he decidido actualizarlo para una nueva generación de estudiantes y profesionales que están enfocando sus carreras de manera más aplicada en conservación. He renovado muchos de los ejemplos y he creado nuevas maneras de interactuar con los modelos y los datos.</p>
+<p>Esta nueva edición fue preparada con la ayuda de Claude Opus 5.6, un modelo de inteligencia artificial desarrollado por Anthropic <span class="citation" data-cites="anthropic2026">(<a href="#ref-anthropic2026" role="doc-biblioref">Anthropic 2026</a>)</span>, que utilicé para transcribir el texto original, identificar y corregir errores, rehacer las figuras, programar las simulaciones interactivas y redactar secciones nuevas sobre los avances en el campo durante los últimos 25 años.</p>
+</section>
+<section id="para-quién-es-y-cómo-usarlo" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="para-quién-es-y-cómo-usarlo">Para quién es y cómo usarlo</h2>
+<p>El libro está dirigido al estudiante de pregrado en biología o ecología que por primera vez se acerca a estos temas. Sin embargo, constituye una herramienta útil al estudiante de postgrado y al profesional activo para reforzar y repasar conceptos. Es necesario haber tomado un par de cursos de cálculo y álgebra básicos para entender completamente el material expuesto en el libro. Para aquellos que no recuerdan sus matemáticas bien, he incluido un repaso general de algunos conceptos básicos en el <a href="./Apendice.html">apéndice A</a>.</p>
+<p>La mayoría de los capítulos contienen simulaciones interactivas, en las que el lector puede cambiar los parámetros de los modelos y ver inmediatamente el resultado. También incluyo mucho del código en R que utilicé para ilustrar los conceptos e ideas de la ecología de poblaciones. Para verlo basta con hacer clic en “Ver el código en R”, encima de cada figura.</p>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>Todo el código utilizado para crear el libro incluyendo el texto, gráficas, y unidades interactivas se encuentra disponible en <strong>Github</strong> en <a href="https://github.com/jaahumadap/Libro_IAEP">este repositorio</a>, tambien accessible al hacer click en en el símbolo de <strong>Github</strong> en la parte superior izquierda de la pantalla.</p>
+<p>Todo el código utilizado para crear el libro, incluyendo el texto, gráficas y unidades interactivas, se encuentra disponible en <strong>Github</strong> en <a href="https://github.com/jaahumadap/Libro_IAEP">este repositorio</a>, también accesible al hacer clic en el símbolo de <strong>Github</strong> en la parte superior izquierda de la pantalla.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="licencia-de-uso" class="level2">
-<h2 class="anchored" data-anchor-id="licencia-de-uso">Licencia de uso</h2>
-<p>El libro es de uso gratuito bajo la licencia de <em>Creative Commons</em> de <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">Atribución No-comercial Internacional 4.0</a>. Si quieres contribuir a la mejora del libro reportando errores o sugiriendo cambios, por favor solicita un “Pull Request” PR <a href="https://github.com/jaahumadap/Libro_IAEP">aqui</a>.</p>
-<p><strong>Cita sugerida</strong>: Ahumada, J.A. 2023. Introducción a la Ecología de Poblaciones. (https://futuro.link).</p>
+<section id="agradecimientos" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="agradecimientos">Agradecimientos</h2>
+<p>Las siguientes personas han sido fundamentales en el desarrollo de este libro y quisiera expresarles mis agradecimientos: Amanda Varela, Eduardo Zea, Hernando Garcia, Sergio Córdoba, Andrew Dobson, Henry Horn, Simon Levin, Jon Paul Rodríguez, Luis A. Solórzano, Carlos Corredor y mi padre Jorge J. Ahumada. Jairo Perez-Torres también contribuyó a la primera versión y, 25 años después, me motivó junto con Orlando Acevedo-Charry, Andrea Morales y Miguel Acevedo a crear esta nueva edición electrónica. Por último quisiera agradecer a todos los estudiantes de la Universidad Javeriana que pasaron por mi curso, pues ellos fueron la fuente de inspiración última de este libro.</p>
+<p>Jorge A. Ahumada, diciembre de 2026</p>
+</section>
+<section id="licencia-y-cita" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="licencia-y-cita">Licencia y cita</h2>
+<p>El libro es de uso gratuito bajo la licencia de <em>Creative Commons</em> de <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">Atribución No-comercial Internacional 4.0</a>. Si quieres contribuir a la mejora del libro reportando errores o sugiriendo cambios, por favor solicita un “Pull Request” (PR) <a href="https://github.com/jaahumadap/Libro_IAEP">aquí</a>.</p>
+<p><strong>Cita sugerida</strong>: Ahumada, J.A. 2026. Introducción a la Ecología de Poblaciones. <a href="https://jaahumadap.github.io/Libro_IAEP/" class="uri">https://jaahumadap.github.io/Libro_IAEP/</a></p>
+</section>
+<section id="referencias" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="referencias">Referencias</h2>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-anthropic2026" class="csl-entry" role="listitem">
+Anthropic. 2026. <em>Claude Opus 5.6 [modelo de lenguaje de gran escala]</em>. <a href="https://claude.ai">https://claude.ai</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -682,8 +730,8 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./Prefacio.html" class="pagination-link" aria-label="Nota del autor">
-        <span class="nav-page-text">Nota del autor</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./Introduccion.html" class="pagination-link" aria-label="Introducción">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
