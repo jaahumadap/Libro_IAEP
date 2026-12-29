@@ -1,4 +1,4 @@
-<!-- Simulaciones de los capítulos 3 a 10. No dependen de ninguna librería externa. -->
+<!-- Simulaciones de los capítulos 2 a 10. No dependen de ninguna librería externa. -->
 <style>
 .quarto-float-tbl > div { overflow-x: auto; }
 .csl-entry a { overflow-wrap: anywhere; }
@@ -74,10 +74,11 @@ function grafica(cont,titulo){
     for(const v of o.vert||[])h+=`<line x1="${ex(v.x)}" x2="${ex(v.x)}" y1="${M.s}" y2="${H-M.b}" stroke="${v.c||GRIS}" stroke-width="${v.w||1}" ${v.raya?'stroke-dasharray="4 4"':''}/>`;
     for(const v of o.horiz||[])h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="${GRIS}" stroke-dasharray="4 4"/>`;
     for(const s of o.series||[]){
-      h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(y0-9*(y1-y0),Math.min(y1+9*(y1-y0),b))).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
+      h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(y0-9*(y1-y0),Math.min(y1+9*(y1-y0),b))).toFixed(1)).join('')}" fill="${s.f||'none'}" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
       if(s.puntos)h+=s.p.map(([a,b])=>`<circle cx="${ex(a)}" cy="${ey(b)}" r="2.3" fill="${s.c}"/>`).join(''); }
     for(const f of o.flechas||[]){ const X=ex(f.x+f.dx),Y=ey(f.y+f.dy),g=Math.atan2(Y-ey(f.y),X-ex(f.x))*180/Math.PI;
       h+=`<path d="M${ex(f.x)} ${ey(f.y)}L${X} ${Y}" stroke="${f.c}" stroke-width="2.5"/><path d="M4 0L-5 -5V5Z" fill="${f.c}" transform="translate(${X} ${Y}) rotate(${g})"/>`; }
+    for(const t of o.textos||[])h+=`<text x="${ex(t.x)}" y="${ey(t.y)+4}" text-anchor="middle" style="font-size:11px;fill:#222;paint-order:stroke;stroke:#fff;stroke-width:3px">${t.t}</text>`;
     h+='</g>';
     for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.c||(q.lleno?'#222':'#fff')}" stroke="#222" stroke-width="1.8"/>`;
     svg.innerHTML=h+`<line class="guia" y1="${M.s}" y2="${H-M.b}" stroke="#aaa" visibility="hidden"/>`;
@@ -757,5 +758,50 @@ function armar(id){ const s=document.getElementById(id); if(!s)return null;
       {id:'D1',t:'Distancia de la isla 1 al continente',min:0,max:300,paso:10,ini:100,ver:km},{id:'D2',t:'Distancia de la isla 2 al continente',min:0,max:300,paso:10,ini:100,ver:km}],()=>pinta());
     fs.addEventListener('change',()=>pinta());
     a.fin(()=>{bl.checked=re.checked=false;c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 2, simulación 1: ajustar una recta ---------- */
+{ const a=armar('sim-recta');
+  if(a){ const X=[7,10.5,15,20,25,29], Y=[53,99,146,199,300,380], n=X.length; let c;
+    const mx=X.reduce((p,q)=>p+q)/n, my=Y.reduce((p,q)=>p+q)/n, A=X.reduce((s,x,i)=>s+(x-mx)*(Y[i]-my),0)/X.reduce((s,x)=>s+(x-mx)**2,0), B=my-A*mx;
+    const sc=(a,b)=>X.reduce((s,x,i)=>s+(Y[i]-a*x-b)**2,0), signo=b=>(b<0?'− ':'+ ')+num(Math.abs(b),1);
+    const fs=document.createElement('fieldset'); fs.innerHTML='<label><input type="checkbox"> Mostrar la mejor recta</label>'; a.s.append(fs); const ver=fs.querySelector('input');
+    const g=grafica(a.g,'Consumo de oxígeno y temperatura'), g2=grafica(a.g,'Suma de cuadrados según a y b');
+    // Curvas de igual suma de cuadrados: elipses alrededor de la mejor recta
+    const Sx=X.reduce((s,x)=>s+(x-mx)**2,0), S2=X.reduce((s,x)=>s+x*x,0), NIV=[200,100,50,20,5], TONO=['#e6f0fc','#c9dff8','#a3c8f3','#76a9ea','#4a86d8'];
+    const elipse=k=>{const r=Math.sqrt(k*1000-sc(A,B));return [...Array(121)].map((_,i)=>{const t=i*Math.PI/60,d=r*Math.cos(t)/Math.sqrt(Sx);return [A+d,B+r*Math.sin(t)/Math.sqrt(n)-mx*d]})};
+    const pinta=()=>{ const {a:p,b:q}=c.v;
+      g.dibujar({x:[0,35],y:[-50,450],ejex:'Temperatura (°C)',ejey:'Consumo de oxígeno',leyenda:[{c:AZUL,t:'Su recta'},...(ver.checked?[{c:NARANJA,raya:1,t:'Mejor recta'}]:[])],
+        series:[...X.map((x,i)=>({c:'#aaa',w:1.5,p:[[x,Y[i]],[x,p*x+q]]})),{c:AZUL,p:[[0,q],[35,35*p+q]]},...(ver.checked?[{c:NARANJA,raya:1,p:[[0,B],[35,35*A+B]]}]:[])],
+        marcas:X.map((x,i)=>({x,y:Y[i],c:'#222',lleno:1})),info:x=>`${num(x,1)} °C<br>Su recta predice ${num(p*x+q)}`});
+      g2.dibujar({x:[0,25],y:[-150,150],ejex:'Pendiente (a)',ejey:'Consumo a 0 °C (b)',leyenda:[{c:TONO[3],t:'En miles; centro: menos de 5'}],
+        series:NIV.map((k,i)=>({c:'#fff',w:1,f:TONO[i],p:elipse(k)})),textos:NIV.slice(0,4).map(k=>({x:A+Math.sqrt((k*1000-sc(A,B))/S2),y:B,t:k})),
+        marcas:[...(ver.checked?[{x:A,y:B,c:NARANJA}]:[]),{x:p,y:q,c:AZUL}]});
+      a.r.innerHTML=`Su recta: O = ${num(p,1)} T ${signo(q)}. Suma de cuadrados: ${num(sc(p,q))}.`+(p>0&&q<0?` Predice un consumo negativo por debajo de ${num(-q/p,1)} °C.`:'')
+        +(ver.checked?`<br>Mejor recta: O = ${num(A,1)} T ${signo(B)}. Suma de cuadrados: ${num(sc(A,B))}.`:''); };
+    c=controles(a.s,[{id:'a',t:'Pendiente (a)',min:0,max:25,paso:.5,ini:8,dec:1},{id:'b',t:'Consumo a 0 °C (b)',min:-150,max:150,paso:5,ini:0}],()=>pinta());
+    g2.svg.style.cursor='pointer'; g2.svg.addEventListener('click',e=>{const x=g2.valorX(e),y=g2.valorY(e);if(x>=0&&x<=25&&y>=-150&&y<=150){c.el.a.poner(x);c.el.b.poner(y);pinta()}});
+    ver.addEventListener('change',()=>pinta()); a.fin(()=>{ver.checked=false;c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 2, simulación 2: aprender de los datos ---------- */
+{ const a=armar('sim-bayes');
+  if(a){ const D=[1,1,1,0,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1], M=400; let c, modo='nada';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['nada','No sabemos nada'],['raras','Son raras'],['comunes','Son comunes']].map(([k,t])=>`<label><input type="radio" name="bayes" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Lo que sabemos de p'), g2=grafica(a.g,'Después de cada isla'), P=[...Array(M)].map((_,i)=>(i+.5)/M);
+    // Densidad proporcional a p^(u-1) (1-p)^(v-1), calculada en una cuadrícula
+    const dens=(u,v)=>{const l=P.map(p=>(u-1)*Math.log(p)+(v-1)*Math.log(1-p)), m=Math.max(...l), w=l.map(x=>Math.exp(x-m)), s=w.reduce((x,y)=>x+y,0); return w.map(x=>x/s*M)};
+    const res=(u,v)=>{const d=dens(u,v); let s=0,lo=null,hi=null; d.forEach((x,i)=>{s+=x/M; if(lo===null&&s>=.025)lo=P[i]; if(hi===null&&s>=.975)hi=P[i]}); return [u/(u+v),lo,hi]};
+    const pinta=()=>{ const {n,f}=c.v, m=modo==='raras'?.2:.8, [u,v]=modo==='nada'?[1,1]:[m*f,(1-m)*f]; c.el.f.caja.hidden=modo==='nada';
+      const si=k=>D.slice(0,k).reduce((x,y)=>x+y,0), k=si(n), pre=dens(u,v), pos=dens(u+k,v+n-k), R=[...Array(n+1)].map((_,j)=>res(u+si(j),v+j-si(j))), r=R[n];
+      g1.dibujar({x:[0,1],y:[0,Math.max(2,...pre,...pos)*1.08],ejex:'Proporción de islas con lagartijas (p)',ejey:'Densidad',leyenda:[{c:NARANJA,raya:1,t:'Previa'},{c:AZUL,t:'Posterior'}],
+        series:[{c:NARANJA,raya:1,p:P.map((p,i)=>[p,pre[i]])},{c:AZUL,p:P.map((p,i)=>[p,pos[i]])}]});
+      g2.dibujar({x:[0,19],y:[0,1],ejex:'Islas estudiadas',ejey:'p',leyenda:[{c:AZUL,t:'Promedio e intervalo del 95%'}],
+        series:[...R.map(([,l,h],j)=>({c:'#a9cbf5',w:3,p:[[j,l],[j,h]]})),{c:AZUL,w:2,p:R.map(([q],j)=>[j,q])}],marcas:[{x:n,y:r[0],c:AZUL,lleno:1}],
+        info:x=>{const j=Math.max(0,Math.min(n,Math.round(x)));return `${j} islas, ${si(j)} con lagartijas<br>Promedio: ${num(R[j][0],2)}<br>Intervalo: ${num(R[j][1],2)} a ${num(R[j][2],2)}`}});
+      a.r.innerHTML=(n?`Lagartijas en ${k} de ${n} ${n===1?'isla':'islas'}.`:'Todavía no hay datos.')+` El promedio de p es ${num(r[0],2)} y su intervalo de credibilidad del 95% va de ${num(r[1],2)} a ${num(r[2],2)}.`; };
+    c=controles(a.s,[{id:'n',t:'Número de islas estudiadas',min:0,max:19,paso:1,ini:3},{id:'f',t:'Seguridad en la creencia previa (equivale a este número de islas)',min:3,max:60,paso:1,ini:10}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{modo='nada';fs.querySelector('input').checked=true;c.reiniciar()}); pinta(); } }
 }
 </script>

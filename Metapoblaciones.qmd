@@ -100,7 +100,7 @@ La @fig-persistencia muestra cómo varía la probabilidad de persistencia region
 
 d <- expand.grid(p = seq(0, 1, 0.005), N = c(1, 2, 5, 10)); d$P <- 1 - d$p^d$N
 ggplot(d, aes(p, P, group = N)) + geom_line(colour = azul, linewidth = 1.1) +
-  annotate("label", x = c(0.5, 0.5, 0.684, 0.827), y = c(0.5, 0.75, 0.85, 0.85), label = paste("N =", c(1, 2, 5, 10)), size = 4, colour = "#222222", fill = "white", label.size = NA) +
+  annotate("label", x = c(0.5, 0.5, 0.684, 0.827), y = c(0.5, 0.75, 0.85, 0.85), label = paste("N =", c(1, 2, 5, 10)), size = 4, colour = "#222222", fill = "white", linewidth = 0) +
   labs(x = "Probabilidad de extinción local", y = "Probabilidad de persistencia regional")
 ```
 
@@ -134,13 +134,13 @@ Reemplazando estas dos expresiones en la @eq-fragmentos resulta en
 
 $$
 \frac{df}{dt}=p_i(1-f)-p_ef
-$$ {#eq-general}
+$$ {#eq-ocupacion}
 
 A partir de esta ecuación se pueden construir varios modelos, dependiendo de lo que se suponga sobre $p_i$ y $p_e$. Veremos los cuatro más sencillos [@Gotelli1991].
 
 ### Modelo de lluvia de propágulos
 
-Supongamos primero que tanto $p_i$ como $p_e$ son constantes. Igualando la @eq-general a cero (condición de equilibrio) y despejando el valor de $f$ nos resulta en
+Supongamos primero que tanto $p_i$ como $p_e$ son constantes. Igualando la @eq-ocupacion a cero (condición de equilibrio) y despejando el valor de $f$ nos resulta en
 
 $$
 \hat{f}=\frac{p_i}{p_i+p_e}
@@ -173,7 +173,7 @@ g2 <- ggplot() + mancha(1.5, 4.6, 0.85, 5, azul) + mancha(5, 5.6, 0.85, 8, azul)
 g1 + g2
 ```
 
-Reemplazando esta expresión en la @eq-general resulta en
+Reemplazando esta expresión en la @eq-ocupacion resulta en
 
 $$
 \frac{df}{dt}=if(1-f)-p_ef
@@ -201,7 +201,7 @@ $$
 p_e=e(1-f)
 $$
 
-Es decir, que entre mayor sea la proporción de fragmentos ocupados ($f$), menor es la probabilidad de extinción en un fragmento dado. Incorporando esta expresión dentro de la @eq-general resulta en
+Es decir, que entre mayor sea la proporción de fragmentos ocupados ($f$), menor es la probabilidad de extinción en un fragmento dado. Incorporando esta expresión dentro de la @eq-ocupacion resulta en
 
 $$
 \frac{df}{dt}=p_i(1-f)-ef(1-f)
@@ -217,7 +217,7 @@ siempre que $p_i$ sea menor que $e$. De nuevo, $\hat{f}$ es un número positivo 
 
 ### Combinando la colonización interna y el efecto rescate
 
-Finalmente, podemos combinar estos modelos en uno solo. Reemplazando las expresiones para $p_i$ y para $p_e$ de ambos modelos en la @eq-general resulta en la siguiente expresión:
+Finalmente, podemos combinar estos modelos en uno solo. Reemplazando las expresiones para $p_i$ y para $p_e$ de ambos modelos en la @eq-ocupacion resulta en la siguiente expresión:
 
 $$
 \frac{df}{dt}=if(1-f)-ef(1-f)=(i-e)f(1-f)
@@ -386,7 +386,7 @@ Estamos interesados en el número de especies en la isla a largo plazo (es decir
 
 $$
 0=I-\hat{S}\left(\frac{I+E}{K}\right)\quad\Rightarrow\quad\hat{S}=\frac{IK}{I+E}
-$$ {#eq-equilibrio}
+$$ {#eq-equilibrio-islas}
 
 Nótese que en estas condiciones el número de especies en el equilibrio va a ser positivo siempre y cuando la tasa máxima de colonización sea diferente de cero. Otra manera de visualizar el número de especies en el equilibrio es cuando la tasa de extinción y la de colonización son iguales, es decir, en la intersección de las dos rectas (@fig-equilibrio).
 

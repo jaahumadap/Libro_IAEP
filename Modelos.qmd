@@ -1,42 +1,349 @@
+---
+code-fold: true
+code-summary: "Ver el código en R"
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
 # Modelos en Ecología
+
+```{r}
+#| label: preparacion
+#| include: false
+
+library(ggplot2)
+
+azul    <- "#257de0"
+naranja <- "#f47230"
+gris    <- "#666666"
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          strip.text       = element_text(hjust = 0, face = "bold"),
+          legend.position  = "top",
+          legend.title     = element_blank())
+)
+```
 
 > "Todo debe hacerse tan simple como sea posible, pero no más simple."
 
-> -- <cite>Albert Einstein (Físico, 1879-1955)</cite>
+> -- <cite>Atribuido a Albert Einstein (Físico, 1879-1955)</cite>
 
-Un concepto central en la ecología moderna es la utilización de modelos para tratar de entender los procesos que explican los fenómenos y patrones que vemos en la naturaleza. Los modelos son una herramienta general de la ciencia y han venido siendo usados desde su origen mismo. Ciencias como la física y la química están basados casi en su totalidad en modelos conceptuales de cómo funciona la naturaleza.
+Un concepto central en la ecología moderna es la utilización de modelos para tratar de entender los procesos que explican los fenómenos y patrones que vemos en la naturaleza. Los modelos son una herramienta general de la ciencia y han venido siendo usados desde su origen mismo. Ciencias como la física y la química están basadas casi en su totalidad en modelos conceptuales de cómo funciona la naturaleza.
 
-Uno de los ejemplos clásicos de un modelo científico lo constituyen las leyes de Newton. Para explicar cómo se mueven los cuerpos, el famoso matemático y Filósofo Isaac Newton (1642- 1727) postuló las famosas leyes de la mecánica clásica. Estas leyes están constituidas por una serie de ecuaciones matemáticas que describen la relación entre la masa de un objeto, su velocidad y aceleración y la relación de éstas con el tiempo. Los modelos son pues, construcciones mentales que tratan de simular el comportamiento de los fenómenos naturales que observamos a nuestro alrededor.
+Uno de los ejemplos clásicos de un modelo científico lo constituyen las leyes de Newton. Para explicar cómo se mueven los cuerpos, el famoso matemático y filósofo Isaac Newton (1642-1727) postuló las famosas leyes de la mecánica clásica. Estas leyes están constituidas por una serie de ecuaciones matemáticas que describen la relación entre la fuerza que actúa sobre un objeto, su masa y su aceleración, es decir, el cambio de su velocidad en el tiempo. Los modelos son pues, construcciones mentales que tratan de simular el comportamiento de los fenómenos naturales que observamos a nuestro alrededor.
 
-Generalmente, asociamos un modelo con una seré de ecuaciones matemáticas complicadas, poco atractivas y que poco o nada tienen que ver con el mundo natural que nos rodea. Esto es cierto de muchos modelos, pero en biología existen modelos que son netamente verbales. Uno de estos es el mecanismo de la evolución por medio de la selección natural propuesto por Charles Darwin (1809-1882) [@Darwin1859]. Para tratar de explicar como una especie podía dar origen a otra diferente, Darwin propuso un mecanismo de cambio en dos fases. Primero, la presencia de variabilidad fenotípica dentro de los individuos de una especie donde varios fenotipos están representados en diferentes proporciones en la población. Segundo, la presencia de un factor medio-ambiental que hace que individuos portadores de un fenotipo particular se reproduzcan más que individuos poseedores de otros fenotipos(reproducción diferencial). Esto pues, representa un modelo mecanístico de como evolucionan las especies. El modelo, de selección natural de Darwin, aunque completamente verbal, fue determinarte en la concepción actual de la biología moderna y constituye uno de sus pivotes centrales.
+Generalmente, asociamos un modelo con una serie de ecuaciones matemáticas complicadas, poco atractivas y que poco o nada tienen que ver con el mundo natural que nos rodea. Esto es cierto de muchos modelos, pero en biología existen modelos que son netamente verbales. Uno de estos es el mecanismo de la evolución por medio de la selección natural propuesto por Charles Darwin (1809-1882) [@Darwin1859]. Para tratar de explicar cómo una especie podía dar origen a otra diferente, Darwin propuso un mecanismo de cambio en dos fases. Primero, la presencia de variabilidad fenotípica heredable dentro de los individuos de una especie, donde varios fenotipos están representados en diferentes proporciones en la población. Segundo, la presencia de un factor medio-ambiental que hace que individuos portadores de un fenotipo particular se reproduzcan más que individuos poseedores de otros fenotipos (reproducción diferencial). Esto pues, representa un modelo mecanístico de cómo evolucionan las especies. El modelo de selección natural de Darwin, aunque completamente verbal, fue determinante en la concepción actual de la biología moderna y constituye uno de sus pivotes centrales.
 
 ## ¿Qué es un modelo matemático?
 
 Un modelo matemático difiere de un modelo conceptual en el lenguaje utilizado para expresar el proceso a explicar. Normalmente las ecuaciones matemáticas simplifican ideas que son complejas de expresar en palabras. Algunos modelos matemáticos tienen la ventaja de poder predecir numéricamente el valor de la variable de interés bajo ciertas condiciones. Este tipo de modelos son de particular importancia en ecología de poblaciones donde normalmente estamos interesados en cómo cambia el número de individuos de una población hacia el futuro. Algunos autores consideran que los modelos matemáticos son una manera más explícita de formular hipótesis [@Hilborn1997].
 
-Utilicemos por ahora como ejemplo, un modelo no ecológico por su sencillez. Existe una relación funcional sencilla entre la temperatura ambiental a la que está expuesto un organismo ectotérmico y la cantidad de oxígeno que consume @fig-ecto)
+Utilicemos por ahora como ejemplo un modelo no ecológico por su sencillez. Existe una relación funcional sencilla entre la temperatura ambiental a la que está expuesto un organismo ectotérmico y la cantidad de oxígeno que consume (@fig-ecto).
 
 ```{r}
 #| label: fig-ecto
-#| echo: false
-#| fig-cap-location: bottom
-#| fig-cap: "Relación entre la temperatura ambiental y el consumo de oxígeno del escarabajo del Colorado (*Leptinotarsa decemlineata*). Modificado de Marzucsch [-@Marzusch52]. Tomado de Begon [-@Begon86]."
-#| fig-align: center
+#| fig-cap: "Relación entre la temperatura ambiental y el consumo de oxígeno del escarabajo del Colorado (*Leptinotarsa decemlineata*). Modificado de Marzusch [-@Marzusch52]. Tomado de Begon et al. [-@Begon86]."
+#| fig-width: 6
+#| fig-height: 3.9
 
-library(ggplot2)
-data <- data.frame(x = c(7,10.5,15,20,25,29),
-                   y = c(53,99,146,199,300,380)
-                   )
-#| echo: false
-ggplot(data, aes(x = x, y = y)) +
-  geom_point(size = 3) +
-  geom_smooth(method = "lm", se = FALSE) +
-  theme_bw() +
-  ylab("Consumo de oxígeno") +
-  xlab("Temperatura (°C)")
+escarabajo <- data.frame(temperatura = c(7, 10.5, 15, 20, 25, 29), oxigeno = c(53, 99, 146, 199, 300, 380))
+ajuste <- lm(oxigeno ~ temperatura, escarabajo)
 
+ggplot(escarabajo, aes(temperatura, oxigeno)) +
+  geom_line(aes(y = fitted(ajuste)), colour = azul, linewidth = 1.1) + geom_point(size = 2.8, colour = "#222222") +
+  labs(x = "Temperatura (°C)", y = "Consumo de oxígeno")
 ```
 
+Los puntos se encuentran muy cerca de una línea recta, y por lo tanto podemos describir esta relación con la ecuación
+
 $$
-O(t) = aT +b
+O(T) = aT +b
+$$ {#eq-recta}
+
+donde $O(T)$ es el consumo de oxígeno a la temperatura $T$, $a$ es la pendiente de la recta y $b$ es el valor de $O$ cuando la temperatura es cero. La pendiente nos dice cuánto aumenta el consumo de oxígeno cuando la temperatura aumenta un grado. Para los datos de la figura los valores son $a=14.5$ y $b=-60.7$, es decir
+
 $$
+O(T) = 14.5\,T - 60.7
+$$
+
+¿De dónde salieron estos dos valores? En la @sec-ajuste veremos cómo se obtienen a partir de los datos. Por ahora nos interesa lo que podemos hacer con la ecuación una vez que los conocemos.
+
+Esta ecuación resume en una sola línea lo que muestran los seis datos, pero además nos permite hacer predicciones. Si queremos saber cuánto oxígeno consume el escarabajo a 22 °C, una temperatura a la que no se hizo el experimento, simplemente reemplazamos este valor en la ecuación y obtenemos un consumo de 258.
+
+## Las partes de un modelo
+
+Aunque este ejemplo es muy sencillo, contiene las mismas partes de los modelos que veremos en el resto del libro. En primer lugar están las **variables**, que son las cantidades cuyo valor no es fijo. Generalmente se hace una distinción entre la variable **dependiente**, que en este caso es el consumo de oxígeno, y la variable **independiente**, que es la temperatura. La primera es la que queremos explicar o predecir y la segunda es la que utilizamos para hacerlo. En la mayoría de los modelos de este libro la variable dependiente es el número de individuos de una población y la independiente es el tiempo.
+
+En segundo lugar están los **parámetros**, que son las cantidades que permanecen fijas en la ecuación, en este caso $a$ y $b$. Nótese que otra especie de escarabajo puede tener la misma ecuación pero con valores diferentes de $a$ y $b$. Por esta razón es muy útil que los parámetros tengan un significado biológico claro, pues nos permiten comparar especies o poblaciones distintas usando el mismo modelo.
+
+Por último están los **supuestos**, que son todo aquello que damos por cierto al construir el modelo. Al usar la @eq-recta suponemos que cada grado adicional produce el mismo aumento en el consumo de oxígeno, sin importar si hace frío o calor. ¿Qué tan razonable es esto? Si calculamos el consumo de oxígeno a 2 °C el resultado es un número negativo, lo cual es imposible. A temperaturas muy altas tampoco esperamos que el consumo siga aumentando, pues el escarabajo muere. Es decir, el modelo es útil en el rango de temperaturas en que se hizo el experimento, pero no necesariamente por fuera de él.
+
+Todos los modelos tienen supuestos que no se cumplen completamente. Esto no quiere decir que no sirvan, pero sí que es necesario conocerlos. De hecho, muchas veces se aprende más de un modelo cuando falla, pues al buscar cuál de los supuestos no se cumple encontramos un proceso que no habíamos tenido en cuenta.
+
+## Tipos de modelos
+
+Existen muchas maneras de clasificar los modelos. Las siguientes distinciones son útiles para entender los que veremos en los próximos capítulos.
+
+**Descriptivos y mecanísticos.** La recta de la @fig-ecto describe muy bien los datos, pero no nos dice por qué el consumo de oxígeno aumenta con la temperatura. Este es un modelo descriptivo. En un modelo mecanístico, por el contrario, se parte de los procesos que originan el patrón. Por ejemplo, en los modelos de depredación el número de presas cambia porque nacen, porque se encuentran con los depredadores y porque éstos las consumen, y cada uno de estos procesos aparece explícitamente en la ecuación. La selección natural de Darwin también es un modelo mecanístico.
+
+**Discretos y continuos.** Para aquellos procesos que ocurren a ciertos intervalos de tiempo, como la reproducción de una planta anual, se utilizan ecuaciones de diferencia, del tipo
+
+$$
+N_{t+1}=f(N_t)
+$$
+
+Este tipo de ecuaciones expresan el estado de la variable $N$ en función de la misma variable un intervalo de tiempo atrás. Para los procesos biológicos que ocurren de manera continua, o a intervalos de tiempo muy pequeños, como el crecimiento de una población de bacterias, se utilizan ecuaciones diferenciales, del tipo
+
+$$
+\frac{dN}{dt}=f(N)
+$$
+
+donde $dN/dt$ es el cambio instantáneo en el número de individuos. En los dos casos lo que se busca es conocer el valor de $N$ después de cierto tiempo, dadas las condiciones iniciales del sistema ($N_0$). Muchos de los modelos que veremos involucran uno de estos dos tipos de ecuaciones.
+
+**Determinísticos y estocásticos.** En un modelo determinístico las mismas condiciones iniciales siempre dan como resultado el mismo valor de $N$. En un modelo estocástico interviene el azar, y por lo tanto cada vez que lo utilizamos el resultado es diferente. En una población de 10 000 individuos el azar tiene poca importancia, pero en una de cinco puede suceder que todos mueran el mismo año aunque el modelo determinístico prediga que la población va a crecer. Los modelos estocásticos son por lo tanto muy importantes en el estudio de la extinción.
+
+**Sencillos y detallados.** En la introducción nos preguntamos qué nivel de detalle necesita un modelo para explicar lo que vemos. Richard Levins [-@Levins1966] propuso que un modelo no puede ser general, realista y preciso al mismo tiempo, y que es necesario sacrificar una de estas tres cualidades para obtener las otras dos. Un modelo para predecir la pesca del próximo año en un lugar determinado debe ser realista y preciso, pero no podemos utilizarlo en otro sitio. Los modelos de este libro son en su mayoría generales, pues su propósito es entender cómo funcionan las poblaciones y no predecir exactamente cuántos individuos va a tener una de ellas. El nivel de detalle adecuado depende entonces de la pregunta que queremos responder.
+
+## De los datos al modelo {#sec-ajuste}
+
+Hasta ahora hemos utilizado los valores de $a$ y $b$ sin decir cómo se obtuvieron. ¿Cómo sabemos que $a=14.5$ es mejor que $a=12$? Al proceso de encontrar los valores de los parámetros a partir de los datos se le denomina **ajustar** el modelo.
+
+La manera más conocida de ajustar una recta es comparar cada dato con el valor que predice el modelo. A la diferencia entre los dos se le denomina el **residuo**. Si elevamos los residuos al cuadrado y los sumamos obtenemos
+
+$$
+SC=\sum_{i=1}^{n}\left[O_i-(aT_i+b)\right]^2
+$$
+
+donde $O_i$ es el consumo de oxígeno medido a la temperatura $T_i$ y $n$ es el número de datos. Entre más cerca pase la recta de los puntos, menor es esta suma. Los mejores valores de $a$ y $b$ son entonces los que producen la suma más pequeña, y por eso este método se conoce como el de los **mínimos cuadrados**.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 1: ajustar una recta
+
+Los puntos son los datos del escarabajo de la @fig-ecto y las líneas grises son los residuos. La gráfica de la derecha es un mapa de la suma de cuadrados para todas las combinaciones de $a$ y $b$. Todos los puntos de una misma curva tienen la misma suma, y entre más oscuro es el color, menor es ésta. El punto azul corresponde a la recta de la izquierda, y se puede mover también haciendo clic en el mapa.
+
+1.  Mueva los valores de $a$ y $b$ hasta obtener la suma de cuadrados más pequeña que pueda. Después compárela con la de la mejor recta.
+2.  Cambie un poco $a$ a partir de la mejor recta. ¿Es posible compensar este cambio modificando $b$? ¿Cómo se relaciona esto con la forma alargada e inclinada de las curvas del mapa?
+3.  ¿A partir de qué temperatura predice su recta un consumo negativo?
+
+```{=html}
+<div class="sim" id="sim-recta"></div>
+```
+:::
+:::
+
+Existe otra manera de ajustar un modelo que es mucho más general, pues sirve para cualquier tipo de datos. En vez de preguntarnos qué tan lejos están los datos de la predicción, nos preguntamos qué tan probable es obtener esos datos si el modelo fuera cierto. Veamos un ejemplo. Gary Polis y sus colaboradores estudiaron 19 islas pequeñas y grandes en el Golfo de California, en México, y en 10 de ellas encontraron la lagartija *Uta stansburiana* [@Polis1998]. Supongamos que todas las islas tienen la misma probabilidad $p$ de tener lagartijas y que la presencia en una isla es independiente de las demás. La probabilidad de encontrar lagartijas en 10 islas y no encontrarlas en 9 es proporcional a
+
+$$
+L(p)=p^{10}(1-p)^9
+$$ {#eq-verosimilitud}
+
+A esta cantidad se le denomina la **verosimilitud** de $p$. Es fácil ver que algunos valores de $p$ son poco verosímiles. Si $p$ fuera 0.1, por ejemplo, sería muy raro encontrar lagartijas en más de la mitad de las islas. El valor de $p$ que hace más probables los datos es $10/19=0.53$, es decir, la proporción de islas con lagartijas. Este es el estimador de **máxima verosimilitud**. Cuando los residuos tienen una distribución normal, los mínimos cuadrados y la máxima verosimilitud dan como resultado la misma recta.
+
+## Presencia y ausencia: la regresión logística
+
+En ecología muchos de los datos son de sí o no: una especie está presente o ausente, un animal sobrevive o muere, una semilla germina o no. ¿Cómo podemos relacionar este tipo de datos con una variable independiente? En el ejemplo de las lagartijas supusimos que todas las islas son iguales, pero esto es poco razonable, ya que unas son mucho más grandes que otras. Para cada isla conocemos la razón entre su perímetro y su área ($x$, en km de perímetro por km² de área). Esta razón es alta en las islas pequeñas y baja en las grandes. Una isla circular de 200 m de radio, por ejemplo, tiene una razón de 10, mientras que la de una isla de 67 m de radio es de 30.
+
+Una línea recta no es adecuada en este caso, pues tarde o temprano predice probabilidades menores que cero o mayores que uno. Necesitamos entonces una curva que siempre esté entre estos dos valores. La más utilizada es
+
+$$
+p(x)=\frac{1}{1+e^{-(a+bx)}}
+$$ {#eq-logit}
+
+donde $p(x)$ es la probabilidad de que la especie esté presente en una isla con razón $x$. El parámetro $b$ determina qué tan rápido cambia la probabilidad con $x$: si es negativo la probabilidad disminuye, si es positivo aumenta y si es cero $x$ no tiene ningún efecto. El parámetro $a$ determina la posición de la curva. Al ajustar esta ecuación a los datos se le denomina **regresión logística**. La curva tiene la misma forma de S de la ecuación logística que veremos más adelante, pero no se deben confundir, pues la ecuación logística describe el crecimiento de una población en el tiempo.
+
+La verosimilitud se calcula igual que en la @eq-verosimilitud, con la diferencia de que ahora cada isla tiene su propia probabilidad: se multiplican los valores de $p(x)$ de las islas con lagartijas y los de $1-p(x)$ de las islas sin ellas. Los valores que hacen máxima la verosimilitud son $a=3.61$ y $b=-0.22$ (@fig-presencia).
+
+```{r}
+#| label: fig-presencia
+#| fig-cap: "Presencia (1) o ausencia (0) de la lagartija *Uta stansburiana* en 19 islas del Golfo de California según la razón entre su perímetro y su área. La curva es la regresión logística (@eq-logit) con $a=3.61$ y $b=-0.22$. Datos de Polis et al. (1998)."
+#| fig-width: 6.5
+#| fig-height: 3.9
+
+# Razón perímetro/área de cada isla y presencia de lagartijas
+islas <- data.frame(
+  razon    = c(15.41, 5.63, 25.92, 15.17, 13.04, 18.85, 30.95, 22.87, 12.01, 11.60, 6.09, 2.28, 4.05, 59.94, 63.16, 22.76, 23.54, 0.21, 2.55),
+  presente = c(1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1))
+regresion <- glm(presente ~ razon, binomial, islas)
+x <- seq(0, 65, 0.25)
+
+puntos <- list(geom_point(aes(razon, presente), islas, size = 2.6, colour = "#222222", alpha = 0.7),
+  labs(x = "Razón perímetro/área (islas grandes a la izquierda)", y = "Probabilidad de presencia"))
+ggplot() + geom_line(aes(x, predict(regresion, data.frame(razon = x), type = "response")), colour = azul, linewidth = 1.1) + puntos
+```
+
+Esto da como resultado que las lagartijas están casi siempre en las islas grandes y casi nunca en las pequeñas. La probabilidad de presencia es de 0.80 en una isla con una razón de 10 y de 0.05 en una con una razón de 30. ¿Por qué? El modelo no lo dice, pues es descriptivo. Una posible explicación es que en las islas pequeñas las poblaciones son pequeñas y se extinguen con más frecuencia, un tema que veremos en el último capítulo.
+
+## Una introducción a la estadística bayesiana
+
+La regresión logística nos da un valor para cada parámetro, pero ¿qué tan seguros estamos de él? Tenemos solamente 19 islas, y es de esperar que con otras 19 los valores fueran un poco diferentes. La **estadística bayesiana** es una manera de responder a esta pregunta que se utiliza cada vez más en ecología [@Ellison2004; @Clark2005]. En vez de buscar un único valor para el parámetro, consideramos todos los valores posibles y le asignamos a cada uno una probabilidad, que representa lo que sabemos sobre él.
+
+La idea es muy similar a la manera como aprendemos todos los días. Comenzamos con lo que sabemos antes de ver los datos, observamos los datos y actualizamos lo que sabemos. Esto se expresa con la regla de Bayes, propuesta por el reverendo inglés Thomas Bayes y publicada en 1763, después de su muerte:
+
+$$
+P(\theta\,|\,\text{datos})=\frac{P(\text{datos}\,|\,\theta)\;P(\theta)}{P(\text{datos})}
+$$ {#eq-bayes}
+
+donde $\theta$ es el parámetro que nos interesa y la línea vertical se lee "dado que conocemos". Cada uno de los términos tiene un nombre:
+
+-   $P(\theta)$ es la **distribución previa**, es decir, lo que sabemos del parámetro antes de ver los datos.
+-   $P(\text{datos}\,|\,\theta)$ es la verosimilitud, la misma que utilizamos en la sección anterior.
+-   $P(\theta\,|\,\text{datos})$ es la **distribución posterior**, es decir, lo que sabemos del parámetro después de ver los datos.
+-   $P(\text{datos})$ es un número que hace que las probabilidades de la distribución posterior sumen uno. No depende de $\theta$, y por lo tanto no afecta la forma de la distribución.
+
+En otras palabras, la distribución posterior es proporcional a la distribución previa multiplicada por la verosimilitud.
+
+### Un solo parámetro
+
+Volvamos a la proporción de islas con lagartijas ($p$), sin tener en cuenta su tamaño. Si no sabemos nada sobre estas islas, podemos suponer que todos los valores de $p$ entre 0 y 1 son igualmente probables. La distribución previa es entonces una línea horizontal, y al multiplicarla por la @eq-verosimilitud la distribución posterior tiene la forma de la verosimilitud (@fig-previa, izquierda).
+
+Supongamos ahora que un estudio anterior en otro archipiélago nos hace pensar que las lagartijas son muy comunes en las islas, con valores de $p$ alrededor de 0.8. La distribución previa tiene en este caso una joroba a la derecha, y la distribución posterior queda en un punto intermedio entre lo que creíamos y lo que muestran los datos (@fig-previa, derecha).
+
+```{r}
+#| label: fig-previa
+#| fig-cap: "Distribución previa (naranja, línea cortada) y distribución posterior (azul) de la proporción de islas con lagartijas, después de encontrarlas en 10 de 19 islas. Izquierda: antes de ver los datos todos los valores son igualmente probables. Derecha: un estudio anterior (hipotético) sugiere que las lagartijas son comunes. Línea punteada: proporción observada, 10/19."
+#| fig-width: 8
+#| fig-height: 3.6
+
+p <- seq(0, 1, 0.005); casos <- c("Sin información previa", "Con información previa")
+curvas <- function(previa) {
+  posterior <- previa * p^10 * (1 - p)^9                # previa por verosimilitud
+  data.frame(p, densidad = c(previa / sum(previa), posterior / sum(posterior)) / 0.005,
+             tipo = rep(c("Previa", "Posterior"), each = length(p))) }
+d <- rbind(cbind(curvas(dbeta(p, 1, 1)), caso = casos[1]), cbind(curvas(dbeta(p, 8, 2)), caso = casos[2]))
+ggplot(d, aes(p, densidad, colour = tipo, linetype = tipo)) + geom_vline(xintercept = 10 / 19, colour = gris, linetype = "dotted") +
+  geom_line(linewidth = 1.1) + facet_wrap(~factor(caso, casos)) +
+  scale_colour_manual(values = c(Previa = naranja, Posterior = azul)) + scale_linetype_manual(values = c(Previa = "42", Posterior = "solid")) +
+  labs(x = "Proporción de islas con lagartijas (p)", y = "Densidad", colour = NULL, linetype = NULL) +
+  theme(panel.spacing = unit(1.4, "lines"), legend.key.width = unit(1.2, "cm"))
+```
+
+La distribución posterior contiene todo lo que sabemos sobre $p$, pero generalmente es útil resumirla. En el primer caso el promedio es 0.52, y el 95% de la probabilidad está entre 0.32 y 0.73. A este rango se le denomina el **intervalo de credibilidad** del 95%, y su interpretación es muy directa: dados los datos y la distribución previa, la probabilidad de que $p$ se encuentre entre 0.32 y 0.73 es de 0.95. Esto es lo que muchas personas creen que significa un intervalo de confianza. Sin embargo, el intervalo de confianza se refiere a lo que sucedería si repitiéramos el muestreo muchas veces: el 95% de los intervalos calculados de esa manera contendrían el valor verdadero.
+
+::: {.content-visible when-format="html"}
+::: {.callout-tip icon="false"}
+## Simulación 2: aprender de los datos
+
+Escoja lo que se cree antes de ver los datos y agregue las islas una por una, en el orden de la tabla de datos. La gráfica de la derecha muestra el promedio y el intervalo de credibilidad del 95% después de cada isla.
+
+1.  Sin información previa, agregue las 19 islas poco a poco. ¿Qué le sucede al ancho de la distribución posterior?
+2.  Compare las creencias "son raras" y "son comunes". ¿Qué tan diferentes son las conclusiones con 3 islas? ¿Y con 19?
+3.  Aumente la seguridad con que se tiene la creencia previa. ¿Qué efecto tiene en la distribución posterior? ¿Cuándo sería esto razonable?
+
+```{=html}
+<div class="sim" id="sim-bayes"></div>
+```
+:::
+:::
+
+### La regresión logística bayesiana
+
+Podemos utilizar exactamente el mismo procedimiento con la regresión logística, solo que ahora hay dos parámetros, $a$ y $b$. Primero necesitamos una distribución previa para cada uno. Utilizaremos distribuciones normales centradas en cero, con una desviación estándar de 5 para $a$ y de 1 para $b$. Al centrar $b$ en cero estamos diciendo que, antes de ver los datos, es igualmente probable que el efecto del tamaño de la isla sea positivo o negativo.
+
+Después calculamos la distribución posterior para muchas combinaciones de $a$ y $b$. En cada una de ellas multiplicamos la distribución previa por la verosimilitud, tal como lo indica la @eq-bayes. En el computador es más conveniente sumar los logaritmos que multiplicar números muy pequeños, pero el resultado es el mismo.
+
+Al final tenemos una probabilidad para cada combinación de $a$ y $b$, pero es difícil trabajar directamente con una tabla de más de 200 000 combinaciones. Lo que se hace entonces es escoger al azar 10 000 parejas de valores de $a$ y $b$, de tal manera que las combinaciones más probables salgan escogidas más veces. A este conjunto de parejas se le denomina una **muestra** de la distribución posterior. Con ella los cálculos son muy sencillos: si queremos el intervalo de credibilidad de $b$, por ejemplo, basta con ordenar sus 10 000 valores y dejar por fuera el 2.5% más bajo y el 2.5% más alto. El número 10 000 no tiene nada de especial, simplemente es lo suficientemente grande para que el resultado no cambie mucho si repetimos el sorteo.
+
+Todo el cálculo se puede hacer en unas pocas líneas de R:
+
+```{r}
+#| label: bayes
+#| code-fold: false
+
+# 1. Todas las combinaciones de a y b que vamos a considerar
+m <- expand.grid(a = seq(-5, 20, 0.05),
+                 b = seq(-1.5, 0.5, 0.005))
+
+# 2. Distribución previa (en logaritmos)
+m$log_post <- dnorm(m$a, 0, 5, log = TRUE) +
+              dnorm(m$b, 0, 1, log = TRUE)
+
+# 3. Se agrega la verosimilitud de cada isla
+for (i in 1:nrow(islas)) {
+  p_i <- plogis(m$a + m$b * islas$razon[i])
+  m$log_post <- m$log_post +
+                dbinom(islas$presente[i], 1, p_i, log = TRUE)
+}
+
+# 4. Las probabilidades deben sumar uno
+m$post <- exp(m$log_post - max(m$log_post))
+m$post <- m$post / sum(m$post)
+
+# 5. Se escogen al azar 10 000 parejas de a y b,
+#    según su probabilidad
+set.seed(1)
+filas <- sample(nrow(m), 10000, replace = TRUE, prob = m$post)
+muestra <- m[filas, ]
+quantile(muestra$b, c(0.025, 0.5, 0.975))
+```
+
+El último renglón muestra que el valor central de $b$ es −0.235 y que su intervalo de credibilidad del 95% va de −0.470 a −0.085. Prácticamente toda la distribución posterior está por debajo de cero, y por lo tanto podemos estar muy seguros de que la presencia de las lagartijas disminuye en las islas pequeñas. De lo que no estamos tan seguros es de qué tan rápido lo hace.
+
+Nótese que el resultado no es una sola curva sino un conjunto de curvas, una por cada pareja de $a$ y $b$ de la muestra. La @fig-bayes muestra 100 de estas curvas y una banda que contiene el 95% de las 10 000 curvas en cada punto del eje horizontal. En una isla con una razón de 10, por ejemplo, el intervalo de la probabilidad de presencia va de 0.50 a 0.97. Es decir, sabemos que es más probable encontrar lagartijas que no encontrarlas, pero con tan pocas islas no podemos decir mucho más.
+
+```{r}
+#| label: fig-bayes
+#| fig-cap: "Regresión logística bayesiana para las lagartijas del Golfo de California. Líneas azules delgadas: 100 de las curvas de la distribución posterior. Banda gris: intervalo de credibilidad del 95%. Línea gruesa: valor central. Línea naranja cortada: regresión logística de la @fig-presencia."
+#| fig-width: 6.5
+#| fig-height: 4.1
+
+curva <- sapply(x, function(z) quantile(plogis(muestra$a + muestra$b * z), c(0.025, 0.5, 0.975)))
+cien <- do.call(rbind, lapply(1:100, function(j) data.frame(x, y = plogis(muestra$a[j] + muestra$b[j] * x), j)))
+ggplot() + geom_ribbon(aes(x, ymin = curva[1, ], ymax = curva[3, ]), fill = "#dddddd") +
+  geom_line(aes(x, y, group = j), cien, colour = azul, alpha = 0.15, linewidth = 0.4) +
+  geom_line(aes(x, curva[2, ]), colour = azul, linewidth = 1.3) +
+  geom_line(aes(x, predict(regresion, data.frame(razon = x), type = "response")), colour = naranja, linetype = "42", linewidth = 0.9) + puntos
+```
+
+La curva central es casi igual a la que obtuvimos con la máxima verosimilitud. Esto sucede porque la distribución previa que escogimos es muy amplia y casi toda la información proviene de los datos. No siempre es así. Si hubiéramos utilizado una desviación estándar de 0.05 para $b$, es decir, si estuviéramos casi seguros de que el tamaño de la isla no importa, el valor central de $b$ sería de −0.08 en vez de −0.235. Por esta razón, siempre se debe decir cuál distribución previa se utilizó y verificar cuánto cambian los resultados con otra. Entre más datos se tengan, menor es su importancia.
+
+El método de probar todas las combinaciones funciona muy bien con uno o dos parámetros, pero no con veinte, pues el número de combinaciones es demasiado grande. Para modelos más complicados se utilizan métodos que recorren al azar solamente las combinaciones más probables, conocidos como MCMC (cadenas de Markov Monte Carlo), que se encuentran en programas como Stan o JAGS. El principio, sin embargo, es el mismo. Una introducción más completa, con ejemplos ecológicos, se encuentra en McCarthy [-@McCarthy2007].
+
+## ¿Qué tan bueno es un modelo?
+
+Un modelo que pasa muy cerca de los datos no es necesariamente un buen modelo. Volvamos a los seis datos del escarabajo. La recta tiene dos parámetros y pasa cerca de los puntos, pero no exactamente por ellos. Si en vez de una recta utilizamos una ecuación con seis parámetros,
+
+$$
+O(T)=c_0+c_1T+c_2T^2+c_3T^3+c_4T^4+c_5T^5
+$$
+
+es posible encontrar una curva que pase exactamente por los seis puntos (@fig-sobreajuste). Su suma de cuadrados es cero, y podríamos pensar que es un modelo mejor. Sin embargo, veamos qué predice por fuera de los datos. A 33 °C la recta predice un consumo de 417, mientras que la curva predice 303, es decir, menos de los 380 que se midieron a 29 °C. No hay nada en los datos que sugiera que el consumo disminuye a partir de esta temperatura. La curva baja simplemente porque tuvo que doblarse para pasar por todos los puntos.
+
+```{r}
+#| label: fig-sobreajuste
+#| fig-cap: "Dos modelos para los datos de la @fig-ecto. Azul: recta, con dos parámetros. Naranja, línea cortada: curva con seis parámetros, que pasa exactamente por todos los puntos. En la zona gris no hay datos, y las predicciones de los dos modelos son muy diferentes."
+#| fig-width: 6.5
+#| fig-height: 4
+
+curva6 <- lm(oxigeno ~ poly(temperatura, 5), escarabajo)
+d <- data.frame(temperatura = seq(6, 34, 0.1))
+d <- rbind(cbind(d, y = predict(ajuste, d), modelo = "Recta (2 parámetros)"), cbind(d, y = predict(curva6, d), modelo = "Curva (6 parámetros)"))
+d$modelo <- factor(d$modelo, unique(d$modelo))
+ggplot(d, aes(temperatura, y)) + annotate("rect", xmin = 29, xmax = 34, ymin = -Inf, ymax = Inf, fill = "#eeeeee") +
+  geom_line(aes(colour = modelo, linetype = modelo), linewidth = 1.1) +
+  geom_point(aes(y = oxigeno), escarabajo, size = 2.8, colour = "#222222") +
+  scale_colour_manual(values = c(azul, naranja)) + scale_linetype_manual(values = c("solid", "42")) +
+  labs(x = "Temperatura (°C)", y = "Consumo de oxígeno", colour = NULL, linetype = NULL) + theme(legend.key.width = unit(1.2, "cm"))
+```
+
+A este problema se le denomina **sobreajuste**. Al agregar parámetros el ajuste siempre mejora, pero llega un momento en que el modelo describe el ruido de esos datos en particular y no el proceso que nos interesa.
+
+La mejor manera de evaluar un modelo es comparar sus predicciones con datos que no se utilizaron para ajustarlo. Cuando esto no es posible se pueden utilizar medidas como el criterio de información de Akaike ($AIC$),
+
+$$
+AIC=2k-2\ln(L)
+$$
+
+donde $k$ es el número de parámetros y $L$ es la verosimilitud máxima. El mejor modelo es el que tiene el menor valor, es decir, el que se ajusta bien a los datos con pocos parámetros [@BurnhamAnderson2002]. En el ejemplo de las lagartijas el $AIC$ es de 28.3 si suponemos que todas las islas son iguales y de 18.2 si tenemos en cuenta la razón entre perímetro y área. El segundo modelo es mejor, a pesar de tener un parámetro más. Volvemos así a la idea con la que comenzamos este capítulo: un modelo debe ser tan simple como sea posible, pero no más simple.
+
+## Los modelos de este libro
+
+En los próximos capítulos utilizaremos estas ideas para estudiar las poblaciones. Comenzaremos con las tablas de vida, que resumen la sobrevivencia y la reproducción de los individuos, y con modelos de una sola población, primero sin estructura de edades y después con ella. Más adelante veremos modelos con dos especies que compiten, que se consumen o que se benefician mutuamente, y modelos de enfermedades, donde los individuos se clasifican de acuerdo con su estado de salud. Por último consideraremos muchas poblaciones conectadas entre sí.
+
+La mayoría de estos modelos son mecanísticos, determinísticos y muy sencillos. Al estudiar cada uno de ellos es conveniente hacerse siempre las mismas preguntas. ¿Cuáles son las variables y cuáles los parámetros? ¿Qué se está suponiendo? ¿Qué predice el modelo, y qué datos necesitaríamos para saber si está equivocado?
