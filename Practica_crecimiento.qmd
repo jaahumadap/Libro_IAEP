@@ -1,0 +1,310 @@
+---
+code-fold: false
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Práctica 2: crecimiento de una población {.unnumbered}
+
+```{r}
+#| label: prep-crecimiento
+#| include: false
+
+library(ggplot2)
+set.seed(1)
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          legend.position  = "top")
+)
+```
+
+En esta práctica vamos a simular el crecimiento exponencial y logístico de una población, y a estudiar cómo afectan los parámetros el comportamiento de los modelos. Utilizaremos las dos primeras simulaciones del [capítulo 4](Modelos1pob.qmd) y algunos programas muy cortos en R, que permiten ver qué está haciendo el computador en cada paso.
+
+## Antes de comenzar
+
+Se necesitan R y RStudio, y el paquete *ggplot2* para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo `install.packages("ggplot2")` en la consola. El código de la práctica se encuentra en el archivo [crecimiento.R](practicas/crecimiento.R){download="crecimiento.R"}. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.
+
+En algunas líneas del archivo hay un espacio marcado con `___`. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.
+
+## Ejercicio 1: crecimiento exponencial
+
+### El modelo discreto
+
+Comencemos con el modelo discreto, donde la población se multiplica por $\lambda$ en cada generación:
+
+$$
+N_{t+1} = \lambda N_t
+$$
+
+En R se puede calcular con un ciclo `for`, que repite la misma operación para cada generación. Nótese que el primer valor de `N` corresponde a la generación 0, y por eso la generación $t$ se encuentra en la posición $t+1$.
+
+```{r}
+#| label: crecimiento-blanco1
+#| eval: false
+
+library(ggplot2)
+
+discreto <- function(lambda, N0 = 150, tmax = 30) {
+  N <- numeric(tmax + 1)
+  N[1] <- N0
+  for (i in 1:tmax) {
+    N[i + 1] <- ___
+  }
+  data.frame(t = 0:tmax, N, lambda)
+}
+discreto(1.2)
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: crecimiento-discreto
+
+library(ggplot2)
+
+discreto <- function(lambda, N0 = 150, tmax = 30) {
+  N <- numeric(tmax + 1)
+  N[1] <- N0
+  for (i in 1:tmax) {
+    N[i + 1] <- lambda * N[i]
+  }
+  data.frame(t = 0:tmax, N, lambda)
+}
+tail(discreto(1.2))
+```
+:::
+
+```{r}
+#| label: fig-crecimiento-discreto
+#| fig-cap: "Crecimiento exponencial discreto con ocho valores de $\\lambda$. El eje vertical está en escala logarítmica."
+#| fig-width: 6.8
+#| fig-height: 4.2
+
+valores <- c(2.3, 2, 1.4, 1.2, 1, 0.9, 0.5, 0.1)
+d <- do.call(rbind, lapply(valores, discreto))
+d$lambda <- factor(d$lambda, levels = valores)
+
+ggplot(d, aes(t, N, colour = lambda)) +
+  geom_hline(yintercept = 1, linetype = "22", colour = "#666666") +
+  geom_line(linewidth = 0.8) +
+  scale_y_log10(limits = c(0.01, NA), oob = scales::oob_keep) +
+  coord_cartesian(ylim = c(0.01, 1e13)) +
+  scale_colour_viridis_d(end = 0.85) +
+  labs(x = "Generación", y = "N (escala log)",
+       colour = expression(lambda)) +
+  theme(legend.position = "right")
+```
+
+**Pregunta 1.** ¿Cuál es el tamaño de la población después de 20 generaciones si $\lambda=1.2$? ¿Cuáles son las unidades de $\lambda$?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Hay 5751 individuos, que es lo mismo que $150\times1.2^{20}$. $\lambda$ no tiene unidades, pues es el cociente entre el número de individuos de dos generaciones seguidas. Sin embargo, su valor depende de cuánto dura una generación.
+:::
+
+**Pregunta 2.** Presencie con tristeza la extinción de la población, cada vez más rápida a medida que $\lambda$ se acerca a 0. Calcule en qué generación queda menos de un individuo cuando $\lambda$ es igual a 0.9, 0.5 y 0.1. ¿Qué tendencia muestran estos datos?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: crecimiento-extincion
+
+for (lambda in c(0.9, 0.5, 0.1)) {
+  d <- discreto(lambda, tmax = 100)
+  print(c(lambda = lambda, generacion = min(d$t[d$N < 1])))
+}
+```
+
+El tiempo de extinción no disminuye en línea recta. De $\lambda^t N_0=1$ se puede despejar $t=-\ln(N_0)/\ln(\lambda)$, que se vuelve infinito cuando $\lambda$ se acerca a 1.
+:::
+
+### El modelo continuo
+
+En el modelo continuo $dN/dt=rN$ y el tamaño de la población es $N_t=N_0e^{rt}$. Hay cuatro maneras diferentes de mirar este modelo, y vale la pena colocarlas juntas:
+
+```{r}
+#| label: fig-crecimiento-continuo
+#| fig-cap: "Cuatro maneras de ver el crecimiento exponencial continuo."
+#| fig-width: 7
+#| fig-height: 5
+
+r <- 0.2
+t <- seq(0, 20, by = 0.1)
+N <- 10 * exp(r * t)
+
+cuatro <- rbind(
+  data.frame(x = t, y = N,         g = "(a) N contra t"),
+  data.frame(x = t, y = log(N),    g = "(b) ln(N) contra t"),
+  data.frame(x = N, y = r * N,     g = "(c) dN/dt contra N"),
+  data.frame(x = N, y = r * N / N, g = "(d) (dN/dt)/N contra N"))
+
+ggplot(cuatro, aes(x, y)) +
+  geom_line(colour = "#257de0", linewidth = 0.9) +
+  facet_wrap(~g, scales = "free") +
+  labs(x = NULL, y = NULL)
+```
+
+**Pregunta 3.** ¿Cuál es la pendiente de las gráficas (b) y (c)? ¿Cuál es el significado biológico de $(dN/dt)/N$ y qué está diciendo la gráfica (d)?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+En las dos la pendiente es $r$. $(dN/dt)/N$ es la contribución de cada individuo al crecimiento de la población, es decir, la natalidad menos la mortalidad por individuo. La gráfica (d) dice que esta contribución es siempre la misma, sin importar cuántos individuos hay. Por eso se dice que el crecimiento exponencial es denso-independiente.
+:::
+
+**Pregunta 4.** Cambie el valor de $r$ a 0.5, 0.8 y 1.0, y después a 0, -0.01, -0.1, -0.5 y -1.0. ¿Qué cambia en cada una de las cuatro gráficas?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Cuando $r$ es positiva la población crece cada vez más rápido y las rectas (b) y (c) son más empinadas. Cuando $r=0$ la población no cambia: (a) y (b) son horizontales, y en (c) y (d) todos los puntos caen en el mismo sitio. Cuando $r$ es negativa la población disminuye hacia cero, $\ln(N)$ baja en línea recta y tanto $dN/dt$ como $(dN/dt)/N$ son negativas.
+:::
+
+## Ejercicio 2: crecimiento logístico
+
+### El modelo continuo
+
+En la siguiente simulación se comparan los dos modelos. La gráfica de la derecha es la misma gráfica (d) del ejercicio anterior.
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="sim" id="sim-crecimiento"></div>
+```
+:::
+
+**Pregunta 5.** ¿Cómo difiere el modelo logístico del exponencial en la gráfica de la derecha? Experimente con varios valores de $r$ y de $K$. ¿Cuál de los dos parámetros cambia el tamaño final de la población? ¿Qué pasa si la población comienza por encima de $K$?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+En el modelo exponencial la contribución de cada individuo es constante, mientras que en el logístico disminuye en línea recta a medida que aumenta $N$ y es igual a cero en $K$. El tamaño final depende solamente de $K$. El valor de $r$ determina qué tan rápido se llega. Si la población comienza por encima de $K$ su crecimiento es negativo y disminuye hasta llegar a $K$.
+:::
+
+### El modelo con retraso de tiempo
+
+Supongamos ahora que la población responde a la densidad que había hace $\tau$ unidades de tiempo (@eq-retraso). Esta ecuación no se puede resolver con lápiz y papel, pero el computador la puede aproximar avanzando en pasos muy cortos de tiempo:
+
+```{r}
+#| label: crecimiento-retraso
+
+retraso <- function(r, tau = 2, K = 100, N0 = 10, tmax = 60) {
+  # duración de cada paso
+  dt <- 0.01
+  # número de pasos que dura el retraso
+  k <- tau / dt
+  N <- numeric(tmax / dt + 1)
+  N[1] <- N0
+  for (i in 1:(tmax / dt)) {
+    antes <- if (i > k) N[i - k] else N0
+    N[i + 1] <- N[i] + dt * r * N[i] * (1 - antes / K)
+  }
+  data.frame(t = seq(0, tmax, by = dt), N, r = paste("r =", r))
+}
+```
+
+```{r}
+#| label: fig-crecimiento-retraso
+#| fig-cap: "Crecimiento logístico con un retraso de $\\tau=2$ unidades de tiempo y $K=100$ (línea punteada)."
+#| fig-width: 7.2
+#| fig-height: 5.4
+
+valores <- c(0.15, 0.25, 0.35, 0.5, 0.75, 0.9)
+d <- do.call(rbind, lapply(valores, retraso))
+
+ggplot(d, aes(t, N)) +
+  geom_hline(yintercept = 100, linetype = "22", colour = "#666666") +
+  geom_line(colour = "#257de0", linewidth = 0.8) +
+  facet_wrap(~r) +
+  labs(x = "Tiempo", y = "N")
+```
+
+**Pregunta 6.** ¿Qué sucede con la dinámica de la población al aumentar $r$? Calcule $r\tau$ en cada caso y compare sus resultados con los límites que se dan en el [capítulo 4](Modelos1pob.qmd). ¿Qué sucede con $r=0.5$ si el retraso es de 4 unidades en vez de 2?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Con $r=0.15$ ($r\tau=0.3$) la población llega a $K$ suavemente. A partir de $r\tau=0.368$, es decir, de $r=0.184$, la población se pasa de $K$ y oscila cada vez menos hasta que se estabiliza. Con $r=0.25$ la oscilación apenas se nota, y con $r=0.75$ demora mucho en desaparecer. Después de $r\tau=1.57$ ($r=0.785$) los ciclos ya no se apagan, como sucede con $r=0.9$. Con $r=0.5$ y $\tau=4$ tenemos que $r\tau=2$ y hay ciclos permanentes. Lo que importa es el producto de los dos, y no el valor de cada uno.
+:::
+
+### El modelo discreto
+
+La versión discreta de la ecuación logística (@eq-logdisc) también tiene un retraso, pues cada generación responde a la densidad de la anterior. La siguiente simulación muestra dos poblaciones que solamente se diferencian en su valor inicial. Cambie los valores de $r$ a 0.5, 1.0, 1.5, 1.9, 2.1, 2.3, 2.5, 2.7 y 3.0.
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="sim" id="sim-caos"></div>
+```
+:::
+
+**Pregunta 7.** ¿Qué pasa con el comportamiento dinámico de este modelo? Al salir de su estupor, explore los cambios que suceden entre $r=2.4$ y $r=2.6$, y después entre $r=2.8$ y $r=2.85$.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Hasta $r=1$ la población llega a $K$ sin pasarse, y entre 1 y 2 oscila cada vez menos hasta que se estabiliza. Después de $r=2$ alterna entre dos valores, de 2.45 en adelante entre cuatro, después entre ocho, y así sucesivamente hasta que aparece el caos en $r=2.57$. Alrededor de $r=2.83$ el caos desaparece por un momento y la población repite un ciclo de tres valores.
+:::
+
+Coloque ahora $r=2.75$ y cambie el valor inicial de la población a 5, 6, 7 y 10 individuos. Para ver los cuatro casos al mismo tiempo lo haremos en R:
+
+```{r}
+#| label: crecimiento-blanco2
+#| eval: false
+
+logistico <- function(N0, r = 2.75, K = 100, tmax = 30) {
+  N <- numeric(tmax + 1)
+  N[1] <- N0
+  for (i in 1:tmax) {
+    N[i + 1] <- ___
+  }
+  data.frame(t = 0:tmax, N, N0 = factor(N0))
+}
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: crecimiento-logistico
+
+logistico <- function(N0, r = 2.75, K = 100, tmax = 30) {
+  N <- numeric(tmax + 1)
+  N[1] <- N0
+  for (i in 1:tmax) {
+    N[i + 1] <- N[i] + r * N[i] * (1 - N[i] / K)
+  }
+  data.frame(t = 0:tmax, N, N0 = factor(N0))
+}
+```
+:::
+
+```{r}
+#| label: fig-crecimiento-caos
+#| fig-cap: "Cuatro poblaciones con $r=2.75$ que comienzan con 5, 6, 7 y 10 individuos."
+#| fig-width: 7.2
+#| fig-height: 4.8
+
+d <- do.call(rbind, lapply(c(5, 6, 7, 10), logistico))
+
+ggplot(d, aes(t, N)) +
+  geom_line(colour = "#257de0", linewidth = 0.6) +
+  geom_point(colour = "#257de0", size = 1.2) +
+  facet_wrap(~N0, labeller = label_bquote(N[0] == .(as.character(N0)))) +
+  labs(x = "Tiempo", y = "N")
+```
+
+**Pregunta 8.** No, el computador no se dañó. ¿Ante qué tipo de proceso estamos? Si estas fueran poblaciones naturales y usted pudiera contar los individuos con un error de uno o dos, ¿podría predecir el tamaño de la población dentro de 30 años?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Es un proceso caótico. No hay nada de azar en el programa, y si se ejecuta otra vez con el mismo valor inicial da exactamente el mismo resultado. Sin embargo, una diferencia de un solo individuo al comienzo cambia por completo lo que sucede unas generaciones más tarde. Con un error de uno o dos individuos se podría predecir la población de los primeros años, pero no la de 30 años después.
+:::

@@ -737,6 +737,10 @@ b.  5 minutos, con una ganancia de $59/15=3.9$ kcal por minuto.
 c.  Sí. Entre más alejados se encuentran los parches, más tiempo conviene quedarse en cada uno.
 :::
 
+## Práctica {.unnumbered}
+
+En la [Práctica 5](Practica_frijoles.qmd) usted es el depredador, y mide su propia respuesta funcional con frijoles y lentejas.
+
 ::: {.content-visible when-format="html"}
 ## Referencias {.unnumbered}
 :::

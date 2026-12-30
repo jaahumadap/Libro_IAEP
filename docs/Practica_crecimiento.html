@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Práctica 2: crecimiento de una población – Introducción a la Ecología de Poblaciones</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./Practica_pinzones.html" rel="next">
+<link href="./Practica_cementerio.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Practica_cementerio.html">Prácticas</a></li><li class="breadcrumb-item"><a href="./Practica_crecimiento.html">Práctica 2: crecimiento de una población</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./great_horned_owl.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./great_horned_owl.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introducción a la Ecología de Poblaciones</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/jaahumadap/Libro_IAEP" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bienvenidos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Introduccion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos en Ecología</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Ind_Pob_Dist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Individuos, Poblaciones, Ciclos de Vida y Distribución</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Modelos1pob.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos demográficos de una sola población</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Poblacion_est_edades.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modelos con estructura de edad</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Modelos2pob.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacciones entre especies: competencia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Depredacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Depredación y forrajeo</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Parasitos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Parásitos y epidemias</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Redes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Mutualismo y redes de interacciones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Metapoblaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Metapoblaciones y biogeografía de islas</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Prácticas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Practica_cementerio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 1: demografía de <em>Homo sapiens</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Practica_crecimiento.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Práctica 2: crecimiento de una población</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Practica_pinzones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 3: los pinzones de Galápagos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Practica_competencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 4: la competencia entre dos especies</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Practica_frijoles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 5: un depredador de frijoles y lentejas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apéndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Apendice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Algunas herramientas analíticas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#antes-de-comenzar" id="toc-antes-de-comenzar" class="nav-link active" data-scroll-target="#antes-de-comenzar">Antes de comenzar</a></li>
+  <li><a href="#ejercicio-1-crecimiento-exponencial" id="toc-ejercicio-1-crecimiento-exponencial" class="nav-link" data-scroll-target="#ejercicio-1-crecimiento-exponencial">Ejercicio 1: crecimiento exponencial</a>
+  <ul class="collapse">
+  <li><a href="#el-modelo-discreto" id="toc-el-modelo-discreto" class="nav-link" data-scroll-target="#el-modelo-discreto">El modelo discreto</a></li>
+  <li><a href="#el-modelo-continuo" id="toc-el-modelo-continuo" class="nav-link" data-scroll-target="#el-modelo-continuo">El modelo continuo</a></li>
+  </ul></li>
+  <li><a href="#ejercicio-2-crecimiento-logístico" id="toc-ejercicio-2-crecimiento-logístico" class="nav-link" data-scroll-target="#ejercicio-2-crecimiento-logístico">Ejercicio 2: crecimiento logístico</a>
+  <ul class="collapse">
+  <li><a href="#el-modelo-continuo-1" id="toc-el-modelo-continuo-1" class="nav-link" data-scroll-target="#el-modelo-continuo-1">El modelo continuo</a></li>
+  <li><a href="#el-modelo-con-retraso-de-tiempo" id="toc-el-modelo-con-retraso-de-tiempo" class="nav-link" data-scroll-target="#el-modelo-con-retraso-de-tiempo">El modelo con retraso de tiempo</a></li>
+  <li><a href="#el-modelo-discreto-1" id="toc-el-modelo-discreto-1" class="nav-link" data-scroll-target="#el-modelo-discreto-1">El modelo discreto</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Practica_cementerio.html">Prácticas</a></li><li class="breadcrumb-item"><a href="./Practica_crecimiento.html">Práctica 2: crecimiento de una población</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Práctica 2: crecimiento de una población</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En esta práctica vamos a simular el crecimiento exponencial y logístico de una población, y a estudiar cómo afectan los parámetros el comportamiento de los modelos. Utilizaremos las dos primeras simulaciones del <a href="./Modelos1pob.html">capítulo 4</a> y algunos programas muy cortos en R, que permiten ver qué está haciendo el computador en cada paso.</p>
+<section id="antes-de-comenzar" class="level2">
+<h2 class="anchored" data-anchor-id="antes-de-comenzar">Antes de comenzar</h2>
+<p>Se necesitan R y RStudio, y el paquete <em>ggplot2</em> para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo <code>install.packages("ggplot2")</code> en la consola. El código de la práctica se encuentra en el archivo <a href="practicas/crecimiento.R" download="crecimiento.R">crecimiento.R</a>. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.</p>
+<p>En algunas líneas del archivo hay un espacio marcado con <code>___</code>. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.</p>
+</section>
+<section id="ejercicio-1-crecimiento-exponencial" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicio-1-crecimiento-exponencial">Ejercicio 1: crecimiento exponencial</h2>
+<section id="el-modelo-discreto" class="level3">
+<h3 class="anchored" data-anchor-id="el-modelo-discreto">El modelo discreto</h3>
+<p>Comencemos con el modelo discreto, donde la población se multiplica por <span class="math inline">\(\lambda\)</span> en cada generación:</p>
+<p><span class="math display">\[
+N_{t+1} = \lambda N_t
+\]</span></p>
+<p>En R se puede calcular con un ciclo <code>for</code>, que repite la misma operación para cada generación. Nótese que el primer valor de <code>N</code> corresponde a la generación 0, y por eso la generación <span class="math inline">\(t\)</span> se encuentra en la posición <span class="math inline">\(t+1\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>discreto <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda, <span class="at">N0 =</span> <span class="dv">150</span>, <span class="at">tmax =</span> <span class="dv">30</span>) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  N <span class="ot">&lt;-</span> <span class="fu">numeric</span>(tmax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  N[<span class="dv">1</span>] <span class="ot">&lt;-</span> N0</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>tmax) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    N[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> ___</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span><span class="sc">:</span>tmax, N, lambda)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">discreto</span>(<span class="fl">1.2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>discreto <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda, <span class="at">N0 =</span> <span class="dv">150</span>, <span class="at">tmax =</span> <span class="dv">30</span>) {</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  N <span class="ot">&lt;-</span> <span class="fu">numeric</span>(tmax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  N[<span class="dv">1</span>] <span class="ot">&lt;-</span> N0</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>tmax) {</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    N[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> lambda <span class="sc">*</span> N[i]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span><span class="sc">:</span>tmax, N, lambda)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(<span class="fu">discreto</span>(<span class="fl">1.2</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    t        N lambda
+26 25 14309.43    1.2
+27 26 17171.32    1.2
+28 27 20605.58    1.2
+29 28 24726.70    1.2
+30 29 29672.04    1.2
+31 30 35606.45    1.2</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>valores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2.3</span>, <span class="dv">2</span>, <span class="fl">1.4</span>, <span class="fl">1.2</span>, <span class="dv">1</span>, <span class="fl">0.9</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(valores, discreto))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>lambda <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>lambda, <span class="at">levels =</span> valores)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(t, N, <span class="at">colour =</span> lambda)) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> <span class="st">"#666666"</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="cn">NA</span>), <span class="at">oob =</span> scales<span class="sc">::</span>oob_keep) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="fl">1e13</span>)) <span class="sc">+</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_viridis_d</span>(<span class="at">end =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Generación"</span>, <span class="at">y =</span> <span class="st">"N (escala log)"</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">colour =</span> <span class="fu">expression</span>(lambda)) <span class="sc">+</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"right"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-crecimiento-discreto" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-crecimiento-discreto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Practica_crecimiento_files/figure-html/fig-crecimiento-discreto-1.png" class="img-fluid figure-img" width="652">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-crecimiento-discreto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Crecimiento exponencial discreto con ocho valores de <span class="math inline">\(\lambda\)</span>. El eje vertical está en escala logarítmica.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Pregunta 1.</strong> ¿Cuál es el tamaño de la población después de 20 generaciones si <span class="math inline">\(\lambda=1.2\)</span>? ¿Cuáles son las unidades de <span class="math inline">\(\lambda\)</span>?</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Hay 5751 individuos, que es lo mismo que <span class="math inline">\(150\times1.2^{20}\)</span>. <span class="math inline">\(\lambda\)</span> no tiene unidades, pues es el cociente entre el número de individuos de dos generaciones seguidas. Sin embargo, su valor depende de cuánto dura una generación.</p>
+</div>
+</div>
+</div>
+<p><strong>Pregunta 2.</strong> Presencie con tristeza la extinción de la población, cada vez más rápida a medida que <span class="math inline">\(\lambda\)</span> se acerca a 0. Calcule en qué generación queda menos de un individuo cuando <span class="math inline">\(\lambda\)</span> es igual a 0.9, 0.5 y 0.1. ¿Qué tendencia muestran estos datos?</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (lambda <span class="cf">in</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>)) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">discreto</span>(lambda, <span class="at">tmax =</span> <span class="dv">100</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">c</span>(<span class="at">lambda =</span> lambda, <span class="at">generacion =</span> <span class="fu">min</span>(d<span class="sc">$</span>t[d<span class="sc">$</span>N <span class="sc">&lt;</span> <span class="dv">1</span>])))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lambda generacion 
+       0.9       48.0 
+    lambda generacion 
+       0.5        8.0 
+    lambda generacion 
+       0.1        3.0 </code></pre>
+</div>
+</div>
+<p>El tiempo de extinción no disminuye en línea recta. De <span class="math inline">\(\lambda^t N_0=1\)</span> se puede despejar <span class="math inline">\(t=-\ln(N_0)/\ln(\lambda)\)</span>, que se vuelve infinito cuando <span class="math inline">\(\lambda\)</span> se acerca a 1.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="el-modelo-continuo" class="level3">
+<h3 class="anchored" data-anchor-id="el-modelo-continuo">El modelo continuo</h3>
+<p>En el modelo continuo <span class="math inline">\(dN/dt=rN\)</span> y el tamaño de la población es <span class="math inline">\(N_t=N_0e^{rt}\)</span>. Hay cuatro maneras diferentes de mirar este modelo, y vale la pena colocarlas juntas:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">20</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> <span class="fu">exp</span>(r <span class="sc">*</span> t)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>cuatro <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">x =</span> t, <span class="at">y =</span> N,         <span class="at">g =</span> <span class="st">"(a) N contra t"</span>),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">x =</span> t, <span class="at">y =</span> <span class="fu">log</span>(N),    <span class="at">g =</span> <span class="st">"(b) ln(N) contra t"</span>),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">x =</span> N, <span class="at">y =</span> r <span class="sc">*</span> N,     <span class="at">g =</span> <span class="st">"(c) dN/dt contra N"</span>),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">x =</span> N, <span class="at">y =</span> r <span class="sc">*</span> N <span class="sc">/</span> N, <span class="at">g =</span> <span class="st">"(d) (dN/dt)/N contra N"</span>))</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cuatro, <span class="fu">aes</span>(x, y)) <span class="sc">+</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#257de0"</span>, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>g, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-crecimiento-continuo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-crecimiento-continuo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Practica_crecimiento_files/figure-html/fig-crecimiento-continuo-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-crecimiento-continuo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Cuatro maneras de ver el crecimiento exponencial continuo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Pregunta 3.</strong> ¿Cuál es la pendiente de las gráficas (b) y (c)? ¿Cuál es el significado biológico de <span class="math inline">\((dN/dt)/N\)</span> y qué está diciendo la gráfica (d)?</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>En las dos la pendiente es <span class="math inline">\(r\)</span>. <span class="math inline">\((dN/dt)/N\)</span> es la contribución de cada individuo al crecimiento de la población, es decir, la natalidad menos la mortalidad por individuo. La gráfica (d) dice que esta contribución es siempre la misma, sin importar cuántos individuos hay. Por eso se dice que el crecimiento exponencial es denso-independiente.</p>
+</div>
+</div>
+</div>
+<p><strong>Pregunta 4.</strong> Cambie el valor de <span class="math inline">\(r\)</span> a 0.5, 0.8 y 1.0, y después a 0, -0.01, -0.1, -0.5 y -1.0. ¿Qué cambia en cada una de las cuatro gráficas?</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Cuando <span class="math inline">\(r\)</span> es positiva la población crece cada vez más rápido y las rectas (b) y (c) son más empinadas. Cuando <span class="math inline">\(r=0\)</span> la población no cambia: (a) y (b) son horizontales, y en (c) y (d) todos los puntos caen en el mismo sitio. Cuando <span class="math inline">\(r\)</span> es negativa la población disminuye hacia cero, <span class="math inline">\(\ln(N)\)</span> baja en línea recta y tanto <span class="math inline">\(dN/dt\)</span> como <span class="math inline">\((dN/dt)/N\)</span> son negativas.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ejercicio-2-crecimiento-logístico" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicio-2-crecimiento-logístico">Ejercicio 2: crecimiento logístico</h2>
+<section id="el-modelo-continuo-1" class="level3">
+<h3 class="anchored" data-anchor-id="el-modelo-continuo-1">El modelo continuo</h3>
+<p>En la siguiente simulación se comparan los dos modelos. La gráfica de la derecha es la misma gráfica (d) del ejercicio anterior.</p>
+<div class="sim" id="sim-crecimiento"></div>
+<p><strong>Pregunta 5.</strong> ¿Cómo difiere el modelo logístico del exponencial en la gráfica de la derecha? Experimente con varios valores de <span class="math inline">\(r\)</span> y de <span class="math inline">\(K\)</span>. ¿Cuál de los dos parámetros cambia el tamaño final de la población? ¿Qué pasa si la población comienza por encima de <span class="math inline">\(K\)</span>?</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>En el modelo exponencial la contribución de cada individuo es constante, mientras que en el logístico disminuye en línea recta a medida que aumenta <span class="math inline">\(N\)</span> y es igual a cero en <span class="math inline">\(K\)</span>. El tamaño final depende solamente de <span class="math inline">\(K\)</span>. El valor de <span class="math inline">\(r\)</span> determina qué tan rápido se llega. Si la población comienza por encima de <span class="math inline">\(K\)</span> su crecimiento es negativo y disminuye hasta llegar a <span class="math inline">\(K\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="el-modelo-con-retraso-de-tiempo" class="level3">
+<h3 class="anchored" data-anchor-id="el-modelo-con-retraso-de-tiempo">El modelo con retraso de tiempo</h3>
+<p>Supongamos ahora que la población responde a la densidad que había hace <span class="math inline">\(\tau\)</span> unidades de tiempo (<a href="Modelos1pob.html#eq-retraso" class="quarto-xref">Ecuación&nbsp;<span>4.11</span></a>). Esta ecuación no se puede resolver con lápiz y papel, pero el computador la puede aproximar avanzando en pasos muy cortos de tiempo:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>retraso <span class="ot">&lt;-</span> <span class="cf">function</span>(r, <span class="at">tau =</span> <span class="dv">2</span>, <span class="at">K =</span> <span class="dv">100</span>, <span class="at">N0 =</span> <span class="dv">10</span>, <span class="at">tmax =</span> <span class="dv">60</span>) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># duración de cada paso</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  dt <span class="ot">&lt;-</span> <span class="fl">0.01</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># número de pasos que dura el retraso</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> tau <span class="sc">/</span> dt</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  N <span class="ot">&lt;-</span> <span class="fu">numeric</span>(tmax <span class="sc">/</span> dt <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  N[<span class="dv">1</span>] <span class="ot">&lt;-</span> N0</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(tmax <span class="sc">/</span> dt)) {</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    antes <span class="ot">&lt;-</span> <span class="cf">if</span> (i <span class="sc">&gt;</span> k) N[i <span class="sc">-</span> k] <span class="cf">else</span> N0</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    N[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> N[i] <span class="sc">+</span> dt <span class="sc">*</span> r <span class="sc">*</span> N[i] <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> antes <span class="sc">/</span> K)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="fu">seq</span>(<span class="dv">0</span>, tmax, <span class="at">by =</span> dt), N, <span class="at">r =</span> <span class="fu">paste</span>(<span class="st">"r ="</span>, r))</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>valores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.35</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(valores, retraso))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(t, N)) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">100</span>, <span class="at">linetype =</span> <span class="st">"22"</span>, <span class="at">colour =</span> <span class="st">"#666666"</span>) <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#257de0"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>r) <span class="sc">+</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"N"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-crecimiento-retraso" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-crecimiento-retraso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Practica_crecimiento_files/figure-html/fig-crecimiento-retraso-1.png" class="img-fluid figure-img" width="691">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-crecimiento-retraso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Crecimiento logístico con un retraso de <span class="math inline">\(\tau=2\)</span> unidades de tiempo y <span class="math inline">\(K=100\)</span> (línea punteada).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Pregunta 6.</strong> ¿Qué sucede con la dinámica de la población al aumentar <span class="math inline">\(r\)</span>? Calcule <span class="math inline">\(r\tau\)</span> en cada caso y compare sus resultados con los límites que se dan en el <a href="./Modelos1pob.html">capítulo 4</a>. ¿Qué sucede con <span class="math inline">\(r=0.5\)</span> si el retraso es de 4 unidades en vez de 2?</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con <span class="math inline">\(r=0.15\)</span> (<span class="math inline">\(r\tau=0.3\)</span>) la población llega a <span class="math inline">\(K\)</span> suavemente. A partir de <span class="math inline">\(r\tau=0.368\)</span>, es decir, de <span class="math inline">\(r=0.184\)</span>, la población se pasa de <span class="math inline">\(K\)</span> y oscila cada vez menos hasta que se estabiliza. Con <span class="math inline">\(r=0.25\)</span> la oscilación apenas se nota, y con <span class="math inline">\(r=0.75\)</span> demora mucho en desaparecer. Después de <span class="math inline">\(r\tau=1.57\)</span> (<span class="math inline">\(r=0.785\)</span>) los ciclos ya no se apagan, como sucede con <span class="math inline">\(r=0.9\)</span>. Con <span class="math inline">\(r=0.5\)</span> y <span class="math inline">\(\tau=4\)</span> tenemos que <span class="math inline">\(r\tau=2\)</span> y hay ciclos permanentes. Lo que importa es el producto de los dos, y no el valor de cada uno.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="el-modelo-discreto-1" class="level3">
+<h3 class="anchored" data-anchor-id="el-modelo-discreto-1">El modelo discreto</h3>
+<p>La versión discreta de la ecuación logística (<a href="Modelos1pob.html#eq-logdisc" class="quarto-xref">Ecuación&nbsp;<span>4.17</span></a>) también tiene un retraso, pues cada generación responde a la densidad de la anterior. La siguiente simulación muestra dos poblaciones que solamente se diferencian en su valor inicial. Cambie los valores de <span class="math inline">\(r\)</span> a 0.5, 1.0, 1.5, 1.9, 2.1, 2.3, 2.5, 2.7 y 3.0.</p>
+<div class="sim" id="sim-caos"></div>
+<p><strong>Pregunta 7.</strong> ¿Qué pasa con el comportamiento dinámico de este modelo? Al salir de su estupor, explore los cambios que suceden entre <span class="math inline">\(r=2.4\)</span> y <span class="math inline">\(r=2.6\)</span>, y después entre <span class="math inline">\(r=2.8\)</span> y <span class="math inline">\(r=2.85\)</span>.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Hasta <span class="math inline">\(r=1\)</span> la población llega a <span class="math inline">\(K\)</span> sin pasarse, y entre 1 y 2 oscila cada vez menos hasta que se estabiliza. Después de <span class="math inline">\(r=2\)</span> alterna entre dos valores, de 2.45 en adelante entre cuatro, después entre ocho, y así sucesivamente hasta que aparece el caos en <span class="math inline">\(r=2.57\)</span>. Alrededor de <span class="math inline">\(r=2.83\)</span> el caos desaparece por un momento y la población repite un ciclo de tres valores.</p>
+</div>
+</div>
+</div>
+<p>Coloque ahora <span class="math inline">\(r=2.75\)</span> y cambie el valor inicial de la población a 5, 6, 7 y 10 individuos. Para ver los cuatro casos al mismo tiempo lo haremos en R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>logistico <span class="ot">&lt;-</span> <span class="cf">function</span>(N0, <span class="at">r =</span> <span class="fl">2.75</span>, <span class="at">K =</span> <span class="dv">100</span>, <span class="at">tmax =</span> <span class="dv">30</span>) {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  N <span class="ot">&lt;-</span> <span class="fu">numeric</span>(tmax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  N[<span class="dv">1</span>] <span class="ot">&lt;-</span> N0</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>tmax) {</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    N[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> ___</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span><span class="sc">:</span>tmax, N, <span class="at">N0 =</span> <span class="fu">factor</span>(N0))</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>logistico <span class="ot">&lt;-</span> <span class="cf">function</span>(N0, <span class="at">r =</span> <span class="fl">2.75</span>, <span class="at">K =</span> <span class="dv">100</span>, <span class="at">tmax =</span> <span class="dv">30</span>) {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  N <span class="ot">&lt;-</span> <span class="fu">numeric</span>(tmax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  N[<span class="dv">1</span>] <span class="ot">&lt;-</span> N0</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>tmax) {</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    N[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> N[i] <span class="sc">+</span> r <span class="sc">*</span> N[i] <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> N[i] <span class="sc">/</span> K)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">0</span><span class="sc">:</span>tmax, N, <span class="at">N0 =</span> <span class="fu">factor</span>(N0))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">10</span>), logistico))</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(t, N)) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#257de0"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#257de0"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>N0, <span class="at">labeller =</span> <span class="fu">label_bquote</span>(N[<span class="dv">0</span>] <span class="sc">==</span> .(<span class="fu">as.character</span>(N0)))) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"N"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-crecimiento-caos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-crecimiento-caos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Practica_crecimiento_files/figure-html/fig-crecimiento-caos-1.png" class="img-fluid figure-img" width="691">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-crecimiento-caos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Cuatro poblaciones con <span class="math inline">\(r=2.75\)</span> que comienzan con 5, 6, 7 y 10 individuos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Pregunta 8.</strong> No, el computador no se dañó. ¿Ante qué tipo de proceso estamos? Si estas fueran poblaciones naturales y usted pudiera contar los individuos con un error de uno o dos, ¿podría predecir el tamaño de la población dentro de 30 años?</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuesta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Es un proceso caótico. No hay nada de azar en el programa, y si se ejecuta otra vez con el mismo valor inicial da exactamente el mismo resultado. Sin embargo, una diferencia de un solo individuo al comienzo cambia por completo lo que sucede unas generaciones más tarde. Con un error de uno o dos individuos se podría predecir la población de los primeros años, pero no la de 30 años después.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<!-- Simulaciones de los capítulos 2 a 10, del apéndice A y de las prácticas. No dependen de ninguna librería externa. -->
+<style>
+.quarto-float-tbl > div { overflow-x: auto; }
+.csl-entry a { overflow-wrap: anywhere; }
+.math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.sim{--azul:#257de0;--naranja:#f47230;--gris:#666;--linea:#999;--rejilla:#ececec;--fondo:#fff;--tinta:#222;
+  background:var(--fondo);color:var(--tinta);border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0 4px;font-size:15px}
+.sim .controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin-bottom:12px}
+.sim label{display:block;font-weight:600}
+.sim label output{float:right;font-weight:400;font-variant-numeric:tabular-nums}
+.sim input[type=range]{width:100%;height:28px;accent-color:var(--azul)}
+.sim fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.sim fieldset label{font-weight:400;min-height:32px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.sim .graficas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.sim .graficas{grid-template-columns:minmax(0,1fr)}}
+.sim figure{margin:0;position:relative}
+.sim figcaption{font-weight:600;font-size:14px;margin-bottom:2px;color:var(--tinta)}
+.sim svg{display:block;width:100%;height:260px;overflow:visible}
+.sim svg text{font-size:12px;fill:var(--gris)}
+.sim .leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;min-height:22px;color:var(--gris)}
+.sim .leyenda i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.sim .leyenda i.raya{border-top-style:dashed}
+.sim .resultado{margin:12px 0 0;padding:9px 12px;background:#f3f6fa;border-radius:6px;line-height:1.45}
+.sim .nota{position:absolute;pointer-events:none;background:#fff;border:1px solid #ccc;border-radius:5px;padding:4px 8px;font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:0 1px 5px #0002;z-index:3}
+.sim button{font:inherit;font-size:14px;padding:5px 12px;min-height:34px;border:1px solid #bbb;border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer;margin-top:10px}
+.sim button:hover{background:#f3f6fa}
+.sim table{border-collapse:collapse;margin:0 0 6px;font-variant-numeric:tabular-nums;width:100%;max-width:520px}
+.sim .tabla{overflow-x:auto;margin-bottom:10px}
+.sim th,.sim td{padding:3px 6px;text-align:right;border-bottom:1px solid #e3e3e3}
+.sim th:first-child,.sim td:first-child{text-align:center}
+.sim input[type=number]{font:inherit;width:4.8em;max-width:100%;min-height:34px;padding:2px 5px;text-align:right;border:1px solid #bbb;border-radius:5px;background:#fff;color:var(--tinta)}
+@media(max-width:480px){.sim th,.sim td{padding:3px 2px;font-size:14px}.sim input[type=number]{width:4em}}
+.sim button+button{margin-left:8px}
+</style>
+<script>
+{
+const AZUL='#257de0', NARANJA='#f47230', GRIS='#666', VERDE='#00b894', MORADO='#8e44ad';
+// Siluetas de PhyloPic (dominio público): a es el ancho si el alto es 1
+const ICONOS={"zaino": {"a": 1.677, "d": "M119.4 0.0L116.0 2.6L115.3 2.6L115.9 1.4L114.8 2.7L111.8 3.2L111.4 3.2L113.4 2.4L111.0 3.3L109.5 2.6L105.7 3.7L106.4 2.9L104.4 3.9L97.6 4.8L98.2 4.2L93.3 6.0L88.8 5.2L83.1 6.9L77.2 6.7L78.0 6.2L76.5 6.8L74.0 5.5L68.8 5.9L70.1 5.1L69.8 4.8L67.0 5.6L69.1 4.3L65.8 5.9L65.3 5.8L66.1 5.3L59.4 5.8L55.8 4.5L52.3 4.4L54.3 3.8L51.3 3.8L56.4 1.7L50.5 3.9L50.8 3.4L45.8 4.2L46.6 2.7L45.4 3.9L46.9 1.8L45.1 3.8L44.5 3.6L45.0 3.2L41.5 3.9L41.2 3.5L37.3 5.3L37.5 4.2L36.7 5.6L36.8 4.5L36.2 5.8L35.4 6.2L35.6 5.3L34.8 6.4L35.4 4.8L34.5 6.4L34.0 6.6L34.1 5.9L33.4 6.8L33.7 6.0L33.0 7.2L32.3 6.6L31.7 7.7L31.8 6.5L31.4 7.8L31.3 6.7L31.1 8.1L30.9 8.0L31.0 6.6L30.8 6.1L30.8 8.1L30.3 6.9L30.0 7.9L29.6 7.5L29.6 8.8L28.7 8.9L28.6 8.0L28.4 9.0L28.3 8.0L28.2 9.7L27.4 9.6L27.8 11.1L26.6 12.9L26.0 12.5L26.5 13.0L25.7 13.9L23.2 15.6L22.8 15.0L21.2 17.2L20.2 17.0L20.8 17.4L20.3 18.1L19.6 17.7L20.1 18.1L19.6 18.7L11.1 25.0L8.3 21.1L11.0 25.1L10.1 24.6L10.8 25.2L9.2 26.3L6.8 23.9L6.0 23.3L9.1 26.4L7.0 27.9L6.2 27.8L6.8 28.1L4.5 30.0L0.0 32.2L1.5 31.8L2.6 35.1L4.8 37.7L8.7 37.3L10.5 37.8L10.7 44.0L9.0 46.6L10.7 48.1L22.8 48.6L25.9 49.8L25.8 49.2L29.7 51.3L29.9 50.6L31.8 50.7L31.1 51.3L32.1 50.6L34.3 52.8L35.8 51.9L35.7 53.2L36.7 52.3L39.7 53.4L39.5 54.2L41.4 54.9L40.7 55.4L43.0 55.1L42.7 55.6L43.2 55.3L43.9 55.9L42.9 56.0L44.0 56.1L43.9 56.8L44.7 56.6L44.7 57.2L46.6 56.8L46.2 57.5L47.2 57.0L46.9 57.3L47.9 57.4L46.8 57.7L47.5 57.8L50.0 57.4L49.1 58.6L49.7 58.5L48.6 59.1L50.4 58.2L49.6 59.9L50.3 60.5L50.6 60.1L50.8 61.1L51.1 60.0L51.2 60.5L52.9 58.6L52.7 59.4L53.3 58.8L53.3 59.5L55.3 59.0L56.0 59.2L55.4 59.6L57.4 59.5L56.8 60.1L58.8 59.6L58.7 60.1L60.8 60.3L60.4 61.3L61.0 61.9L60.4 62.1L61.2 62.7L60.2 63.6L61.2 64.2L61.2 69.7L60.2 79.1L55.7 87.9L52.5 91.7L48.9 94.2L51.1 95.5L53.6 96.0L55.8 95.7L59.1 91.7L59.7 91.8L60.1 94.3L62.9 88.4L64.1 83.8L70.3 73.5L71.2 76.5L70.1 84.1L66.8 90.6L66.6 92.5L64.7 93.5L70.2 94.4L73.8 88.2L74.3 91.3L76.2 85.3L76.8 78.4L82.4 61.1L84.5 59.1L86.2 59.6L85.3 59.2L86.5 58.9L88.2 59.9L87.0 59.0L88.7 59.5L89.2 59.1L88.6 58.6L90.4 58.8L89.8 59.1L92.0 60.1L90.4 58.6L91.8 59.0L93.1 60.6L91.8 58.8L93.3 59.1L92.7 59.1L95.9 61.5L94.7 59.3L96.0 59.7L95.6 59.9L97.6 61.5L97.0 60.1L98.0 61.0L97.6 60.3L97.8 59.9L98.5 60.6L99.6 60.3L101.6 62.3L102.2 61.0L104.0 61.7L104.1 60.7L106.1 61.0L105.6 61.5L106.6 61.4L106.7 62.7L106.2 62.6L107.4 63.3L108.4 62.0L108.8 63.0L108.7 62.2L109.8 62.7L110.2 61.6L112.8 62.1L113.0 62.7L114.3 61.6L115.0 62.0L114.9 61.4L115.7 61.9L116.6 61.3L116.6 61.8L117.0 61.8L117.1 61.2L117.2 61.8L118.2 60.1L117.6 61.7L119.0 60.8L118.4 61.7L118.9 61.1L119.3 61.8L121.9 60.2L127.6 66.7L137.8 76.0L139.1 78.0L139.3 79.9L136.9 89.8L132.5 95.5L129.0 97.4L128.6 99.5L129.6 100.0L134.1 99.8L138.4 95.9L140.1 95.3L142.0 92.3L149.7 71.2L152.5 72.7L155.8 73.1L159.8 77.8L162.2 89.7L160.0 92.0L159.7 94.1L156.0 96.5L157.9 97.4L161.7 97.7L165.0 93.3L166.6 92.3L167.7 88.8L165.8 66.6L163.3 64.2L163.9 64.4L161.2 63.0L162.2 63.4L158.8 59.1L157.7 56.4L159.0 56.9L157.6 54.9L157.6 54.0L159.2 55.0L157.5 53.3L158.3 53.6L158.0 52.0L158.6 51.1L159.5 51.5L159.4 50.5L159.9 50.8L159.5 49.6L161.0 50.5L159.8 49.3L159.9 48.5L160.6 49.0L160.1 47.1L161.0 47.9L159.9 44.9L161.9 45.2L160.8 44.1L161.5 42.8L162.1 43.2L161.7 41.5L162.0 41.1L162.3 41.8L162.6 38.8L162.2 37.0L163.4 38.2L161.7 35.1L162.7 36.0L159.5 30.7L160.7 31.6L159.3 28.2L160.9 29.5L159.0 27.4L160.5 27.9L157.4 25.6L158.2 25.5L156.9 25.1L155.1 21.7L151.6 18.2L148.5 13.8L149.6 14.3L146.9 11.6L145.5 11.1L143.7 9.0L140.4 7.7L142.1 7.6L139.3 7.1L136.1 5.4L138.0 6.0L139.7 5.9L136.3 5.2L137.1 4.5L134.9 5.0L123.6 3.1L124.6 1.9L123.4 3.1L117.6 2.4L118.8 1.6L116.7 2.6ZM91.5 5.5L90.9 5.8L86.1 6.5L88.3 5.5Z"}, "jaguar": {"a": 1.519, "d": "M11.4 0.2L5.3 5.5L1.0 11.7L0.0 15.1L0.8 21.9L2.3 25.0L5.1 28.6L11.6 32.4L18.9 34.0L30.3 33.8L33.0 45.2L36.3 52.9L38.9 62.6L39.1 70.3L37.9 75.6L35.3 80.4L35.2 82.2L37.6 91.1L42.2 99.4L48.0 99.6L52.3 99.0L53.9 99.8L63.2 99.6L64.6 98.0L64.3 96.3L63.0 95.3L58.3 95.2L54.0 90.3L53.6 88.3L53.8 82.7L60.0 61.6L60.9 60.7L67.3 63.9L70.9 64.9L78.1 65.7L85.6 67.5L92.7 66.5L91.7 87.5L91.0 89.9L91.2 98.9L91.8 99.8L103.8 99.0L103.4 97.1L100.7 94.9L99.7 93.0L100.7 86.4L104.6 71.1L107.1 68.3L111.9 68.2L114.6 67.5L113.5 69.0L113.2 71.4L115.1 89.4L114.3 93.8L114.6 97.0L115.8 98.8L117.7 100.0L127.9 99.4L128.6 96.2L123.2 95.0L121.8 91.6L125.7 76.6L132.0 46.6L132.9 38.6L135.4 32.2L137.5 32.5L144.2 35.3L146.8 35.2L148.1 34.5L150.6 31.4L151.7 28.5L151.6 24.3L149.1 20.8L148.1 16.5L145.6 12.1L146.3 9.4L145.8 6.2L144.2 6.6L141.3 8.5L137.6 7.4L130.9 6.5L128.3 7.5L125.9 7.6L124.3 8.8L123.6 10.8L116.6 17.3L110.0 18.9L103.5 22.0L84.1 18.6L58.0 18.7L43.8 20.9L28.4 26.0L20.3 26.8L15.2 26.2L11.0 24.4L6.6 20.5L5.3 17.4L5.5 14.0L7.0 10.9L15.1 3.7L14.7 0.8L13.2 0.1ZM44.3 87.2L45.8 90.1L49.3 95.8L46.7 95.5L44.2 89.1Z"}, "lagopodo": {"a": 1.139, "d": "M9.5 0.2L6.0 1.5L4.3 3.3L1.5 4.1L0.3 5.2L0.0 6.4L0.1 6.7L0.7 6.3L3.8 7.4L5.3 8.6L11.5 19.4L11.2 42.7L12.0 54.1L13.0 58.3L15.4 62.6L24.7 73.1L28.7 76.4L37.3 81.6L40.4 84.0L40.0 90.2L38.5 92.5L36.7 92.3L36.6 93.1L30.4 93.5L28.6 94.2L27.8 95.6L29.1 95.1L33.0 95.6L34.8 95.3L32.9 97.5L35.1 97.6L38.2 97.1L44.3 94.8L45.7 92.7L46.6 86.5L50.3 89.9L51.2 93.0L51.0 95.5L49.9 96.3L44.6 96.0L42.4 97.1L41.4 98.1L45.8 97.7L47.7 98.1L45.8 99.1L45.7 100.0L52.1 99.6L55.2 98.8L57.1 97.6L57.4 93.4L55.8 85.6L58.6 85.7L62.3 84.8L63.5 83.8L65.9 83.8L67.4 83.1L72.2 84.2L76.0 84.3L79.2 83.6L81.6 84.1L83.4 83.2L84.4 81.8L89.9 81.6L92.1 80.8L91.4 80.1L100.8 80.2L108.2 81.5L109.9 81.2L112.9 79.7L113.9 78.2L113.4 77.8L102.3 73.0L80.9 61.2L64.2 49.3L55.2 42.2L47.3 38.0L38.3 34.2L35.6 32.5L31.5 29.1L29.4 26.6L27.8 23.3L22.9 8.8L20.3 4.6L14.0 0.4Z"}, "gusano": {"a": 1.055, "d": "M38.9 0.0L29.9 3.2L21.8 7.7L14.2 13.9L8.2 20.7L3.8 28.1L0.9 36.1L0.0 43.9L0.1 47.4L0.9 51.6L2.7 56.7L5.2 61.2L8.9 65.9L13.2 69.9L17.5 72.1L21.5 73.2L25.7 73.5L29.3 73.0L33.1 71.6L36.7 69.5L40.5 66.4L44.2 62.5L51.1 52.9L59.8 36.9L62.6 33.5L65.7 30.7L71.0 27.7L76.2 26.3L81.6 26.6L84.2 27.6L86.7 29.1L88.7 31.0L90.2 33.1L91.3 36.0L91.8 38.8L91.9 42.0L91.4 44.9L90.3 47.7L88.6 50.2L84.9 53.8L80.1 57.0L59.8 66.2L55.6 68.7L52.6 71.2L49.9 74.1L48.0 77.0L46.6 80.3L45.9 84.1L46.2 88.4L47.6 92.5L50.1 96.1L52.9 98.3L56.4 99.6L60.3 100.0L64.5 99.4L71.2 96.6L77.1 92.0L81.0 86.6L82.1 83.7L82.7 80.7L80.2 85.0L75.3 89.1L68.9 92.1L62.7 93.3L58.3 92.7L56.8 91.8L55.6 90.3L55.1 88.6L55.1 86.5L56.5 81.5L58.8 79.1L63.0 76.7L81.3 69.5L87.7 66.5L93.1 63.1L97.1 59.6L101.5 53.8L104.4 46.9L105.5 39.7L104.6 32.6L102.6 27.1L99.5 22.1L95.3 17.7L90.3 14.3L85.3 12.3L79.5 11.2L74.2 11.4L66.8 12.8L62.4 14.4L58.3 16.7L54.4 19.6L50.9 23.1L45.6 30.2L34.5 48.7L29.3 55.4L27.6 56.7L25.6 57.5L23.3 57.5L21.6 56.9L19.7 55.7L18.1 53.8L16.2 50.5L15.1 47.2L14.4 43.8L14.3 40.1L15.4 33.8L16.8 30.1L18.8 26.5L24.3 19.7L31.2 13.8L41.6 7.4L42.7 6.3L43.4 4.2L42.7 1.9L41.1 0.4Z"}, "danta": {"a": 1.643, "d": "M130.1 0.2L125.0 6.0L87.2 5.4L52.0 2.4L39.2 2.5L32.2 4.5L23.8 8.0L17.0 11.7L10.9 16.1L5.8 20.9L2.7 25.0L0.5 29.8L0.2 34.9L0.0 33.3L0.0 34.3L1.0 38.7L2.9 39.1L16.7 53.6L18.6 56.7L18.0 61.6L13.3 68.6L12.4 71.6L14.0 95.2L21.8 99.8L26.7 99.8L30.0 98.7L29.9 96.5L28.3 93.6L22.4 89.8L21.6 83.5L22.2 79.7L24.0 76.1L27.0 72.9L30.7 70.5L33.8 81.2L36.3 94.1L42.5 97.8L46.6 99.3L47.6 96.5L51.5 94.3L45.7 90.2L44.4 88.5L43.9 82.6L44.1 73.5L46.5 65.1L48.6 61.2L50.2 60.4L67.7 63.4L66.1 92.6L67.1 95.6L70.5 98.8L72.2 99.3L79.4 97.7L80.7 96.9L80.1 95.4L75.8 90.6L75.1 88.5L78.8 78.8L82.7 70.9L94.8 93.0L96.2 97.9L101.1 97.8L107.0 99.7L109.1 97.2L112.4 96.1L110.7 94.2L104.7 90.0L103.5 88.4L99.7 64.4L107.1 58.9L116.4 47.6L127.9 40.2L134.7 41.4L141.3 41.8L150.0 41.5L156.6 40.5L158.5 43.8L159.6 44.3L162.7 43.6L163.8 41.2L164.3 32.8L163.8 35.3L163.2 31.1L162.2 28.8L139.6 9.9L141.4 4.1L132.9 7.3L132.2 6.4L131.4 0.7Z"}};
+// Dibuja un animal de alto h (en pixeles) con la esquina superior izquierda en x, y
+const icono=(n,x,y,h,c)=>`<path d="${ICONOS[n].d}" fill="${c}" fill-rule="evenodd" transform="translate(${x} ${y}) scale(${h/100})"/>`;
+const iconoLey=(n,c)=>`<svg viewBox="0 0 ${ICONOS[n].a*100} 100" style="display:inline-block;width:auto;height:22px;vertical-align:middle;margin-right:5px" aria-hidden="true">${icono(n,0,0,100,c)}</svg>`;
+const num=(x,d=0)=>{ if(!isFinite(x))return '∞';
+  const [e,f]=Math.abs(x).toFixed(d).split('.');
+  const s=e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e;
+  return (x<0&&+x.toFixed(d)!==0?'−':'')+s+(f?'.'+f:''); };
+
+// Escoge marcas "redondas" para un eje
+function marcas(a,b,n){ const paso0=(b-a)/n, p=10**Math.floor(Math.log10(paso0));
+  const paso=[1,2,5,10].map(k=>k*p).find(k=>k>=paso0*0.99), m=[];
+  for(let v=Math.ceil(a/paso-1e-9)*paso;v<=b+paso*1e-6;v+=paso)m.push(Math.abs(v)<paso*1e-6?0:v);
+  return {m,d:Math.max(0,-Math.floor(Math.log10(paso)+1e-9))}; }
+
+// Una gráfica: figura con título, leyenda, svg y recuadro al pasar el cursor
+function grafica(cont,titulo){
+  const fig=document.createElement('figure');
+  fig.innerHTML='<figcaption></figcaption><div class="leyenda"></div><svg role="img"></svg><div class="nota" hidden></div>';
+  fig.firstChild.textContent=titulo; cont.append(fig);
+  const svg=fig.querySelector('svg'), ley=fig.querySelector('.leyenda'), nota=fig.querySelector('.nota');
+  svg.setAttribute('aria-label',titulo);
+  const M={i:52,d:12,s:8,b:40}; let o=null, ex, ey, inv, invY, guia;
+  function dibujar(op){ if(op)o=op; if(!o)return;
+    const W=svg.clientWidth, H=260; if(!W)return;
+    const [x0,x1]=o.x,[y0,y1]=o.y;
+    ex=v=>M.i+(v-x0)/(x1-x0)*(W-M.i-M.d); ey=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.b-M.s);
+    inv=p=>x0+(p-M.i)/(W-M.i-M.d)*(x1-x0); invY=p=>y0+(H-M.b-p)/(H-M.b-M.s)*(y1-y0);
+    let h='';
+    const mx=marcas(x0,x1,W<330?4:5), my=marcas(y0,y1,5);
+    for(const v of my.m)h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/>${(o.iconos||[]).some(q=>q.eje==='y')&&ey(v)<M.s+22?'':`<text x="${M.i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,my.d)}</text>`}`;
+    for(const v of mx.m)h+=`<text x="${ex(v)}" y="${H-M.b+16}" text-anchor="middle">${num(v,mx.d)}</text>`;
+    h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(Math.max(y0,0))}" y2="${ey(Math.max(y0,0))}" stroke="#999"/><line x1="${M.i}" x2="${M.i}" y1="${M.s}" y2="${H-M.b}" stroke="#999"/>`;
+    h+=`<text x="${(M.i+W-M.d)/2}" y="${H-5}" text-anchor="middle">${o.ejex}</text><text transform="translate(11 ${(H-M.b+M.s)/2}) rotate(-90)" text-anchor="middle">${o.ejey}</text>`;
+    const id='c'+Math.random().toString(36).slice(2);
+    h+=`<clipPath id="${id}"><rect x="${M.i}" y="${M.s}" width="${W-M.i-M.d}" height="${H-M.b-M.s}"/></clipPath><g clip-path="url(#${id})">`;
+    if(o.nube)h+=`<path d="${o.nube.map(([a,b])=>`M${ex(a).toFixed(1)} ${ey(b).toFixed(1)}h1`).join('')}" stroke="${AZUL}" stroke-opacity=".5" fill="none"/>`;
+    if(o.banda)h+=`<path d="${o.banda.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(b).toFixed(1)).join('')}Z" fill="#ddd" fill-opacity=".7"/>`;
+    for(const v of o.malla||[])h+=`<path d="M${ex(v)} ${ey(y0)}V${ey(y1)}M${ex(x0)} ${ey(v)}H${ex(x1)}" stroke="#bbb" stroke-width=".8"/>`;
+    if(o.disp)h+=o.disp.map(([a,b])=>`<circle cx="${ex(a).toFixed(1)}" cy="${ey(b).toFixed(1)}" r="2" fill="${AZUL}"/>`).join('');
+    for(const v of o.vert||[])h+=`<line x1="${ex(v.x)}" x2="${ex(v.x)}" y1="${M.s}" y2="${H-M.b}" stroke="${v.c||GRIS}" stroke-width="${v.w||1}" ${v.raya?'stroke-dasharray="4 4"':''}/>`;
+    for(const v of o.horiz||[])h+=`<line x1="${M.i}" x2="${W-M.d}" y1="${ey(v)}" y2="${ey(v)}" stroke="${GRIS}" stroke-dasharray="4 4"/>`;
+    for(const s of o.series||[]){
+      h+=`<path d="${s.p.map(([a,b],i)=>(i?'L':'M')+ex(a).toFixed(1)+' '+ey(Math.max(y0-9*(y1-y0),Math.min(y1+9*(y1-y0),b))).toFixed(1)).join('')}" fill="${s.f||'none'}" stroke="${s.c}" stroke-width="${s.w||2}" stroke-linejoin="round" ${s.raya?'stroke-dasharray="6 4"':''}/>`;
+      if(s.puntos)h+=s.p.map(([a,b])=>`<circle cx="${ex(a)}" cy="${ey(b)}" r="2.3" fill="${s.c}"/>`).join(''); }
+    for(const f of o.flechas||[]){ const X=ex(f.x+f.dx),Y=ey(f.y+f.dy),g=Math.atan2(Y-ey(f.y),X-ex(f.x))*180/Math.PI;
+      h+=`<path d="M${ex(f.x)} ${ey(f.y)}L${X} ${Y}" stroke="${f.c}" stroke-width="2.5"/><path d="M4 0L-5 -5V5Z" fill="${f.c}" transform="translate(${X} ${Y}) rotate(${g})"/>`; }
+    for(const t of o.textos||[])h+=`<text x="${ex(t.x)}" y="${ey(t.y)+4}" text-anchor="middle" style="font-size:11px;fill:#222;paint-order:stroke;stroke:#fff;stroke-width:3px">${t.t}</text>`;
+    h+='</g>';
+    for(const q of o.iconos||[])h+=q.eje==='x'?icono(q.n,W-M.d-20*ICONOS[q.n].a,H-22,20,q.c):icono(q.n,8,M.s-6,22,q.c);
+    for(const q of o.marcas||[])h+=`<circle cx="${ex(q.x)}" cy="${ey(q.y)}" r="5.5" fill="${q.c||(q.lleno?'#222':'#fff')}" stroke="#222" stroke-width="1.8"/>`;
+    svg.innerHTML=h+`<line class="guia" y1="${M.s}" y2="${H-M.b}" stroke="#aaa" visibility="hidden"/>`;
+    guia=svg.querySelector('.guia');
+    ley.innerHTML=(o.leyenda||[]).map(l=>`<span>${l.ico?iconoLey(l.ico,l.c):''}<i style="border-color:${l.c}" class="${l.raya?'raya':''}"></i>${l.t}</span>`).join('');
+  }
+  svg.addEventListener('pointermove',e=>{ if(!o||!o.info)return;
+    const r=svg.getBoundingClientRect(), px=e.clientX-r.left; let v=inv(px);
+    if(v<o.x[0]||v>o.x[1]){nota.hidden=true;guia.setAttribute('visibility','hidden');return;}
+    if(o.entero)v=Math.round(v);
+    nota.innerHTML=o.info(v); nota.hidden=false;
+    guia.setAttribute('x1',ex(v));guia.setAttribute('x2',ex(v));guia.setAttribute('visibility','visible');
+    const izq=ex(v)+12+nota.offsetWidth>r.width?ex(v)-12-nota.offsetWidth:ex(v)+12;
+    nota.style.left=Math.max(0,izq)+'px'; nota.style.top=(svg.offsetTop+14)+'px'; });
+  svg.addEventListener('pointerleave',()=>{nota.hidden=true;guia&&guia.setAttribute('visibility','hidden')});
+  new ResizeObserver(()=>dibujar()).observe(svg);
+  return {dibujar,svg,valorX:e=>inv(e.clientX-svg.getBoundingClientRect().left),valorY:e=>invY(e.clientY-svg.getBoundingClientRect().top)};
+}
+
+// Controles deslizantes. Devuelve los valores y avisa cuando cambian
+function controles(cont,lista,alCambiar){
+  const caja=document.createElement('div'); caja.className='controles'; cont.append(caja);
+  const v={}, el={};
+  for(const c of lista){
+    const d=document.createElement('div'), id=cont.id+'-'+c.id;
+    d.innerHTML=`<label for="${id}">${c.t}<output for="${id}"></output></label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.paso}" value="${c.ini}">`;
+    caja.append(d); const i=d.querySelector('input'), o=d.querySelector('output');
+    const leer=()=>{v[c.id]=c.f?c.f(+i.value):+i.value; o.textContent=c.ver?c.ver(v[c.id]):num(v[c.id],c.dec||0);
+      i.setAttribute('aria-valuetext',o.textContent)};
+    i.addEventListener('input',()=>{leer();alCambiar()}); leer(); el[c.id]={caja:d,poner:x=>{i.value=x;leer()}};
+  }
+  return {v,el,reiniciar(){for(const c of lista)el[c.id].poner(c.ini);alCambiar()}};
+}
+function armar(id){ const s=document.getElementById(id); if(!s)return null;
+  const g=document.createElement('div'), r=document.createElement('p'); g.className='graficas'; r.className='resultado'; r.setAttribute('aria-live','polite');
+  return {s,g,r,fin(rein){const b=document.createElement('button');b.type='button';b.textContent='Reiniciar';b.onclick=rein;s.append(g,r,b)}}; }
+
+/* ---------- Capítulo 3, simulación 1: tabla de vida ---------- */
+{ const a=armar('sim-tabla');
+  if(a){ const EJ={
+      caracoles:{t:'Caracoles',s:[.8,.1,0,0,0],m:[0,2.5,3,0,0,0]},
+      larga:{t:'Vida larga, pocos bebés',s:[.6,.9,.9,.9,.5],m:[0,0,.6,.6,.6,.6]},
+      muchos:{t:'Muchos bebés, pocos sobreviven',s:[.01,.5,.5,.5,.5],m:[0,100,150,150,150,150]}};
+    let ej='caracoles';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="tabla" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    caja.innerHTML='<table><thead><tr><th>Edad (x)</th><th>s<sub>x</sub></th><th>m<sub>x</sub></th><th>l<sub>x</sub></th><th>l<sub>x</sub>m<sub>x</sub></th></tr></thead><tbody>'
+      +[0,1,2,3,4,5].map(x=>`<tr><td>${x}</td><td>${x<5?`<input type="number" id="sim-tabla-s${x}" min="0" max="1" step="0.05" aria-label="Sobrevivencia de la edad ${x} a la ${x+1}">`:'0'}</td><td>${x?`<input type="number" id="sim-tabla-m${x}" min="0" step="0.1" aria-label="Bebés por individuo de edad ${x}">`:'0'}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Curva de sobrevivencia'), g2=grafica(a.g,'Crecimiento de la población');
+    const S=[0,1,2,3,4].map(x=>caja.querySelector('#sim-tabla-s'+x)), M=[1,2,3,4,5].map(x=>caja.querySelector('#sim-tabla-m'+x)), filas=caja.querySelectorAll('tbody tr');
+    const lim=(v,b)=>Math.min(b,Math.max(0,isFinite(v)?v:0));
+    const pinta=()=>{ const s=S.map(i=>lim(+i.value,1)), m=[0,...M.map(i=>lim(+i.value,1e6))], l=[1];
+      s.forEach((v,x)=>l.push(l[x]*v));
+      const lm=l.map((v,x)=>v*m[x]), R0=lm.reduce((p,q)=>p+q,0), T=15;
+      filas.forEach((f,x)=>{f.cells[3].textContent=num(l[x],l[x]&&l[x]<.01?4:3);f.cells[4].textContent=num(lm[x],3)});
+      const vivos=l.map((v,x)=>[x,v*1000]).filter(p=>p[1]>0).map(([x,v])=>[x,Math.log10(v)]);
+      g1.dibujar({x:[0,5],y:[Math.min(0,Math.floor(vivos[vivos.length-1][1])),3],ejex:'Edad',ejey:'log₁₀ (sobrevivientes)',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:vivos}],
+        info:x=>`Edad ${x}<br>De 1 000 quedan ${num(l[x]*1000,l[x]&&l[x]*1000<10?1:0)}`});
+      // Proyección: cada año todos envejecen (o mueren) y luego se reproducen
+      let n=[100,0,0,0,0,0]; const suma=()=>n.reduce((p,q)=>p+q,0), P=[[0,100]];
+      for(let t=1;t<=T;t++){ n=[0,...s.map((v,x)=>v*n[x])]; n[0]=n.reduce((p,q,x)=>p+q*m[x],0); P.push([t,suma()]); }
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.map(p=>p[1]))*1.1],ejex:'Años',ejey:'N',entero:1,
+        series:[{c:AZUL,w:2.5,puntos:1,p:P}],info:t=>`Año ${t}<br>N = ${num(P[t][1],P[t][1]<10?1:0)}`});
+      if(R0<=0){a.r.textContent='R₀ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const G=lm.reduce((p,q,x)=>p+x*q,0)/R0, ra=Math.log(R0)/G;
+      let lo=-60,hi=60; for(let i=0;i<200;i++){const r=(lo+hi)/2; lm.reduce((p,q,x)=>p+q*Math.exp(-r*x),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, que=Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.';
+      a.r.innerHTML=`R₀ = ${num(R0,2)} &nbsp; G = ${num(G,2)} años<br>r aproximado = ${num(ra,3)} &nbsp; r exacto = ${num(r,3)} &nbsp; λ = ${num(Math.exp(r),2)}<br>${que}`; };
+    const cargar=()=>{EJ[ej].s.forEach((v,i)=>S[i].value=v);EJ[ej].m.slice(1).forEach((v,i)=>M[i].value=v);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 3, simulación 2: tamaño de las parcelas ---------- */
+{ const a=armar('sim-parcelas');
+  if(a){ const L=100, NI=400, LADOS=[2,4,5,10,20,25]; let c, tipo='Agregada', P=[], I=[];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=['Azarosa','Regular','Agregada'].map(t=>`<label><input type="radio" name="parcelas" value="${t}" ${t===tipo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Mapa de los individuos'), g2=grafica(a.g,'Varianza / promedio');
+    const U=Math.random, normal=()=>Math.sqrt(-2*Math.log(1-U()))*Math.cos(2*Math.PI*U()), dar=v=>((v%L)+L)%L;
+    const cociente=d=>{ const k=L/d, n=new Array(k*k).fill(0); for(const [x,y] of P)n[Math.floor(x/d)*k+Math.floor(y/d)]++;
+      const m=NI/n.length; return n.reduce((s,v)=>s+(v-m)**2,0)/(n.length-1)/m; };
+    const margen=d=>2*Math.sqrt(2/((L/d)**2-1));
+    const pinta=()=>{ const d=c.v.d, q=I[LADOS.indexOf(d)], e=margen(d);
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'Metros',ejey:'Metros',disp:P,malla:Array.from({length:L/d+1},(_,i)=>i*d)});
+      g2.dibujar({x:[0,26],y:[0,Math.max(2.5,...I)*1.1],ejex:'Lado de la parcela (m)',ejey:'σ² / promedio',horiz:[1],
+        banda:[...LADOS.map(v=>[v,1+margen(v)]),...[...LADOS].reverse().map(v=>[v,Math.max(0,1-margen(v))])],
+        series:[{c:AZUL,puntos:1,p:LADOS.map((v,i)=>[v,I[i]])}],marcas:[{x:d,y:q,lleno:1}]});
+      const que=q>1+e?'La distribución parece agregada.':q<1-e?'La distribución parece regular.':'El resultado es compatible con una distribución azarosa.';
+      a.r.textContent=`Con ${(L/d)**2} parcelas de ${d} × ${d} m hay en promedio ${num(NI*d*d/L/L,2)} individuos por parcela y la varianza es ${num(q*NI*d*d/L/L,2)}. Varianza / promedio = ${num(q,2)}. ${que}`; };
+    const nueva=()=>{ if(tipo==='Azarosa')P=Array.from({length:NI},()=>[U()*L,U()*L]);
+      else if(tipo==='Regular'){ // cada individuo nuevo se ubica, entre 15 sitios al azar, en el más alejado de los demás
+        const w=v=>{v=Math.abs(v);return Math.min(v,L-v)}; P=[];
+        while(P.length<NI){ let mejor=null, dm=-1;
+          for(let k=0;k<15;k++){ const q=[U()*L,U()*L]; let m=1e9; for(const p of P){const e=w(p[0]-q[0])**2+w(p[1]-q[1])**2; if(e<m)m=e}
+            if(m>dm){dm=m;mejor=q} } P.push(mejor); } }
+      else { const g=Array.from({length:20},()=>[U()*L,U()*L]); P=Array.from({length:NI},(_,i)=>[dar(g[i%20][0]+4*normal()),dar(g[i%20][1]+4*normal())]); }
+      I=LADOS.map(cociente); pinta(); };
+    c=controles(a.s,[{id:'d',t:'Lado de la parcela',min:0,max:5,paso:1,ini:3,f:i=>LADOS[i],ver:d=>d+' m'}],()=>pinta());
+    fs.addEventListener('change',e=>{tipo=e.target.value;nueva()});
+    a.fin(()=>c.reiniciar());
+    const b=document.createElement('button'); b.type='button'; b.textContent='Nueva muestra'; b.onclick=nueva; a.s.append(b);
+    nueva(); } }
+
+/* ---------- Capítulo 4, simulación 1: exponencial y logístico ---------- */
+{ const a=armar('sim-crecimiento');
+  if(a){ const T=50; let c;
+    const g1=grafica(a.g,'Tamaño de la población'), g2=grafica(a.g,'Crecimiento por individuo');
+    const pinta=()=>{ const {r,K,N0}=c.v;
+      const E=t=>N0*Math.exp(r*t), L=t=>K/(1+(K/N0-1)*Math.exp(-r*t));
+      const ts=Array.from({length:251},(_,i)=>i*T/250), ymax=Math.max(K,N0)*1.3;
+      const ley=[{c:NARANJA,t:'Exponencial'},{c:AZUL,t:'Logístico'}];
+      g1.dibujar({x:[0,T],y:[0,ymax],ejex:'Tiempo',ejey:'N',horiz:[K],
+        leyenda:[...ley,{c:GRIS,raya:1,t:'K'}],
+        series:[{c:NARANJA,p:ts.map(t=>[t,E(t)])},{c:AZUL,w:2.5,p:ts.map(t=>[t,L(t)])}],
+        info:t=>`Tiempo ${num(t,1)}<br>Exponencial: ${num(E(t))}<br>Logístico: ${num(L(t))}`});
+      const lo=Math.min(0,r*(1-ymax/K),r)*1.1, hi=Math.max(0,r,r*(1-ymax/K))*1.25||0.1;
+      g2.dibujar({x:[0,ymax],y:[lo,hi],ejex:'N',ejey:'(dN/dt) / N',leyenda:ley,vert:[{x:K,raya:1}],
+        series:[{c:NARANJA,p:[[0,r],[ymax,r]]},{c:AZUL,w:2.5,p:[[0,r],[ymax,r*(1-ymax/K)]]}],
+        info:n=>`N = ${num(n)}<br>Exponencial: ${num(r,3)}<br>Logístico: ${num(r*(1-n/K),3)}`});
+      a.r.textContent=`Tiempo de duplicación del modelo exponencial: ${num(Math.LN2/r,1)} unidades de tiempo. El crecimiento máximo del modelo logístico es de ${num(r*K/4,1)} individuos por unidad de tiempo, cuando N = ${num(K/2)}.`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.02,max:.6,paso:.01,ini:.24,dec:2},
+      {id:'K',t:'Capacidad de carga (K)',min:50,max:500,paso:10,ini:200},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:600,paso:1,ini:5}],pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 2: caos ---------- */
+{ const a=armar('sim-caos');
+  if(a){ const K=100, paso=(n,r)=>n+r*n*(1-n/K); let c;
+    const g1=grafica(a.g,'Dos poblaciones casi iguales'), g2=grafica(a.g,'Valores de N a largo plazo');
+    const nube=[]; for(let i=0;i<=340;i++){ const r=1.5+1.5*i/340; let n=37;
+      for(let k=0;k<600;k++)n=paso(n,r); const ya=new Set();
+      for(let k=0;k<70;k++){n=paso(n,r);const y=Math.round(n*2)/2;if(!ya.has(y)){ya.add(y);nube.push([r,n])}} }
+    // Comportamiento a largo plazo: exponente de Lyapunov y periodo del ciclo
+    const largo=r=>{ let n=37,L=0; for(let i=0;i<20000;i++)n=paso(n,r);
+      const n0=n; for(let i=0;i<4000;i++){L+=Math.log(Math.abs(1+r-2*r*n/K)+1e-300);n=paso(n,r)}
+      if(L/4000>0.005)return 'caos';
+      n=n0; for(let p=1;p<=64;p++){n=paso(n,r);if(Math.abs(n-n0)<1e-2)return p} return 'ciclo largo'; };
+    const pinta=()=>{ const {r,N0,dif}=c.v, T=50, A=[N0],B=[N0+dif];
+      for(let t=1;t<=T;t++){A.push(paso(A[t-1],r));B.push(paso(B[t-1],r))}
+      g1.dibujar({x:[0,T],y:[0,140],ejex:'Tiempo',ejey:'N',entero:1,
+        leyenda:[{c:NARANJA,t:`N₀ = ${N0+dif}`},{c:AZUL,t:`N₀ = ${N0}`}],
+        series:[{c:NARANJA,w:1.5,puntos:1,p:B.map((n,t)=>[t,n])},{c:AZUL,w:1.5,puntos:1,p:A.map((n,t)=>[t,n])}],
+        info:t=>`Tiempo ${t}<br>N₀ = ${N0+dif}: ${num(B[t],1)}<br>N₀ = ${N0}: ${num(A[t],1)}`});
+      g2.dibujar({x:[1.5,3],y:[0,140],ejex:'r',ejey:'N',nube,vert:r>=1.5?[{x:r,c:NARANJA,w:2}]:[],
+        leyenda:[{c:NARANJA,t:'valor actual de r'}],info:v=>`r = ${num(v,2)}<br>clic para escoger`});
+      const p=largo(r), sep=A.findIndex((n,t)=>Math.abs(n-B[t])>10);
+      const que=p==='caos'?'Hay caos: la población nunca se repite.':p===1?(r>1?'La población oscila cada vez menos y se estabiliza en K.':'La población se estabiliza en K sin oscilar.')
+        :p==='ciclo largo'?'La población entra en un ciclo de muchos valores.':`La población entra en un ciclo que se repite cada ${p} unidades de tiempo.`;
+      a.r.textContent=`${que} ${p!=='caos'?'':sep<0?`Las dos poblaciones no se separan en más de 10 individuos en estas ${T} unidades de tiempo.`:`Las dos poblaciones se diferencian en más de 10 individuos por primera vez en el tiempo ${sep}.`}`; };
+    c=controles(a.s,[{id:'r',t:'Tasa de crecimiento (r)',min:.1,max:3,paso:.01,ini:2.8,dec:2},
+      {id:'N0',t:'Población inicial (N₀)',min:1,max:90,paso:1,ini:10},
+      {id:'dif',t:'Diferencia inicial',min:-6,max:0,paso:1,ini:-2,f:x=>10**x,ver:x=>String(+x.toFixed(6))}],pinta);
+    g2.svg.style.cursor='pointer';
+    g2.svg.addEventListener('click',e=>{const v=g2.valorX(e);if(v>=1.5&&v<=3){c.el.r.poner(v);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 4, simulación 3: cosecha ---------- */
+{ const a=armar('sim-cosecha');
+  if(a){ const K=1000, T=100, INI=10, MAL=40; let c, modo='cuota';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="cosecha" value="cuota" checked> Cuota fija</label><label><input type="radio" name="cosecha" value="esfuerzo"> Esfuerzo constante</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Productividad y cosecha'), g2=grafica(a.g,'Tamaño de la población');
+    const pinta=()=>{ const {r,H,E,mal}=c.v, cuota=modo==='cuota', max=r*K/4;
+      c.el.H.caja.hidden=!cuota; c.el.E.caja.hidden=cuota;
+      const G=n=>r*n*(1-n/K), C=n=>cuota?H:E*n;
+      const eq=[]; if(cuota){const D=1-H/max; if(H===0)eq.push({x:K,lleno:1}); else if(D>1e-9)eq.push({x:K/2*(1-Math.sqrt(D))},{x:K/2*(1+Math.sqrt(D)),lleno:1}); else if(D>-1e-9)eq.push({x:K/2});}
+      else if(E<r)eq.push({x:K*(1-E/r),lleno:1});
+      for(const q of eq)q.y=C(q.x);
+      const ns=Array.from({length:101},(_,i)=>i*K/100), tope=max*1.35;
+      g1.dibujar({x:[0,K],y:[0,tope],ejex:'N',ejey:'Individuos por año',marcas:eq.filter(q=>q.y<=tope),
+        leyenda:[{c:AZUL,t:'Productividad'},{c:NARANJA,t:'Cosecha'}],
+        series:[{c:AZUL,w:2.5,p:ns.map(n=>[n,G(n)])},{c:NARANJA,p:[[0,C(0)],[K,C(K)]]}],
+        info:n=>`N = ${num(n)}<br>Productividad: ${num(G(n))}<br>Cosecha: ${num(C(n))}`});
+      const dt=.05, P=[[0,K]]; let n=K, ext=null, total=0;
+      for(let i=1;i<=T/dt;i++){ const t=i*dt, cos=t>INI, f=x=>x<=0?0:G(x)-(cos?C(x):0);
+        const k1=f(n),k2=f(n+dt*k1/2),k3=f(n+dt*k2/2),k4=f(n+dt*k3); if(cos&&n>0)total+=C(n)*dt;
+        n=Math.max(0,n+dt*(k1+2*k2+2*k3+k4)/6);
+        if(Math.abs(t-MAL)<dt/2)n*=1-mal/100;
+        if(n<1&&ext===null){ext=t;n=0} if(ext!==null)n=0; P.push([t,n]); }
+      g2.dibujar({x:[0,T],y:[0,K*1.1],ejex:'Años',ejey:'N',leyenda:[{c:AZUL,t:'Población'},{c:GRIS,raya:1,t:'comienza la cosecha'+(mal?' / mal año':'')}],
+        vert:[{x:INI,raya:1},...(mal?[{x:MAL,raya:1}]:[])],series:[{c:AZUL,w:2.5,p:P}],
+        info:t=>`Año ${num(t)}<br>N = ${num(P[Math.round(t/dt)][1])}`});
+      const fin=P[P.length-1][1], y=C(fin);
+      const baja=ext===null&&P[P.length-1][1]<P[P.length-201][1]-1;
+      a.r.textContent=(ext!==null?`La población se extingue en el año ${num(ext)}.`
+        :`En el año ${T} quedan ${num(fin)} individuos y se cosechan ${num(y)} por año${baja?', pero la población sigue disminuyendo':''}.`)
+        +` La cosecha máxima sostenible de esta población es de ${num(max)} individuos por año. Cosecha total: ${num(total)}.`; };
+    c=controles(a.s,[{id:'H',t:'Cuota (individuos por año)',min:0,max:160,paso:1,ini:90},
+      {id:'E',t:'Esfuerzo (fracción cosechada por año)',min:0,max:.6,paso:.01,ini:.18,dec:2},
+      {id:'r',t:'Tasa de crecimiento (r)',min:.1,max:.6,paso:.02,ini:.4,dec:2},
+      {id:'mal',t:'Mortalidad en el mal año',min:0,max:80,paso:5,ini:0,ver:x=>x+'%'}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+/* ---------- Capítulo 5, simulación 1: matriz de Leslie ---------- */
+{ const a=armar('sim-leslie');
+  if(a){ const EJ={
+      texto:{t:'Ejemplo del texto',F:[1.6,1.5,.25,0],P:[.8,.5,.25],N:[200,0,0,0]},
+      una:{t:'Una sola reproducción',F:[0,3,0,0],P:[.4,0,0],N:[200,0,0,0]},
+      baja:{t:'Población que disminuye',F:[0,0,.9,.9],P:[.6,.85,.9],N:[200,200,200,200]}};
+    const COL=[AZUL,NARANJA,VERDE,MORADO], K=[0,1,2,3], T=20; let ej='texto';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(EJ).map(([k,e])=>`<label><input type="radio" name="leslie" value="${k}" ${k===ej?'checked':''}> ${e.t}</label>`).join('');
+    const caja=document.createElement('div'); caja.className='tabla';
+    const campo=(id,i,max,paso,que)=>`<input type="number" id="sim-leslie-${id}${i+1}" min="0" ${max?`max="${max}"`:''} step="${paso}" aria-label="${que} ${i+1}">`;
+    caja.innerHTML='<table><thead><tr><th>Clase</th><th>F<sub>i</sub></th><th>P<sub>i</sub></th><th>N<sub>i</sub>(0)</th><th>n<sub>i</sub></th><th>v<sub>i</sub></th></tr></thead><tbody>'
+      +K.map(i=>`<tr><td>${i+1}</td><td>${campo('F',i,0,.1,'Fertilidad de la clase')}</td><td>${i<3?campo('P',i,1,.05,'Probabilidad de pasar a la siguiente clase desde la clase'):'0'}</td><td>${campo('N',i,0,50,'Número inicial de individuos de la clase')}</td><td></td><td></td></tr>`).join('')+'</tbody></table>';
+    a.s.append(fs,caja);
+    const g1=grafica(a.g,'Individuos de cada clase'), g2=grafica(a.g,'Proporción de cada clase');
+    const E=(id,n)=>K.slice(0,n).map(i=>caja.querySelector(`#sim-leslie-${id}${i+1}`)), EF=E('F',4), EP=E('P',3), EN=E('N',4), filas=caja.querySelectorAll('tbody tr');
+    const lee=(i,b)=>Math.min(b,Math.max(0,+i.value||0));
+    const pinta=()=>{ const F=EF.map(i=>lee(i,1e4)), P=[...EP.map(i=>lee(i,1)),0], N0=EN.map(i=>lee(i,1e6));
+      const l=[1,P[0],P[0]*P[1],P[0]*P[1]*P[2]], fl=F.map((f,i)=>f*l[i]), R0=fl.reduce((p,q)=>p+q,0);
+      // Autovalor dominante con la ecuación de Euler-Lotka: suma de F_i l_i / λ^i = 1
+      let lo=-40,hi=40; if(R0>0)for(let k=0;k<200;k++){const r=(lo+hi)/2; fl.reduce((p,q,i)=>p+q*Math.exp(-r*(i+1)),0)>1?lo=r:hi=r;}
+      const r=(lo+hi)/2, L=R0>0?Math.exp(r):0;
+      let w=null,v=null;
+      if(R0>0){ w=l.map((x,i)=>x/L**i); const s=w.reduce((p,q)=>p+q,0); w=w.map(x=>x/s);
+        v=[0,0,0,0]; v[3]=F[3]/L; for(let i=2;i>=0;i--)v[i]=(F[i]+P[i]*v[i+1])/L; }
+      filas.forEach((f,i)=>{f.cells[4].textContent=w?num(w[i]*100,1)+'%':'–';f.cells[5].textContent=v?num(v[i],2):'–'});
+      const X=[N0]; for(let t=1;t<=T;t++){const n=X[t-1];X.push([F.reduce((p,f,i)=>p+f*n[i],0),P[0]*n[0],P[1]*n[1],P[2]*n[2]])}
+      const tot=X.map(n=>n.reduce((p,q)=>p+q,0)), logs=X.flat().filter(x=>x>0).map(Math.log10);
+      const y0=Math.max(-3,Math.min(0,Math.floor(Math.min(0,...logs)))), y1=Math.max(1,Math.ceil(Math.max(0,...logs)));
+      const ley=K.map(i=>({c:COL[i],t:'Clase '+(i+1)}));
+      g1.dibujar({x:[0,T],y:[y0,y1],ejex:'Tiempo',ejey:'log₁₀ (individuos)',entero:1,leyenda:ley,
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,n[i]]).filter(q=>q[1]>0).map(([t,n])=>[t,Math.log10(n)])})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+K.map(i=>`Clase ${i+1}: ${num(X[t][i],X[t][i]<10?1:0)}`).join('<br>')});
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Tiempo',ejey:'Proporción',entero:1,leyenda:[...ley,{c:GRIS,raya:1,t:'Estable'}],horiz:w?w.filter(x=>x>0):[],
+        series:K.map(i=>({c:COL[i],puntos:1,p:X.map((n,t)=>[t,tot[t]>0?n[i]/tot[t]:NaN]).filter(q=>isFinite(q[1]))})).filter(s=>s.p.length),
+        info:t=>`Tiempo ${t}<br>`+(tot[t]>0?K.map(i=>`Clase ${i+1}: ${num(X[t][i]/tot[t]*100,1)}%`).join('<br>'):'No quedan individuos')});
+      if(R0<=0){a.r.textContent='λ = 0. Ningún individuo llega a reproducirse, así que la población se extingue.';return;}
+      const mcd=(p,q)=>q?mcd(q,p%q):p, per=fl.reduce((p,q,i)=>q>0?mcd(i+1,p):p,0);
+      const extinta=tot[T]<=0, que=extinta?'Los individuos iniciales ya no van a tener más crías, así que esta población se extingue aunque λ no sea cero.'
+        :(Math.abs(r)<.0005?'La población se mantiene constante.':r>0?'La población crece.':'La población disminuye.')
+        +(per>1?` La estructura de edades no se estabiliza: oscila cada ${per} unidades de tiempo.`:'');
+      a.r.innerHTML=`λ = ${num(L,2)} &nbsp; r = ${num(r,2)} &nbsp; R₀ = ${num(R0,2)} &nbsp; Total en el tiempo ${T}: ${num(tot[T],tot[T]>0&&tot[T]<10?1:0)}<br>${que}`; };
+    const cargar=()=>{const e=EJ[ej];e.F.forEach((x,i)=>EF[i].value=x);e.P.forEach((x,i)=>EP[i].value=x);e.N.forEach((x,i)=>EN[i].value=x);pinta()};
+    caja.addEventListener('input',pinta);
+    fs.addEventListener('change',e=>{ej=e.target.value;cargar()});
+    a.fin(cargar); cargar(); } }
+
+/* ---------- Capítulo 5, simulación 2: tortugas (datos de Crouse y colaboradores, 1987) ---------- */
+{ const a=armar('sim-tortugas');
+  if(a){ const S=[.6747,.7857,.6758,.7425,.8091,.8091,.8091], D=[1,7,8,6,1,1,32], H=[0,0,0,0,127,4,80], T=60;
+    const GR=[{id:'h',t:'Huevos y recién nacidos',e:[0],c:NARANJA},{id:'p',t:'Juveniles pequeños',e:[1],c:VERDE},{id:'g',t:'Juveniles grandes',e:[2],c:AZUL},{id:'s',t:'Subadultos',e:[3],c:MORADO},{id:'a',t:'Hembras adultas',e:[4,5,6],c:'#333333'}];
+    // red[i] = fracción de la mortalidad del estado i que se evita
+    const matriz=red=>{ const M=H.map(()=>Array(7).fill(0)); M[0]=[...H];
+      S.forEach((s,i)=>{ const p=1-(1-s)*(1-red[i]), d=D[i], pasa=d===1?p:p>1-1e-9?1/d:p**d*(1-p)/(1-p**d);
+        M[i][i]+=p-pasa; if(i<6)M[i+1][i]=pasa; }); return M; };
+    const por=(M,n)=>M.map(f=>f.reduce((p,q,j)=>p+q*n[j],0));
+    const dom=M=>{ let n=Array(7).fill(1),L=1; for(let k=0;k<3000;k++){n=por(M,n);const s=n.reduce((p,q)=>p+q,0);n=n.map(x=>x/s);if(k>50&&Math.abs(s-L)<1e-12){L=s;break}L=s;} return {L,n}; };
+    const red=f=>{const x=Array(7).fill(0);GR.forEach(g=>g.e.forEach(i=>x[i]=f(g)));return x};
+    const base=dom(matriz(red(()=>0))), ad=n=>n[4]+n[5]+n[6], ini=base.n.map(x=>x*1000/ad(base.n)), M0=matriz(red(()=>0));
+    const XS=Array.from({length:21},(_,i)=>i*5), CUR=GR.map(g=>XS.map(x=>dom(matriz(red(q=>q===g?x/100:0))).L));
+    let c; const g1=grafica(a.g,'Hembras adultas'), g2=grafica(a.g,'λ si se protege un solo estado');
+    const pinta=()=>{ const M=matriz(red(g=>c.v[g.id]/100)), {L}=dom(M); let n=ini,m=ini; const A=[ad(n)],B=[ad(m)];
+      for(let t=1;t<=T;t++){n=por(M,n);m=por(M0,m);A.push(ad(n));B.push(ad(m))}
+      g1.dibujar({x:[0,T],y:[0,Math.min(1e4,Math.max(1100,...A)*1.05)],ejex:'Años',ejey:'Hembras adultas',entero:1,
+        leyenda:[{c:AZUL,t:'Con protección'},{c:GRIS,raya:1,t:'Sin cambios'}],
+        series:[{c:GRIS,raya:1,p:B.map((v,t)=>[t,v])},{c:AZUL,w:2.5,p:A.map((v,t)=>[t,v])}],
+        info:t=>`Año ${t}<br>Con protección: ${num(A[t])}<br>Sin cambios: ${num(B[t])}`});
+      g2.dibujar({x:[0,100],y:[.9,Math.ceil(Math.max(...CUR.flat())*20)/20],ejex:'Reducción de la mortalidad (%)',ejey:'λ',horiz:[1],
+        leyenda:GR.map(g=>({c:g.c,t:g.t})),series:GR.map((g,k)=>({c:g.c,p:XS.map((x,i)=>[x,CUR[k][i]])})),
+        info:x=>{const i=Math.round(x/5);return `Reducción de ${XS[i]}%<br>`+GR.map((g,k)=>`${g.t}: ${num(CUR[k][i],3)}`).join('<br>')}});
+      const cambio=(L-1)*100;
+      a.r.innerHTML=`λ = ${num(L,3)}. A largo plazo la población ${Math.abs(cambio)<.05?'se mantiene casi constante':`${cambio>0?'aumenta':'disminuye'} ${num(Math.abs(cambio),1)}% por año`}.<br>`
+        +`En el año ${T} hay ${num(A[T])} hembras adultas`+'.'; };
+    c=controles(a.s,GR.map(g=>({id:g.id,t:g.t,min:0,max:100,paso:5,ini:0,ver:x=>`−${x}% (sobrevive ${num(1-(1-S[g.e[0]])*(1-x/100),2)})`.replace('−0%','0%')})),pinta);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 1: competencia de Lotka-Volterra ---------- */
+{ const a=armar('sim-competencia');
+  if(a){ const R=.5, T=60, CASOS={ // K1, K2, α21 (efecto de 2 en 1), α12 (efecto de 1 en 2)
+      1:{t:'Caso 1: gana la especie 1',K1:200,K2:120,a21:.8,a12:.9}, 2:{t:'Caso 2: gana la especie 2',K1:120,K2:200,a21:.9,a12:.8},
+      3:{t:'Caso 3: coexisten',K1:150,K2:150,a21:.6,a12:.5}, 4:{t:'Caso 4: depende del comienzo',K1:150,K2:150,a21:1.6,a12:1.5}};
+    let c, caso='3';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(CASOS).map(([k,e])=>`<label><input type="radio" name="competencia" value="${k}" ${k===caso?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const {K1,K2,a21,a12,n1,n2}=c.v, dt=.1;
+      const f=(x,y)=>[R*x*(K1-x-a21*y)/K1,R*y*(K2-y-a12*x)/K2];
+      const paso=([x,y])=>{ const p=f(x,y),q=f(x+dt*p[0]/2,y+dt*p[1]/2),s=f(x+dt*q[0]/2,y+dt*q[1]/2),u=f(x+dt*s[0],y+dt*s[1]);
+        return [x+dt*(p[0]+2*q[0]+2*s[0]+u[0])/6,y+dt*(p[1]+2*q[1]+2*s[1]+u[1])/6].map(v=>Math.max(0,v)); };
+      const P=[[n1,n2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      const inv1=K1-a21*K2, inv2=K2-a12*K1, tope=3*Math.max(K1,K2), cero=1e-6;
+      const X=Math.min(tope,Math.max(K1,a12?K2/a12:0,n1))*1.08, Y=Math.min(tope,Math.max(K2,a21?K1/a21:0,n2))*1.08;
+      const eq=[{x:K1,y:0,lleno:inv2<-cero},{x:0,y:K2,lleno:inv1<-cero}];
+      if(inv1*inv2>cero){const D=1-a21*a12; eq.push({x:inv1/D,y:inv2/D,lleno:inv1>0});}
+      g1.dibujar({x:[0,X],y:[0,Y],ejex:'N₁',ejey:'N₂',marcas:[...eq,{x:n1,y:n2,c:VERDE}],
+        leyenda:[{c:AZUL,ico:'zaino',t:'Isoclina de 1'},{c:NARANJA,raya:1,ico:'danta',t:'Isoclina de 2'},{c:'#222',t:'Camino'}],
+        series:[{c:AZUL,w:2.5,p:a21?[[0,K1/a21],[K1,0]]:[[K1,0],[K1,Y*1.1]]},{c:NARANJA,w:2.5,raya:1,p:a12?[[0,K2],[K2/a12,0]]:[[0,K2],[X*1.1,K2]]},{c:'#222',w:1.8,p:P}]});
+      g2.dibujar({x:[0,T],y:[0,Math.max(...P.flat())*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,ico:'zaino',t:'Especie 1'},{c:NARANJA,ico:'danta',t:'Especie 2'}],
+        series:[{c:AZUL,w:2.5,p:P.map((v,i)=>[i*dt,v[0]])},{c:NARANJA,w:2.5,p:P.map((v,i)=>[i*dt,v[1]])}],
+        info:t=>{const v=P[Math.round(t/dt)];return `Tiempo ${num(t)}<br>Especie 1: ${num(v[0])}<br>Especie 2: ${num(v[1])}`}});
+      let que;
+      if(Math.abs(inv1)<=cero||Math.abs(inv2)<=cero)que='Los parámetros están justo en el límite entre dos casos.';
+      else if(inv1>0&&inv2>0)que=`Las dos especies coexisten. A largo plazo hay ${num(eq[2].x)} individuos de la especie 1 y ${num(eq[2].y)} de la especie 2.`;
+      else if(inv1>0)que='La especie 1 desplaza a la especie 2, sin importar cómo comiencen.';
+      else if(inv2>0)que='La especie 2 desplaza a la especie 1, sin importar cómo comiencen.';
+      else { let v=P[P.length-1]; for(let i=0;i<2e5&&v[0]>1&&v[1]>1;i++)v=paso(v);
+        que=v[0]>1&&v[1]>1?'El resultado depende de las condiciones iniciales, y aquí comienzan justo en la frontera.':`El resultado depende de las condiciones iniciales. Desde este punto gana la especie ${v[0]>v[1]?1:2}.`; }
+      const cmp=d=>Math.abs(d)<=cero?'=':d>0?'&gt;':'&lt;', rho=Math.sqrt(a21*a12);
+      a.r.innerHTML=`${que}<br>K₁ = ${K1} ${cmp(inv1)} α₂₁K₂ = ${num(a21*K2,1)} &nbsp; K₂ = ${K2} ${cmp(inv2)} α₁₂K₁ = ${num(a12*K1,1)}`
+        +(rho>0?`<br>Sobreposición de nichos ρ = ${num(rho,2)} &nbsp; κ₁/κ₂ = ${num(K1/K2*Math.sqrt(a12/a21),2)}`:''); };
+    const ini=CASOS[caso];
+    c=controles(a.s,[{id:'K1',t:'K₁',min:50,max:300,paso:10,ini:ini.K1},{id:'K2',t:'K₂',min:50,max:300,paso:10,ini:ini.K2},
+      {id:'a21',t:'α₂₁ (efecto de 2 en 1)',min:0,max:3,paso:.05,ini:ini.a21,dec:2},{id:'a12',t:'α₁₂ (efecto de 1 en 2)',min:0,max:3,paso:.05,ini:ini.a12,dec:2},
+      {id:'n1',t:'N₁ inicial',min:1,max:300,paso:1,ini:10},{id:'n2',t:'N₂ inicial',min:1,max:300,paso:1,ini:30}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.n1.poner(x);c.el.n2.poner(y);pinta()}});
+    const cargar=()=>{for(const k of ['K1','K2','a21','a12'])c.el[k].poner(CASOS[caso][k]);pinta()};
+    fs.addEventListener('change',e=>{caso=e.target.value;cargar()});
+    a.fin(()=>{c.el.n1.poner(10);c.el.n2.poner(30);cargar()}); pinta(); } }
+
+/* ---------- Capítulo 6, simulación 2: competencia por dos recursos (Tilman, 1982) ---------- */
+{ const a=armar('sim-recursos');
+  if(a){ const r=1, m=.25, ab=.25, T=150, dt=.05, L=8, PEND=2.8;
+    const REQ=[[1,2],[2,1]], k=REQ.map(q=>q.map(x=>x*(r-m)/m)); // requerimientos mínimos R* de A y de B
+    const CONS={si:[[.1,.1*PEND],[.1*PEND,.1]],no:[[.1*PEND,.1],[.1,.1*PEND]]};
+    let c, modo='si';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML='<label><input type="radio" name="recursos" value="si" checked> Cada especie consume más del recurso que más la limita</label><label><input type="radio" name="recursos" value="no"> Consume más del recurso que limita a la otra</label>';
+    a.s.append(fs);
+    const g1=grafica(a.g,'Recursos'), g2=grafica(a.g,'Poblaciones');
+    const pinta=()=>{ const {S1,S2,nA,nB}=c.v, S=[S1,S2], C=CONS[modo];
+      const f=v=>{ const g=k.map(q=>r*Math.min(v[2]/(v[2]+q[0]),v[3]/(v[3]+q[1])));
+        return [v[0]*(g[0]-m),v[1]*(g[1]-m),...[0,1].map(j=>ab*(S[j]-v[2+j])-v[0]*C[0][j]*g[0]-v[1]*C[1][j]*g[1])]; };
+      const mas=(v,d,h)=>v.map((x,i)=>Math.max(0,x+h*d[i]));
+      const paso=v=>{ const p=f(v),q=f(mas(v,p,dt/2)),s=f(mas(v,q,dt/2)),u=f(mas(v,s,dt)); return mas(v,p.map((x,i)=>x+2*q[i]+2*s[i]+u[i]),dt/6); };
+      const P=[[nA,nB,S1,S2]]; for(let i=1;i<=T/dt;i++)P.push(paso(P[i-1]));
+      // Resultado a largo plazo: sigue hasta que algo se decide o ya no cambia
+      let v=P[P.length-1]; for(let i=0;i<4e4;i++)v=paso(v);
+      const igual=modo==='no'&&S1===S2&&nA===nB, entre=S2-2>(S1-2)/PEND&&S1-2>(S2-2)/PEND;
+      g1.dibujar({x:[0,L],y:[0,L],ejex:'R₁',ejey:'R₂',marcas:[{x:S1,y:S2,c:VERDE},...(igual?[]:[{x:v[2],y:v[3],lleno:1}])],
+        leyenda:[{c:AZUL,t:'Isoclina de A'},{c:NARANJA,raya:1,t:'Isoclina de B'},{c:'#222',t:'Camino de los recursos'}],
+        series:[{c:'#bbb',w:1,p:[[2,2],[2+6/PEND,L]]},{c:'#bbb',w:1,p:[[2,2],[L,2+6/PEND]]},
+          {c:AZUL,w:2.5,p:[[1,L],[1,2],[L,2]]},{c:NARANJA,w:2.5,raya:1,p:[[2,L],[2,1],[L,1]]},{c:'#222',w:1.8,p:P.filter((_,i)=>i%4===0).map(q=>[q[2],q[3]])}],
+        flechas:[{x:1,y:2,dx:-C[0][0]*3.4,dy:-C[0][1]*3.4,c:AZUL},{x:2,y:1,dx:-C[1][0]*3.4,dy:-C[1][1]*3.4,c:NARANJA}]});
+      const Q=P.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,...Q.map(q=>Math.max(q[0],q[1])))*1.1],ejex:'Tiempo',ejey:'N',leyenda:[{c:AZUL,t:'Especie A'},{c:NARANJA,t:'Especie B'}],
+        series:[{c:AZUL,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,w:2.5,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:t=>{const q=Q[Math.round(t/(10*dt))];return `Tiempo ${num(t)}<br>Especie A: ${num(q[0],1)}<br>Especie B: ${num(q[1],1)}`}});
+      const A=v[0]>.05||igual&&entre, B=v[1]>.05||igual&&entre;
+      const que=A&&B?(modo==='si'||!entre?'Las dos especies coexisten.':'Comienzan justo en la frontera entre los dos resultados.')
+        :A||B?`${modo==='no'&&entre?'El resultado depende de las condiciones iniciales. Desde este punto g':'G'}ana la especie ${A?'A':'B'}.`:'Ninguna de las dos especies sobrevive.';
+      a.r.innerHTML=`${que}<br>Punto de abastecimiento: R₁ = ${num(S1,1)}, R₂ = ${num(S2,1)}. ${igual&&entre?'':`Los recursos terminan en R₁ = ${num(v[2],2)}, R₂ = ${num(v[3],2)}.`}`; };
+    c=controles(a.s,[{id:'S1',t:'Abastecimiento de R₁',min:0,max:L,paso:.1,ini:2,dec:1},{id:'S2',t:'Abastecimiento de R₂',min:0,max:L,paso:.1,ini:3,dec:1},
+      {id:'nA',t:'Población inicial de A',min:1,max:30,paso:1,ini:1},{id:'nB',t:'Población inicial de B',min:1,max:30,paso:1,ini:1}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&x<=L&&y>=0&&y<=L){c.el.S1.poner(x);c.el.S2.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 7, simulación 1: depredador y presa ---------- */
+{ const a=armar('sim-depredador');
+  if(a){ const R=.5, AL=.02, BE=.01, T=200, dt=.05;
+    const MOD={lv:{t:'Lotka-Volterra'},k:{t:'Denso-dependencia en la presa',k:1},h:{t:'Respuesta funcional',h:1},kh:{t:'Las dos cosas',k:1,h:1}};
+    let c, modo='lv';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=Object.entries(MOD).map(([k,e])=>`<label><input type="radio" name="depredador" value="${k}" ${k===modo?'checked':''}> ${e.t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las dos poblaciones'), g2=grafica(a.g,'Tamaño de las poblaciones');
+    const pinta=()=>{ const m=MOD[modo], {mu,V0,P0}=c.v, K=m.k?c.v.K:Infinity, h=m.h?c.v.h:0;
+      c.el.K.caja.hidden=!m.k; c.el.h.caja.hidden=!m.h;
+      const f=([v,p])=>{const n=AL*v/(1+AL*h*v); return [R*v*(1-v/K)-n*p,p*(BE/AL*n-mu)]};
+      const mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      const paso=y=>{ const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        return [0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); };
+      const Y=[[V0,P0]]; for(let i=1;i<=T/dt;i++){const y=paso(Y[i-1]);Y.push(y);if(y[0]>1e5||y[1]>1e5)break;}
+      const D=BE-mu*AL*h, Ve=D>0?mu/D:Infinity, iso=v=>R/AL*(1-v/K)*(1+AL*h*v), Pe=iso(Ve);
+      const vive=Ve<K, joroba=h>0?(K-1/(AL*h))/2:-1, crece=vive&&h>0&&(K===Infinity||Ve<joroba-1e-9);
+      const vs=Y.map(y=>y[0]), ps=Y.map(y=>y[1]), MAX=modo==='h'?Math.max(300,V0*1.5):600;
+      const X=Math.min(MAX,Math.max(isFinite(K)?K:0,isFinite(Ve)?Ve*1.6:0,V0,...vs)*1.08), Z=Math.min(MAX,Math.max(40,P0,...ps)*1.08);
+      const xs=Array.from({length:101},(_,i)=>i*Math.min(X,K)/100), fin=(Y.length-1)*dt;
+      g1.dibujar({x:[0,X],y:[0,Z],ejex:'Presas (V)',ejey:'Depredadores (P)',iconos:[{n:'zaino',eje:'x',c:AZUL},{n:'jaguar',eje:'y',c:NARANJA}],marcas:[...(vive&&Pe<=Z?[{x:Ve,y:Pe,lleno:!crece,c:modo==='lv'?'#bbb':undefined}]:[]),{x:V0,y:P0,c:VERDE}],
+        leyenda:[{c:AZUL,t:'Isoclina de la presa'},{c:NARANJA,raya:1,t:'Isoclina del depredador'}],
+        vert:isFinite(Ve)&&Ve<=X?[{x:Ve,c:NARANJA,raya:1,w:2.5}]:[],
+        series:[{c:AZUL,w:2.5,p:xs.map(v=>[v,iso(v)])},{c:'#222',w:1.4,p:Y.filter((_,i)=>i%4===0)}]});
+      const Q=Y.filter((_,i)=>i%10===0);
+      g2.dibujar({x:[0,T],y:[0,Math.min(MAX,Math.max(X,Z))],ejex:'Tiempo',ejey:'Individuos',leyenda:[{c:AZUL,ico:'zaino',t:'Presas'},{c:NARANJA,ico:'jaguar',t:'Depredadores'}],
+        series:[{c:AZUL,p:Q.map((y,i)=>[i*10*dt,y[0]])},{c:NARANJA,p:Q.map((y,i)=>[i*10*dt,y[1]])}],
+        info:t=>{const y=Q[Math.min(Q.length-1,Math.round(t/(10*dt)))];return t>fin+1?'Fuera de la gráfica':`Tiempo ${num(t)}<br>Presas: ${num(y[0],y[0]<10?1:0)}<br>Depredadores: ${num(y[1],y[1]<10?1:0)}`}});
+      const n=x=>num(x,x<.1?3:x<10?1:0); let que;
+      if(!isFinite(Ve))que='El depredador no puede vivir ni con un número infinito de presas: se demora demasiado manipulando cada una.';
+      else if(!vive)que=`El depredador desaparece. Necesita ${num(Ve)} presas para mantenerse y el ambiente solo soporta ${num(K)}.`;
+      else if(modo==='lv'){ const quieto=Math.abs(V0-Ve)<.5&&Math.abs(P0-R/AL)<.5;
+        que=quieto?'Las dos poblaciones están en equilibrio y no cambian.':`Ciclos neutrales: su tamaño depende de dónde comienzan. Las presas varían entre ${n(Math.min(...vs))} y ${n(Math.max(...vs))}, y los depredadores entre ${n(Math.min(...ps))} y ${n(Math.max(...ps))}.`; }
+      else if(modo==='h')que='El equilibrio es inestable. '+(Y.length<=T/dt?'Las presas aumentan tanto que los depredadores ya no las pueden controlar.':'Los ciclos son cada vez más amplios.');
+      else if(crece){ let y=Y[Y.length-1], lo=1e9, hi=0; for(let i=0;i<4e4;i++)y=paso(y); for(let i=0;i<8000;i++){y=paso(y);lo=Math.min(lo,y[0]);hi=Math.max(hi,y[0])}
+        que=`El equilibrio es inestable y el sistema llega a un ciclo límite, sin importar dónde comience. A largo plazo las presas varían entre ${n(lo)} y ${n(hi)}.${lo<1?' Con tan pocas presas, en la naturaleza sería fácil que alguna de las dos se extinguiera.':''}`; }
+      else que=`El sistema llega a un equilibrio estable con ${num(Ve)} presas y ${num(Pe)} depredadores.`;
+      a.r.innerHTML=que+(vive&&isFinite(Ve)?`<br>Isoclina del depredador: V = ${num(Ve,1)}.${modo==='kh'?(joroba>0?` Punto más alto de la isoclina de la presa: V = ${num(joroba,1)}.`:' La isoclina de la presa no tiene joroba.'):''}`:''); };
+    c=controles(a.s,[{id:'K',t:'Capacidad de carga (K)',min:40,max:300,paso:5,ini:90},{id:'h',t:'Tiempo de manipulación (h)',min:.2,max:2,paso:.1,ini:1,dec:1},
+      {id:'mu',t:'Mortalidad del depredador (μ)',min:.05,max:.45,paso:.01,ini:.2,dec:2},
+      {id:'V0',t:'Presas al comienzo',min:1,max:300,paso:1,ini:40},{id:'P0',t:'Depredadores al comienzo',min:1,max:150,paso:1,ini:15}],()=>pinta());
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e),y=g1.valorY(e);if(x>=0&&y>=0){c.el.V0.poner(x);c.el.P0.poner(y);pinta()}});
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 7, simulación 2: el teorema del valor marginal ---------- */
+{ const a=armar('sim-parche');
+  if(a){ const T=30; let c;
+    const g1=grafica(a.g,'Energía en cada parche'), g2=grafica(a.g,'Ganancia promedio, contando el viaje');
+    const pinta=()=>{ const {G,b,v,t}=c.v, g=x=>x<0?0:G*(1-Math.exp(-b*x)), tasa=x=>g(x)/(x+v);
+      let lo=0,hi=400; for(let i=0;i<100;i++){const m=(lo+hi)/2; G*b*Math.exp(-b*m)*(m+v)>g(m)?lo=m:hi=m;}
+      const op=(lo+hi)/2, xs=Array.from({length:201},(_,i)=>i*T/200), m=tasa(t);
+      g1.dibujar({x:[-20,T],y:[0,220],ejex:'Tiempo en el parche',ejey:'Energía (calorías)',vert:[{x:0}],marcas:[{x:t,y:g(t),lleno:1}],
+        leyenda:[{c:AZUL,t:'Energía acumulada'},{c:NARANJA,t:'Ganancia promedio (pendiente)'}],
+        series:[{c:AZUL,w:2.5,p:xs.map(x=>[x,g(x)])},{c:NARANJA,p:[[-v,0],[T,m*(T+v)]]}],
+        info:x=>x<0?`Viajando`:`Tiempo ${num(x,1)}<br>Energía: ${num(g(x))}`});
+      g2.dibujar({x:[0,T],y:[0,Math.max(5,tasa(op)*1.2)],ejex:'Tiempo en el parche',ejey:'Calorías por minuto',marcas:[{x:t,y:m,lleno:1}],vert:op<=T?[{x:op,raya:1}]:[],
+        leyenda:[{c:NARANJA,t:'Ganancia promedio'},{c:GRIS,raya:1,t:'Tiempo óptimo'}],series:[{c:NARANJA,w:2.5,p:xs.map(x=>[x,tasa(x)])}],
+        info:x=>`Tiempo ${num(x,1)}<br>${num(tasa(x),2)} calorías por minuto`});
+      const dif=t-op, cerca=m/tasa(op)>.999;
+      a.r.innerHTML=`Si se queda ${num(t,1)} minutos en cada parche gana ${num(m,2)} calorías por minuto. En el momento de irse estaba ganando ${num(G*b*Math.exp(-b*t),2)}.<br>`
+        +(cerca?'Este es el tiempo óptimo: las dos cantidades son casi iguales.':dif<0?'Se va demasiado pronto: todavía está ganando más que el promedio.':'Se queda demasiado tiempo: ya está ganando menos que el promedio.')
+        +` La máxima ganancia posible es de ${num(tasa(op),2)}.`; };
+    c=controles(a.s,[{id:'t',t:'Tiempo en el parche (minutos)',min:.5,max:T,paso:.1,ini:20,dec:1},{id:'v',t:'Tiempo de viaje (minutos)',min:.5,max:20,paso:.5,ini:5,dec:1},
+      {id:'G',t:'Energía en cada parche (calorías)',min:40,max:200,paso:10,ini:100},{id:'b',t:'Rapidez con la que se agota',min:.05,max:.5,paso:.01,ini:.18,dec:2}],pinta);
+    g1.svg.style.cursor='pointer';
+    g1.svg.addEventListener('click',e=>{const x=g1.valorX(e);if(x>=0&&x<=T){c.el.t.poner(x);pinta()}});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 8, simulación 1: el lagópodo y su nemátodo ---------- */
+{ const a=armar('sim-gusanos');
+  if(a){ const A=1.8,B=1.05,C=.004,AL=.0003,LA=11,BE=.11,W=15, T0=160, T=40, dt=.005, NI=T/.1; let c;
+    const g1=grafica(a.g,'Aves'), g2=grafica(a.g,'Gusanos por ave');
+    const pinta=()=>{ const k=c.v.k, de=c.v.de/1e4, mu=1+c.v.tr, q=AL*(k+1)/k;
+      const f=([H,P,L])=>H<1e-6?[0,0,0]:[(A-B)*H-C*H*H-(AL+de)*P, BE*L*H-(mu+B+AL)*P-q*P*P/H, LA*P-W*L-BE*L*H];
+      const mas=(y,d,s)=>y.map((v,i)=>v+s*d[i]);
+      const paso=y=>{const p=f(y),r=f(mas(y,p,dt/2)),s=f(mas(y,r,dt/2)),u=f(mas(y,s,dt));return y.map((v,i)=>Math.max(1e-9,v+dt*(p[i]+2*r[i]+2*s[i]+u[i])/6))};
+      let y=[60,15000,8000]; for(let i=0;i<T0/dt;i++)y=paso(y);
+      const Y=[y]; for(let i=0;i<NI;i++){for(let j=0;j<20;j++)y=paso(y);Y.push(y)}
+      const g=y=>y[1]/y[0], hs=Y.map(y=>y[0]), gs=Y.map(g), m=Math.min(...hs), M=Math.max(...hs), G=Math.max(...gs), Hu=W*(mu+B+AL)/(BE*(LA-mu-B-AL));
+      const info=(fn,t,d)=>x=>{const v=fn(Y[Math.max(0,Math.min(NI,Math.round(x*10)))]);return `Año ${num(x,1)}<br>${t}: ${num(v,v<10?1:d)}`};
+      g1.dibujar({x:[0,T],y:[0,Math.max(100,M*1.1)],ejex:'Años',ejey:'Aves por km²',leyenda:[{c:AZUL,ico:'lagopodo',t:'Lagópodos'}],series:[{c:AZUL,w:2.5,p:Y.map((y,i)=>[i/10,y[0]])}],info:info(y=>y[0],'Aves',0)});
+      g2.dibujar({x:[0,T],y:[0,Math.max(500,G*1.1)],ejex:'Años',ejey:'Gusanos por ave',leyenda:[{c:NARANJA,ico:'gusano',t:'Gusanos'}],series:[{c:NARANJA,w:2.5,p:Y.map((y,i)=>[i/10,g(y)])}],info:info(g,'Gusanos por ave',0)});
+      const n=x=>num(x,x<10?1:0);
+      a.r.innerHTML=(G<1?(Hu>0?`El parásito desaparece. Necesita al menos ${num(Hu)} aves por km² para mantenerse y el ambiente solo soporta ${num((A-B)/C)}.`:'El parásito desaparece: los gusanos mueren antes de poder reemplazarse, sin importar cuántas aves haya.')
+        :M-m>.05*M?`Hay ciclos: las aves varían entre ${n(m)} y ${n(M)}, y los gusanos entre ${n(Math.min(...gs))} y ${n(G)} por ave.${m<2?' Con tan pocas aves, en la naturaleza la población se podría extinguir.':''}`
+        :`Las dos poblaciones llegan a un equilibrio, con cerca de ${num((m+M)/2)} aves y ${num(gs.reduce((s,x)=>s+x)/gs.length)} gusanos por ave.`)
+        +`<br>Sin gusanos habría ${num((A-B)/C)} aves por kilómetro cuadrado.`; };
+    c=controles(a.s,[{id:'k',t:'Parámetro de agregación (k)',min:.2,max:1.2,paso:.05,ini:1,dec:2},{id:'de',t:'Efecto en la reproducción (δ × 10 000)',min:0,max:6,paso:.5,ini:5,dec:1},
+      {id:'tr',t:'Tratamiento (mortalidad adicional de los gusanos por año)',min:0,max:10,paso:.25,ini:0,dec:2}],()=>pinta());
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 8, simulación 2: una epidemia ---------- */
+{ const a=armar('sim-epidemia');
+  if(a){ const T=300, dt=.1; let c, modo='sir';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['sir','La inmunidad dura para siempre (SIR)'],['sirs','La inmunidad se pierde (SIRS)']].map(([k,t])=>`<label><input type="radio" name="epidemia" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'La epidemia en el tiempo'), g2=grafica(a.g,'Susceptibles e infectados');
+    const pinta=()=>{ const {N,D,V,L}=c.v, b=c.v.b/1e4, nu=1/D, sirs=modo==='sirs', ga=sirs?1/L:0; c.el.L.caja.hidden=!sirs;
+      const S0=(N-1)*(1-V/100), R0=b*N/nu, Re=b*S0/nu, u=nu/b;
+      const f=([S,I])=>[-b*S*I+ga*(N-S-I), b*S*I-nu*I], mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      let y=[S0,1]; const Y=[y]; let inf=0;
+      for(let i=1;i<=T/dt;i++){const p=f(y),q=f(mas(y,p,dt/2)),r=f(mas(y,q,dt/2)),s=f(mas(y,r,dt)),z=y;
+        y=[0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*r[j]+s[j])/6)); inf+=dt*b*(z[0]*z[1]+y[0]*y[1])/2; Y.push(y);}
+      const Q=Y.filter((_,i)=>i%5===0), t=i=>i*5*dt, pico=Y.reduce((m,y,i)=>y[1]>Y[m][1]?i:m,0), fin=Y[Y.length-1];
+      g1.dibujar({x:[0,T],y:[0,N*1.05],ejex:'Días',ejey:'Individuos',leyenda:[{c:AZUL,t:'Susceptibles'},{c:NARANJA,t:'Infectados'},{c:VERDE,t:'Recuperados o vacunados'}],
+        series:[{c:AZUL,p:Q.map((y,i)=>[t(i),y[0]])},{c:VERDE,p:Q.map((y,i)=>[t(i),N-y[0]-y[1]])},{c:NARANJA,w:2.5,p:Q.map((y,i)=>[t(i),y[1]])}],
+        info:x=>{const y=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(5*dt))))];return `Día ${num(x)}<br>Susceptibles: ${num(y[0])}<br>Infectados: ${num(y[1])}<br>Recuperados o vacunados: ${num(N-y[0]-y[1])}`}});
+      g2.dibujar({x:[0,N*1.05],y:[0,Math.max(10,Y[pico][1]*1.15)],ejex:'Susceptibles (S)',ejey:'Infectados (I)',leyenda:[{c:'#222',t:'Camino de la epidemia'},{c:GRIS,raya:1,t:'ν/β'}],
+        vert:u<=N*1.05?[{x:u,raya:1}]:[],marcas:[{x:S0,y:1,c:VERDE}],series:[{c:'#222',w:1.8,p:Y.filter((_,i)=>i%2===0)}]});
+      const pc=100*(1-1/R0), eq=sirs&&N>u?ga*(N-u)/(nu+ga):0;
+      a.r.innerHTML=`R₀ = ${num(R0,2)}, y ν/β = ${num(u)} susceptibles.${V>0?` Con los vacunados, cada infectado contagia al comienzo a ${num(Re,2)}.`:''}<br>`
+        +(Re<=1?(sirs&&N>u&&V>0?'Al comienzo no hay epidemia, pero cuando los vacunados pierden la inmunidad la enfermedad puede volver.':'No hay epidemia: cada infectado contagia en promedio a uno o menos.')
+          :`Hay epidemia. El pico es el día ${num(pico*dt)}, con ${num(Y[pico][1])} infectados.`+(sirs?` A la larga la enfermedad se mantiene con cerca de ${num(eq,eq<10?1:0)} infectados.`
+            :fin[1]>1?' A los 300 días la epidemia todavía no ha terminado.':` En total se infectan ${num(inf+1)} individuos y ${num(fin[0])} susceptibles nunca se enferman.`))
+        +(R0>1&&Re>1&&!sirs?` Para evitarla hay que vacunar al ${num(Math.ceil(pc-1e-9))}%.`:''); };
+    c=controles(a.s,[{id:'N',t:'Tamaño de la población (N)',min:50,max:2000,paso:50,ini:1000},{id:'b',t:'Tasa de infección (β × 10 000, por día)',min:1,max:20,paso:.5,ini:5,dec:1},
+      {id:'D',t:'Duración de la infección (1/ν, días)',min:2,max:20,paso:1,ini:5},{id:'V',t:'Vacunados antes de la epidemia (%)',min:0,max:95,paso:1,ini:0},
+      {id:'L',t:'Duración de la inmunidad (1/γ, días)',min:10,max:200,paso:10,ini:60}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 1: mutualismo ---------- */
+{ const a=armar('sim-mutualismo');
+  if(a){ const c0=.005, h=50, T=200, dt=.05, TOPE=1e4; let c, modo='sat', ini=[30,60];
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['sat','Los beneficios se saturan'],['lin','Los beneficios no tienen límite']].map(([k,t])=>`<label><input type="radio" name="mutualismo" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Isoclinas y camino de las poblaciones'), g2=grafica(a.g,'Las poblaciones en el tiempo');
+    const pinta=()=>{ const v=c.v, sat=modo==='sat'; for(const k of ['b1','b2'])c.el[k].caja.hidden=!sat; for(const k of ['a21','a12'])c.el[k].caja.hidden=sat;
+      const g=sat?[n=>v.b1*n/(h+n),n=>v.b2*n/(h+n)]:[n=>c0*v.a21*n,n=>c0*v.a12*n], r=[v.r1,v.r2];
+      const iso=[n=>(r[0]+g[0](n))/c0, n=>(r[1]+g[1](n))/c0];
+      const f=([x,y])=>[x*(r[0]-c0*x+g[0](y)), y*(r[1]-c0*y+g[1](x))], mas=(y,d,s)=>[y[0]+s*d[0],y[1]+s*d[1]];
+      let y=ini.slice(); const Y=[y]; let sin=false;
+      for(let i=1;i<=T/dt;i++){const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        y=[0,1].map(j=>Math.max(0,y[j]+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); Y.push(y); if(Math.max(...y)>TOPE){sin=true;break;}}
+      // Cruces de las isoclinas: raíces de N1 = iso1(iso2(N1))
+      const eq=[], F=x=>{const m=iso[1](x);return m<0?NaN:iso[0](m)-x}, mx=3000; let x0=.013,f0=F(x0);
+      for(let x=.513;x<=mx;x+=.5){const f1=F(x);
+        if(f0*f1<0){let l=x0,u=x;for(let k=0;k<40;k++){const m=(l+u)/2;if(F(l)*F(m)<=0)u=m;else l=m}
+          const n=(l+u)/2; eq.push({x:n,y:iso[1](n),est:f0>0});} x0=x;f0=f1;}
+      const est=eq.find(e=>e.est), k=r.map(q=>Math.max(0,q/c0));
+      let M=sat?Math.max(60,...ini,...(est?[est.x,est.y]:[]),...k)*1.25:Math.max(100,...ini,...(est?[est.x,est.y]:[400]),...k)*1.25; M=Math.min(M,4000);
+      const pts=[...Array(161)].map((_,i)=>i*M/160), m=[...eq.map(e=>({x:e.x,y:e.y,lleno:e.est}))];
+      // Equilibrios en los ejes: estables si la especie ausente no puede invadir
+      if(r[0]<0&&r[1]<0)m.push({x:0,y:0,lleno:1});
+      if(r[0]>0&&r[1]+g[1](k[0])<0)m.push({x:k[0],y:0,lleno:1}); if(r[1]>0&&r[0]+g[0](k[1])<0)m.push({x:0,y:k[1],lleno:1});
+      g1.dibujar({x:[0,M],y:[0,M],ejex:'Especie 1 (N₁)',ejey:'Especie 2 (N₂)',leyenda:[{c:AZUL,t:'Isoclina de la especie 1'},{c:NARANJA,raya:1,t:'Isoclina de la especie 2'}],
+        series:[{c:AZUL,p:pts.map(n=>[iso[0](n),n])},{c:NARANJA,raya:1,p:pts.map(n=>[n,iso[1](n)])},{c:'#222',w:1.6,p:Y.filter((_,i)=>i%4===0)}],marcas:[...m,{x:ini[0],y:ini[1],c:VERDE}]});
+      const t2=sin?(Y.length-1)*dt:T, Q=Y.filter((_,i)=>i%10===0), top=sin?M*2:Math.max(...Q.map(q=>Math.max(...q)))*1.1;
+      g2.dibujar({x:[0,t2],y:[0,top],ejex:'Tiempo',ejey:'Número de individuos',leyenda:[{c:AZUL,t:'Especie 1'},{c:NARANJA,raya:1,t:'Especie 2'}],
+        series:[{c:AZUL,p:Q.map((q,i)=>[i*10*dt,q[0]])},{c:NARANJA,raya:1,p:Q.map((q,i)=>[i*10*dt,q[1]])}],
+        info:x=>{const q=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(10*dt))))];return `Tiempo ${num(x)}<br>Especie 1: ${num(q[0])}<br>Especie 2: ${num(q[1])}`}});
+      const fin=Y[Y.length-1], tipo=r.map(q=>q<0?'obligatorio':'facultativo'), sola=r.map(q=>num(Math.max(0,q/c0)));
+      a.r.innerHTML=`El mutualismo es ${tipo[0]} para la especie 1 y ${tipo[1]} para la especie 2. Solas llegarían a ${sola[0]} y ${sola[1]} individuos.${sat?'':` α₁₂α₂₁ = ${num(v.a12*v.a21,2)}.`}<br>`
+        +(sin?'Las dos poblaciones crecen sin límite.':fin[0]<1&&fin[1]<1?'Las dos especies se extinguen.'+(est?` Con poblaciones iniciales más grandes llegarían a ${num(est.x)} y ${num(est.y)}.`:' No hay ningún equilibrio donde puedan vivir juntas.')
+          :fin[0]<1||fin[1]<1?`Solo sobrevive la especie ${fin[0]<1?2:1}.`:`Juntas llegan a ${num(fin[0])} y ${num(fin[1])} individuos.`)
+        +(!sin&&eq.some(e=>!e.est)?' El punto blanco es un equilibrio inestable: marca el umbral.':''); };
+    c=controles(a.s,[{id:'r1',t:'Tasa de crecimiento de la especie 1 sola (r₁)',min:-.5,max:.5,paso:.05,ini:.2,dec:2},{id:'r2',t:'Tasa de crecimiento de la especie 2 sola (r₂)',min:-.5,max:.5,paso:.05,ini:.2,dec:2},
+      {id:'b1',t:'Beneficio máximo para la especie 1 (b₁)',min:0,max:1.5,paso:.05,ini:1,dec:2},{id:'b2',t:'Beneficio máximo para la especie 2 (b₂)',min:0,max:1.5,paso:.05,ini:1,dec:2},
+      {id:'a21',t:'Efecto de la especie 2 sobre la 1 (α₂₁)',min:0,max:2,paso:.05,ini:.5,dec:2},{id:'a12',t:'Efecto de la especie 1 sobre la 2 (α₁₂)',min:0,max:2,paso:.05,ini:.5,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    g1.svg.style.cursor='crosshair'; g1.svg.addEventListener('click',e=>{ini=[Math.max(1,g1.valorX(e)),Math.max(1,g1.valorY(e))];pinta()});
+    a.fin(()=>{ini=[30,60];c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 2: módulos de tres especies ---------- */
+{ const a=armar('sim-modulos');
+  if(a){ const T=400, T0=200, dt=.05, be=.5; let c, modo='apa';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['apa','Competencia aparente'],['cas','Cascada trófica'],['cla','Depredador clave']].map(([k,t])=>`<label><input type="radio" name="modulos" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Las poblaciones en el tiempo'), g2=grafica(a.g,'Abundancia antes y después');
+    const ver={apa:['r1','r2','a1','a2'],cas:['K','aV','mu'],cla:['p1','p2','c12','mu']};
+    const noms={apa:['Presa 1','Presa 2','Depredador'],cas:['Plantas','Herbívoros','Depredadores'],cla:['Presa 1','Presa 2','Depredador']};
+    const cols={apa:[AZUL,NARANJA,GRIS],cas:[VERDE,AZUL,NARANJA],cla:[AZUL,NARANJA,GRIS]}, ray={apa:[0,1,0],cas:[0,0,1],cla:[0,1,0]};
+    const pinta=()=>{ const v=c.v; for(const k in c.el)c.el[k].caja.hidden=!ver[modo].includes(k);
+      const mu=modo==='apa'?.3:v.mu;
+      const f=modo==='apa'?y=>[v.r1*y[0]*(1-y[0]/100)-v.a1*y[0]*y[2], v.r2*y[1]*(1-y[1]/100)-v.a2*y[1]*y[2], y[2]*(be*(v.a1*y[0]+v.a2*y[1])-mu)]
+        :modo==='cas'?y=>[.8*y[0]*(1-y[0]/v.K)-.02*y[0]*y[1], y[1]*(be*.02*y[0]-.2-v.aV*y[2]), y[2]*(be*v.aV*y[1]-mu)]
+        :y=>[.5*y[0]*(100-y[0]-.7*y[1])/100-v.p1*y[0]*y[2], .5*y[1]*(80-y[1]-v.c12*y[0])/80-v.p2*y[1]*y[2], y[2]*(be*(v.p1*y[0]+v.p2*y[1])-mu)];
+      const mas=(y,d,s)=>y.map((q,j)=>q+s*d[j]);
+      let y=modo==='apa'?[0,30,10]:modo==='cas'?[v.K*.6,10,5]:[30,30,10]; const Y=[y]; let antes; const N=T/dt, N0=T0/dt;
+      for(let i=1;i<=N;i++){ if(i===N0){antes=[0,1,2].map(j=>{let s=0;for(let k=N0-1000;k<N0;k++)s+=Y[k][j];return s/1000}); y=y.slice(); if(modo==='apa')y[0]=2; else y[2]=0;}
+        const p=f(y),q=f(mas(y,p,dt/2)),s=f(mas(y,q,dt/2)),u=f(mas(y,s,dt));
+        y=y.map((z,j)=>Math.max(0,z+dt*(p[j]+2*q[j]+2*s[j]+u[j])/6)); if(y[1]<1e-3&&modo!=='cas')y[1]=0; Y.push(y);}
+      const desp=[0,1,2].map(j=>{let s=0;for(let k=N-1000;k<N;k++)s+=Y[k][j];return s/1000}), Q=Y.filter((_,i)=>i%10===0);
+      const n=noms[modo],C=cols[modo],ra=ray[modo], top=Math.max(20,...Q.map(q=>Math.max(...q)))*1.08;
+      g1.dibujar({x:[0,T],y:[0,top],ejex:'Tiempo',ejey:'Número de individuos',vert:[{x:T0,raya:1}],leyenda:n.map((t,j)=>({t,c:C[j],raya:ra[j]})),
+        series:n.map((_,j)=>({c:C[j],raya:ra[j],p:Q.map((q,i)=>[i*10*dt,q[j]])})),
+        info:x=>{const q=Q[Math.max(0,Math.min(Q.length-1,Math.round(x/(10*dt))))];return `Tiempo ${num(x)}<br>`+n.map((t,j)=>`${t}: ${num(q[j])}`).join('<br>')}});
+      barras(n,C,antes,desp);
+      const vive=x=>x>=.5;
+      let m='';
+      if(modo==='apa'){ const R=[v.r1/v.a1,v.r2/v.a2];
+        m=`La presa 1 soporta hasta r₁/α₁ = ${num(R[0])} depredadores, y la presa 2 hasta r₂/α₂ = ${num(R[1])}.<br>`
+          +(!vive(desp[0])?`La presa 1 no logra establecerse, pues la presa 2 ya mantiene ${num(antes[2])} depredadores.`:vive(desp[1])?`Las dos presas sobreviven, pero la presa 2 pasa de ${num(antes[1])} a ${num(desp[1])} individuos sin que haya competencia entre ellas.`
+            :`Con la presa 1 los depredadores pasan de ${num(antes[2])} a ${num(desp[2])} y la presa 2 se extingue, aunque las dos presas no compiten.`); }
+      else if(modo==='cas'){ const niv=vive(antes[2])?3:vive(antes[1])?2:1;
+        m=niv===3?`Con tres niveles hay ${num(antes[0])} plantas y ${num(antes[1])} herbívoros. Sin depredadores los herbívoros llegan a ${num(desp[1])} y las plantas ${desp[0]<antes[0]?'disminuyen':'pasan'} a ${num(desp[0])}.`
+          :niv===2?'El ambiente no es suficientemente productivo para mantener depredadores. Eliminarlos no cambia nada.':'El ambiente no es suficientemente productivo para mantener herbívoros. Solo hay plantas.'; }
+      else { const d=j=>vive(desp[j]), A=[0,1].filter(j=>vive(antes[j])), D=[0,1].filter(d);
+        const q=x=>x.length===2?'las dos presas coexisten':x.length?`solo sobrevive la presa ${x[0]+1}`:'no sobrevive ninguna presa';
+        m=`Con el depredador ${q(A)}. Sin él ${q(D)}.<br>`+(!vive(antes[2])?'El depredador no logra mantenerse con estos valores.':A.length>D.length?'En este caso es un depredador clave: permite que haya más especies.':A.length<D.length?'En este caso el depredador disminuye el número de especies.':'En este caso el depredador no cambia el número de presas.'); }
+      a.r.innerHTML=m; };
+    function barras(n,C,p,q){ const M=Math.max(20,...p,...q)*1.15;
+      const s=g2.svg, W=s.clientWidth||300, H=260, i=52, b=40, ey=v=>H-b-v/M*(H-b-8), an=(W-i-12)/3;
+      let h=''; const e=marcas(0,M,5); for(const v of e.m)h+=`<line x1="${i}" x2="${W-12}" y1="${ey(v)}" y2="${ey(v)}" stroke="#ececec"/><text x="${i-7}" y="${ey(v)+4}" text-anchor="end">${num(v,e.d)}</text>`;
+      n.forEach((t,j)=>{ const x=i+an*j, w=an*.3; [[p[j],.17,.4],[q[j],.53,1]].forEach(([v,d,o])=>{h+=`<rect x="${x+an*d}" width="${w}" y="${ey(v)}" height="${Math.max(0,ey(0)-ey(v))}" fill="${C[j]}" fill-opacity="${o}"/><text x="${x+an*d+w/2}" y="${ey(v)-4}" text-anchor="middle">${num(v)}</text>`});
+        h+=`<text x="${x+an/2}" y="${H-b+16}" text-anchor="middle">${t}</text>`; });
+      h+=`<line x1="${i}" x2="${W-12}" y1="${ey(0)}" y2="${ey(0)}" stroke="#999"/><text x="${(i+W-12)/2}" y="${H-5}" text-anchor="middle">Barra clara: antes; barra oscura: después</text><text transform="translate(11 ${(H-b+8)/2}) rotate(-90)" text-anchor="middle">Número de individuos</text>`;
+      s.innerHTML=h; }
+    c=controles(a.s,[{id:'r1',t:'Tasa de crecimiento de la presa 1 (r₁)',min:.1,max:1,paso:.05,ini:.8,dec:2},{id:'r2',t:'Tasa de crecimiento de la presa 2 (r₂)',min:.1,max:1,paso:.05,ini:.4,dec:2},
+      {id:'a1',t:'Encuentro con la presa 1 (α₁)',min:.01,max:.05,paso:.002,ini:.02,dec:3},{id:'a2',t:'Encuentro con la presa 2 (α₂)',min:.01,max:.05,paso:.002,ini:.02,dec:3},
+      {id:'K',t:'Capacidad de carga de las plantas (K)',min:10,max:150,paso:5,ini:80},{id:'aV',t:'Encuentro entre depredador y herbívoro (α)',min:.01,max:.05,paso:.002,ini:.02,dec:3},
+      {id:'p1',t:'Encuentro con la presa 1 (α₁)',min:.002,max:.02,paso:.001,ini:.01,dec:3},{id:'p2',t:'Encuentro con la presa 2 (α₂)',min:.002,max:.02,paso:.001,ini:.005,dec:3},
+      {id:'c12',t:'Competencia de la presa 1 sobre la 2 (α₁₂)',min:0,max:1.5,paso:.05,ini:.9,dec:2},{id:'mu',t:'Mortalidad del depredador (μ)',min:.05,max:.4,paso:.01,ini:.15,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    new ResizeObserver(()=>pinta()).observe(g2.svg.parentNode);
+    a.fin(()=>c.reiniciar()); pinta(); } }
+
+/* ---------- Capítulo 9, simulación 3: la pregunta de May ---------- */
+{ const a=armar('sim-may');
+  if(a){ const T=12, h=.05; let c, modo='azar', sem=7, espera;
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['azar','Al azar'],['dep','Depredador y presa'],['com','Competencia'],['mut','Mutualismo']].map(([k,t])=>`<label><input type="radio" name="may" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Distancia de cada especie a su equilibrio'), g2=grafica(a.g,'Comunidades estables de cada 10');
+    const azar=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    // Comunidad al azar, guardada como lista de enlaces
+    function comunidad(S,C,sg,u){ const I=[],J=[],M=[], z=()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u())*sg;
+      for(let i=0;i<S;i++)for(let j=0;j<i;j++)if(u()<C){ let p=z(),q=z();
+        if(modo!=='azar'){p=Math.abs(p);q=Math.abs(q)} if(modo==='com'){p=-p;q=-q} if(modo==='dep'){if(u()<.5)p=-p;else q=-q}
+        I.push(i,j);J.push(j,i);M.push(p,q);}
+      return {S,I:Int16Array.from(I),J:Int16Array.from(J),M:Float64Array.from(M)}; }
+    const der=(k,x)=>{const d=new Float64Array(k.S);for(let i=0;i<k.S;i++)d[i]=-x[i];for(let e=0;e<k.M.length;e++)d[k.I[e]]+=k.M[e]*x[k.J[e]];return d};
+    const paso=(k,x,h)=>{const m=(d,s)=>x.map((v,i)=>v+s*d[i]),p=der(k,x),q=der(k,m(p,h/2)),r=der(k,m(q,h/2)),s=der(k,m(r,h));return x.map((v,i)=>v+h*(p[i]+2*q[i]+2*r[i]+s[i])/6)};
+    const norma=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0));
+    // Estable si la perturbación termina disminuyendo (tasa promedio en la segunda mitad)
+    function tasa(k,u){ let x=Float64Array.from({length:k.S},()=>u()-.5), l=0; const h=.25,n=240;
+      for(let i=0;i<n;i++){x=paso(k,x,h);const m=norma(x);if(i>=n/2)l+=Math.log(m);x=x.map(v=>v/m);} return l/(n/2*h); }
+    const curva=()=>{ const {C,s}=c.v, lim=1/(s*s*C), p=[], sp=[5,10,20,30,40,50,60,70,80];
+      for(const S of sp){const u=azar(sem*1000+S);let n=0;for(let i=0;i<10;i++)if(tasa(comunidad(S,C,s,u),u)<0)n++;p.push([S,n]);}
+      g2.dibujar({x:[0,82],y:[0,10.5],ejex:'Número de especies (S)',ejey:'Comunidades estables',leyenda:[{c:AZUL,t:'Estables de cada 10'},{c:GRIS,raya:1,t:'Límite de May (al azar)'}],
+        vert:[...(lim<82?[{x:lim,raya:1}]:[]),{x:c.v.S,c:VERDE,w:2}],series:[{c:AZUL,p,puntos:1}],info:x=>{const q=p.reduce((m,e)=>Math.abs(e[0]-x)<Math.abs(m[0]-x)?e:m);return `${q[0]} especies<br>${q[1]} de 10 estables`}}); };
+    const pinta=()=>{ const {S,C,s}=c.v, u=azar(sem), k=comunidad(S,C,s,u), v=azar(sem+99), l=tasa(k,v);
+      let x=Float64Array.from({length:S},()=>(v()-.5)*2); const X=[x], n=T/h; for(let i=1;i<=n;i++){x=paso(k,x,h);X.push(x);}
+      const P=[AZUL,NARANJA,VERDE,MORADO,GRIS];
+      g1.dibujar({x:[0,T],y:[-2,2],ejex:'Tiempo',ejey:'Distancia al equilibrio',series:[...Array(S)].map((_,i)=>({c:P[i%5],w:1,p:X.filter((_,j)=>j%2===0).map((q,j)=>[j*2*h,q[i]])}))});
+      const m=s*Math.sqrt(S*C);
+      a.r.innerHTML=`Esta comunidad es <strong>${l<0?'estable':'inestable'}</strong>: ${l<0?'la perturbación termina por desaparecer.':'la perturbación crece y las especies se alejan del equilibrio.'}<br>σ√(SC) = ${num(m,2)}. Según el criterio de May, una comunidad grande al azar es estable si este valor es menor que 1.`;
+      clearTimeout(espera); espera=setTimeout(curva,150); };
+    c=controles(a.s,[{id:'S',t:'Número de especies (S)',min:3,max:80,paso:1,ini:20},{id:'C',t:'Conectancia (C)',min:.05,max:1,paso:.05,ini:.3,dec:2},{id:'s',t:'Fuerza de las interacciones (σ)',min:.05,max:.6,paso:.05,ini:.25,dec:2}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{sem=7;c.reiniciar()});
+    const b=document.createElement('button'); b.type='button'; b.textContent='Otra comunidad'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
+    pinta(); } }
+
+/* ---------- Capítulo 10, simulación 1: metapoblación ---------- */
+{ const a=armar('sim-metapoblacion');
+  if(a){ const T=200, TD=100; let c, modo='interna', sem=3;
+    const azar=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['lluvia','Lluvia de propágulos'],['interna','Colonización interna'],['rescate','Lluvia y efecto rescate'],['ambos','Colonización interna y rescate']].map(([k,t])=>`<label><input type="radio" name="metapoblacion" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Los fragmentos'), g2=grafica(a.g,'Fragmentos ocupados en el tiempo');
+    const pinta=()=>{ const v=c.v, N=v.N, r=azar(sem*7919+N), h=1-v.d/100;
+      const pi=f=>modo==='interna'||modo==='ambos'?v.i*f:v.i, pe=f=>modo==='rescate'||modo==='ambos'?v.e*(1-f):v.e;
+      // Posición de los fragmentos: una cuadrícula con algo de desorden
+      const col=Math.ceil(Math.sqrt(N*1.3)), fil=Math.ceil(N/col), pos=[...Array(N)].map((_,k)=>[(k%col+.5+(r()-.5)*.5)/col,(Math.floor(k/col)+.5+(r()-.5)*.5)/fil,.7+.5*r()]);
+      const orden=pos.map((_,k)=>[r(),k]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]), nd=Math.round(N*v.d/100), destr=new Set(orden.slice(0,nd));
+      let oc=pos.map((_,k)=>orden.indexOf(k)%2===0), F=oc.filter(Boolean).length/N; const H=[oc], P=[F], Q=[F]; let q=F;
+      for(let t=1;t<=T;t++){ const f=P[t-1], ci=pi(f), ce=pe(f), D=t>=TD;
+        oc=oc.map((o,k)=>D&&destr.has(k)?false:o?r()>=ce:r()<ci); H.push(oc); P.push(oc.filter(Boolean).length/N);
+        const hh=D?1-nd/N:1; if(t===TD)q*=hh; q=Math.max(0,Math.min(hh,q+pi(q)*(hh-q)-pe(q)*q)); Q.push(q); }
+      const W=g1.svg.clientWidth, Al=260; if(W){ const R=Math.min(W/col,(Al-10)/fil)*.36, y=v.t;
+        g1.svg.innerHTML=pos.map(([x,z,k],j)=>{const X=(6+x*(W-12)).toFixed(1),Y=(5+z*(Al-10)).toFixed(1);
+          return y>=TD&&destr.has(j)?`<path d="M${X-4} ${Y-4}l8 8m0 -8l-8 8" stroke="#aaa" stroke-width="1.6"/>`:`<circle cx="${X}" cy="${Y}" r="${(R*k).toFixed(1)}" fill="${H[y][j]?AZUL:'#fff'}" stroke="#333" stroke-width="1.2"/>`}).join('');
+        g1.svg.setAttribute('aria-label',`Mapa de los fragmentos en el año ${y}: ${Math.round(P[y]*N)} ocupados de ${N}`); }
+      const ley=g1.svg.parentNode.querySelector('.leyenda'); ley.innerHTML=`<span>Año ${v.t}. Azul: ocupado; blanco: desocupado${nd&&v.t>=TD?'; ×: destruido':''}</span>`;
+      g2.dibujar({x:[0,T],y:[0,1],ejex:'Años',ejey:'Proporción ocupada',leyenda:[{c:AZUL,t:'Simulación'},{c:NARANJA,raya:1,t:'Predicción del modelo'}],
+        vert:[...(nd?[{x:TD,raya:1}]:[]),{x:v.t,c:'#ccc'}],series:[{c:AZUL,w:1.8,p:P.map((f,t)=>[t,f])},{c:NARANJA,raya:1,p:Q.map((f,t)=>[t,f])}],
+        info:x=>{const t=Math.max(0,Math.min(T,Math.round(x)));return `Año ${t}<br>Ocupados: ${num(P[t]*N)} de ${N}<br>Predicción: ${num(Q[t]*N,1)}`}});
+      const ext=P.findIndex(f=>f===0), med=P.slice(151).reduce((x,y)=>x+y,0)/50, sinp=modo==='interna'||modo==='ambos';
+      a.r.innerHTML=(sinp&&ext>0?`La metapoblación se extinguió en el año ${ext}${nd&&ext>=TD?`, ${ext-TD} años después de la destrucción`:''}.`:`En los últimos 50 años estuvo ocupado en promedio el ${num(med*100)}% de los fragmentos originales.`)
+        +` El modelo predice ${num(Q[T]*100)}% en el año ${T}${nd?`; quedan ${N-nd} de los ${N} fragmentos`:''}.`; };
+    c=controles(a.s,[{id:'N',t:'Número de fragmentos (N)',min:10,max:100,paso:10,ini:50},{id:'i',t:'Colonización (pᵢ o i)',min:0,max:1,paso:.05,ini:.5,dec:2},
+      {id:'e',t:'Extinción (pₑ o e)',min:0,max:1,paso:.05,ini:.2,dec:2},{id:'d',t:'Fragmentos destruidos en el año 100 (%)',min:0,max:90,paso:5,ini:0},{id:'t',t:'Año que muestra el mapa',min:0,max:T,paso:1,ini:T}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{sem=3;c.reiniciar()});
+    const b=document.createElement('button'); b.type='button'; b.textContent='Repetir con otro azar'; b.addEventListener('click',()=>{sem++;pinta()}); a.s.append(b);
+    new ResizeObserver(()=>pinta()).observe(g1.svg.parentNode);
+    pinta(); } }
+
+/* ---------- Capítulo 10, simulación 2: dos islas ---------- */
+{ const a=armar('sim-islas');
+  if(a){ const K=100, T=50; let c;
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['blanco','Efecto blanco'],['rescate','Efecto rescate']].map(([k,t])=>`<label><input type="checkbox" value="${k}"> ${t}</label>`).join('');
+    a.s.append(fs); const [bl,re]=fs.querySelectorAll('input');
+    const g1=grafica(a.g,'Colonización y extinción'), g2=grafica(a.g,'Las especies en el tiempo');
+    const pinta=()=>{ const v=c.v, C=[AZUL,NARANJA];
+      // I baja con la distancia y E con el área; los dos efectos cambian una tasa cada uno
+      const L=[[v.A1,v.D1],[v.A2,v.D2]].map(([A,D])=>{ const I=20*Math.exp(-D/100)*(bl.checked?(A/10)**.4:1), E=60*A**-.5*(re.checked?1-.9*Math.exp(-D/100):1);
+        return {I,E,S:K*I/(I+E),T:I*E/(I+E),k:(I+E)/K}; });
+      const M=Math.max(...L.flatMap(l=>[l.I,Math.min(l.E,l.T*4)]))*1.1;
+      g1.dibujar({x:[0,K],y:[0,M],ejex:'Especies en la isla (S)',ejey:'Especies por año',leyenda:[{c:AZUL,t:'Isla 1'},{c:NARANJA,raya:1,t:'Isla 2'}],
+        series:L.flatMap((l,j)=>[{c:C[j],raya:j,p:[[0,l.I],[K,0]]},{c:C[j],raya:j,p:[[0,0],[K,l.E]]}]),marcas:L.map((l,j)=>({x:l.S,y:l.T,c:C[j],lleno:1})),
+        info:x=>`${num(x)} especies<br>`+L.map((l,j)=>`Isla ${j+1}: llegan ${num(l.I*(1-x/K),1)}, se extinguen ${num(l.E*x/K,1)}`).join('<br>')});
+      const Y=l=>t=>l.S*(1-Math.exp(-l.k*t));
+      g2.dibujar({x:[0,T],y:[0,K],ejex:'Años',ejey:'Número de especies',leyenda:[{c:AZUL,t:'Isla 1'},{c:NARANJA,raya:1,t:'Isla 2'}],
+        series:L.map((l,j)=>({c:C[j],raya:j,p:[...Array(101)].map((_,i)=>[i*T/100,Y(l)(i*T/100)])})),info:t=>`Año ${num(t)}<br>Isla 1: ${num(Y(L[0])(t))}<br>Isla 2: ${num(Y(L[1])(t))}`});
+      a.r.innerHTML=L.map((l,j)=>`Isla ${j+1}: ${num(l.S)} especies en el equilibrio, recambio de ${num(l.T,1)} especies por año; llega al 90% de su equilibrio en ${num(Math.log(10)/l.k)} años.`).join('<br>'); };
+    const km=x=>num(x)+' km', km2=x=>num(x)+' km²';
+    c=controles(a.s,[{id:'A1',t:'Área de la isla 1',min:1,max:100,paso:1,ini:50,ver:km2},{id:'A2',t:'Área de la isla 2',min:1,max:100,paso:1,ini:5,ver:km2},
+      {id:'D1',t:'Distancia de la isla 1 al continente',min:0,max:300,paso:10,ini:100,ver:km},{id:'D2',t:'Distancia de la isla 2 al continente',min:0,max:300,paso:10,ini:100,ver:km}],()=>pinta());
+    fs.addEventListener('change',()=>pinta());
+    a.fin(()=>{bl.checked=re.checked=false;c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 2, simulación 1: ajustar una recta ---------- */
+{ const a=armar('sim-recta');
+  if(a){ const X=[7,10.5,15,20,25,29], Y=[53,99,146,199,300,380], n=X.length; let c;
+    const mx=X.reduce((p,q)=>p+q)/n, my=Y.reduce((p,q)=>p+q)/n, A=X.reduce((s,x,i)=>s+(x-mx)*(Y[i]-my),0)/X.reduce((s,x)=>s+(x-mx)**2,0), B=my-A*mx;
+    const sc=(a,b)=>X.reduce((s,x,i)=>s+(Y[i]-a*x-b)**2,0), signo=b=>(b<0?'− ':'+ ')+num(Math.abs(b),1);
+    const fs=document.createElement('fieldset'); fs.innerHTML='<label><input type="checkbox"> Mostrar la mejor recta</label>'; a.s.append(fs); const ver=fs.querySelector('input');
+    const g=grafica(a.g,'Consumo de oxígeno y temperatura'), g2=grafica(a.g,'Suma de cuadrados según a y b');
+    // Curvas de igual suma de cuadrados: elipses alrededor de la mejor recta
+    const Sx=X.reduce((s,x)=>s+(x-mx)**2,0), S2=X.reduce((s,x)=>s+x*x,0), NIV=[200,100,50,20,5], TONO=['#e6f0fc','#c9dff8','#a3c8f3','#76a9ea','#4a86d8'];
+    const elipse=k=>{const r=Math.sqrt(k*1000-sc(A,B));return [...Array(121)].map((_,i)=>{const t=i*Math.PI/60,d=r*Math.cos(t)/Math.sqrt(Sx);return [A+d,B+r*Math.sin(t)/Math.sqrt(n)-mx*d]})};
+    const pinta=()=>{ const {a:p,b:q}=c.v;
+      g.dibujar({x:[0,35],y:[-50,450],ejex:'Temperatura (°C)',ejey:'Consumo de oxígeno',leyenda:[{c:AZUL,t:'Su recta'},...(ver.checked?[{c:NARANJA,raya:1,t:'Mejor recta'}]:[])],
+        series:[...X.map((x,i)=>({c:'#aaa',w:1.5,p:[[x,Y[i]],[x,p*x+q]]})),{c:AZUL,p:[[0,q],[35,35*p+q]]},...(ver.checked?[{c:NARANJA,raya:1,p:[[0,B],[35,35*A+B]]}]:[])],
+        marcas:X.map((x,i)=>({x,y:Y[i],c:'#222',lleno:1})),info:x=>`${num(x,1)} °C<br>Su recta predice ${num(p*x+q)}`});
+      g2.dibujar({x:[0,25],y:[-150,150],ejex:'Pendiente (a)',ejey:'Consumo a 0 °C (b)',leyenda:[{c:TONO[3],t:'En miles; centro: menos de 5'}],
+        series:NIV.map((k,i)=>({c:'#fff',w:1,f:TONO[i],p:elipse(k)})),textos:NIV.slice(0,4).map(k=>({x:A+Math.sqrt((k*1000-sc(A,B))/S2),y:B,t:k})),
+        marcas:[...(ver.checked?[{x:A,y:B,c:NARANJA}]:[]),{x:p,y:q,c:AZUL}]});
+      a.r.innerHTML=`Su recta: O = ${num(p,1)} T ${signo(q)}. Suma de cuadrados: ${num(sc(p,q))}.`+(p>0&&q<0?` Predice un consumo negativo por debajo de ${num(-q/p,1)} °C.`:'')
+        +(ver.checked?`<br>Mejor recta: O = ${num(A,1)} T ${signo(B)}. Suma de cuadrados: ${num(sc(A,B))}.`:''); };
+    c=controles(a.s,[{id:'a',t:'Pendiente (a)',min:0,max:25,paso:.5,ini:8,dec:1},{id:'b',t:'Consumo a 0 °C (b)',min:-150,max:150,paso:5,ini:0}],()=>pinta());
+    g2.svg.style.cursor='pointer'; g2.svg.addEventListener('click',e=>{const x=g2.valorX(e),y=g2.valorY(e);if(x>=0&&x<=25&&y>=-150&&y<=150){c.el.a.poner(x);c.el.b.poner(y);pinta()}});
+    ver.addEventListener('change',()=>pinta()); a.fin(()=>{ver.checked=false;c.reiniciar()}); pinta(); } }
+
+/* ---------- Capítulo 2, simulación 2: aprender de los datos ---------- */
+{ const a=armar('sim-bayes');
+  if(a){ const D=[1,1,1,0,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1], M=400; let c, modo='nada';
+    const fs=document.createElement('fieldset');
+    fs.innerHTML=[['nada','No sabemos nada'],['raras','Son raras'],['comunes','Son comunes']].map(([k,t])=>`<label><input type="radio" name="bayes" value="${k}" ${k===modo?'checked':''}> ${t}</label>`).join('');
+    a.s.append(fs);
+    const g1=grafica(a.g,'Lo que sabemos de p'), g2=grafica(a.g,'Después de cada isla'), P=[...Array(M)].map((_,i)=>(i+.5)/M);
+    // Densidad proporcional a p^(u-1) (1-p)^(v-1), calculada en una cuadrícula
+    const dens=(u,v)=>{const l=P.map(p=>(u-1)*Math.log(p)+(v-1)*Math.log(1-p)), m=Math.max(...l), w=l.map(x=>Math.exp(x-m)), s=w.reduce((x,y)=>x+y,0); return w.map(x=>x/s*M)};
+    const res=(u,v)=>{const d=dens(u,v); let s=0,lo=null,hi=null; d.forEach((x,i)=>{s+=x/M; if(lo===null&&s>=.025)lo=P[i]; if(hi===null&&s>=.975)hi=P[i]}); return [u/(u+v),lo,hi]};
+    const pinta=()=>{ const {n,f}=c.v, m=modo==='raras'?.2:.8, [u,v]=modo==='nada'?[1,1]:[m*f,(1-m)*f]; c.el.f.caja.hidden=modo==='nada';
+      const si=k=>D.slice(0,k).reduce((x,y)=>x+y,0), k=si(n), pre=dens(u,v), pos=dens(u+k,v+n-k), R=[...Array(n+1)].map((_,j)=>res(u+si(j),v+j-si(j))), r=R[n];
+      g1.dibujar({x:[0,1],y:[0,Math.max(2,...pre,...pos)*1.08],ejex:'Proporción de islas con lagartijas (p)',ejey:'Densidad',leyenda:[{c:NARANJA,raya:1,t:'Previa'},{c:AZUL,t:'Posterior'}],
+        series:[{c:NARANJA,raya:1,p:P.map((p,i)=>[p,pre[i]])},{c:AZUL,p:P.map((p,i)=>[p,pos[i]])}]});
+      g2.dibujar({x:[0,19],y:[0,1],ejex:'Islas estudiadas',ejey:'p',leyenda:[{c:AZUL,t:'Promedio e intervalo del 95%'}],
+        series:[...R.map(([,l,h],j)=>({c:'#a9cbf5',w:3,p:[[j,l],[j,h]]})),{c:AZUL,w:2,p:R.map(([q],j)=>[j,q])}],marcas:[{x:n,y:r[0],c:AZUL,lleno:1}],
+        info:x=>{const j=Math.max(0,Math.min(n,Math.round(x)));return `${j} islas, ${si(j)} con lagartijas<br>Promedio: ${num(R[j][0],2)}<br>Intervalo: ${num(R[j][1],2)} a ${num(R[j][2],2)}`}});
+      a.r.innerHTML=(n?`Lagartijas en ${k} de ${n} ${n===1?'isla':'islas'}.`:'Todavía no hay datos.')+` El promedio de p es ${num(r[0],2)} y su intervalo de credibilidad del 95% va de ${num(r[1],2)} a ${num(r[2],2)}.`; };
+    c=controles(a.s,[{id:'n',t:'Número de islas estudiadas',min:0,max:19,paso:1,ini:3},{id:'f',t:'Seguridad en la creencia previa (equivale a este número de islas)',min:3,max:60,paso:1,ini:10}],()=>pinta());
+    fs.addEventListener('change',e=>{modo=e.target.value;pinta()});
+    a.fin(()=>{modo='nada';fs.querySelector('input').checked=true;c.reiniciar()}); pinta(); } }
+
+/* ---------- Apéndice A: de la velocidad promedio a la instantánea ---------- */
+{ const a=armar('sim-derivada');
+  if(a){ let c; const X=t=>5*t*t, T=Math.sqrt(10);
+    const g1=grafica(a.g,'Caída del escarabajo'), g2=grafica(a.g,'Velocidad promedio según h');
+    const pinta=()=>{ const {t,h}=c.v, m=10*t+5*h, r=p=>[[0,X(t)-p*t],[3.5,X(t)+p*(3.5-t)]];
+      g1.dibujar({x:[0,3.5],y:[0,52],ejex:'Tiempo (s)',ejey:'Distancia (m)',horiz:[50],
+        leyenda:[{c:AZUL,t:'Distancia'},{c:NARANJA,raya:1,t:'Recta entre t y t + h'},{c:VERDE,t:'Tangente en t'}],
+        series:[{c:VERDE,p:r(10*t)},{c:AZUL,w:2.5,p:[...Array(81)].map((_,i)=>[i*T/80,X(i*T/80)])},{c:NARANJA,raya:1,p:r(m)}],
+        marcas:[{x:t,y:X(t),lleno:1},{x:t+h,y:X(t+h),lleno:1}],info:x=>x>T?'El escarabajo ya está en el suelo':`${num(x,2)} s<br>${num(X(x),1)} m`});
+      g2.dibujar({x:[0,1],y:[0,30],ejex:'h (s)',ejey:'Velocidad (m/s)',leyenda:[{c:NARANJA,raya:1,t:'Velocidad promedio'}],
+        series:[{c:NARANJA,raya:1,p:[[0,10*t],[1,10*t+5]]}],marcas:[{x:0,y:10*t},{x:h,y:m,lleno:1}],info:x=>`h = ${num(x,2)} s<br>${num(10*t+5*x,2)} m/s`});
+      a.r.innerHTML=`Velocidad promedio entre ${num(t,1)} y ${num(t+h,2)} s: ${num(m,2)} m/s.<br>Velocidad instantánea en ${num(t,1)} s (la derivada, 10t): ${num(10*t,2)} m/s. Diferencia: ${num(5*h,2)} m/s.`; };
+    c=controles(a.s,[{id:'t',t:'Momento (t), en segundos',min:0,max:2,paso:.1,ini:2,dec:1},{id:'h',t:'Intervalo de tiempo (h), en segundos',min:.01,max:1,paso:.01,ini:1,dec:2}],()=>pinta());
+    a.fin(()=>c.reiniciar()); pinta(); } }
+/* ---------- Práctica 5: el depredador de frijoles ---------- */
+{ const s=document.getElementById('sim-frijoles');
+  if(s){ const RAD=6, DUR=60; let c, presas=[], fase='quieto', t0=0, libre=0, total=0, cuantas=0, reloj=null, cfg=null, datos=[];
+    const op=document.createElement('fieldset');
+    op.innerHTML='<label><input type="checkbox" value="grupos"> Presas agregadas</label><label><input type="checkbox" value="reponer"> Reponer cada presa capturada</label>';
+    s.append(op); const [grupos,reponer]=op.querySelectorAll('input');
+    c=controles(s,[{id:'V',t:'Presas en el cuadrado (V)',min:5,max:60,paso:5,ini:10},{id:'h',t:'Tiempo de manipulación (h)',min:.5,max:5,paso:.1,ini:2.4,ver:x=>num(x,1)+' s'}],()=>{pintaG()});
+    const g=document.createElement('div'); g.className='graficas'; s.append(g);
+    const fig=document.createElement('figure');
+    fig.innerHTML='<figcaption>El cuadrado</figcaption><div class="leyenda" aria-live="polite"></div><svg role="img" aria-label="Cuadrado donde están escondidas las presas" viewBox="-1 -1 102 102" style="height:auto;max-width:340px;touch-action:manipulation;cursor:crosshair;overflow:hidden"></svg>';
+    g.append(fig); const campo=fig.querySelector('svg'), aviso=fig.querySelector('.leyenda');
+    const gr=grafica(g,'Presas capturadas por minuto');
+    const res=document.createElement('p'); res.className='resultado'; s.append(res);
+    const boton=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;s.append(b);return b};
+    const azar=(a,b)=>a+Math.random()*(b-a), norm=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+    let centros=[];
+    const nueva=()=>{ if(!cfg.grupos)return [azar(2,98),azar(2,98)];
+      const q=centros[Math.floor(Math.random()*centros.length)]; return q.map(x=>Math.min(98,Math.max(2,x+5*norm()))); };
+    const preparar=()=>{ cfg={V:c.v.V,h:c.v.h,grupos:grupos.checked,reponer:reponer.checked};
+      centros=[0,1,2].map(()=>[azar(15,85),azar(15,85)]); presas=Array.from({length:cfg.V},nueva); cuantas=0; };
+    // Busca en un círculo y captura la presa más cercana. Devuelve su posición
+    const golpe=(x,y)=>{ let k=-1,m=RAD; presas.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<=m){m=d;k=i}});
+      if(k<0)return null; const p=presas.splice(k,1)[0]; cuantas++; if(cfg.reponer)presas.push(nueva()); return p; };
+    const guardar=quien=>{ datos.push({V:cfg.V,n:cuantas,h:cfg.h,grupos:cfg.grupos,quien}); pintaG(); };
+    const frijol=(p,o=1)=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="2.1" ry="1.4" fill="${cfg&&cfg.grupos?NARANJA:AZUL}" opacity="${o}"/>`;
+    let ultimo='';
+    const pintaC=()=>{ let h='<rect x="0" y="0" width="100" height="100" fill="#f7f7f4" stroke="#999" stroke-width=".6"/>';
+      if(fase==='fin')h+=presas.map(p=>frijol(p)).join('');
+      campo.innerHTML=h+ultimo; };
+    const pintaG=()=>{ const M=60/c.v.h, X=65, top=Math.max(12,...datos.map(d=>d.n))*1.15;
+      const pt=d=>({x:d.V,y:d.n,c:d.grupos?NARANJA:AZUL});
+      gr.dibujar({x:[0,X],y:[0,Math.max(top,Math.min(M*1.1,65))],ejex:'Presas en el cuadrado (V)',ejey:'Capturadas en un minuto',
+        horiz:[M],leyenda:[{c:AZUL,t:'Al azar'},{c:NARANJA,t:'Agregadas'},{c:GRIS,raya:1,t:'Máximo posible (60/h)'}],marcas:datos.map(pt)});
+      if(!datos.length){res.textContent='Todavía no hay datos. Oprima "Comenzar" y busque durante un minuto haciendo clic dentro del cuadrado.';return;}
+      const u=datos[datos.length-1];
+      res.innerHTML=`${u.quien==='usted'?'Usted capturó':'El computador capturó'} ${u.n} ${u.n===1?'presa':'presas'} con V = ${u.V} y h = ${num(u.h,1)} s.<br>Datos para copiar en R:<br><code style="overflow-wrap:anywhere">V &lt;- c(${datos.map(d=>d.V).join(', ')})<br>capturas &lt;- c(${datos.map(d=>d.n).join(', ')})</code>`; };
+    const parar=()=>{clearInterval(reloj);reloj=null};
+    const terminar=()=>{ parar(); fase='fin'; ultimo=''; bi.textContent='Comenzar'; aviso.textContent=`Tiempo. Capturó ${cuantas}. Se muestran las presas que quedaron.`; pintaC(); guardar('usted'); };
+    const tic=()=>{ const t=(performance.now()-t0)/1000; if(t>=DUR)return terminar();
+      const f=libre-t; if(f<=0&&fase==='manipula'){fase='busca';ultimo='';pintaC()}
+      aviso.textContent=`Quedan ${Math.ceil(DUR-t)} s. Capturadas: ${cuantas}. ${fase==='manipula'?`Manipulando la presa (${num(Math.max(0,f),1)} s)`:'Busque'}`; };
+    const bi=boton('Comenzar',()=>{ if(reloj){parar();fase='quieto';ultimo='';bi.textContent='Comenzar';aviso.textContent='Se canceló el experimento.';pintaC();return;}
+      preparar(); fase='busca'; ultimo=''; t0=performance.now(); libre=0; bi.textContent='Cancelar'; pintaC(); tic(); reloj=setInterval(tic,100); });
+    boton('Que juegue el computador',()=>{ if(reloj)return; preparar(); let t=0; // tres golpes por segundo en sitios al azar
+      while(t<DUR){t+=1/3;if(t<DUR&&golpe(azar(0,100),azar(0,100)))t+=cfg.h}
+      fase='fin';ultimo='';aviso.textContent=`El computador capturó ${cuantas}. Se muestran las presas que quedaron.`;pintaC();guardar('pc'); });
+    boton('Borrar los datos',()=>{datos=[];pintaG()});
+    campo.addEventListener('pointerdown',e=>{ if(fase!=='busca')return; const r=campo.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*102-1, y=(e.clientY-r.top)/r.height*102-1;
+      const p=golpe(x,y); ultimo=`<circle cx="${x}" cy="${y}" r="${RAD}" fill="${p?VERDE:'#999'}" fill-opacity=".25" stroke="${p?VERDE:'#999'}" stroke-width=".5"/>${p?frijol(p):''}`;
+      if(p){fase='manipula';libre=(performance.now()-t0)/1000+cfg.h} pintaC(); tic(); });
+    aviso.textContent='Las presas están escondidas.'; pintaC(); pintaG(); } }
+}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./Practica_cementerio.html" class="pagination-link" aria-label="Práctica 1: demografía de *Homo sapiens*">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Práctica 1: demografía de <em>Homo sapiens</em></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./Practica_pinzones.html" class="pagination-link" aria-label="Práctica 3: los pinzones de Galápagos">
+        <span class="nav-page-text">Práctica 3: los pinzones de Galápagos</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

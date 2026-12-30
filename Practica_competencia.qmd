@@ -1,0 +1,203 @@
+---
+code-fold: false
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Práctica 4: la competencia entre dos especies {.unnumbered}
+
+```{r}
+#| label: prep-competencia
+#| include: false
+
+library(ggplot2)
+set.seed(1)
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          legend.position  = "top")
+)
+```
+
+El propósito de esta práctica es entender el comportamiento dinámico del modelo de competencia de Lotka-Volterra, explorando las condiciones y los parámetros que hacen posible la coexistencia de dos especies. Es conveniente haber leído antes la primera parte del [capítulo 6](Modelos2pob.qmd). La mayor parte de la práctica se hace con la simulación de ese capítulo, y al final utilizaremos R para estudiar el efecto de las tasas de crecimiento.
+
+## Antes de comenzar
+
+Se necesitan R y RStudio, y el paquete *ggplot2* para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo `install.packages("ggplot2")` en la consola. El código de la práctica se encuentra en el archivo [competencia.R](practicas/competencia.R){download="competencia.R"}. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.
+
+En algunas líneas del archivo hay un espacio marcado con `___`. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.
+
+## La simulación
+
+La gráfica de la izquierda muestra la isoclina de cada especie y el camino que siguen las dos poblaciones (línea negra) a partir de las condiciones iniciales (punto verde). Haga clic en cualquier parte de esta gráfica para comenzar desde otro sitio. La gráfica de la derecha muestra las mismas poblaciones a través del tiempo. Los cuatro casos que aparecen arriba están en el mismo orden del capítulo 6. En esta práctica no los utilizaremos, pues vamos a escoger nosotros los valores de los parámetros.
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="sim" id="sim-competencia"></div>
+```
+:::
+
+## Primer caso: coexistencia
+
+Coloque los siguientes parámetros para las dos especies: $K_1=K_2=100$ y $\alpha_{21}=\alpha_{12}=0.5$. Comience con 30 individuos de la especie 1 y 20 de la especie 2.
+
+**Pregunta 1.** ¿Cuál es el valor de los puntos de corte de cada isoclina con cada eje? Determine si las condiciones para la coexistencia se dan o no.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+La isoclina de la especie 1 corta el eje de $N_1$ en $K_1=100$ y el de $N_2$ en $K_1/\alpha_{21}=200$. La de la especie 2 corta el eje de $N_2$ en $K_2=100$ y el de $N_1$ en $K_2/\alpha_{12}=200$. Las condiciones se dan, pues $K_1<K_2/\alpha_{12}$ y $K_2<K_1/\alpha_{21}$. Es decir, cada especie se limita más a sí misma que a la otra.
+:::
+
+**Pregunta 2.** Comience en diferentes sitios de la gráfica. ¿A dónde convergen todas las trayectorias? ¿Qué nos dice esto sobre las propiedades del equilibrio?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Todas llegan al punto donde se cruzan las dos isoclinas, con 67 individuos de cada especie. El equilibrio es estable, y además no depende de las condiciones iniciales mientras haya individuos de las dos especies.
+:::
+
+## Segundo caso: el resultado depende de las condiciones iniciales
+
+Cambie los valores de la especie 2 así: $K_2=250$ y $\alpha_{12}=3$. Deje los de la especie 1 como estaban.
+
+**Pregunta 3.** Inicie el sistema en muchos puntos diferentes. ¿Qué pasa con el equilibrio donde se cruzan las isoclinas? ¿Hay alguna línea que separe los puntos donde gana cada especie?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Las isoclinas se cruzan en $N_1=50$ y $N_2=100$, pero este equilibrio es inestable y las poblaciones se alejan de él. Si la especie 2 comienza con más del doble de individuos que la especie 1 gana la 2, y si comienza con menos del doble gana la 1. La frontera es la línea que pasa por el origen y por el equilibrio.
+:::
+
+## Tercer y cuarto casos: una de las dos especies gana
+
+**Pregunta 4.** Regrese a los valores del primer caso. Cambie los parámetros del modelo para que siempre sea la especie 2 la que gana. *Ayuda:* solamente hay que cambiar un valor. Cerciórese de que la especie 2 gana sin importar dónde comience. Después haga lo mismo para que gane la especie 1.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Hay dos maneras de hacerlo en la simulación. Se puede aumentar $K_2$ por encima de 200, que es el valor de $K_1/\alpha_{21}$, o aumentar $\alpha_{21}$ por encima de 1. En los dos casos la isoclina de la especie 2 queda completamente por encima de la de la especie 1. Para que gane la especie 1 hay que aumentar $K_1$ por encima de 200 o $\alpha_{12}$ por encima de 1.
+:::
+
+## Quinto caso: las dos isoclinas coinciden
+
+**Pregunta 5.** Determine un conjunto de valores de los parámetros para los cuales las dos isoclinas coinciden exactamente. ¿En dónde terminan las dos poblaciones? ¿Qué factores afectarían la coexistencia de las dos especies en este caso?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Las isoclinas coinciden cuando $K_1=\alpha_{21}K_2$ y $K_2=\alpha_{12}K_1$. Por ejemplo, $K_1=100$, $K_2=200$, $\alpha_{21}=0.5$ y $\alpha_{12}=2$. Todos los puntos de la línea son equilibrios, así que las poblaciones se quedan en el sitio de la línea al que llegan, que depende de dónde comenzaron. Las dos especies coexisten, pero nada las devuelve al mismo sitio si algo las mueve. Cualquier cambio en los parámetros, por pequeño que sea, hace que una de las dos gane, y las variaciones al azar en la natalidad y la mortalidad llevarían tarde o temprano a que una de ellas desapareciera.
+:::
+
+## ¿Importa qué tan rápido crece cada especie?
+
+En la simulación las dos especies tienen la misma tasa de crecimiento, $r=0.5$. Para cambiarla vamos a escribir el modelo en R. La función avanza en pasos cortos de tiempo y en cada uno calcula cuánto cambia cada población:
+
+```{r}
+#| label: competencia-blanco
+#| eval: false
+
+library(ggplot2)
+
+competencia <- function(r1, r2, N1, N2, K1 = 100, K2 = 100,
+                        a21 = 0.5, a12 = 0.5, tmax = 150) {
+  # duración de cada paso
+  dt <- 0.05
+  d <- data.frame(t = seq(0, tmax, by = dt), N1 = N1, N2 = N2)
+  for (i in 1:(tmax / dt)) {
+    dN1 <- r1 * N1 * (K1 - N1 - a21 * N2) / K1
+    dN2 <- ___
+    N1 <- N1 + dt * dN1
+    N2 <- N2 + dt * dN2
+    d$N1[i + 1] <- N1
+    d$N2[i + 1] <- N2
+  }
+  d
+}
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: competencia-modelo
+
+library(ggplot2)
+
+competencia <- function(r1, r2, N1, N2, K1 = 100, K2 = 100,
+                        a21 = 0.5, a12 = 0.5, tmax = 150) {
+  dt <- 0.05
+  d <- data.frame(t = seq(0, tmax, by = dt), N1 = N1, N2 = N2)
+  for (i in 1:(tmax / dt)) {
+    dN1 <- r1 * N1 * (K1 - N1 - a21 * N2) / K1
+    dN2 <- r2 * N2 * (K2 - N2 - a12 * N1) / K2
+    N1 <- N1 + dt * dN1
+    N2 <- N2 + dt * dN2
+    d$N1[i + 1] <- N1
+    d$N2[i + 1] <- N2
+  }
+  d
+}
+```
+:::
+
+Veamos el primer caso con tres combinaciones de tasas de crecimiento:
+
+```{r}
+#| label: fig-competencia-r
+#| fig-cap: "Camino de las dos poblaciones en el primer caso con diferentes tasas de crecimiento. Todas comienzan con 30 individuos de la especie 1 y 20 de la especie 2. Las líneas delgadas son las isoclinas."
+#| fig-width: 5.8
+#| fig-height: 4.6
+
+d <- rbind(
+  cbind(competencia(0.5, 0.5, 30, 20), r = "r1 = 0.5, r2 = 0.5"),
+  cbind(competencia(2, 0.1, 30, 20),   r = "r1 = 2, r2 = 0.1"),
+  cbind(competencia(0.1, 2, 30, 20),   r = "r1 = 0.1, r2 = 2"))
+
+ggplot(d, aes(N1, N2, colour = r)) +
+  annotate("segment", x = 0, y = 200, xend = 100, yend = 0,
+           colour = "#257de0", linewidth = 0.4) +
+  annotate("segment", x = 0, y = 100, xend = 200, yend = 0,
+           colour = "#f47230", linewidth = 0.4, linetype = "42") +
+  geom_path(linewidth = 1) +
+  scale_colour_manual(values = c("#222222", "#00b894", "#8e44ad")) +
+  coord_cartesian(xlim = c(0, 110), ylim = c(0, 110)) +
+  labs(x = expression(N[1]), y = expression(N[2]), colour = NULL) +
+  guides(colour = guide_legend(ncol = 1))
+```
+
+**Pregunta 6.** ¿Afectan las tasas de crecimiento el resultado de la competencia? ¿Por qué?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+En este caso no. Las trayectorias son diferentes, pero todas terminan en el mismo sitio. Las isoclinas no dependen de $r_1$ ni de $r_2$, pues al igualar las ecuaciones a cero las tasas de crecimiento desaparecen. Por lo tanto tampoco cambia el equilibrio.
+:::
+
+**Pregunta 7.** Repita lo mismo con los parámetros del segundo caso, comenzando con 30 individuos de la especie 1 y 20 de la especie 2. ¿Es cierto que las tasas de crecimiento nunca importan?
+
+```{r}
+#| label: competencia-caso2
+#| eval: false
+
+tail(competencia(0.5, 0.5, 30, 20, K2 = 250, a12 = 3), 1)
+tail(competencia(0.25, 1, 30, 20, K2 = 250, a12 = 3), 1)
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: competencia-caso2-r
+
+tail(competencia(0.5, 0.5, 30, 20, K2 = 250, a12 = 3), 1)
+tail(competencia(0.25, 1, 30, 20, K2 = 250, a12 = 3), 1)
+```
+
+No es cierto. Con tasas iguales gana la especie 1, pero si la especie 2 crece cuatro veces más rápido gana ella, a pesar de comenzar con menos individuos. Las isoclinas y los equilibrios son los mismos. Lo que cambia es la frontera entre las dos zonas, pues una especie que crece rápido puede llegar a ser abundante antes de que la otra la detenga.
+:::

@@ -456,6 +456,10 @@ b.  Agregada, pues con 10 parcelas los valores compatibles con una distribución
 c.  Por ejemplo, la mayoría de las semillas caen cerca de la palma madre, los animales que las dispersan las dejan en grupos, o solo algunos sitios son adecuados para la germinación.
 :::
 
+## Práctica {.unnumbered}
+
+En la [Práctica 1](Practica_cementerio.qmd) se construyen tablas de vida y curvas de sobrevivencia de hombres y mujeres con los datos de las tumbas de un cementerio.
+
 ::: {.content-visible when-format="html"}
 ## Referencias {.unnumbered}
 :::

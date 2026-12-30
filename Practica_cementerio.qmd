@@ -1,0 +1,278 @@
+---
+code-fold: false
+---
+
+# Práctica 1: demografía de *Homo sapiens* {.unnumbered}
+
+```{r}
+#| label: prep-cementerio
+#| include: false
+
+library(ggplot2)
+set.seed(1)
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          legend.position  = "top")
+)
+```
+
+La manera más fácil de aprender el significado de las curvas de sobrevivencia es estimándolas directamente en una población dada. Debido a la corta duración de un curso, es muy difícil tomar estos datos para una población natural. Sin embargo, para las poblaciones humanas los datos están disponibles en un sitio poco usual para hacer ecología: un cementerio. Los cementerios poseen las fechas de nacimiento y de muerte de miles de individuos, además de otros datos de interés como el sexo. En esta práctica vamos a tomar datos de las edades a las que mueren los seres humanos para calcular las curvas de sobrevivencia de mujeres y hombres y sus esperanzas de vida.
+
+Es conveniente haber leído antes las secciones sobre tablas de vida y curvas de sobrevivencia del [capítulo 3](Ind_Pob_Dist.qmd).
+
+## Antes de comenzar
+
+Se necesitan R y RStudio, y el paquete *ggplot2* para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo `install.packages("ggplot2")` en la consola. El código de la práctica se encuentra en el archivo [cementerio.R](practicas/cementerio.R){download="cementerio.R"}. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.
+
+En algunas líneas del archivo hay un espacio marcado con `___`. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.
+
+## La salida de campo
+
+La práctica se realiza en un cementerio grande y antiguo de su ciudad. En el curso original se utilizó el Cementerio Central de Bogotá. Pida permiso a la administración antes de comenzar, y recuerde que es un sitio de respeto.
+
+Divídanse en parejas. Cada pareja tomará los datos de 30 tumbas al azar. En muchos cementerios existen dos tipos de disposiciones: los osarios, que forman columnas en las paredes, y las tumbas que están a ras de suelo. Escoja en cuál de los dos va a trabajar.
+
+Para garantizar que los datos se tomen al azar cada pareja debe preparar previamente una lista de 30 números entre 1 y 10. En R esto se hace con una sola línea:
+
+```{r}
+#| label: cementerio-azar
+
+sample(1:10, 30, replace = TRUE)
+```
+
+Si trabaja con las tumbas a ras de suelo, este número le indica cuántas tumbas debe contar antes de tomar el siguiente dato. Por ejemplo, si el número es 5, cuente 5 tumbas a partir de la última que muestreó y tome el dato en la sexta. Si trabaja en los osarios, el número le indica cuántas columnas debe contar antes de muestrear la siguiente.
+
+Muchas de las tumbas son familiares, así que va a encontrar varias personas en cada una de ellas. Tome los datos de la tumba más baja y a la izquierda. Si ésta no tiene los datos completos, suba a la siguiente hasta que encuentre una que los tenga. En los osarios haga lo mismo: comience por la tumba más baja de la columna y, si ninguna tiene datos, pase a la columna siguiente en el sentido del muestreo.
+
+Para cada tumba anote el año de nacimiento, el año de muerte y el sexo, y guarde los datos en una hoja de cálculo con el siguiente formato:
+
+| nacimiento | muerte | sexo   |
+|-----------:|-------:|:-------|
+|       1932 |   1990 | hombre |
+|       1853 |   1910 | mujer  |
+
+Guarde la hoja en formato CSV con el nombre `cementerio.csv`. Al final, reúna los datos de todas las parejas en un solo archivo, pues con 30 tumbas es muy difícil ver algún patrón.
+
+## Los datos
+
+Mientras tiene sus propios datos, vamos a trabajar con los que tomaron los estudiantes de un curso anterior. La @tbl-cementerio muestra el número de individuos que murieron en cada clase de edad.
+
+::: {#tbl-cementerio}
+
+| Edad      | Hombres | Mujeres |
+|:----------|--------:|--------:|
+| 0-9       |      16 |      25 |
+| 10-19     |      21 |       8 |
+| 20-29     |      25 |      12 |
+| 30-39     |       9 |      17 |
+| 40-49     |      27 |      13 |
+| 50-59     |      28 |      25 |
+| 60-69     |      49 |      35 |
+| 70-79     |      52 |      38 |
+| 80-89     |      31 |      40 |
+| 90-99     |       4 |      15 |
+| 100 o más |       3 |       1 |
+
+Número de individuos que murieron en cada clase de edad. Datos tomados por estudiantes del curso en el Cementerio Central de Bogotá.
+:::
+
+```{r}
+#| label: cementerio-datos
+
+library(ggplot2)
+
+# edad al comienzo de cada clase
+edad <- seq(0, 100, by = 10)
+# número de muertos en cada clase
+hombres <- c(16, 21, 25, 9, 27, 28, 49, 52, 31, 4, 3)
+mujeres <- c(25, 8, 12, 17, 13, 25, 35, 38, 40, 15, 1)
+sum(hombres)
+sum(mujeres)
+```
+
+## Paso 1: ¿cuántos llegan vivos a cada edad?
+
+El total de cada columna es el número de individuos que estaban vivos al nacer. Es decir, de los 265 hombres muestreados todos estaban vivos a la edad 0. Para calcular $a_x$ en la siguiente clase hay que restarle al total los que murieron entre los 0 y los 9 años ($265-16=249$), y así sucesivamente hasta la última clase de edad. En R es más corto calcular primero cuántos han muerto antes de cada edad con la función `cumsum`, que hace sumas acumuladas:
+
+```{r}
+#| label: cementerio-blanco1
+#| eval: false
+
+vivos <- function(d) {
+  # muertos antes de cada edad
+  antes <- cumsum(c(0, d[-length(d)]))
+  # individuos vivos a cada edad
+  ___
+}
+a_h <- vivos(hombres)
+a_m <- vivos(mujeres)
+data.frame(edad, a_h, a_m)
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: cementerio-vivos
+
+vivos <- function(d) {
+  antes <- cumsum(c(0, d[-length(d)]))
+  sum(d) - antes
+}
+a_h <- vivos(hombres)
+a_m <- vivos(mujeres)
+data.frame(edad, a_h, a_m)
+```
+:::
+
+## Paso 2: las curvas de sobrevivencia
+
+La sobrevivencia $l_x$ es la proporción de individuos que llega viva a cada edad, es decir, $a_x$ dividido por el valor de la primera clase. Al expresarla de esta manera podemos comparar a los hombres con las mujeres aunque el tamaño de las dos muestras sea diferente.
+
+```{r}
+#| label: fig-cementerio-lx
+#| fig-cap: "Curvas de sobrevivencia de hombres y mujeres. El eje vertical está en escala logarítmica."
+#| fig-width: 6.5
+#| fig-height: 3.9
+
+l_h <- a_h / a_h[1]
+l_m <- a_m / a_m[1]
+
+datos <- data.frame(edad = c(edad, edad),
+                    l = c(l_h, l_m),
+                    sexo = rep(c("Hombres", "Mujeres"), each = 11))
+
+ggplot(datos, aes(edad, l, colour = sexo, linetype = sexo)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.8) +
+  scale_y_log10() +
+  scale_colour_manual(values = c("#257de0", "#f47230")) +
+  labs(x = "Edad (años)", colour = NULL, linetype = NULL,
+       y = expression(l[x] ~ "(escala log)"))
+```
+
+**Pregunta 1.** ¿Qué tipo de curva es? ¿Existen diferencias entre hombres y mujeres?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Es una curva de tipo I, pues la mayoría de los individuos muere a edades avanzadas. Al comienzo la sobrevivencia de los hombres es un poco más alta, a los 20 años las dos son iguales (86%) y entre los 50 y los 90 la de las mujeres es mayor: el 41% de ellas llega a los 70 años, comparado con el 34% de los hombres.
+:::
+
+## Paso 3: la mortalidad de cada edad
+
+La mortalidad específica $q_x$ es la probabilidad de morir en una clase de edad para los individuos que llegaron vivos a ella. Para los hombres de la primera clase es $(265-249)/265=0.06$, es decir, los que murieron en esa clase divididos por los que estaban vivos al comenzarla.
+
+```{r}
+#| label: cementerio-blanco2
+#| eval: false
+
+q_h <- ___
+q_m <- ___
+round(data.frame(edad, q_h, q_m), 2)
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: cementerio-q
+
+q_h <- hombres / a_h
+q_m <- mujeres / a_m
+round(data.frame(edad, q_h, q_m), 2)
+```
+:::
+
+```{r}
+#| label: fig-cementerio-qx
+#| fig-cap: "Mortalidad específica por clase de edad de hombres y mujeres."
+#| fig-width: 6.5
+#| fig-height: 3.9
+
+datos$q <- c(q_h, q_m)
+
+ggplot(datos, aes(edad, q, colour = sexo, linetype = sexo)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.8) +
+  scale_colour_manual(values = c("#257de0", "#f47230")) +
+  labs(x = "Edad (años)", y = expression(q[x]),
+       colour = NULL, linetype = NULL)
+```
+
+**Pregunta 2.** ¿A qué edades es más diferente la mortalidad de los dos sexos? ¿Por qué no hay que confiar mucho en los valores de las dos últimas clases?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Entre los 10 y los 29 años y entre los 40 y los 49, la mortalidad de los hombres es casi el doble de la de las mujeres. En la primera clase sucede lo contrario, y lo mismo entre los 30 y los 39. En las dos últimas clases quedan muy pocos individuos (7 hombres y 16 mujeres llegaron a los 90 años), así que uno o dos muertos de más cambian mucho el resultado.
+:::
+
+## Paso 4: la esperanza de vida
+
+La **esperanza de vida** $e_x$ es el número promedio de años que le quedan por vivir a un individuo que llegó vivo a la edad $x$. Si asumimos que los individuos de cada clase murieron, en promedio, en la mitad de la clase, se puede calcular a partir de $l_x$:
+
+$$
+e_x = \frac{10}{l_x}\sum_{i \ge x} l_i - 5
+$$
+
+El 10 es el ancho de cada clase en años. La suma comienza en la edad $x$ y va hasta la última clase, y los 5 años que se restan aparecen porque nadie que muere en una clase la vive completa.
+
+```{r}
+#| label: cementerio-e
+
+esperanza <- function(l) {
+  # suma de l desde cada edad hasta la última
+  suma <- rev(cumsum(rev(l)))
+  10 * suma / l - 5
+}
+round(data.frame(edad, e_h = esperanza(l_h), e_m = esperanza(l_m)), 1)
+```
+
+**Pregunta 3.** ¿Cuál era la esperanza de vida al nacer de cada sexo? Una mujer que llega a los 50 años, ¿a qué edad se espera que muera? ¿Por qué es diferente de la esperanza de vida al nacer?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Era de 54.7 años para los hombres y 57.4 para las mujeres. A una mujer de 50 años le quedan en promedio 24.2 años, es decir, se espera que muera a los 74. El promedio al nacer incluye a todos los que murieron jóvenes, y quien llega a los 50 ya sobrevivió a esa parte de la vida.
+:::
+
+## Paso 5: sus propios datos
+
+Coloque el archivo `cementerio.csv` en la misma carpeta del código y ejecute las siguientes líneas, que calculan la edad de cada individuo, la clase a la que pertenece y el número de muertos en cada clase:
+
+```{r}
+#| label: cementerio-propios
+#| eval: false
+
+tumbas <- read.csv("cementerio.csv")
+tumbas$edad <- tumbas$muerte - tumbas$nacimiento
+tumbas$clase <- cut(tumbas$edad, c(seq(0, 100, by = 10), Inf),
+                    right = FALSE)
+tabla <- table(tumbas$clase, tumbas$sexo)
+tabla
+hombres <- as.vector(tabla[, "hombre"])
+mujeres <- as.vector(tabla[, "mujer"])
+```
+
+Ahora repita los pasos 1 a 4 con los nuevos valores de `hombres` y `mujeres`.
+
+**Pregunta 4.** ¿Se parecen sus curvas a las del curso anterior? Compare también los que murieron antes de 1950 con los que murieron después.
+
+**Pregunta 5.** Una tabla de vida como ésta supone que las tumbas son una muestra representativa de una población estable. ¿Qué supuestos se están violando? ¿Cómo afectaría cada uno la esperanza de vida que calculamos?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Hay por lo menos cuatro problemas:
+
+-   No todos los muertos tienen la misma probabilidad de aparecer en la muestra. Los niños pequeños muchas veces no tienen una lápida con los datos completos, y al faltar ellos la esperanza de vida parece más alta de lo que es.
+-   Los individuos nacieron en épocas muy diferentes. La mortalidad cambió mucho durante el siglo XX, así que la tabla es una mezcla de generaciones y no describe a ninguna de ellas.
+-   La población de la ciudad estaba creciendo. En una población que crece hay más jóvenes, y por lo tanto más muertos jóvenes de lo que se esperaría en una población estable. Esto hace que la esperanza de vida parezca más baja.
+-   Muchos de los habitantes de una ciudad llegaron a ella ya adultos. Los que murieron de niños en otro sitio no se encuentran en este cementerio.
+:::

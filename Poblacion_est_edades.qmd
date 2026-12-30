@@ -440,6 +440,10 @@ b.  No. El valor de $\lambda$ subiría a 0.96 con el primero y a 0.985 con el se
 c.  La elasticidad mide el efecto de un cambio muy pequeño, y la respuesta de $\lambda$ no es una línea recta. Si se vuelve a calcular $\lambda$ con la matriz completa resulta en 0.958 y 0.986.
 :::
 
+## Práctica {.unnumbered}
+
+En la [Práctica 3](Practica_pinzones.qmd) se construye en R la matriz de Leslie de una población de pinzones de las islas Galápagos, y se calculan su tasa finita de aumento y su distribución de edad estable.
+
 ::: {.content-visible when-format="html"}
 ## Referencias {.unnumbered}
 :::

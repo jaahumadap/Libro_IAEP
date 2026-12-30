@@ -34,7 +34,7 @@
     "href": "index.html#para-quién-es-y-cómo-usarlo",
     "title": "Introducción a la Ecología de Poblaciones",
     "section": "Para quién es y cómo usarlo",
-    "text": "Para quién es y cómo usarlo\nEl libro está dirigido al estudiante de pregrado en biología o ecología que por primera vez se acerca a estos temas. Sin embargo, constituye una herramienta útil al estudiante de postgrado y al profesional activo para reforzar y repasar conceptos. Es necesario haber tomado un par de cursos de cálculo y álgebra básicos para entender completamente el material expuesto en el libro. Para aquellos que no recuerdan sus matemáticas bien, he incluido un repaso general de algunos conceptos básicos en el apéndice A.\nLa mayoría de los capítulos contienen simulaciones interactivas, en las que el lector puede cambiar los parámetros de los modelos y ver inmediatamente el resultado. También incluyo mucho del código en R que utilicé para ilustrar los conceptos e ideas de la ecología de poblaciones. Para verlo basta con hacer clic en “Ver el código en R”, encima de cada figura.\nAl final de los capítulos 2 al 10 se han incluido una serie de problemas para utilizar las herramientas discutidas en los mismos. Sugiero enfáticamente que el estudiante resuelva estos problemas a fondo para reforzar sus conocimientos, y que solamente después compare sus resultados con las respuestas cortas, que aparecen al hacer clic en “Respuesta”.\n\n\n\n\n\n\nTodo el código utilizado para crear el libro, incluyendo el texto, gráficas y unidades interactivas, se encuentra disponible en Github en este repositorio, también accesible al hacer clic en el símbolo de Github en la parte superior izquierda de la pantalla.",
+    "text": "Para quién es y cómo usarlo\nEl libro está dirigido al estudiante de pregrado en biología o ecología que por primera vez se acerca a estos temas. Sin embargo, constituye una herramienta útil al estudiante de postgrado y al profesional activo para reforzar y repasar conceptos. Es necesario haber tomado un par de cursos de cálculo y álgebra básicos para entender completamente el material expuesto en el libro. Para aquellos que no recuerdan sus matemáticas bien, he incluido un repaso general de algunos conceptos básicos en el apéndice A.\nLa mayoría de los capítulos contienen simulaciones interactivas, en las que el lector puede cambiar los parámetros de los modelos y ver inmediatamente el resultado. También incluyo mucho del código en R que utilicé para ilustrar los conceptos e ideas de la ecología de poblaciones. Para verlo basta con hacer clic en “Ver el código en R”, encima de cada figura.\nAl final de los capítulos 2 al 10 se han incluido una serie de problemas para utilizar las herramientas discutidas en los mismos. Sugiero enfáticamente que el estudiante resuelva estos problemas a fondo para reforzar sus conocimientos, y que solamente después compare sus resultados con las respuestas cortas, que aparecen al hacer clic en “Respuesta”. Después del último capítulo se encuentran varias prácticas más largas, en las que se utilizan datos, simulaciones y programas cortos en R.\n\n\n\n\n\n\nTodo el código utilizado para crear el libro, incluyendo el texto, gráficas y unidades interactivas, se encuentra disponible en Github en este repositorio, también accesible al hacer clic en el símbolo de Github en la parte superior izquierda de la pantalla.",
     "crumbs": [
       "Bienvenidos"
     ]
@@ -44,7 +44,7 @@
     "href": "index.html#agradecimientos",
     "title": "Introducción a la Ecología de Poblaciones",
     "section": "Agradecimientos",
-    "text": "Agradecimientos\nLas siguientes personas han sido fundamentales en el desarrollo de este libro y quisiera expresarles mis agradecimientos: Amanda Varela, Eduardo Zea, Hernando Garcia, Sergio Córdoba, Andrew Dobson, Henry Horn, Simon Levin, Jon Paul Rodríguez, Luis A. Solórzano, Carlos Corredor y mi padre Jorge J. Ahumada. Jairo Perez-Torres también contribuyó a la primera versión y, 25 años después, me motivó junto con Orlando Acevedo-Charry, Andrea Morales y Miguel Acevedo a crear esta nueva edición electrónica. Por último quisiera agradecer a todos los estudiantes de la Universidad Javeriana que pasaron por mi curso, pues ellos fueron la fuente de inspiración última de este libro.\nJorge A. Ahumada, diciembre de 2026",
+    "text": "Agradecimientos\nLas siguientes personas han sido fundamentales en el desarrollo de este libro y quisiera expresarles mis agradecimientos: Amanda Varela, Jairo Perez-Torres, Eduardo Zea, Hernando Garcia, Sergio Córdoba, Andrew Dobson, Henry Horn, Simon Levin, Jon Paul Rodríguez, Luis A. Solórzano, Carlos Corredor y mi padre Jorge J. Ahumada. Jairo Perez-Torres, Orlando Acevedo-Charry, Andrea Morales y Miguel Acevedo me motivaron a crear esta nueva edición electrónica. Por último quisiera agradecer a todos los estudiantes de la Universidad Javeriana que pasaron por mi curso, pues ellos fueron la fuente de inspiración última de este libro.\nJorge A. Ahumada, diciembre de 2026",
     "crumbs": [
       "Bienvenidos"
     ]
@@ -260,6 +260,16 @@
     ]
   },
   {
+    "objectID": "Ind_Pob_Dist.html#práctica",
+    "href": "Ind_Pob_Dist.html#práctica",
+    "title": "3  Individuos, Poblaciones, Ciclos de Vida y Distribución",
+    "section": "Práctica",
+    "text": "Práctica\nEn la Práctica 1 se construyen tablas de vida y curvas de sobrevivencia de hombres y mujeres con los datos de las tumbas de un cementerio.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Individuos, Poblaciones, Ciclos de Vida y Distribución</span>"
+    ]
+  },
+  {
     "objectID": "Ind_Pob_Dist.html#referencias",
     "href": "Ind_Pob_Dist.html#referencias",
     "title": "3  Individuos, Poblaciones, Ciclos de Vida y Distribución",
@@ -325,6 +335,16 @@
     "title": "4  Modelos demográficos de una sola población",
     "section": "4.5 Ejercicios",
     "text": "4.5 Ejercicios\n1. Escarabajos. Supongamos que estamos estudiando una población de escarabajos (colectados e identificados por Germán Amat, por supuesto). El tamaño inicial de la población es de 3000 individuos. Durante un mes de estudio nacen 400 escarabajos y mueren 150. Estime \\(r\\) y proyecte el tamaño de la población dentro de 6 meses. Asuma crecimiento exponencial.\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\\(r=(400-150)/3000=0.083\\) por individuo por mes, y \\(N(6)=3000\\,e^{0.083\\times6}\\approx4950\\) escarabajos.\n\n\n\n2. Mariposas. Una población de mariposas crece de acuerdo con la ecuación logística. Si la capacidad de carga de la población es de 500 mariposas y \\(r=0.1\\) por individuo por mes, ¿cuál es la tasa de crecimiento máxima de la población? ¿Con cuántas mariposas se alcanza?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n12.5 mariposas por mes (\\(rK/4\\)), cuando hay 250 mariposas (\\(K/2\\)).\n\n\n\n3. Charapas. Supongamos que un estudio de charapas (Podocnemis expansa) encontró las siguientes relaciones entre la densidad (\\(N\\), en individuos por kilómetro de río) y las tasas anuales de nacimiento (\\(b\\)) y muerte (\\(m\\)):\n\\[\n\\begin{aligned}\nb &= 0.10+0.03N-0.0005N^2 \\\\\nm &= 0.20+0.01N\n\\end{aligned}\n\\]\n\nDibuje estas dos funciones en la misma gráfica.\nEncuentre los equilibrios de la población y determine cuáles son estables.\n¿Cómo difiere esta población de una en la que las tasas de nacimiento y mortalidad son lineales, como en la ecuación logística?\n¿Qué sucede si la caza reduce la población a 4 individuos por kilómetro?\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\n\\(N=0\\) (estable), \\(N=5.9\\) (inestable) y \\(N=34.1\\) (estable).\nEn la ecuación logística cualquier población, por pequeña que sea, crece hasta \\(K\\). Aquí hay un efecto Allee: por debajo de 5.9 individuos por kilómetro las muertes superan a los nacimientos.\nLa población disminuye hasta extinguirse, aunque se deje de cazar.\n\n\n\n\n4. Mosquitos y dantas. Muchas poblaciones de animales tropicales experimentan variaciones estacionales en la lluvia y en la cantidad de alimento disponible. Supongamos que a lo largo del año la capacidad de carga oscila entre 250 y 750 individuos, con un promedio de 500, en dos poblaciones muy diferentes: las larvas de mosquito que viven en el agua de los huecos de los árboles, con \\(r=70\\) por año, y las dantas (Tapirus terrestris) de una reserva, con \\(r=0.1\\) por año.\n\nCalcule el producto \\(rc\\) para cada población, donde \\(c\\) es la duración del ciclo.\n¿Cuál es el tamaño promedio de cada población?\n¿Qué tipo de fluctuaciones esperaría encontrar en cada una de ellas?\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\n70 para los mosquitos y 0.1 para las dantas.\nCerca de 500 larvas de mosquito y \\(\\sqrt{500^2-250^2}=433\\) dantas.\nEl número de larvas sigue de cerca los cambios en la capacidad de carga, entre 250 y 750. El número de dantas casi no cambia durante el año, pues la población crece tan despacio que promedia las variaciones del ambiente.\n\n\n\n\n5. Truchas. Unos criadores de trucha de la sabana cosechan una población de manera óptima en un lago, es decir, en el punto en el que la población crece más rápidamente. Esto da como resultado que la población se mantenga en 500 individuos. Calcule la tasa de crecimiento de esta población si se agregan 600 truchas más al lago y se suspende la cosecha. Asuma crecimiento logístico y \\(r=0.005\\) por trucha por día. ¿Qué significa el signo del resultado?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nSi la cosecha es óptima, \\(K/2=500\\) y \\(K=1000\\). Con 1100 truchas, \\(dN/dt=0.005\\times1100\\,(1-1.1)\\), es decir, \\(-0.55\\) truchas por día. El signo negativo indica que la población disminuye, pues está por encima de su capacidad de carga.\n\n\n\n6. Frailejones. Una población de frailejones (Espeletia) en Sumapaz produce 1.6 plántulas por adulto por año, descontando las que mueren, cuando la densidad de estas rosetas es muy baja. Estime el crecimiento máximo de esta población si solamente caben 150 plantas en una hectárea de páramo.\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\\(rK/4=1.6\\times150/4=60\\) plantas por hectárea por año, cuando hay 75 plantas por hectárea.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos demográficos de una sola población</span>"
+    ]
+  },
+  {
+    "objectID": "Modelos1pob.html#práctica",
+    "href": "Modelos1pob.html#práctica",
+    "title": "4  Modelos demográficos de una sola población",
+    "section": "Práctica",
+    "text": "Práctica\nEn la Práctica 2 se simulan en R los modelos exponencial y logístico, el efecto de un retraso de tiempo y el camino hacia el caos.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos demográficos de una sola población</span>"
     ]
@@ -420,6 +440,16 @@
     ]
   },
   {
+    "objectID": "Poblacion_est_edades.html#práctica",
+    "href": "Poblacion_est_edades.html#práctica",
+    "title": "5  Modelos con estructura de edad",
+    "section": "Práctica",
+    "text": "Práctica\nEn la Práctica 3 se construye en R la matriz de Leslie de una población de pinzones de las islas Galápagos, y se calculan su tasa finita de aumento y su distribución de edad estable.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Modelos con estructura de edad</span>"
+    ]
+  },
+  {
     "objectID": "Poblacion_est_edades.html#referencias",
     "href": "Poblacion_est_edades.html#referencias",
     "title": "5  Modelos con estructura de edad",
@@ -495,6 +525,16 @@
     "title": "6  Interacciones entre especies: competencia",
     "section": "6.6 Ejercicios",
     "text": "6.6 Ejercicios\n1. Chulos. Dos especies de chulos (Cathartes aura y Coragyps atratus) son muy comunes en las zonas urbanas y campestres de Colombia, y compiten por carroña. Supongamos que como máximo pueden vivir 84 chulos de cada especie en 10 km² de una zona rural. El efecto de un individuo de C. aura sobre C. atratus es de 0.8 y el de uno de C. atratus sobre C. aura es de 1.2. La tasa de crecimiento natural (\\(r\\)) de C. aura es de 0.16 por individuo por año, mientras que la población de C. atratus crece mucho más lentamente (0.09 por individuo por año).\n\nDibuje las isoclinas de las dos especies.\nDetermine si estas dos poblaciones pueden coexistir de manera estable.\n¿Cambia el resultado por el hecho de que C. aura crece más rápidamente?\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nNo. C. atratus termina excluyendo a C. aura. Cuando C. atratus está en su capacidad de carga su efecto sobre C. aura es de \\(1.2\\times84=101\\), mayor que 84, por lo que C. aura no puede crecer. En el caso contrario el efecto es de \\(0.8\\times84=67\\), y C. atratus sí puede crecer.\nNo. Los valores de \\(r\\) no aparecen en las isoclinas. Solamente afectan la velocidad a la que se llega al resultado.\n\n\n\n\n2. Chulos que coexisten. Continuando con el ejercicio anterior,\n\nSupongamos que el efecto de C. atratus sobre C. aura es de 0.9 y no de 1.2. ¿Pueden coexistir las dos especies? ¿Cuántos individuos habría de cada una en el equilibrio?\nSupongamos ahora que el efecto es de 1.2, como al comienzo, pero que la capacidad de carga de C. aura es mayor que 84. ¿Entre qué valores debe estar para que las dos especies coexistan?\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nSí, con 30 individuos de C. aura y 60 de C. atratus en 10 km².\nEntre 100.8 y 105. Por debajo de este rango C. aura desaparece (\\(K&lt;1.2\\times84\\)), y por encima desaparece C. atratus (\\(84&lt;0.8K\\)). El rango es muy estrecho porque el producto de los dos coeficientes, 0.96, es casi igual a uno.\n\n\n\n\n3. Dos árboles y dos nutrientes. Dos géneros de árboles, la palma Oenocarpus y el laurel Ocotea, son comunes en los bosques húmedos tropicales. Supongamos que una especie de Oenocarpus necesita una concentración mínima de 1 ppm de nitrógeno y 4 ppm de fósforo en el suelo para poder sobrevivir, y que una de Ocotea requiere como mínimo 2 ppm de nitrógeno y 3 ppm de fósforo. Las dos especies también difieren en su tasa de consumo de estos nutrientes: Oenocarpus consume 0.25 ppm de nitrógeno y 0.5 ppm de fósforo por día, mientras que Ocotea consume 1 ppm de nitrógeno y 0.25 ppm de fósforo por día. Asumiendo que los dos recursos son esenciales, determine el resultado de la competencia (cuál especie domina el hábitat, o si ambas coexisten) con los siguientes puntos de abastecimiento:\n\n2.5 ppm de nitrógeno y 6.0 ppm de fósforo\n4.5 ppm de nitrógeno y 6.0 ppm de fósforo\n4.5 ppm de nitrógeno y 3.5 ppm de fósforo\n\n¿Cuáles son las concentraciones mínimas de nitrógeno y fósforo que deben superarse para que las dos especies puedan coexistir?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nDomina Oenocarpus.\nCoexisten.\nDomina Ocotea, pues Oenocarpus no puede sobrevivir con menos de 4 ppm de fósforo. Para que coexistan debe haber más de 2 ppm de nitrógeno y más de 4 ppm de fósforo, el punto donde se cruzan las dos isoclinas, aunque esto no es suficiente: el punto de abastecimiento también debe estar entre los dos vectores de consumo, y en (a) no lo está.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Interacciones entre especies: competencia</span>"
+    ]
+  },
+  {
+    "objectID": "Modelos2pob.html#práctica",
+    "href": "Modelos2pob.html#práctica",
+    "title": "6  Interacciones entre especies: competencia",
+    "section": "Práctica",
+    "text": "Práctica\nEn la Práctica 4 se exploran las condiciones que permiten la coexistencia de dos especies en el modelo de Lotka-Volterra, y el efecto de sus tasas de crecimiento.",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Interacciones entre especies: competencia</span>"
     ]
@@ -605,6 +645,16 @@
     "title": "7  Depredación y forrajeo",
     "section": "7.9 Ejercicios",
     "text": "7.9 Ejercicios\n1. El jaguar y el zaino. Una pareja de depredador y presa bastante popular en los trópicos es el jaguar (Panthera onca) y el zaino (Pecari tajacu). En general, los jaguares viven a densidades muy bajas (un solo animal puede tener un rango de hogar de 50 km² o más) y por lo tanto su crecimiento poblacional depende más de la disponibilidad de zainos que de su propia densidad. Los zainos, sin embargo, viven en grupos a densidades más altas y sus poblaciones están reguladas por denso-dependencia. Supongamos que una población de zainos tiene una tasa de crecimiento de 0.25 por individuo por año y una capacidad de carga de 10 individuos por km². La mortalidad natural de los jaguares es de 0.5 por año. La tasa de encuentro entre jaguares y zainos (\\(\\alpha\\)) es de 6 y la tasa a la que esos encuentros se convierten en jaguares bebés (\\(\\beta\\)) es de 0.1, con las densidades en individuos por km² y el tiempo en años.\n\nDibuje las isoclinas del depredador y la presa, mostrando si el equilibrio es estable o inestable.\nMuestre analíticamente que la densidad del depredador en el equilibrio es\n\n\\[\n\\hat{P}=\\frac{r}{\\alpha}\\left[1-\\frac{\\mu}{\\beta K_V}\\right]\n\\]\n\n¿Cuántos km² hay por cada jaguar en el equilibrio? ¿Cuántos zainos consume cada jaguar en un año?\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nLa isoclina del depredador es una línea vertical en \\(V=\\mu/\\beta=5\\) zainos por km². La de la presa es una recta que baja desde \\(P=r/\\alpha=0.042\\) hasta \\(V=K_V=10\\). El equilibrio es estable, por la denso-dependencia de la presa.\nIguale a cero la Ecuación 7.4, despeje \\(P\\) y reemplace \\(V\\) por \\(\\mu/\\beta\\).\n\\(\\hat{P}=0.021\\) jaguares por km², es decir, un jaguar por cada 48 km². Cada uno consume \\(\\alpha V=30\\) zainos por año.\n\n\n\n\n2. Fertilizar un lago. Un pez que se alimenta de zooplancton tiene una respuesta funcional de tipo II, y su presa crece con denso-dependencia (Ecuación 7.7). La isoclina de la presa es\n\\[\nP=\\frac{r}{\\alpha}\\left[1-\\frac{V}{K_V}\\right](1+\\alpha hV)\n\\]\ncon \\(\\alpha=0.02\\) y \\(h=1\\). La isoclina del depredador es una línea vertical en \\(V=40\\).\n\nEncuentre el valor de \\(V\\) en el que la isoclina de la presa llega a su punto más alto cuando \\(K_V=100\\). ¿Es estable el equilibrio?\nSe fertiliza el lago y la capacidad de carga de la presa aumenta a 200. ¿Qué le sucede al sistema?\n¿A partir de qué valor de \\(K_V\\) se vuelve inestable el equilibrio?\n\nAyuda: en el punto más alto la derivada es igual a cero (ver el apéndice A).\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEl punto más alto se encuentra en \\(V=\\frac{1}{2}\\left(K_V-\\frac{1}{\\alpha h}\\right)\\).\n\nEn \\(V=25\\). La isoclina del depredador queda a la derecha y el equilibrio es estable.\nEl punto más alto pasa a \\(V=75\\), la isoclina del depredador queda a la izquierda y aparecen ciclos. Esta es la paradoja del enriquecimiento.\nA partir de \\(K_V=130\\).\n\n\n\n\n3. Un mono en un árbol con frutos. Un mono araña (Ateles) se alimenta en árboles con frutos. La siguiente tabla muestra la energía que ha acumulado después de cierto tiempo en un árbol:\n\n\n\nTiempo en el árbol (minutos)\n1\n2\n3\n4\n5\n6\n\n\n\n\nEnergía acumulada (kcal)\n20\n35\n46\n54\n59\n62\n\n\n\n\nSi tarda 2 minutos en ir de un árbol a otro, ¿cuántos minutos debe quedarse en cada árbol para obtener la mayor cantidad de energía por minuto? No olvide incluir el tiempo de viaje.\n¿Y si los árboles están a 10 minutos de distancia?\n¿Está de acuerdo este resultado con las predicciones de los modelos de parche?\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\n3 minutos, con una ganancia de \\(46/5=9.2\\) kcal por minuto.\n5 minutos, con una ganancia de \\(59/15=3.9\\) kcal por minuto.\nSí. Entre más alejados se encuentran los parches, más tiempo conviene quedarse en cada uno.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Depredación y forrajeo</span>"
+    ]
+  },
+  {
+    "objectID": "Depredacion.html#práctica",
+    "href": "Depredacion.html#práctica",
+    "title": "7  Depredación y forrajeo",
+    "section": "Práctica",
+    "text": "Práctica\nEn la Práctica 5 usted es el depredador, y mide su propia respuesta funcional con frijoles y lentejas.",
     "crumbs": [
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Depredación y forrajeo</span>"
     ]
@@ -877,6 +927,369 @@
     "text": "Referencias\n\n\n\n\nBrown, James H., y Astrid Kodric-Brown. 1977. «Turnover rates in insular biogeography: Effect of immigration on extinction». Ecology 58: 445-49.\n\n\nDamschen, Ellen I., Lars A. Brudvig, Melissa A. Burt, et al. 2019. «Ongoing accumulation of plant diversity through habitat connectivity in an 18-year experiment». Science 365: 1478-80. https://doi.org/10.1126/science.aax8992.\n\n\nDietz, James M., Jennifer Mickelberg, Kathy Traylor-Holzer, Andréia F. Martins, Mateus N. Souza, y Sarah J. Hankerson. 2024. «Golden lion tamarin metapopulation dynamics five years after heavy losses to yellow fever». American Journal of Primatology 86: e23635. https://doi.org/10.1002/ajp.23635.\n\n\nFahrig, Lenore. 2013. «Rethinking patch size and isolation effects: The habitat amount hypothesis». Journal of Biogeography 40: 1649-63. https://doi.org/10.1111/jbi.12130.\n\n\nFerraz, Gonçalo, Gareth J. Russell, Philip C. Stouffer, Richard O. Bierregaard, Stuart L. Pimm, y Thomas E. Lovejoy. 2003. «Rates of species loss from Amazonian forest fragments». Proceedings of the National Academy of Sciences 100: 14069-73. https://doi.org/10.1073/pnas.2336195100.\n\n\nGonçalves-Souza, Thiago, Jonathan M. Chase, Nick M. Haddad, et al. 2025. «Species turnover does not rescue biodiversity in fragmented landscapes». Nature 640: 702-6. https://doi.org/10.1038/s41586-025-08688-7.\n\n\nGotelli, Nicholas J. 1991. «Metapopulation models: The rescue effect, the propagule rain, and the core-satellite hypothesis». The American Naturalist 138: 768-76.\n\n\nHaddad, Nick M., Lars A. Brudvig, Jean Clobert, et al. 2015. «Habitat fragmentation and its lasting impact on Earth’s ecosystems». Science Advances 1: e1500052. https://doi.org/10.1126/sciadv.1500052.\n\n\nHanski, Ilkka. 1994. «A practical model of metapopulation dynamics». Journal of Animal Ecology 63: 151-62.\n\n\nHanski, Ilkka, y Otso Ovaskainen. 2000. «The metapopulation capacity of a fragmented landscape». Nature 404: 755-58. https://doi.org/10.1038/35008063.\n\n\nJohnson, Michael P., y Peter H. Raven. 1973. «Species number and endemism: The Galápagos Archipelago revisited». Science 179: 893-95. https://doi.org/10.1126/science.179.4076.893.\n\n\nLevins, Richard. 1969. «Some demographic and genetic consequences of environmental heterogeneity for biological control». Bulletin of the Entomological Society of America 15: 237-40.\n\n\nMacArthur, Robert H., y Edward O. Wilson. 1967. The theory of island biogeography. Princeton University Press.\n\n\nNee, Sean, y Robert M. May. 1992. «Dynamics of metapopulations: Habitat destruction and competitive coexistence». Journal of Animal Ecology 61: 37-40.\n\n\nOjanen, Sami P., Marko Nieminen, Evgeniy Meyke, Juha Pöyry, y Ilkka Hanski. 2013. «Long-term metapopulation study of the Glanville fritillary butterfly (Melitaea cinxia): Survey methods, data management, and long-term population trends». Ecology and Evolution 3: 3713-37. https://doi.org/10.1002/ece3.733.\n\n\nSimberloff, Daniel S. 1976. «Species turnover and equilibrium island biogeography». Science 194: 572-78. https://doi.org/10.1126/science.194.4265.572.\n\n\nSimberloff, Daniel S., y Edward O. Wilson. 1969. «Experimental zoogeography of islands: The colonization of empty islands». Ecology 50: 278-96. https://doi.org/10.2307/1934856.\n\n\nTilman, David, Robert M. May, Clarence L. Lehman, y Martin A. Nowak. 1994. «Habitat destruction and the extinction debt». Nature 371: 65-66. https://doi.org/10.1038/371065a0.",
     "crumbs": [
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Metapoblaciones y biogeografía de islas</span>"
+    ]
+  },
+  {
+    "objectID": "Practica_cementerio.html",
+    "href": "Practica_cementerio.html",
+    "title": "Práctica 1: demografía de Homo sapiens",
+    "section": "",
+    "text": "Antes de comenzar\nLa manera más fácil de aprender el significado de las curvas de sobrevivencia es estimándolas directamente en una población dada. Debido a la corta duración de un curso, es muy difícil tomar estos datos para una población natural. Sin embargo, para las poblaciones humanas los datos están disponibles en un sitio poco usual para hacer ecología: un cementerio. Los cementerios poseen las fechas de nacimiento y de muerte de miles de individuos, además de otros datos de interés como el sexo. En esta práctica vamos a tomar datos de las edades a las que mueren los seres humanos para calcular las curvas de sobrevivencia de mujeres y hombres y sus esperanzas de vida.\nEs conveniente haber leído antes las secciones sobre tablas de vida y curvas de sobrevivencia del capítulo 3.\nSe necesitan R y RStudio, y el paquete ggplot2 para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo install.packages(\"ggplot2\") en la consola. El código de la práctica se encuentra en el archivo cementerio.R. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.\nEn algunas líneas del archivo hay un espacio marcado con ___. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 1: demografía de *Homo sapiens*"
+    ]
+  },
+  {
+    "objectID": "Practica_cementerio.html#la-salida-de-campo",
+    "href": "Practica_cementerio.html#la-salida-de-campo",
+    "title": "Práctica 1: demografía de Homo sapiens",
+    "section": "La salida de campo",
+    "text": "La salida de campo\nLa práctica se realiza en un cementerio grande y antiguo de su ciudad. En el curso original se utilizó el Cementerio Central de Bogotá. Pida permiso a la administración antes de comenzar, y recuerde que es un sitio de respeto.\nDivídanse en parejas. Cada pareja tomará los datos de 30 tumbas al azar. En muchos cementerios existen dos tipos de disposiciones: los osarios, que forman columnas en las paredes, y las tumbas que están a ras de suelo. Escoja en cuál de los dos va a trabajar.\nPara garantizar que los datos se tomen al azar cada pareja debe preparar previamente una lista de 30 números entre 1 y 10. En R esto se hace con una sola línea:\n\nsample(1:10, 30, replace = TRUE)\n\n [1]  9  4  7  1  2  7  2  3  1  5  5 10  6 10  7  9  5  5  9  9  5  5  2 10  9\n[26]  1  4  3  6 10\n\n\nSi trabaja con las tumbas a ras de suelo, este número le indica cuántas tumbas debe contar antes de tomar el siguiente dato. Por ejemplo, si el número es 5, cuente 5 tumbas a partir de la última que muestreó y tome el dato en la sexta. Si trabaja en los osarios, el número le indica cuántas columnas debe contar antes de muestrear la siguiente.\nMuchas de las tumbas son familiares, así que va a encontrar varias personas en cada una de ellas. Tome los datos de la tumba más baja y a la izquierda. Si ésta no tiene los datos completos, suba a la siguiente hasta que encuentre una que los tenga. En los osarios haga lo mismo: comience por la tumba más baja de la columna y, si ninguna tiene datos, pase a la columna siguiente en el sentido del muestreo.\nPara cada tumba anote el año de nacimiento, el año de muerte y el sexo, y guarde los datos en una hoja de cálculo con el siguiente formato:\n\n\n\nnacimiento\nmuerte\nsexo\n\n\n\n\n1932\n1990\nhombre\n\n\n1853\n1910\nmujer\n\n\n\nGuarde la hoja en formato CSV con el nombre cementerio.csv. Al final, reúna los datos de todas las parejas en un solo archivo, pues con 30 tumbas es muy difícil ver algún patrón.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 1: demografía de *Homo sapiens*"
+    ]
+  },
+  {
+    "objectID": "Practica_cementerio.html#los-datos",
+    "href": "Practica_cementerio.html#los-datos",
+    "title": "Práctica 1: demografía de Homo sapiens",
+    "section": "Los datos",
+    "text": "Los datos\nMientras tiene sus propios datos, vamos a trabajar con los que tomaron los estudiantes de un curso anterior. La Tabla 1 muestra el número de individuos que murieron en cada clase de edad.\n\n\n\nTabla 1: Número de individuos que murieron en cada clase de edad. Datos tomados por estudiantes del curso en el Cementerio Central de Bogotá.\n\n\n\n\n\nEdad\nHombres\nMujeres\n\n\n\n\n0-9\n16\n25\n\n\n10-19\n21\n8\n\n\n20-29\n25\n12\n\n\n30-39\n9\n17\n\n\n40-49\n27\n13\n\n\n50-59\n28\n25\n\n\n60-69\n49\n35\n\n\n70-79\n52\n38\n\n\n80-89\n31\n40\n\n\n90-99\n4\n15\n\n\n100 o más\n3\n1\n\n\n\n\n\n\n\nlibrary(ggplot2)\n\n# edad al comienzo de cada clase\nedad &lt;- seq(0, 100, by = 10)\n# número de muertos en cada clase\nhombres &lt;- c(16, 21, 25, 9, 27, 28, 49, 52, 31, 4, 3)\nmujeres &lt;- c(25, 8, 12, 17, 13, 25, 35, 38, 40, 15, 1)\nsum(hombres)\n\n[1] 265\n\nsum(mujeres)\n\n[1] 229",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 1: demografía de *Homo sapiens*"
+    ]
+  },
+  {
+    "objectID": "Practica_cementerio.html#paso-1-cuántos-llegan-vivos-a-cada-edad",
+    "href": "Practica_cementerio.html#paso-1-cuántos-llegan-vivos-a-cada-edad",
+    "title": "Práctica 1: demografía de Homo sapiens",
+    "section": "Paso 1: ¿cuántos llegan vivos a cada edad?",
+    "text": "Paso 1: ¿cuántos llegan vivos a cada edad?\nEl total de cada columna es el número de individuos que estaban vivos al nacer. Es decir, de los 265 hombres muestreados todos estaban vivos a la edad 0. Para calcular \\(a_x\\) en la siguiente clase hay que restarle al total los que murieron entre los 0 y los 9 años (\\(265-16=249\\)), y así sucesivamente hasta la última clase de edad. En R es más corto calcular primero cuántos han muerto antes de cada edad con la función cumsum, que hace sumas acumuladas:\n\nvivos &lt;- function(d) {\n  # muertos antes de cada edad\n  antes &lt;- cumsum(c(0, d[-length(d)]))\n  # individuos vivos a cada edad\n  ___\n}\na_h &lt;- vivos(hombres)\na_m &lt;- vivos(mujeres)\ndata.frame(edad, a_h, a_m)\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nvivos &lt;- function(d) {\n  antes &lt;- cumsum(c(0, d[-length(d)]))\n  sum(d) - antes\n}\na_h &lt;- vivos(hombres)\na_m &lt;- vivos(mujeres)\ndata.frame(edad, a_h, a_m)\n\n   edad a_h a_m\n1     0 265 229\n2    10 249 204\n3    20 228 196\n4    30 203 184\n5    40 194 167\n6    50 167 154\n7    60 139 129\n8    70  90  94\n9    80  38  56\n10   90   7  16\n11  100   3   1",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 1: demografía de *Homo sapiens*"
+    ]
+  },
+  {
+    "objectID": "Practica_cementerio.html#paso-2-las-curvas-de-sobrevivencia",
+    "href": "Practica_cementerio.html#paso-2-las-curvas-de-sobrevivencia",
+    "title": "Práctica 1: demografía de Homo sapiens",
+    "section": "Paso 2: las curvas de sobrevivencia",
+    "text": "Paso 2: las curvas de sobrevivencia\nLa sobrevivencia \\(l_x\\) es la proporción de individuos que llega viva a cada edad, es decir, \\(a_x\\) dividido por el valor de la primera clase. Al expresarla de esta manera podemos comparar a los hombres con las mujeres aunque el tamaño de las dos muestras sea diferente.\n\nl_h &lt;- a_h / a_h[1]\nl_m &lt;- a_m / a_m[1]\n\ndatos &lt;- data.frame(edad = c(edad, edad),\n                    l = c(l_h, l_m),\n                    sexo = rep(c(\"Hombres\", \"Mujeres\"), each = 11))\n\nggplot(datos, aes(edad, l, colour = sexo, linetype = sexo)) +\n  geom_line(linewidth = 0.9) +\n  geom_point(size = 1.8) +\n  scale_y_log10() +\n  scale_colour_manual(values = c(\"#257de0\", \"#f47230\")) +\n  labs(x = \"Edad (años)\", colour = NULL, linetype = NULL,\n       y = expression(l[x] ~ \"(escala log)\"))\n\n\n\n\n\n\n\nFigura 1: Curvas de sobrevivencia de hombres y mujeres. El eje vertical está en escala logarítmica.\n\n\n\n\n\nPregunta 1. ¿Qué tipo de curva es? ¿Existen diferencias entre hombres y mujeres?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEs una curva de tipo I, pues la mayoría de los individuos muere a edades avanzadas. Al comienzo la sobrevivencia de los hombres es un poco más alta, a los 20 años las dos son iguales (86%) y entre los 50 y los 90 la de las mujeres es mayor: el 41% de ellas llega a los 70 años, comparado con el 34% de los hombres.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 1: demografía de *Homo sapiens*"
+    ]
+  },
+  {
+    "objectID": "Practica_cementerio.html#paso-3-la-mortalidad-de-cada-edad",
+    "href": "Practica_cementerio.html#paso-3-la-mortalidad-de-cada-edad",
+    "title": "Práctica 1: demografía de Homo sapiens",
+    "section": "Paso 3: la mortalidad de cada edad",
+    "text": "Paso 3: la mortalidad de cada edad\nLa mortalidad específica \\(q_x\\) es la probabilidad de morir en una clase de edad para los individuos que llegaron vivos a ella. Para los hombres de la primera clase es \\((265-249)/265=0.06\\), es decir, los que murieron en esa clase divididos por los que estaban vivos al comenzarla.\n\nq_h &lt;- ___\nq_m &lt;- ___\nround(data.frame(edad, q_h, q_m), 2)\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nq_h &lt;- hombres / a_h\nq_m &lt;- mujeres / a_m\nround(data.frame(edad, q_h, q_m), 2)\n\n   edad  q_h  q_m\n1     0 0.06 0.11\n2    10 0.08 0.04\n3    20 0.11 0.06\n4    30 0.04 0.09\n5    40 0.14 0.08\n6    50 0.17 0.16\n7    60 0.35 0.27\n8    70 0.58 0.40\n9    80 0.82 0.71\n10   90 0.57 0.94\n11  100 1.00 1.00\n\n\n\n\n\n\ndatos$q &lt;- c(q_h, q_m)\n\nggplot(datos, aes(edad, q, colour = sexo, linetype = sexo)) +\n  geom_line(linewidth = 0.9) +\n  geom_point(size = 1.8) +\n  scale_colour_manual(values = c(\"#257de0\", \"#f47230\")) +\n  labs(x = \"Edad (años)\", y = expression(q[x]),\n       colour = NULL, linetype = NULL)\n\n\n\n\n\n\n\nFigura 2: Mortalidad específica por clase de edad de hombres y mujeres.\n\n\n\n\n\nPregunta 2. ¿A qué edades es más diferente la mortalidad de los dos sexos? ¿Por qué no hay que confiar mucho en los valores de las dos últimas clases?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEntre los 10 y los 29 años y entre los 40 y los 49, la mortalidad de los hombres es casi el doble de la de las mujeres. En la primera clase sucede lo contrario, y lo mismo entre los 30 y los 39. En las dos últimas clases quedan muy pocos individuos (7 hombres y 16 mujeres llegaron a los 90 años), así que uno o dos muertos de más cambian mucho el resultado.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 1: demografía de *Homo sapiens*"
+    ]
+  },
+  {
+    "objectID": "Practica_cementerio.html#paso-4-la-esperanza-de-vida",
+    "href": "Practica_cementerio.html#paso-4-la-esperanza-de-vida",
+    "title": "Práctica 1: demografía de Homo sapiens",
+    "section": "Paso 4: la esperanza de vida",
+    "text": "Paso 4: la esperanza de vida\nLa esperanza de vida \\(e_x\\) es el número promedio de años que le quedan por vivir a un individuo que llegó vivo a la edad \\(x\\). Si asumimos que los individuos de cada clase murieron, en promedio, en la mitad de la clase, se puede calcular a partir de \\(l_x\\):\n\\[\ne_x = \\frac{10}{l_x}\\sum_{i \\ge x} l_i - 5\n\\]\nEl 10 es el ancho de cada clase en años. La suma comienza en la edad \\(x\\) y va hasta la última clase, y los 5 años que se restan aparecen porque nadie que muere en una clase la vive completa.\n\nesperanza &lt;- function(l) {\n  # suma de l desde cada edad hasta la última\n  suma &lt;- rev(cumsum(rev(l)))\n  10 * suma / l - 5\n}\nround(data.frame(edad, e_h = esperanza(l_h), e_m = esperanza(l_m)), 1)\n\n   edad  e_h  e_m\n1     0 54.7 57.4\n2    10 47.9 53.9\n3    20 41.9 45.9\n4    30 36.4 38.5\n5    40 27.9 31.9\n6    50 21.6 24.2\n7    60 14.9 17.9\n8    70 10.3 12.8\n9    80  7.6  8.0\n10   90  9.3  5.6\n11  100  5.0  5.0\n\n\nPregunta 3. ¿Cuál era la esperanza de vida al nacer de cada sexo? Una mujer que llega a los 50 años, ¿a qué edad se espera que muera? ¿Por qué es diferente de la esperanza de vida al nacer?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEra de 54.7 años para los hombres y 57.4 para las mujeres. A una mujer de 50 años le quedan en promedio 24.2 años, es decir, se espera que muera a los 74. El promedio al nacer incluye a todos los que murieron jóvenes, y quien llega a los 50 ya sobrevivió a esa parte de la vida.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 1: demografía de *Homo sapiens*"
+    ]
+  },
+  {
+    "objectID": "Practica_cementerio.html#paso-5-sus-propios-datos",
+    "href": "Practica_cementerio.html#paso-5-sus-propios-datos",
+    "title": "Práctica 1: demografía de Homo sapiens",
+    "section": "Paso 5: sus propios datos",
+    "text": "Paso 5: sus propios datos\nColoque el archivo cementerio.csv en la misma carpeta del código y ejecute las siguientes líneas, que calculan la edad de cada individuo, la clase a la que pertenece y el número de muertos en cada clase:\n\ntumbas &lt;- read.csv(\"cementerio.csv\")\ntumbas$edad &lt;- tumbas$muerte - tumbas$nacimiento\ntumbas$clase &lt;- cut(tumbas$edad, c(seq(0, 100, by = 10), Inf),\n                    right = FALSE)\ntabla &lt;- table(tumbas$clase, tumbas$sexo)\ntabla\nhombres &lt;- as.vector(tabla[, \"hombre\"])\nmujeres &lt;- as.vector(tabla[, \"mujer\"])\n\nAhora repita los pasos 1 a 4 con los nuevos valores de hombres y mujeres.\nPregunta 4. ¿Se parecen sus curvas a las del curso anterior? Compare también los que murieron antes de 1950 con los que murieron después.\nPregunta 5. Una tabla de vida como ésta supone que las tumbas son una muestra representativa de una población estable. ¿Qué supuestos se están violando? ¿Cómo afectaría cada uno la esperanza de vida que calculamos?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nHay por lo menos cuatro problemas:\n\nNo todos los muertos tienen la misma probabilidad de aparecer en la muestra. Los niños pequeños muchas veces no tienen una lápida con los datos completos, y al faltar ellos la esperanza de vida parece más alta de lo que es.\nLos individuos nacieron en épocas muy diferentes. La mortalidad cambió mucho durante el siglo XX, así que la tabla es una mezcla de generaciones y no describe a ninguna de ellas.\nLa población de la ciudad estaba creciendo. En una población que crece hay más jóvenes, y por lo tanto más muertos jóvenes de lo que se esperaría en una población estable. Esto hace que la esperanza de vida parezca más baja.\nMuchos de los habitantes de una ciudad llegaron a ella ya adultos. Los que murieron de niños en otro sitio no se encuentran en este cementerio.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 1: demografía de *Homo sapiens*"
+    ]
+  },
+  {
+    "objectID": "Practica_crecimiento.html",
+    "href": "Practica_crecimiento.html",
+    "title": "Práctica 2: crecimiento de una población",
+    "section": "",
+    "text": "Antes de comenzar\nEn esta práctica vamos a simular el crecimiento exponencial y logístico de una población, y a estudiar cómo afectan los parámetros el comportamiento de los modelos. Utilizaremos las dos primeras simulaciones del capítulo 4 y algunos programas muy cortos en R, que permiten ver qué está haciendo el computador en cada paso.\nSe necesitan R y RStudio, y el paquete ggplot2 para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo install.packages(\"ggplot2\") en la consola. El código de la práctica se encuentra en el archivo crecimiento.R. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.\nEn algunas líneas del archivo hay un espacio marcado con ___. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 2: crecimiento de una población"
+    ]
+  },
+  {
+    "objectID": "Practica_crecimiento.html#ejercicio-1-crecimiento-exponencial",
+    "href": "Practica_crecimiento.html#ejercicio-1-crecimiento-exponencial",
+    "title": "Práctica 2: crecimiento de una población",
+    "section": "Ejercicio 1: crecimiento exponencial",
+    "text": "Ejercicio 1: crecimiento exponencial\n\nEl modelo discreto\nComencemos con el modelo discreto, donde la población se multiplica por \\(\\lambda\\) en cada generación:\n\\[\nN_{t+1} = \\lambda N_t\n\\]\nEn R se puede calcular con un ciclo for, que repite la misma operación para cada generación. Nótese que el primer valor de N corresponde a la generación 0, y por eso la generación \\(t\\) se encuentra en la posición \\(t+1\\).\n\nlibrary(ggplot2)\n\ndiscreto &lt;- function(lambda, N0 = 150, tmax = 30) {\n  N &lt;- numeric(tmax + 1)\n  N[1] &lt;- N0\n  for (i in 1:tmax) {\n    N[i + 1] &lt;- ___\n  }\n  data.frame(t = 0:tmax, N, lambda)\n}\ndiscreto(1.2)\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nlibrary(ggplot2)\n\ndiscreto &lt;- function(lambda, N0 = 150, tmax = 30) {\n  N &lt;- numeric(tmax + 1)\n  N[1] &lt;- N0\n  for (i in 1:tmax) {\n    N[i + 1] &lt;- lambda * N[i]\n  }\n  data.frame(t = 0:tmax, N, lambda)\n}\ntail(discreto(1.2))\n\n    t        N lambda\n26 25 14309.43    1.2\n27 26 17171.32    1.2\n28 27 20605.58    1.2\n29 28 24726.70    1.2\n30 29 29672.04    1.2\n31 30 35606.45    1.2\n\n\n\n\n\n\nvalores &lt;- c(2.3, 2, 1.4, 1.2, 1, 0.9, 0.5, 0.1)\nd &lt;- do.call(rbind, lapply(valores, discreto))\nd$lambda &lt;- factor(d$lambda, levels = valores)\n\nggplot(d, aes(t, N, colour = lambda)) +\n  geom_hline(yintercept = 1, linetype = \"22\", colour = \"#666666\") +\n  geom_line(linewidth = 0.8) +\n  scale_y_log10(limits = c(0.01, NA), oob = scales::oob_keep) +\n  coord_cartesian(ylim = c(0.01, 1e13)) +\n  scale_colour_viridis_d(end = 0.85) +\n  labs(x = \"Generación\", y = \"N (escala log)\",\n       colour = expression(lambda)) +\n  theme(legend.position = \"right\")\n\n\n\n\n\n\n\nFigura 1: Crecimiento exponencial discreto con ocho valores de \\(\\lambda\\). El eje vertical está en escala logarítmica.\n\n\n\n\n\nPregunta 1. ¿Cuál es el tamaño de la población después de 20 generaciones si \\(\\lambda=1.2\\)? ¿Cuáles son las unidades de \\(\\lambda\\)?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nHay 5751 individuos, que es lo mismo que \\(150\\times1.2^{20}\\). \\(\\lambda\\) no tiene unidades, pues es el cociente entre el número de individuos de dos generaciones seguidas. Sin embargo, su valor depende de cuánto dura una generación.\n\n\n\nPregunta 2. Presencie con tristeza la extinción de la población, cada vez más rápida a medida que \\(\\lambda\\) se acerca a 0. Calcule en qué generación queda menos de un individuo cuando \\(\\lambda\\) es igual a 0.9, 0.5 y 0.1. ¿Qué tendencia muestran estos datos?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nfor (lambda in c(0.9, 0.5, 0.1)) {\n  d &lt;- discreto(lambda, tmax = 100)\n  print(c(lambda = lambda, generacion = min(d$t[d$N &lt; 1])))\n}\n\n    lambda generacion \n       0.9       48.0 \n    lambda generacion \n       0.5        8.0 \n    lambda generacion \n       0.1        3.0 \n\n\nEl tiempo de extinción no disminuye en línea recta. De \\(\\lambda^t N_0=1\\) se puede despejar \\(t=-\\ln(N_0)/\\ln(\\lambda)\\), que se vuelve infinito cuando \\(\\lambda\\) se acerca a 1.\n\n\n\n\n\nEl modelo continuo\nEn el modelo continuo \\(dN/dt=rN\\) y el tamaño de la población es \\(N_t=N_0e^{rt}\\). Hay cuatro maneras diferentes de mirar este modelo, y vale la pena colocarlas juntas:\n\nr &lt;- 0.2\nt &lt;- seq(0, 20, by = 0.1)\nN &lt;- 10 * exp(r * t)\n\ncuatro &lt;- rbind(\n  data.frame(x = t, y = N,         g = \"(a) N contra t\"),\n  data.frame(x = t, y = log(N),    g = \"(b) ln(N) contra t\"),\n  data.frame(x = N, y = r * N,     g = \"(c) dN/dt contra N\"),\n  data.frame(x = N, y = r * N / N, g = \"(d) (dN/dt)/N contra N\"))\n\nggplot(cuatro, aes(x, y)) +\n  geom_line(colour = \"#257de0\", linewidth = 0.9) +\n  facet_wrap(~g, scales = \"free\") +\n  labs(x = NULL, y = NULL)\n\n\n\n\n\n\n\nFigura 2: Cuatro maneras de ver el crecimiento exponencial continuo.\n\n\n\n\n\nPregunta 3. ¿Cuál es la pendiente de las gráficas (b) y (c)? ¿Cuál es el significado biológico de \\((dN/dt)/N\\) y qué está diciendo la gráfica (d)?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEn las dos la pendiente es \\(r\\). \\((dN/dt)/N\\) es la contribución de cada individuo al crecimiento de la población, es decir, la natalidad menos la mortalidad por individuo. La gráfica (d) dice que esta contribución es siempre la misma, sin importar cuántos individuos hay. Por eso se dice que el crecimiento exponencial es denso-independiente.\n\n\n\nPregunta 4. Cambie el valor de \\(r\\) a 0.5, 0.8 y 1.0, y después a 0, -0.01, -0.1, -0.5 y -1.0. ¿Qué cambia en cada una de las cuatro gráficas?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nCuando \\(r\\) es positiva la población crece cada vez más rápido y las rectas (b) y (c) son más empinadas. Cuando \\(r=0\\) la población no cambia: (a) y (b) son horizontales, y en (c) y (d) todos los puntos caen en el mismo sitio. Cuando \\(r\\) es negativa la población disminuye hacia cero, \\(\\ln(N)\\) baja en línea recta y tanto \\(dN/dt\\) como \\((dN/dt)/N\\) son negativas.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 2: crecimiento de una población"
+    ]
+  },
+  {
+    "objectID": "Practica_crecimiento.html#ejercicio-2-crecimiento-logístico",
+    "href": "Practica_crecimiento.html#ejercicio-2-crecimiento-logístico",
+    "title": "Práctica 2: crecimiento de una población",
+    "section": "Ejercicio 2: crecimiento logístico",
+    "text": "Ejercicio 2: crecimiento logístico\n\nEl modelo continuo\nEn la siguiente simulación se comparan los dos modelos. La gráfica de la derecha es la misma gráfica (d) del ejercicio anterior.\n\nPregunta 5. ¿Cómo difiere el modelo logístico del exponencial en la gráfica de la derecha? Experimente con varios valores de \\(r\\) y de \\(K\\). ¿Cuál de los dos parámetros cambia el tamaño final de la población? ¿Qué pasa si la población comienza por encima de \\(K\\)?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEn el modelo exponencial la contribución de cada individuo es constante, mientras que en el logístico disminuye en línea recta a medida que aumenta \\(N\\) y es igual a cero en \\(K\\). El tamaño final depende solamente de \\(K\\). El valor de \\(r\\) determina qué tan rápido se llega. Si la población comienza por encima de \\(K\\) su crecimiento es negativo y disminuye hasta llegar a \\(K\\).\n\n\n\n\n\nEl modelo con retraso de tiempo\nSupongamos ahora que la población responde a la densidad que había hace \\(\\tau\\) unidades de tiempo (Ecuación 4.11). Esta ecuación no se puede resolver con lápiz y papel, pero el computador la puede aproximar avanzando en pasos muy cortos de tiempo:\n\nretraso &lt;- function(r, tau = 2, K = 100, N0 = 10, tmax = 60) {\n  # duración de cada paso\n  dt &lt;- 0.01\n  # número de pasos que dura el retraso\n  k &lt;- tau / dt\n  N &lt;- numeric(tmax / dt + 1)\n  N[1] &lt;- N0\n  for (i in 1:(tmax / dt)) {\n    antes &lt;- if (i &gt; k) N[i - k] else N0\n    N[i + 1] &lt;- N[i] + dt * r * N[i] * (1 - antes / K)\n  }\n  data.frame(t = seq(0, tmax, by = dt), N, r = paste(\"r =\", r))\n}\n\n\nvalores &lt;- c(0.15, 0.25, 0.35, 0.5, 0.75, 0.9)\nd &lt;- do.call(rbind, lapply(valores, retraso))\n\nggplot(d, aes(t, N)) +\n  geom_hline(yintercept = 100, linetype = \"22\", colour = \"#666666\") +\n  geom_line(colour = \"#257de0\", linewidth = 0.8) +\n  facet_wrap(~r) +\n  labs(x = \"Tiempo\", y = \"N\")\n\n\n\n\n\n\n\nFigura 3: Crecimiento logístico con un retraso de \\(\\tau=2\\) unidades de tiempo y \\(K=100\\) (línea punteada).\n\n\n\n\n\nPregunta 6. ¿Qué sucede con la dinámica de la población al aumentar \\(r\\)? Calcule \\(r\\tau\\) en cada caso y compare sus resultados con los límites que se dan en el capítulo 4. ¿Qué sucede con \\(r=0.5\\) si el retraso es de 4 unidades en vez de 2?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nCon \\(r=0.15\\) (\\(r\\tau=0.3\\)) la población llega a \\(K\\) suavemente. A partir de \\(r\\tau=0.368\\), es decir, de \\(r=0.184\\), la población se pasa de \\(K\\) y oscila cada vez menos hasta que se estabiliza. Con \\(r=0.25\\) la oscilación apenas se nota, y con \\(r=0.75\\) demora mucho en desaparecer. Después de \\(r\\tau=1.57\\) (\\(r=0.785\\)) los ciclos ya no se apagan, como sucede con \\(r=0.9\\). Con \\(r=0.5\\) y \\(\\tau=4\\) tenemos que \\(r\\tau=2\\) y hay ciclos permanentes. Lo que importa es el producto de los dos, y no el valor de cada uno.\n\n\n\n\n\nEl modelo discreto\nLa versión discreta de la ecuación logística (Ecuación 4.17) también tiene un retraso, pues cada generación responde a la densidad de la anterior. La siguiente simulación muestra dos poblaciones que solamente se diferencian en su valor inicial. Cambie los valores de \\(r\\) a 0.5, 1.0, 1.5, 1.9, 2.1, 2.3, 2.5, 2.7 y 3.0.\n\nPregunta 7. ¿Qué pasa con el comportamiento dinámico de este modelo? Al salir de su estupor, explore los cambios que suceden entre \\(r=2.4\\) y \\(r=2.6\\), y después entre \\(r=2.8\\) y \\(r=2.85\\).\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nHasta \\(r=1\\) la población llega a \\(K\\) sin pasarse, y entre 1 y 2 oscila cada vez menos hasta que se estabiliza. Después de \\(r=2\\) alterna entre dos valores, de 2.45 en adelante entre cuatro, después entre ocho, y así sucesivamente hasta que aparece el caos en \\(r=2.57\\). Alrededor de \\(r=2.83\\) el caos desaparece por un momento y la población repite un ciclo de tres valores.\n\n\n\nColoque ahora \\(r=2.75\\) y cambie el valor inicial de la población a 5, 6, 7 y 10 individuos. Para ver los cuatro casos al mismo tiempo lo haremos en R:\n\nlogistico &lt;- function(N0, r = 2.75, K = 100, tmax = 30) {\n  N &lt;- numeric(tmax + 1)\n  N[1] &lt;- N0\n  for (i in 1:tmax) {\n    N[i + 1] &lt;- ___\n  }\n  data.frame(t = 0:tmax, N, N0 = factor(N0))\n}\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nlogistico &lt;- function(N0, r = 2.75, K = 100, tmax = 30) {\n  N &lt;- numeric(tmax + 1)\n  N[1] &lt;- N0\n  for (i in 1:tmax) {\n    N[i + 1] &lt;- N[i] + r * N[i] * (1 - N[i] / K)\n  }\n  data.frame(t = 0:tmax, N, N0 = factor(N0))\n}\n\n\n\n\n\nd &lt;- do.call(rbind, lapply(c(5, 6, 7, 10), logistico))\n\nggplot(d, aes(t, N)) +\n  geom_line(colour = \"#257de0\", linewidth = 0.6) +\n  geom_point(colour = \"#257de0\", size = 1.2) +\n  facet_wrap(~N0, labeller = label_bquote(N[0] == .(as.character(N0)))) +\n  labs(x = \"Tiempo\", y = \"N\")\n\n\n\n\n\n\n\nFigura 4: Cuatro poblaciones con \\(r=2.75\\) que comienzan con 5, 6, 7 y 10 individuos.\n\n\n\n\n\nPregunta 8. No, el computador no se dañó. ¿Ante qué tipo de proceso estamos? Si estas fueran poblaciones naturales y usted pudiera contar los individuos con un error de uno o dos, ¿podría predecir el tamaño de la población dentro de 30 años?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEs un proceso caótico. No hay nada de azar en el programa, y si se ejecuta otra vez con el mismo valor inicial da exactamente el mismo resultado. Sin embargo, una diferencia de un solo individuo al comienzo cambia por completo lo que sucede unas generaciones más tarde. Con un error de uno o dos individuos se podría predecir la población de los primeros años, pero no la de 30 años después.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 2: crecimiento de una población"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html",
+    "href": "Practica_pinzones.html",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "",
+    "text": "Antes de comenzar\nEn esta práctica vamos a utilizar los datos demográficos de una población de pinzones de los cactus (Geospiza scandens) para construir un modelo matricial de la población. Calcularemos la matriz de Leslie, la tasa finita de aumento (\\(\\lambda\\)) y la distribución de edad estable. Después calcularemos \\(\\lambda\\) de otra manera, directamente a partir de la tabla de vida, y veremos que los dos resultados no coinciden. La última parte de la práctica consiste en averiguar por qué.\nEs conveniente haber leído antes el capítulo 5, sobre los modelos con estructura de edad, y la sección sobre tablas de vida del capítulo 3.\nSe necesitan R y RStudio, y el paquete ggplot2 para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo install.packages(\"ggplot2\") en la consola. El código de la práctica se encuentra en el archivo pinzones.R. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.\nEn algunas líneas del archivo hay un espacio marcado con ___. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, debajo de cada paso, pero vale la pena intentarlo primero.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html#los-datos",
+    "href": "Practica_pinzones.html#los-datos",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "Los datos",
+    "text": "Los datos\nPeter y Rosemary Grant siguieron durante varias décadas a los pinzones de Daphne Mayor, una isla muy pequeña del archipiélago de las Galápagos. Los datos de la Tabla 1 corresponden a una cohorte de 90 hembras que nacieron en 1978 y que fueron seguidas hasta que murieron las últimas (Grant y Grant 1992).\n\n\n\nTabla 1: Tabla de vida de las hembras de Geospiza scandens nacidas en 1978 en la isla Daphne Mayor. \\(a_x\\) es el número de hembras vivas a cada edad y \\(b_x\\) el número promedio de crías por hembra. Datos de Grant y Grant (1992).\n\n\n\n\n\n\n\n\n\n\n\nEdad \\(x\\)\nClase\nVivas \\(a_x\\)\nCrías \\(b_x\\)\n\n\n\n\n0\n1\n90\n0.000\n\n\n1\n2\n39\n0.051\n\n\n2\n3\n33\n0.667\n\n\n3\n4\n30\n1.500\n\n\n4\n5\n29\n0.655\n\n\n5\n6\n27\n5.500\n\n\n6\n7\n16\n0.687\n\n\n7\n8\n8\n0.000\n\n\n8\n9\n5\n0.000\n\n\n9\n10\n5\n2.200\n\n\n10\n11\n3\n0.000\n\n\n11\n12\n2\n0.000\n\n\n\n\n\n\nEl primer paso es introducir estos datos en R:\n\nlibrary(ggplot2)\n\nedad &lt;- 0:11\n# hembras vivas\na &lt;- c(90, 39, 33, 30, 29, 27, 16, 8, 5, 5, 3, 2)\n# crías por hembra\nb &lt;- c(0, 0.051, 0.667, 1.5, 0.655, 5.5,\n       0.687, 0, 0, 2.2, 0, 0)",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html#paso-1-los-parámetros-de-la-matriz",
+    "href": "Practica_pinzones.html#paso-1-los-parámetros-de-la-matriz",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "Paso 1: los parámetros de la matriz",
+    "text": "Paso 1: los parámetros de la matriz\nRecordemos que \\(l_x\\) es la probabilidad de llegar vivo a la edad \\(x\\) y que \\(P\\) es la probabilidad de pasar de una clase a la siguiente. En R se pueden hacer operaciones con toda una columna a la vez, de manera que no es necesario repetir la fórmula para cada edad. Por ejemplo, a[-1] es la columna a sin su primer valor y a[-12] es la misma columna sin el último. Dividiendo una por la otra se obtienen todas las probabilidades de transición. La última clase no tiene a dónde pasar, y por eso su probabilidad es cero.\n\n# probabilidad de llegar vivo a la edad x\nl &lt;- ___\n# probabilidad de pasar a la siguiente clase\nP &lt;- c(a[-1] / a[-12], 0)\n# fertilidad neta\nf &lt;- b * P\nround(data.frame(edad, a, b, l, P, f), 3)\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nl &lt;- a / a[1]\nP &lt;- c(a[-1] / a[-12], 0)\nf &lt;- b * P\nround(data.frame(edad, a, b, l, P, f), 3)\n\n   edad  a     b     l     P     f\n1     0 90 0.000 1.000 0.433 0.000\n2     1 39 0.051 0.433 0.846 0.043\n3     2 33 0.667 0.367 0.909 0.606\n4     3 30 1.500 0.333 0.967 1.450\n5     4 29 0.655 0.322 0.931 0.610\n6     5 27 5.500 0.300 0.593 3.259\n7     6 16 0.687 0.178 0.500 0.344\n8     7  8 0.000 0.089 0.625 0.000\n9     8  5 0.000 0.056 1.000 0.000\n10    9  5 2.200 0.056 0.600 1.320\n11   10  3 0.000 0.033 0.667 0.000\n12   11  2 0.000 0.022 0.000 0.000\n\n\n\n\n\nPregunta 1. ¿A qué edad es más probable que muera un pinzón? ¿Cuál fue el año en el que las hembras de esta cohorte tuvieron más crías?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEn el primer año, sin contar la última clase: solamente el 43% llega a cumplir un año. El mejor año para reproducirse fue 1983, cuando tenían 5 años y cada hembra tuvo en promedio 5.5 crías. Más adelante veremos por qué.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html#paso-2-la-matriz-de-leslie",
+    "href": "Practica_pinzones.html#paso-2-la-matriz-de-leslie",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "Paso 2: la matriz de Leslie",
+    "text": "Paso 2: la matriz de Leslie\nComo hay 12 clases de edad, la matriz tiene 12 filas y 12 columnas. Comenzamos con una matriz llena de ceros, colocamos las fertilidades en la primera fila y las probabilidades de transición en la sub-diagonal, es decir, en la fila 2 de la columna 1, la fila 3 de la columna 2 y así sucesivamente.\n\nleslie &lt;- function(f, P) {\n  A &lt;- matrix(0, nrow = 12, ncol = 12,\n              dimnames = list(1:12, 1:12))\n  # primera fila: fertilidades\n  A[1, ] &lt;- f\n  # sub-diagonal: probabilidades de transición\n  A[cbind(2:12, 1:11)] &lt;- P[1:11]\n  A\n}\n\nA &lt;- leslie(f, P)\nround(A, 2)\n\n      1    2    3    4    5    6    7    8 9   10   11 12\n1  0.00 0.04 0.61 1.45 0.61 3.26 0.34 0.00 0 1.32 0.00  0\n2  0.43 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0 0.00 0.00  0\n3  0.00 0.85 0.00 0.00 0.00 0.00 0.00 0.00 0 0.00 0.00  0\n4  0.00 0.00 0.91 0.00 0.00 0.00 0.00 0.00 0 0.00 0.00  0\n5  0.00 0.00 0.00 0.97 0.00 0.00 0.00 0.00 0 0.00 0.00  0\n6  0.00 0.00 0.00 0.00 0.93 0.00 0.00 0.00 0 0.00 0.00  0\n7  0.00 0.00 0.00 0.00 0.00 0.59 0.00 0.00 0 0.00 0.00  0\n8  0.00 0.00 0.00 0.00 0.00 0.00 0.50 0.00 0 0.00 0.00  0\n9  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.62 0 0.00 0.00  0\n10 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1 0.00 0.00  0\n11 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0 0.60 0.00  0\n12 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0 0.00 0.67  0",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html#paso-3-el-crecimiento-de-la-población",
+    "href": "Practica_pinzones.html#paso-3-el-crecimiento-de-la-población",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "Paso 3: el crecimiento de la población",
+    "text": "Paso 3: el crecimiento de la población\nVamos a simular el crecimiento de esta población durante 50 años, comenzando con 10 individuos en cada clase. Los resultados se guardan en una tabla N que tiene una fila para cada clase y una columna para cada año. Para calcular cada año hay que multiplicar la matriz de Leslie por el vector del año anterior (Ecuación 5.1). En R la multiplicación de matrices se escribe %*%.\n\n# 12 clases (filas) y años 0 a 50 (columnas)\nN &lt;- matrix(0, nrow = 12, ncol = 51)\n# 10 individuos en cada clase\nN[, 1] &lt;- 10\nfor (t in 1:50) {\n  N[, t + 1] &lt;- ___\n}\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nN &lt;- matrix(0, nrow = 12, ncol = 51)\nN[, 1] &lt;- 10\nfor (t in 1:50) {\n  N[, t + 1] &lt;- A %*% N[, t]\n}\n\n\n\n\nVeamos ahora cómo crece la población. Utilizamos una escala logarítmica en el eje vertical para poder ver todas las clases en la misma gráfica:\n\ndatos &lt;- data.frame(tiempo = rep(0:50, each = 12),\n                    clase = rep(1:12, 51),\n                    n = as.vector(N))\n\nggplot(datos, aes(tiempo, n, group = clase, colour = clase)) +\n  geom_line(linewidth = 0.8) +\n  scale_y_log10() +\n  scale_colour_gradient(low = \"#8fc1f7\", high = \"#0b3d78\",\n                        breaks = c(1, 4, 8, 12)) +\n  labs(x = \"Tiempo (años)\", colour = \"Clase\",\n       y = \"Número de individuos (escala log)\")\n\n\n\n\n\n\n\nFigura 1: Número de individuos en cada clase de edad durante 50 años. Las líneas más claras corresponden a las clases más jóvenes.\n\n\n\n\n\nNótese que el número de individuos oscila al principio y después aumenta de una manera regular, más o menos a partir del año 30. Aunque la población sigue creciendo, las líneas son paralelas, es decir, la proporción de individuos en cada clase ya no cambia. La población ha alcanzado su distribución de edad estable.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html#paso-4-la-tasa-finita-de-aumento",
+    "href": "Practica_pinzones.html#paso-4-la-tasa-finita-de-aumento",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "Paso 4: la tasa finita de aumento",
+    "text": "Paso 4: la tasa finita de aumento\nSi dividimos el tamaño de la población en cada año por el del año anterior obtenemos \\(\\lambda\\):\n\n# tamaño de la población en cada año\ntotal  &lt;- colSums(N)\nlambda &lt;- total[2:51] / total[1:50]\n\nggplot(data.frame(tiempo = 1:50, lambda),\n       aes(tiempo, lambda)) +\n  geom_line(colour = \"#257de0\", linewidth = 0.8) +\n  geom_point(colour = \"#257de0\", size = 1.8) +\n  labs(x = \"Tiempo (años)\", y = expression(lambda))\n\n\n\n\n\n\n\nFigura 2: Tasa de aumento de la población de pinzones en cada año, comenzando con 10 individuos en cada clase.\n\n\n\n\n\n\nlambda[50]\n\n[1] 1.149389\n\n\nDespués de las oscilaciones iniciales \\(\\lambda\\) se estabiliza en 1.15, es decir, la población crece un 15% cada año. Como vimos en el capítulo 5, este número es el autovalor dominante de la matriz y se puede calcular sin necesidad de simular el crecimiento:\n\nmax(Re(eigen(A)$values))\n\n[1] 1.149575\n\n\nFinalmente, la distribución de edad estable es el porcentaje de individuos que hay en cada clase en el último año:\n\nestable &lt;- 100 * N[, 51] / total[51]\n\nggplot(data.frame(clase = 1:12, estable),\n       aes(clase, estable)) +\n  geom_col(fill = \"#257de0\", width = 0.7) +\n  scale_x_continuous(breaks = 1:12) +\n  labs(x = \"Clase de edad\", y = \"Individuos (%)\")\n\n\n\n\n\n\n\nFigura 3: Distribución de edad estable de la población de pinzones.\n\n\n\n\n\nPregunta 2. Cambie los valores iniciales en el paso 3, por ejemplo comenzando con 5 individuos en cada clase, o con 100 individuos en la clase 1 y ninguno en las demás. ¿Cómo afecta esto a \\(\\lambda\\)? ¿Cómo afecta a la distribución de edad estable?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nNo los afecta. Cambia el número de individuos al final y las oscilaciones de los primeros años, pero \\(\\lambda\\) y la distribución de edad estable solamente dependen de la matriz.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html#paso-5-el-mismo-cálculo-a-partir-de-la-tabla-de-vida",
+    "href": "Practica_pinzones.html#paso-5-el-mismo-cálculo-a-partir-de-la-tabla-de-vida",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "Paso 5: el mismo cálculo a partir de la tabla de vida",
+    "text": "Paso 5: el mismo cálculo a partir de la tabla de vida\nTambién es posible calcular \\(\\lambda\\) sin utilizar matrices, con la ecuación de Euler y Lotka (Ecuación 3.7). Recordando que \\(\\lambda=e^r\\), la ecuación se puede escribir como\n\\[\n1=\\sum_{x=0}^{11}\\lambda^{-x}\\,l_x\\,b_x\n\\]\nNo es posible despejar \\(\\lambda\\), así que hay que buscar el valor que hace que la suma sea igual a uno. Esto lo hace la función uniroot, que busca el punto en el que una función es igual a cero entre dos valores que nosotros escogemos:\n\nlotka &lt;- function(lambda) sum(___) - 1\nuniroot(lotka, c(0.5, 2), tol = 1e-8)$root\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nlotka &lt;- function(lambda) sum(lambda^(-edad) * l * b) - 1\nuniroot(lotka, c(0.5, 2), tol = 1e-8)$root\n\n[1] 1.281533\n\n\n\n\n\nEl resultado es 1.28, una diferencia apreciable con el valor de 1.15 que obtuvimos con la matriz. Según el primer cálculo la población crece un 15% al año, y según el segundo un 28%. Los dos métodos utilizan los mismos datos y deberían dar el mismo resultado.\nPregunta 3. ¿A qué se debe la diferencia? ¿Cuál de los dos valores es el correcto? Ayuda: revise la definición de \\(F_i\\) en el capítulo 5 y piense en una hembra de la clase 1. ¿Qué edad tendrá cuando se reproduzca, si sobrevive hasta el próximo año?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEl error está en la matriz. Una hembra de la clase 1 acaba de nacer (edad 0). Si sobrevive, en el próximo conteo habrá cumplido un año y habrá tenido las crías que corresponden a la edad 1, no a la edad 0. En el paso 1 multiplicamos la probabilidad de sobrevivir de cada clase por las crías de la edad que la hembra tiene hoy, cuando hay que multiplicarla por las de la edad que va a cumplir. Como resultado, todos los nacimientos ocurren un año más tarde de lo que deberían y la población crece más despacio.\nPara corregirlo hay que correr la columna b una posición:\n\nf_corregida &lt;- c(b[-1], 0) * P\nmax(Re(eigen(leslie(f_corregida, P))$values))\n\n[1] 1.281533\n\n\nAhora los dos métodos dan el mismo resultado, 1.28.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html#paso-6-y-si-no-hubiera-llegado-el-niño",
+    "href": "Practica_pinzones.html#paso-6-y-si-no-hubiera-llegado-el-niño",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "Paso 6: ¿y si no hubiera llegado El Niño?",
+    "text": "Paso 6: ¿y si no hubiera llegado El Niño?\nEn 1983 el fenómeno de El Niño trajo a la isla 1359 mm de lluvia, casi diez veces más que en 1978 (Grant y Grant 2011). Con tanta lluvia abundó el alimento, y los pinzones se reprodujeron muchas más veces de lo normal. Este es el año en el que nuestra cohorte tuvo 5.5 crías por hembra.\nPregunta 4. Supongamos que 1983 hubiera sido un año parecido a 1982, con 0.655 crías por hembra. Calcule de nuevo \\(\\lambda\\) utilizando la matriz corregida. ¿Cuánto depende el crecimiento de esta población de un solo año?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nb_seco &lt;- b\n# la edad 5 es el sexto valor de b\nb_seco[6] &lt;- 0.655\nf_seco &lt;- c(b_seco[-1], 0) * P\nmax(Re(eigen(leslie(f_seco, P))$values))\n\n[1] 1.095434\n\n\nLa población crecería apenas un 10% al año en lugar de un 28%. Esto muestra además una limitación de los datos: una tabla de vida de una sola cohorte mezcla el efecto de la edad con el del año. No sabemos si las hembras de 5 años son especialmente fértiles o si simplemente tenían esa edad cuando llegó la lluvia.\n\n\n\nPregunta 5. Con la matriz corregida, ¿hasta qué valor tendría que bajar la probabilidad de sobrevivir el primer año (\\(P_1\\)) para que la población dejara de crecer? Pruebe con diferentes valores hasta que \\(\\lambda\\) sea igual a uno.\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nP_nueva &lt;- P\nP_nueva[1] &lt;- 0.151\nmax(Re(eigen(leslie(c(b[-1], 0) * P_nueva, P_nueva))$values))\n\n[1] 1.000179\n\n\nHasta 0.15, aproximadamente la tercera parte del valor actual (0.43). También se puede calcular directamente: \\(R_0=\\sum l_x b_x=2.87\\), y como todas las crías nacen después del primer año, \\(R_0\\) es proporcional a \\(P_1\\). Dividiendo 0.433 por 2.87 obtenemos 0.151.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_pinzones.html#referencias",
+    "href": "Practica_pinzones.html#referencias",
+    "title": "Práctica 3: los pinzones de Galápagos",
+    "section": "Referencias",
+    "text": "Referencias\n\n\n\n\nGrant, Peter R., y B. Rosemary Grant. 1992. «Demography and the genetically effective sizes of two populations of Darwin’s finches». Ecology 73: 766-84. https://doi.org/10.2307/1940156.\n\n\nGrant, Peter R., y B. Rosemary Grant. 2011. «Causes of lifetime fitness of Darwin’s finches in a fluctuating environment». Proceedings of the National Academy of Sciences 108: 674-79. https://doi.org/10.1073/pnas.1018080108.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 3: los pinzones de Galápagos"
+    ]
+  },
+  {
+    "objectID": "Practica_competencia.html",
+    "href": "Practica_competencia.html",
+    "title": "Práctica 4: la competencia entre dos especies",
+    "section": "",
+    "text": "Antes de comenzar\nEl propósito de esta práctica es entender el comportamiento dinámico del modelo de competencia de Lotka-Volterra, explorando las condiciones y los parámetros que hacen posible la coexistencia de dos especies. Es conveniente haber leído antes la primera parte del capítulo 6. La mayor parte de la práctica se hace con la simulación de ese capítulo, y al final utilizaremos R para estudiar el efecto de las tasas de crecimiento.\nSe necesitan R y RStudio, y el paquete ggplot2 para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo install.packages(\"ggplot2\") en la consola. El código de la práctica se encuentra en el archivo competencia.R. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.\nEn algunas líneas del archivo hay un espacio marcado con ___. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 4: la competencia entre dos especies"
+    ]
+  },
+  {
+    "objectID": "Practica_competencia.html#la-simulación",
+    "href": "Practica_competencia.html#la-simulación",
+    "title": "Práctica 4: la competencia entre dos especies",
+    "section": "La simulación",
+    "text": "La simulación\nLa gráfica de la izquierda muestra la isoclina de cada especie y el camino que siguen las dos poblaciones (línea negra) a partir de las condiciones iniciales (punto verde). Haga clic en cualquier parte de esta gráfica para comenzar desde otro sitio. La gráfica de la derecha muestra las mismas poblaciones a través del tiempo. Los cuatro casos que aparecen arriba están en el mismo orden del capítulo 6. En esta práctica no los utilizaremos, pues vamos a escoger nosotros los valores de los parámetros.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 4: la competencia entre dos especies"
+    ]
+  },
+  {
+    "objectID": "Practica_competencia.html#primer-caso-coexistencia",
+    "href": "Practica_competencia.html#primer-caso-coexistencia",
+    "title": "Práctica 4: la competencia entre dos especies",
+    "section": "Primer caso: coexistencia",
+    "text": "Primer caso: coexistencia\nColoque los siguientes parámetros para las dos especies: \\(K_1=K_2=100\\) y \\(\\alpha_{21}=\\alpha_{12}=0.5\\). Comience con 30 individuos de la especie 1 y 20 de la especie 2.\nPregunta 1. ¿Cuál es el valor de los puntos de corte de cada isoclina con cada eje? Determine si las condiciones para la coexistencia se dan o no.\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nLa isoclina de la especie 1 corta el eje de \\(N_1\\) en \\(K_1=100\\) y el de \\(N_2\\) en \\(K_1/\\alpha_{21}=200\\). La de la especie 2 corta el eje de \\(N_2\\) en \\(K_2=100\\) y el de \\(N_1\\) en \\(K_2/\\alpha_{12}=200\\). Las condiciones se dan, pues \\(K_1&lt;K_2/\\alpha_{12}\\) y \\(K_2&lt;K_1/\\alpha_{21}\\). Es decir, cada especie se limita más a sí misma que a la otra.\n\n\n\nPregunta 2. Comience en diferentes sitios de la gráfica. ¿A dónde convergen todas las trayectorias? ¿Qué nos dice esto sobre las propiedades del equilibrio?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nTodas llegan al punto donde se cruzan las dos isoclinas, con 67 individuos de cada especie. El equilibrio es estable, y además no depende de las condiciones iniciales mientras haya individuos de las dos especies.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 4: la competencia entre dos especies"
+    ]
+  },
+  {
+    "objectID": "Practica_competencia.html#segundo-caso-el-resultado-depende-de-las-condiciones-iniciales",
+    "href": "Practica_competencia.html#segundo-caso-el-resultado-depende-de-las-condiciones-iniciales",
+    "title": "Práctica 4: la competencia entre dos especies",
+    "section": "Segundo caso: el resultado depende de las condiciones iniciales",
+    "text": "Segundo caso: el resultado depende de las condiciones iniciales\nCambie los valores de la especie 2 así: \\(K_2=250\\) y \\(\\alpha_{12}=3\\). Deje los de la especie 1 como estaban.\nPregunta 3. Inicie el sistema en muchos puntos diferentes. ¿Qué pasa con el equilibrio donde se cruzan las isoclinas? ¿Hay alguna línea que separe los puntos donde gana cada especie?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nLas isoclinas se cruzan en \\(N_1=50\\) y \\(N_2=100\\), pero este equilibrio es inestable y las poblaciones se alejan de él. Si la especie 2 comienza con más del doble de individuos que la especie 1 gana la 2, y si comienza con menos del doble gana la 1. La frontera es la línea que pasa por el origen y por el equilibrio.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 4: la competencia entre dos especies"
+    ]
+  },
+  {
+    "objectID": "Practica_competencia.html#tercer-y-cuarto-casos-una-de-las-dos-especies-gana",
+    "href": "Practica_competencia.html#tercer-y-cuarto-casos-una-de-las-dos-especies-gana",
+    "title": "Práctica 4: la competencia entre dos especies",
+    "section": "Tercer y cuarto casos: una de las dos especies gana",
+    "text": "Tercer y cuarto casos: una de las dos especies gana\nPregunta 4. Regrese a los valores del primer caso. Cambie los parámetros del modelo para que siempre sea la especie 2 la que gana. Ayuda: solamente hay que cambiar un valor. Cerciórese de que la especie 2 gana sin importar dónde comience. Después haga lo mismo para que gane la especie 1.\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nHay dos maneras de hacerlo en la simulación. Se puede aumentar \\(K_2\\) por encima de 200, que es el valor de \\(K_1/\\alpha_{21}\\), o aumentar \\(\\alpha_{21}\\) por encima de 1. En los dos casos la isoclina de la especie 2 queda completamente por encima de la de la especie 1. Para que gane la especie 1 hay que aumentar \\(K_1\\) por encima de 200 o \\(\\alpha_{12}\\) por encima de 1.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 4: la competencia entre dos especies"
+    ]
+  },
+  {
+    "objectID": "Practica_competencia.html#quinto-caso-las-dos-isoclinas-coinciden",
+    "href": "Practica_competencia.html#quinto-caso-las-dos-isoclinas-coinciden",
+    "title": "Práctica 4: la competencia entre dos especies",
+    "section": "Quinto caso: las dos isoclinas coinciden",
+    "text": "Quinto caso: las dos isoclinas coinciden\nPregunta 5. Determine un conjunto de valores de los parámetros para los cuales las dos isoclinas coinciden exactamente. ¿En dónde terminan las dos poblaciones? ¿Qué factores afectarían la coexistencia de las dos especies en este caso?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nLas isoclinas coinciden cuando \\(K_1=\\alpha_{21}K_2\\) y \\(K_2=\\alpha_{12}K_1\\). Por ejemplo, \\(K_1=100\\), \\(K_2=200\\), \\(\\alpha_{21}=0.5\\) y \\(\\alpha_{12}=2\\). Todos los puntos de la línea son equilibrios, así que las poblaciones se quedan en el sitio de la línea al que llegan, que depende de dónde comenzaron. Las dos especies coexisten, pero nada las devuelve al mismo sitio si algo las mueve. Cualquier cambio en los parámetros, por pequeño que sea, hace que una de las dos gane, y las variaciones al azar en la natalidad y la mortalidad llevarían tarde o temprano a que una de ellas desapareciera.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 4: la competencia entre dos especies"
+    ]
+  },
+  {
+    "objectID": "Practica_competencia.html#importa-qué-tan-rápido-crece-cada-especie",
+    "href": "Practica_competencia.html#importa-qué-tan-rápido-crece-cada-especie",
+    "title": "Práctica 4: la competencia entre dos especies",
+    "section": "¿Importa qué tan rápido crece cada especie?",
+    "text": "¿Importa qué tan rápido crece cada especie?\nEn la simulación las dos especies tienen la misma tasa de crecimiento, \\(r=0.5\\). Para cambiarla vamos a escribir el modelo en R. La función avanza en pasos cortos de tiempo y en cada uno calcula cuánto cambia cada población:\n\nlibrary(ggplot2)\n\ncompetencia &lt;- function(r1, r2, N1, N2, K1 = 100, K2 = 100,\n                        a21 = 0.5, a12 = 0.5, tmax = 150) {\n  # duración de cada paso\n  dt &lt;- 0.05\n  d &lt;- data.frame(t = seq(0, tmax, by = dt), N1 = N1, N2 = N2)\n  for (i in 1:(tmax / dt)) {\n    dN1 &lt;- r1 * N1 * (K1 - N1 - a21 * N2) / K1\n    dN2 &lt;- ___\n    N1 &lt;- N1 + dt * dN1\n    N2 &lt;- N2 + dt * dN2\n    d$N1[i + 1] &lt;- N1\n    d$N2[i + 1] &lt;- N2\n  }\n  d\n}\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\nlibrary(ggplot2)\n\ncompetencia &lt;- function(r1, r2, N1, N2, K1 = 100, K2 = 100,\n                        a21 = 0.5, a12 = 0.5, tmax = 150) {\n  dt &lt;- 0.05\n  d &lt;- data.frame(t = seq(0, tmax, by = dt), N1 = N1, N2 = N2)\n  for (i in 1:(tmax / dt)) {\n    dN1 &lt;- r1 * N1 * (K1 - N1 - a21 * N2) / K1\n    dN2 &lt;- r2 * N2 * (K2 - N2 - a12 * N1) / K2\n    N1 &lt;- N1 + dt * dN1\n    N2 &lt;- N2 + dt * dN2\n    d$N1[i + 1] &lt;- N1\n    d$N2[i + 1] &lt;- N2\n  }\n  d\n}\n\n\n\n\nVeamos el primer caso con tres combinaciones de tasas de crecimiento:\n\nd &lt;- rbind(\n  cbind(competencia(0.5, 0.5, 30, 20), r = \"r1 = 0.5, r2 = 0.5\"),\n  cbind(competencia(2, 0.1, 30, 20),   r = \"r1 = 2, r2 = 0.1\"),\n  cbind(competencia(0.1, 2, 30, 20),   r = \"r1 = 0.1, r2 = 2\"))\n\nggplot(d, aes(N1, N2, colour = r)) +\n  annotate(\"segment\", x = 0, y = 200, xend = 100, yend = 0,\n           colour = \"#257de0\", linewidth = 0.4) +\n  annotate(\"segment\", x = 0, y = 100, xend = 200, yend = 0,\n           colour = \"#f47230\", linewidth = 0.4, linetype = \"42\") +\n  geom_path(linewidth = 1) +\n  scale_colour_manual(values = c(\"#222222\", \"#00b894\", \"#8e44ad\")) +\n  coord_cartesian(xlim = c(0, 110), ylim = c(0, 110)) +\n  labs(x = expression(N[1]), y = expression(N[2]), colour = NULL) +\n  guides(colour = guide_legend(ncol = 1))\n\n\n\n\n\n\n\nFigura 1: Camino de las dos poblaciones en el primer caso con diferentes tasas de crecimiento. Todas comienzan con 30 individuos de la especie 1 y 20 de la especie 2. Las líneas delgadas son las isoclinas.\n\n\n\n\n\nPregunta 6. ¿Afectan las tasas de crecimiento el resultado de la competencia? ¿Por qué?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEn este caso no. Las trayectorias son diferentes, pero todas terminan en el mismo sitio. Las isoclinas no dependen de \\(r_1\\) ni de \\(r_2\\), pues al igualar las ecuaciones a cero las tasas de crecimiento desaparecen. Por lo tanto tampoco cambia el equilibrio.\n\n\n\nPregunta 7. Repita lo mismo con los parámetros del segundo caso, comenzando con 30 individuos de la especie 1 y 20 de la especie 2. ¿Es cierto que las tasas de crecimiento nunca importan?\n\ntail(competencia(0.5, 0.5, 30, 20, K2 = 250, a12 = 3), 1)\ntail(competencia(0.25, 1, 30, 20, K2 = 250, a12 = 3), 1)\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\ntail(competencia(0.5, 0.5, 30, 20, K2 = 250, a12 = 3), 1)\n\n       t       N1           N2\n3001 150 99.99996 5.676991e-05\n\ntail(competencia(0.25, 1, 30, 20, K2 = 250, a12 = 3), 1)\n\n       t        N1       N2\n3001 150 0.2602275 249.1674\n\n\nNo es cierto. Con tasas iguales gana la especie 1, pero si la especie 2 crece cuatro veces más rápido gana ella, a pesar de comenzar con menos individuos. Las isoclinas y los equilibrios son los mismos. Lo que cambia es la frontera entre las dos zonas, pues una especie que crece rápido puede llegar a ser abundante antes de que la otra la detenga.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 4: la competencia entre dos especies"
+    ]
+  },
+  {
+    "objectID": "Practica_frijoles.html",
+    "href": "Practica_frijoles.html",
+    "title": "Práctica 5: un depredador de frijoles y lentejas",
+    "section": "",
+    "text": "Antes de comenzar\nEl propósito de esta práctica es entender por medio de un experimento cómo se comporta un depredador ante diferentes densidades de su presa. Uno de los supuestos del modelo de Lotka-Volterra es que el depredador puede consumir una cantidad infinita de presas. Esto es poco realista, pues la cantidad de presas que consume un depredador por unidad de tiempo está limitada por el tiempo que se demora procesando cada una. En el capítulo 7 vimos que esto da como resultado una respuesta funcional de tipo II:\n\\[\nn = \\frac{\\alpha V}{1 + \\alpha V h}\n\\]\ndonde \\(n\\) es el número de presas consumidas por unidad de tiempo, \\(\\alpha\\) es la tasa de encuentro del depredador con la presa, \\(V\\) es la densidad de la presa y \\(h\\) es el tiempo que se demora el depredador en procesar una presa. El máximo número de presas que puede consumir el depredador por unidad de tiempo es \\(1/h\\), y consume la mitad de este máximo cuando la densidad de la presa es \\(1/(\\alpha h)\\).\nEl experimento es muy parecido al que hizo Holling con su secretaria (Holling 1959). Se puede hacer con frijoles sobre una mesa, o con la simulación que se encuentra más adelante. Lo mejor es hacer los dos y comparar los resultados.\nSe necesitan R y RStudio, y el paquete ggplot2 para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo install.packages(\"ggplot2\") en la consola. El código de la práctica se encuentra en el archivo frijoles.R. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.\nEn algunas líneas del archivo hay un espacio marcado con ___. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 5: un depredador de frijoles y lentejas"
+    ]
+  },
+  {
+    "objectID": "Practica_frijoles.html#el-experimento",
+    "href": "Practica_frijoles.html#el-experimento",
+    "title": "Práctica 5: un depredador de frijoles y lentejas",
+    "section": "El experimento",
+    "text": "El experimento\nSe necesitan 25 frijoles, 25 lentejas, una cajita con tapa que cierre bien, una venda para los ojos, un cronómetro y cinta para marcar en la mesa o en el piso un cuadrado de 50 x 50 cm.\nTrabajen en grupos de dos o tres personas. Dentro de cada grupo debe escogerse una que será el depredador. Es importante que la misma persona participe en todos los experimentos.\n\nMida el tiempo de manipulación (\\(h\\)). Procesar una presa consiste en tomar un frijol, abrir la cajita, introducirlo y volver a cerrarla herméticamente. El depredador debe practicar esto de 10 a 15 veces. Una vez familiarizado, un compañero mide el tiempo que demora en segundos, con décimas si es posible, y lo repite 15 veces. El promedio es \\(h\\).\nCubra los ojos del depredador con la venda, pues el hecho de ver los frijoles puede alterar su comportamiento.\nColoque 5 frijoles al azar dentro del cuadrado. Durante un minuto el depredador busca los frijoles y los guarda uno por uno. Cada vez que encuentre un frijol debe abrir la cajita, introducirlo y cerrarla antes de seguir buscando.\nCuente los frijoles que hay en la cajita. Repita exactamente el mismo procedimiento con la misma densidad.\nRepita todo con 10, 15, 20 y 25 frijoles, dos veces cada uno.\n\nDespués repita el experimento con lentejas, midiendo de nuevo el tiempo de manipulación, y una tercera vez con frijoles agregados en dos o tres grupos en vez de distribuidos al azar.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 5: un depredador de frijoles y lentejas"
+    ]
+  },
+  {
+    "objectID": "Practica_frijoles.html#el-experimento-en-la-pantalla",
+    "href": "Practica_frijoles.html#el-experimento-en-la-pantalla",
+    "title": "Práctica 5: un depredador de frijoles y lentejas",
+    "section": "El experimento en la pantalla",
+    "text": "El experimento en la pantalla\nEn la siguiente simulación usted es el depredador y las presas están escondidas en el cuadrado. Cada clic es un golpe con el dedo que explora el círculo que aparece. Si hay una presa dentro del círculo la captura, pero no puede seguir buscando hasta que termine de manipularla. Si no tiene paciencia, el computador puede jugar por usted buscando al azar. Borre los datos cada vez que cambie el tiempo de manipulación o la distribución de las presas, pues son experimentos diferentes.\n\nPregunta 1. Consiga datos para 5, 10, 15, 20, 25, 40 y 60 presas. ¿Cómo se ve la gráfica? ¿Qué sucede si el tiempo de manipulación es más corto?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEl número de presas capturadas aumenta rápidamente al comienzo y después cada vez menos, porque el depredador pasa una parte más grande del minuto manipulando presas y no buscándolas. Con un tiempo de manipulación más corto la curva sube más y se demora más en doblarse. Sin manipulación sería una línea recta, como lo supone el modelo de Lotka-Volterra.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 5: un depredador de frijoles y lentejas"
+    ]
+  },
+  {
+    "objectID": "Practica_frijoles.html#los-datos",
+    "href": "Practica_frijoles.html#los-datos",
+    "title": "Práctica 5: un depredador de frijoles y lentejas",
+    "section": "Los datos",
+    "text": "Los datos\nVamos a analizar los resultados en R. Los números que aparecen aquí son hipotéticos y sirven para probar el código. Reemplácelos por los que obtuvo en su experimento. La simulación muestra los suyos al final, listos para copiar.\n\nlibrary(ggplot2)\n\n# tiempo de manipulación en segundos, 15 medidas\ntiempos &lt;- c(2.2, 2.5, 2.1, 2.9, 2.5, 2.2, 2.5, 2.6,\n             2.6, 2.3, 2.9, 2.5, 2.2, 1.7, 2.7)\nh &lt;- mean(tiempos)\nh\n\n[1] 2.426667\n\n# presas en el cuadrado y presas capturadas en un minuto\nV &lt;- c(5, 5, 10, 10, 15, 15, 20, 20, 25, 25)\ncapturas &lt;- c(3, 3, 5, 6, 8, 7, 9, 9, 10, 11)\n# presas capturadas por segundo\nn &lt;- capturas / 60",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 5: un depredador de frijoles y lentejas"
+    ]
+  },
+  {
+    "objectID": "Practica_frijoles.html#la-tasa-de-encuentro",
+    "href": "Practica_frijoles.html#la-tasa-de-encuentro",
+    "title": "Práctica 5: un depredador de frijoles y lentejas",
+    "section": "La tasa de encuentro",
+    "text": "La tasa de encuentro\nYa conocemos \\(h\\), pues la medimos directamente. ¿Cómo podemos estimar \\(\\alpha\\)? La función nls busca el valor de \\(\\alpha\\) que hace que la curva pase lo más cerca posible de los puntos. Para usarla hay que escribir la ecuación de la respuesta funcional y dar un valor aproximado para comenzar:\n\najuste &lt;- nls(n ~ ___, start = list(alfa = 0.01))\nalfa &lt;- coef(ajuste)\nalfa\n\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\n\najuste &lt;- nls(n ~ alfa * V / (1 + alfa * V * h),\n              start = list(alfa = 0.01))\nalfa &lt;- coef(ajuste)\nalfa\n\n      alfa \n0.01191446 \n\n\n\n\n\n\ncurva &lt;- data.frame(V = seq(0, 200, by = 1))\ncurva$n &lt;- alfa * curva$V / (1 + alfa * curva$V * h)\n\nggplot(curva, aes(V, 60 * n)) +\n  geom_hline(yintercept = 60 / h, linetype = \"22\", colour = \"#666666\") +\n  geom_line(colour = \"#257de0\", linewidth = 0.9) +\n  geom_point(data = data.frame(V, n), size = 2) +\n  labs(x = \"Presas en el cuadrado (V)\",\n       y = \"Presas capturadas por minuto\")\n\n\n\n\n\n\n\nFigura 1: Respuesta funcional del depredador de frijoles con los datos hipotéticos. La línea punteada es el máximo número de presas que puede procesar en un minuto, \\(60/h\\).\n\n\n\n\n\nPregunta 2. ¿Coincide el punto de saturación con \\(1/h\\)? ¿Cuántos frijoles tendría que haber en el cuadrado para que el depredador consumiera la mitad de su máximo?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nCon 25 frijoles el depredador todavía está lejos de la saturación. Captura 10 u 11 por minuto, y podría procesar \\(60/2.43=24.7\\) si no gastara tiempo buscando. La mitad del máximo se alcanza en \\(V=1/(\\alpha h)\\):\n\nunname(1 / (alfa * h))\n\n[1] 34.58721\n\n\nPara ver la saturación habría que hacer el experimento con muchos más frijoles, o con una presa más demorada de procesar.\n\n\n\nPregunta 3. Durante el minuto que dura el experimento los frijoles se van acabando, y sin embargo la ecuación supone que \\(V\\) no cambia. ¿En qué densidades es más grave este problema? ¿Cómo afecta la estimación de \\(\\alpha\\)? ¿Cómo se podría evitar?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEs más grave cuando hay pocos frijoles. Si se comienza con 5 y se capturan 3, al final del minuto la densidad es menos de la mitad de la inicial. El depredador encuentra menos presas de las que encontraría si la densidad fuera constante, y por lo tanto \\(\\alpha\\) resulta más pequeña de lo que realmente es. Se puede evitar con un compañero que coloque un frijol nuevo en el cuadrado cada vez que el depredador captura uno. En la simulación esto se hace marcando la casilla correspondiente. Compare los dos resultados.\n\n\n\nPregunta 4. Calcule \\(h\\) y \\(\\alpha\\) para las lentejas. ¿Cuál de los dos parámetros cambia más? ¿Cómo cambia la respuesta funcional?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nDepende del depredador, pero en general las lentejas son más difíciles de encontrar con los dedos y también más difíciles de agarrar. Es decir, \\(\\alpha\\) disminuye y \\(h\\) aumenta. Si solamente cambia \\(\\alpha\\) la curva sube más despacio pero llega al mismo máximo, y si aumenta \\(h\\) el máximo es más bajo.\n\n\n\nPregunta 5. ¿Qué pasa cuando los frijoles están agregados? ¿Se obtiene siempre el mismo resultado al repetir el experimento?\n\n\n\n\n\n\nNotaRespuesta\n\n\n\n\n\nEl resultado es más variable. El depredador puede pasar buena parte del minuto sin encontrar nada, y una vez que encuentra un grupo captura una presa tras otra. Esto es más notorio cuando el depredador se queda buscando cerca del sitio donde encontró la última presa, algo que hacen muchos depredadores en la naturaleza. Pruebe las dos estrategias en la simulación. El computador no aprende, pues siempre busca al azar, y por eso le va peor cuando hay muchas presas y están agregadas: con 25 captura en promedio 11, comparado con 14 cuando están distribuidas al azar.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 5: un depredador de frijoles y lentejas"
+    ]
+  },
+  {
+    "objectID": "Practica_frijoles.html#referencias",
+    "href": "Practica_frijoles.html#referencias",
+    "title": "Práctica 5: un depredador de frijoles y lentejas",
+    "section": "Referencias",
+    "text": "Referencias\n\n\n\n\nHolling, C. S. 1959. «Some characteristics of simple types of predation and parasitism». The Canadian Entomologist 91: 385-98. https://doi.org/10.4039/Ent91385-7.",
+    "crumbs": [
+      "Prácticas",
+      "Práctica 5: un depredador de frijoles y lentejas"
     ]
   },
   {

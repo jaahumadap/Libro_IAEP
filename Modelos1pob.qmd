@@ -778,6 +778,10 @@ Si la cosecha es óptima, $K/2=500$ y $K=1000$. Con 1100 truchas, $dN/dt=0.005\t
 $rK/4=1.6\times150/4=60$ plantas por hectárea por año, cuando hay 75 plantas por hectárea.
 :::
 
+## Práctica {.unnumbered}
+
+En la [Práctica 2](Practica_crecimiento.qmd) se simulan en R los modelos exponencial y logístico, el efecto de un retraso de tiempo y el camino hacia el caos.
+
 ::: {.content-visible when-format="html"}
 ## Referencias {.unnumbered}
 :::

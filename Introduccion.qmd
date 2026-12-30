@@ -10,9 +10,9 @@ En contra un poco de la visión popular, la ecología es el resultado de la inte
 
 En términos generales, la ecología de poblaciones estudia la dinámica de las poblaciones, como interactúan éstas con el ambiente que las rodea y como esta interacción origina patrones a otras escalas de organización superior como los ecosistemas y las comunidades [@Kingsland1995-ns]. La ecología de poblaciones también se centra en los individuos y en sus interacciones con el ambiente y otros individuos a través de procesos tales como la competencia la depredación, el mutualismo y el parasitismo.
 
-Los orígenes de la ecología de poblaciones se remontan a finales del siglo pasado donde se originó también su hermana gemela, la genética de poblaciones[^1]. Estas disciplinas sin embargo, divergieron rápidamente por diferencias en el tipo de preguntas abordadas por cada una; la ecología de poblaciones se concentra en los cambios en el número de individuos en una población debido a cambios en el medio ambiente (biótico y abiótico). Se asume que la población es homogénea desde el punto de vista genético para simplificar los modelos.
+Los orígenes de la ecología de poblaciones se remontan a finales del siglo pasado donde se originó también su hermana gemela, la genética de poblaciones[^introduccion-1]. Estas disciplinas sin embargo, divergieron rápidamente por diferencias en el tipo de preguntas abordadas por cada una; la ecología de poblaciones se concentra en los cambios en el número de individuos en una población debido a cambios en el medio ambiente (biótico y abiótico). Se asume que la población es homogénea desde el punto de vista genético para simplificar los modelos.
 
-[^1]: Esta sección está basada en las recopilaciones históricas de Kingsland [-@Kingsland1995-ns].
+[^introduccion-1]: Esta sección está basada en las recopilaciones históricas de Kingsland [-@Kingsland1995-ns].
 
 Por otra parte, la genética de poblaciones se centra en los cambios en las frecuencias génicas de una población, asumiendo que el ambiente es constante y que las interacciones ecológicas no son importantes.
 

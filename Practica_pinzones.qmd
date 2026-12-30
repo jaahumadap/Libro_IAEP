@@ -1,0 +1,335 @@
+---
+code-fold: false
+---
+
+# Práctica 3: los pinzones de Galápagos {.unnumbered}
+
+```{r}
+#| label: prep-pinzones
+#| include: false
+
+library(ggplot2)
+
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"))
+)
+```
+
+En esta práctica vamos a utilizar los datos demográficos de una población de pinzones de los cactus (*Geospiza scandens*) para construir un modelo matricial de la población. Calcularemos la matriz de Leslie, la tasa finita de aumento ($\lambda$) y la distribución de edad estable. Después calcularemos $\lambda$ de otra manera, directamente a partir de la tabla de vida, y veremos que los dos resultados no coinciden. La última parte de la práctica consiste en averiguar por qué.
+
+Es conveniente haber leído antes el [capítulo 5](Poblacion_est_edades.qmd), sobre los modelos con estructura de edad, y la sección sobre tablas de vida del [capítulo 3](Ind_Pob_Dist.qmd).
+
+## Antes de comenzar
+
+Se necesitan R y RStudio, y el paquete *ggplot2* para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo `install.packages("ggplot2")` en la consola. El código de la práctica se encuentra en el archivo [pinzones.R](practicas/pinzones.R){download="pinzones.R"}. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.
+
+En algunas líneas del archivo hay un espacio marcado con `___`. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, debajo de cada paso, pero vale la pena intentarlo primero.
+
+## Los datos
+
+Peter y Rosemary Grant siguieron durante varias décadas a los pinzones de Daphne Mayor, una isla muy pequeña del archipiélago de las Galápagos. Los datos de la @tbl-pinzones corresponden a una cohorte de 90 hembras que nacieron en 1978 y que fueron seguidas hasta que murieron las últimas [@GrantGrant1992].
+
+::: {#tbl-pinzones}
+
+| Edad $x$ | Clase | Vivas $a_x$ | Crías $b_x$ |
+|:----------:|:-----:|----------------------:|-------------------------:|
+|     0      |   1   |                    90 |                    0.000 |
+|     1      |   2   |                    39 |                    0.051 |
+|     2      |   3   |                    33 |                    0.667 |
+|     3      |   4   |                    30 |                    1.500 |
+|     4      |   5   |                    29 |                    0.655 |
+|     5      |   6   |                    27 |                    5.500 |
+|     6      |   7   |                    16 |                    0.687 |
+|     7      |   8   |                     8 |                    0.000 |
+|     8      |   9   |                     5 |                    0.000 |
+|     9      |  10   |                     5 |                    2.200 |
+|     10     |  11   |                     3 |                    0.000 |
+|     11     |  12   |                     2 |                    0.000 |
+
+Tabla de vida de las hembras de *Geospiza scandens* nacidas en 1978 en la isla Daphne Mayor. $a_x$ es el número de hembras vivas a cada edad y $b_x$ el número promedio de crías por hembra. Datos de Grant y Grant (1992).
+:::
+
+El primer paso es introducir estos datos en R:
+
+```{r}
+#| label: pinzones-datos
+
+library(ggplot2)
+
+edad <- 0:11
+# hembras vivas
+a <- c(90, 39, 33, 30, 29, 27, 16, 8, 5, 5, 3, 2)
+# crías por hembra
+b <- c(0, 0.051, 0.667, 1.5, 0.655, 5.5,
+       0.687, 0, 0, 2.2, 0, 0)
+```
+
+## Paso 1: los parámetros de la matriz
+
+Recordemos que $l_x$ es la probabilidad de llegar vivo a la edad $x$ y que $P$ es la probabilidad de pasar de una clase a la siguiente. En R se pueden hacer operaciones con toda una columna a la vez, de manera que no es necesario repetir la fórmula para cada edad. Por ejemplo, `a[-1]` es la columna `a` sin su primer valor y `a[-12]` es la misma columna sin el último. Dividiendo una por la otra se obtienen todas las probabilidades de transición. La última clase no tiene a dónde pasar, y por eso su probabilidad es cero.
+
+```{r}
+#| label: pinzones-blanco1
+#| eval: false
+
+# probabilidad de llegar vivo a la edad x
+l <- ___
+# probabilidad de pasar a la siguiente clase
+P <- c(a[-1] / a[-12], 0)
+# fertilidad neta
+f <- b * P
+round(data.frame(edad, a, b, l, P, f), 3)
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: pinzones-parametros
+
+l <- a / a[1]
+P <- c(a[-1] / a[-12], 0)
+f <- b * P
+round(data.frame(edad, a, b, l, P, f), 3)
+```
+:::
+
+**Pregunta 1.** ¿A qué edad es más probable que muera un pinzón? ¿Cuál fue el año en el que las hembras de esta cohorte tuvieron más crías?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+En el primer año, sin contar la última clase: solamente el 43% llega a cumplir un año. El mejor año para reproducirse fue 1983, cuando tenían 5 años y cada hembra tuvo en promedio 5.5 crías. Más adelante veremos por qué.
+:::
+
+## Paso 2: la matriz de Leslie
+
+Como hay 12 clases de edad, la matriz tiene 12 filas y 12 columnas. Comenzamos con una matriz llena de ceros, colocamos las fertilidades en la primera fila y las probabilidades de transición en la sub-diagonal, es decir, en la fila 2 de la columna 1, la fila 3 de la columna 2 y así sucesivamente.
+
+```{r}
+#| label: pinzones-matriz
+
+leslie <- function(f, P) {
+  A <- matrix(0, nrow = 12, ncol = 12,
+              dimnames = list(1:12, 1:12))
+  # primera fila: fertilidades
+  A[1, ] <- f
+  # sub-diagonal: probabilidades de transición
+  A[cbind(2:12, 1:11)] <- P[1:11]
+  A
+}
+
+A <- leslie(f, P)
+round(A, 2)
+```
+
+## Paso 3: el crecimiento de la población
+
+Vamos a simular el crecimiento de esta población durante 50 años, comenzando con 10 individuos en cada clase. Los resultados se guardan en una tabla `N` que tiene una fila para cada clase y una columna para cada año. Para calcular cada año hay que multiplicar la matriz de Leslie por el vector del año anterior (@eq-leslie). En R la multiplicación de matrices se escribe `%*%`.
+
+```{r}
+#| label: pinzones-blanco2
+#| eval: false
+
+# 12 clases (filas) y años 0 a 50 (columnas)
+N <- matrix(0, nrow = 12, ncol = 51)
+# 10 individuos en cada clase
+N[, 1] <- 10
+for (t in 1:50) {
+  N[, t + 1] <- ___
+}
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: pinzones-proyeccion
+
+N <- matrix(0, nrow = 12, ncol = 51)
+N[, 1] <- 10
+for (t in 1:50) {
+  N[, t + 1] <- A %*% N[, t]
+}
+```
+:::
+
+Veamos ahora cómo crece la población. Utilizamos una escala logarítmica en el eje vertical para poder ver todas las clases en la misma gráfica:
+
+```{r}
+#| label: fig-pinzones-crecimiento
+#| fig-cap: "Número de individuos en cada clase de edad durante 50 años. Las líneas más claras corresponden a las clases más jóvenes."
+#| fig-width: 7
+#| fig-height: 4
+
+datos <- data.frame(tiempo = rep(0:50, each = 12),
+                    clase = rep(1:12, 51),
+                    n = as.vector(N))
+
+ggplot(datos, aes(tiempo, n, group = clase, colour = clase)) +
+  geom_line(linewidth = 0.8) +
+  scale_y_log10() +
+  scale_colour_gradient(low = "#8fc1f7", high = "#0b3d78",
+                        breaks = c(1, 4, 8, 12)) +
+  labs(x = "Tiempo (años)", colour = "Clase",
+       y = "Número de individuos (escala log)")
+```
+
+Nótese que el número de individuos oscila al principio y después aumenta de una manera regular, más o menos a partir del año 30. Aunque la población sigue creciendo, las líneas son paralelas, es decir, la proporción de individuos en cada clase ya no cambia. La población ha alcanzado su **distribución de edad estable**.
+
+## Paso 4: la tasa finita de aumento
+
+Si dividimos el tamaño de la población en cada año por el del año anterior obtenemos $\lambda$:
+
+```{r}
+#| label: fig-pinzones-lambda
+#| fig-cap: "Tasa de aumento de la población de pinzones en cada año, comenzando con 10 individuos en cada clase."
+#| fig-width: 7
+#| fig-height: 3.4
+
+# tamaño de la población en cada año
+total  <- colSums(N)
+lambda <- total[2:51] / total[1:50]
+
+ggplot(data.frame(tiempo = 1:50, lambda),
+       aes(tiempo, lambda)) +
+  geom_line(colour = "#257de0", linewidth = 0.8) +
+  geom_point(colour = "#257de0", size = 1.8) +
+  labs(x = "Tiempo (años)", y = expression(lambda))
+```
+
+```{r}
+#| label: pinzones-lambda-final
+
+lambda[50]
+```
+
+Después de las oscilaciones iniciales $\lambda$ se estabiliza en 1.15, es decir, la población crece un 15% cada año. Como vimos en el capítulo 5, este número es el autovalor dominante de la matriz y se puede calcular sin necesidad de simular el crecimiento:
+
+```{r}
+#| label: pinzones-autovalor
+
+max(Re(eigen(A)$values))
+```
+
+Finalmente, la distribución de edad estable es el porcentaje de individuos que hay en cada clase en el último año:
+
+```{r}
+#| label: fig-pinzones-estable
+#| fig-cap: "Distribución de edad estable de la población de pinzones."
+#| fig-width: 7
+#| fig-height: 3.4
+
+estable <- 100 * N[, 51] / total[51]
+
+ggplot(data.frame(clase = 1:12, estable),
+       aes(clase, estable)) +
+  geom_col(fill = "#257de0", width = 0.7) +
+  scale_x_continuous(breaks = 1:12) +
+  labs(x = "Clase de edad", y = "Individuos (%)")
+```
+
+**Pregunta 2.** Cambie los valores iniciales en el paso 3, por ejemplo comenzando con 5 individuos en cada clase, o con 100 individuos en la clase 1 y ninguno en las demás. ¿Cómo afecta esto a $\lambda$? ¿Cómo afecta a la distribución de edad estable?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+No los afecta. Cambia el número de individuos al final y las oscilaciones de los primeros años, pero $\lambda$ y la distribución de edad estable solamente dependen de la matriz.
+:::
+
+## Paso 5: el mismo cálculo a partir de la tabla de vida
+
+También es posible calcular $\lambda$ sin utilizar matrices, con la ecuación de Euler y Lotka (@eq-euler). Recordando que $\lambda=e^r$, la ecuación se puede escribir como
+
+$$
+1=\sum_{x=0}^{11}\lambda^{-x}\,l_x\,b_x
+$$
+
+No es posible despejar $\lambda$, así que hay que buscar el valor que hace que la suma sea igual a uno. Esto lo hace la función `uniroot`, que busca el punto en el que una función es igual a cero entre dos valores que nosotros escogemos:
+
+```{r}
+#| label: pinzones-blanco3
+#| eval: false
+
+lotka <- function(lambda) sum(___) - 1
+uniroot(lotka, c(0.5, 2), tol = 1e-8)$root
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: pinzones-lotka
+
+lotka <- function(lambda) sum(lambda^(-edad) * l * b) - 1
+uniroot(lotka, c(0.5, 2), tol = 1e-8)$root
+```
+:::
+
+El resultado es 1.28, una diferencia apreciable con el valor de 1.15 que obtuvimos con la matriz. Según el primer cálculo la población crece un 15% al año, y según el segundo un 28%. Los dos métodos utilizan los mismos datos y deberían dar el mismo resultado.
+
+**Pregunta 3.** ¿A qué se debe la diferencia? ¿Cuál de los dos valores es el correcto? *Ayuda:* revise la definición de $F_i$ en el [capítulo 5](Poblacion_est_edades.qmd#cuándo-se-cuentan-los-individuos) y piense en una hembra de la clase 1. ¿Qué edad tendrá cuando se reproduzca, si sobrevive hasta el próximo año?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+El error está en la matriz. Una hembra de la clase 1 acaba de nacer (edad 0). Si sobrevive, en el próximo conteo habrá cumplido un año y habrá tenido las crías que corresponden a la edad 1, no a la edad 0. En el paso 1 multiplicamos la probabilidad de sobrevivir de cada clase por las crías de la edad que la hembra tiene hoy, cuando hay que multiplicarla por las de la edad que va a cumplir. Como resultado, todos los nacimientos ocurren un año más tarde de lo que deberían y la población crece más despacio.
+
+Para corregirlo hay que correr la columna `b` una posición:
+
+```{r}
+#| label: pinzones-correccion
+
+f_corregida <- c(b[-1], 0) * P
+max(Re(eigen(leslie(f_corregida, P))$values))
+```
+
+Ahora los dos métodos dan el mismo resultado, 1.28.
+:::
+
+## Paso 6: ¿y si no hubiera llegado El Niño?
+
+En 1983 el fenómeno de El Niño trajo a la isla 1359 mm de lluvia, casi diez veces más que en 1978 [@GrantGrant2011]. Con tanta lluvia abundó el alimento, y los pinzones se reprodujeron muchas más veces de lo normal. Este es el año en el que nuestra cohorte tuvo 5.5 crías por hembra.
+
+**Pregunta 4.** Supongamos que 1983 hubiera sido un año parecido a 1982, con 0.655 crías por hembra. Calcule de nuevo $\lambda$ utilizando la matriz corregida. ¿Cuánto depende el crecimiento de esta población de un solo año?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: pinzones-nino
+
+b_seco <- b
+# la edad 5 es el sexto valor de b
+b_seco[6] <- 0.655
+f_seco <- c(b_seco[-1], 0) * P
+max(Re(eigen(leslie(f_seco, P))$values))
+```
+
+La población crecería apenas un 10% al año en lugar de un 28%. Esto muestra además una limitación de los datos: una tabla de vida de una sola cohorte mezcla el efecto de la edad con el del año. No sabemos si las hembras de 5 años son especialmente fértiles o si simplemente tenían esa edad cuando llegó la lluvia.
+:::
+
+**Pregunta 5.** Con la matriz corregida, ¿hasta qué valor tendría que bajar la probabilidad de sobrevivir el primer año ($P_1$) para que la población dejara de crecer? Pruebe con diferentes valores hasta que $\lambda$ sea igual a uno.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: pinzones-umbral
+
+P_nueva <- P
+P_nueva[1] <- 0.151
+max(Re(eigen(leslie(c(b[-1], 0) * P_nueva, P_nueva))$values))
+```
+
+Hasta 0.15, aproximadamente la tercera parte del valor actual (0.43). También se puede calcular directamente: $R_0=\sum l_x b_x=2.87$, y como todas las crías nacen después del primer año, $R_0$ es proporcional a $P_1$. Dividiendo 0.433 por 2.87 obtenemos 0.151.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

@@ -33,7 +33,7 @@ El libro está dirigido al estudiante de pregrado en biología o ecología que p
 
 La mayoría de los capítulos contienen simulaciones interactivas, en las que el lector puede cambiar los parámetros de los modelos y ver inmediatamente el resultado. También incluyo mucho del código en R que utilicé para ilustrar los conceptos e ideas de la ecología de poblaciones. Para verlo basta con hacer clic en "Ver el código en R", encima de cada figura.
 
-Al final de los capítulos 2 al 10 se han incluido una serie de problemas para utilizar las herramientas discutidas en los mismos. Sugiero enfáticamente que el estudiante resuelva estos problemas a fondo para reforzar sus conocimientos, y que solamente después compare sus resultados con las respuestas cortas, que aparecen al hacer clic en "Respuesta".
+Al final de los capítulos 2 al 10 se han incluido una serie de problemas para utilizar las herramientas discutidas en los mismos. Sugiero enfáticamente que el estudiante resuelva estos problemas a fondo para reforzar sus conocimientos, y que solamente después compare sus resultados con las respuestas cortas, que aparecen al hacer clic en "Respuesta". Después del último capítulo se encuentran varias prácticas más largas, en las que se utilizan datos, simulaciones y programas cortos en R.
 
 ::: {.callout-note appearance="simple"}
 Todo el código utilizado para crear el libro, incluyendo el texto, gráficas y unidades interactivas, se encuentra disponible en **Github** en [este repositorio](https://github.com/jaahumadap/Libro_IAEP), también accesible al hacer clic en el símbolo de **Github** en la parte superior izquierda de la pantalla.
@@ -41,9 +41,11 @@ Todo el código utilizado para crear el libro, incluyendo el texto, gráficas y 
 
 ## Agradecimientos {.unnumbered}
 
-Las siguientes personas han sido fundamentales en el desarrollo de este libro y quisiera expresarles mis agradecimientos: Amanda Varela, Eduardo Zea, Hernando Garcia, Sergio Córdoba, Andrew Dobson, Henry Horn, Simon Levin, Jon Paul Rodríguez, Luis A. Solórzano, Carlos Corredor y mi padre Jorge J. Ahumada. Jairo Perez-Torres también contribuyó a la primera versión y, 25 años después, me motivó junto con Orlando Acevedo-Charry, Andrea Morales y Miguel Acevedo a crear esta nueva edición electrónica. Por último quisiera agradecer a todos los estudiantes de la Universidad Javeriana que pasaron por mi curso, pues ellos fueron la fuente de inspiración última de este libro.
+Las siguientes personas han sido fundamentales en el desarrollo de este libro y quisiera expresarles mis agradecimientos: Amanda Varela, Jairo Perez-Torres, Eduardo Zea, Hernando Garcia, Sergio Córdoba, Andrew Dobson, Henry Horn, Simon Levin, Jon Paul Rodríguez, Luis A. Solórzano, Carlos Corredor y mi padre Jorge J. Ahumada. Jairo Perez-Torres, Orlando Acevedo-Charry, Andrea Morales y Miguel Acevedo me motivaron a crear esta nueva edición electrónica. Por último quisiera agradecer a todos los estudiantes de la Universidad Javeriana que pasaron por mi curso, pues ellos fueron la fuente de inspiración última de este libro.
 
 Jorge A. Ahumada, diciembre de 2026
+
+![](jorge_ahumada.jpg){fig-alt="Fotografía de Jorge A. Ahumada" width="240"}
 
 ## Licencia y cita {.unnumbered}
 

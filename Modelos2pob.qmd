@@ -706,6 +706,10 @@ b.  Coexisten.
 c.  Domina *Ocotea*, pues *Oenocarpus* no puede sobrevivir con menos de 4 ppm de fósforo. Para que coexistan debe haber más de 2 ppm de nitrógeno y más de 4 ppm de fósforo, el punto donde se cruzan las dos isoclinas, aunque esto no es suficiente: el punto de abastecimiento también debe estar entre los dos vectores de consumo, y en (a) no lo está.
 :::
 
+## Práctica {.unnumbered}
+
+En la [Práctica 4](Practica_competencia.qmd) se exploran las condiciones que permiten la coexistencia de dos especies en el modelo de Lotka-Volterra, y el efecto de sus tasas de crecimiento.
+
 ::: {.content-visible when-format="html"}
 ## Referencias {.unnumbered}
 :::

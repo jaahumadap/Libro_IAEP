@@ -1,0 +1,182 @@
+---
+code-fold: false
+format:
+  html:
+    include-after-body: sims/poblaciones.html
+---
+
+# Práctica 5: un depredador de frijoles y lentejas {.unnumbered}
+
+```{r}
+#| label: prep-frijoles
+#| include: false
+
+library(ggplot2)
+set.seed(1)
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
+          axis.line        = element_line(colour = "#999999", linewidth = 0.4),
+          axis.title       = element_text(colour = "#333333"),
+          legend.position  = "top")
+)
+```
+
+El propósito de esta práctica es entender por medio de un experimento cómo se comporta un depredador ante diferentes densidades de su presa. Uno de los supuestos del modelo de Lotka-Volterra es que el depredador puede consumir una cantidad infinita de presas. Esto es poco realista, pues la cantidad de presas que consume un depredador por unidad de tiempo está limitada por el tiempo que se demora procesando cada una. En el [capítulo 7](Depredacion.qmd) vimos que esto da como resultado una respuesta funcional de tipo II:
+
+$$
+n = \frac{\alpha V}{1 + \alpha V h}
+$$
+
+donde $n$ es el número de presas consumidas por unidad de tiempo, $\alpha$ es la tasa de encuentro del depredador con la presa, $V$ es la densidad de la presa y $h$ es el tiempo que se demora el depredador en procesar una presa. El máximo número de presas que puede consumir el depredador por unidad de tiempo es $1/h$, y consume la mitad de este máximo cuando la densidad de la presa es $1/(\alpha h)$.
+
+El experimento es muy parecido al que hizo Holling con su secretaria [@Holling1959]. Se puede hacer con frijoles sobre una mesa, o con la simulación que se encuentra más adelante. Lo mejor es hacer los dos y comparar los resultados.
+
+## Antes de comenzar
+
+Se necesitan R y RStudio, y el paquete *ggplot2* para hacer las gráficas. Si no lo tiene, instálelo una sola vez escribiendo `install.packages("ggplot2")` en la consola. El código de la práctica se encuentra en el archivo [frijoles.R](practicas/frijoles.R){download="frijoles.R"}. Descárguelo, ábralo en RStudio y ejecútelo línea por línea a medida que avanza en la lectura.
+
+En algunas líneas del archivo hay un espacio marcado con `___`. Hay que reemplazarlo por el código que falta antes de ejecutar la línea. La respuesta se encuentra en esta página, pero vale la pena intentarlo primero.
+
+## El experimento
+
+Se necesitan 25 frijoles, 25 lentejas, una cajita con tapa que cierre bien, una venda para los ojos, un cronómetro y cinta para marcar en la mesa o en el piso un cuadrado de 50 x 50 cm.
+
+Trabajen en grupos de dos o tres personas. Dentro de cada grupo debe escogerse una que será el depredador. Es importante que la misma persona participe en todos los experimentos.
+
+1.  **Mida el tiempo de manipulación ($h$).** Procesar una presa consiste en tomar un frijol, abrir la cajita, introducirlo y volver a cerrarla herméticamente. El depredador debe practicar esto de 10 a 15 veces. Una vez familiarizado, un compañero mide el tiempo que demora en segundos, con décimas si es posible, y lo repite 15 veces. El promedio es $h$.
+2.  **Cubra los ojos del depredador con la venda**, pues el hecho de ver los frijoles puede alterar su comportamiento.
+3.  **Coloque 5 frijoles al azar** dentro del cuadrado. Durante un minuto el depredador busca los frijoles y los guarda uno por uno. Cada vez que encuentre un frijol debe abrir la cajita, introducirlo y cerrarla antes de seguir buscando.
+4.  **Cuente los frijoles** que hay en la cajita. Repita exactamente el mismo procedimiento con la misma densidad.
+5.  **Repita todo** con 10, 15, 20 y 25 frijoles, dos veces cada uno.
+
+Después repita el experimento con lentejas, midiendo de nuevo el tiempo de manipulación, y una tercera vez con frijoles agregados en dos o tres grupos en vez de distribuidos al azar.
+
+## El experimento en la pantalla
+
+En la siguiente simulación usted es el depredador y las presas están escondidas en el cuadrado. Cada clic es un golpe con el dedo que explora el círculo que aparece. Si hay una presa dentro del círculo la captura, pero no puede seguir buscando hasta que termine de manipularla. Si no tiene paciencia, el computador puede jugar por usted buscando al azar. Borre los datos cada vez que cambie el tiempo de manipulación o la distribución de las presas, pues son experimentos diferentes.
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="sim" id="sim-frijoles"></div>
+```
+:::
+
+**Pregunta 1.** Consiga datos para 5, 10, 15, 20, 25, 40 y 60 presas. ¿Cómo se ve la gráfica? ¿Qué sucede si el tiempo de manipulación es más corto?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+El número de presas capturadas aumenta rápidamente al comienzo y después cada vez menos, porque el depredador pasa una parte más grande del minuto manipulando presas y no buscándolas. Con un tiempo de manipulación más corto la curva sube más y se demora más en doblarse. Sin manipulación sería una línea recta, como lo supone el modelo de Lotka-Volterra.
+:::
+
+## Los datos
+
+Vamos a analizar los resultados en R. Los números que aparecen aquí son hipotéticos y sirven para probar el código. Reemplácelos por los que obtuvo en su experimento. La simulación muestra los suyos al final, listos para copiar.
+
+```{r}
+#| label: frijoles-datos
+
+library(ggplot2)
+
+# tiempo de manipulación en segundos, 15 medidas
+tiempos <- c(2.2, 2.5, 2.1, 2.9, 2.5, 2.2, 2.5, 2.6,
+             2.6, 2.3, 2.9, 2.5, 2.2, 1.7, 2.7)
+h <- mean(tiempos)
+h
+
+# presas en el cuadrado y presas capturadas en un minuto
+V <- c(5, 5, 10, 10, 15, 15, 20, 20, 25, 25)
+capturas <- c(3, 3, 5, 6, 8, 7, 9, 9, 10, 11)
+# presas capturadas por segundo
+n <- capturas / 60
+```
+
+## La tasa de encuentro
+
+Ya conocemos $h$, pues la medimos directamente. ¿Cómo podemos estimar $\alpha$? La función `nls` busca el valor de $\alpha$ que hace que la curva pase lo más cerca posible de los puntos. Para usarla hay que escribir la ecuación de la respuesta funcional y dar un valor aproximado para comenzar:
+
+```{r}
+#| label: frijoles-blanco
+#| eval: false
+
+ajuste <- nls(n ~ ___, start = list(alfa = 0.01))
+alfa <- coef(ajuste)
+alfa
+```
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+```{r}
+#| label: frijoles-ajuste
+
+ajuste <- nls(n ~ alfa * V / (1 + alfa * V * h),
+              start = list(alfa = 0.01))
+alfa <- coef(ajuste)
+alfa
+```
+:::
+
+```{r}
+#| label: fig-frijoles
+#| fig-cap: "Respuesta funcional del depredador de frijoles con los datos hipotéticos. La línea punteada es el máximo número de presas que puede procesar en un minuto, $60/h$."
+#| fig-width: 6.2
+#| fig-height: 4
+
+curva <- data.frame(V = seq(0, 200, by = 1))
+curva$n <- alfa * curva$V / (1 + alfa * curva$V * h)
+
+ggplot(curva, aes(V, 60 * n)) +
+  geom_hline(yintercept = 60 / h, linetype = "22", colour = "#666666") +
+  geom_line(colour = "#257de0", linewidth = 0.9) +
+  geom_point(data = data.frame(V, n), size = 2) +
+  labs(x = "Presas en el cuadrado (V)",
+       y = "Presas capturadas por minuto")
+```
+
+**Pregunta 2.** ¿Coincide el punto de saturación con $1/h$? ¿Cuántos frijoles tendría que haber en el cuadrado para que el depredador consumiera la mitad de su máximo?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Con 25 frijoles el depredador todavía está lejos de la saturación. Captura 10 u 11 por minuto, y podría procesar $60/2.43=24.7$ si no gastara tiempo buscando. La mitad del máximo se alcanza en $V=1/(\alpha h)$:
+
+```{r}
+#| label: frijoles-mitad
+
+unname(1 / (alfa * h))
+```
+
+Para ver la saturación habría que hacer el experimento con muchos más frijoles, o con una presa más demorada de procesar.
+:::
+
+**Pregunta 3.** Durante el minuto que dura el experimento los frijoles se van acabando, y sin embargo la ecuación supone que $V$ no cambia. ¿En qué densidades es más grave este problema? ¿Cómo afecta la estimación de $\alpha$? ¿Cómo se podría evitar?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Es más grave cuando hay pocos frijoles. Si se comienza con 5 y se capturan 3, al final del minuto la densidad es menos de la mitad de la inicial. El depredador encuentra menos presas de las que encontraría si la densidad fuera constante, y por lo tanto $\alpha$ resulta más pequeña de lo que realmente es. Se puede evitar con un compañero que coloque un frijol nuevo en el cuadrado cada vez que el depredador captura uno. En la simulación esto se hace marcando la casilla correspondiente. Compare los dos resultados.
+:::
+
+**Pregunta 4.** Calcule $h$ y $\alpha$ para las lentejas. ¿Cuál de los dos parámetros cambia más? ¿Cómo cambia la respuesta funcional?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Depende del depredador, pero en general las lentejas son más difíciles de encontrar con los dedos y también más difíciles de agarrar. Es decir, $\alpha$ disminuye y $h$ aumenta. Si solamente cambia $\alpha$ la curva sube más despacio pero llega al mismo máximo, y si aumenta $h$ el máximo es más bajo.
+:::
+
+**Pregunta 5.** ¿Qué pasa cuando los frijoles están agregados? ¿Se obtiene siempre el mismo resultado al repetir el experimento?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+El resultado es más variable. El depredador puede pasar buena parte del minuto sin encontrar nada, y una vez que encuentra un grupo captura una presa tras otra. Esto es más notorio cuando el depredador se queda buscando cerca del sitio donde encontró la última presa, algo que hacen muchos depredadores en la naturaleza. Pruebe las dos estrategias en la simulación. El computador no aprende, pues siempre busca al azar, y por eso le va peor cuando hay muchas presas y están agregadas: con 25 captura en promedio 11, comparado con 14 cuando están distribuidas al azar.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

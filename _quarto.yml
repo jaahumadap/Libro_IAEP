@@ -1,4 +1,6 @@
 lang: es
+language:
+  title-block-author-single: "Autor"
 project:
   type: book
   output-dir: docs
@@ -7,7 +9,7 @@ book:
   title: "Introducción a la Ecología de Poblaciones"
   author: "Jorge A. Ahumada"
   sidebar:
-    logo: owl_head.png
+    logo: great_horned_owl.png
   repo-url: https://github.com/jaahumadap/Libro_IAEP
   chapters:
     - index.qmd
@@ -21,9 +23,15 @@ book:
     - Parasitos.qmd
     - Redes.qmd
     - Metapoblaciones.qmd
+    - part: "Prácticas"
+      chapters:
+        - Practica_cementerio.qmd
+        - Practica_crecimiento.qmd
+        - Practica_pinzones.qmd
+        - Practica_competencia.qmd
+        - Practica_frijoles.qmd
   appendices:
     - Apendice.qmd
-  cover-image: owl.png
 
 bibliography: references.bib
 
