@@ -707,3 +707,77 @@ La cosecha comienza en el año 10, cuando la población está en su capacidad de
 ::::
 
 Esta alternativa es mucho más viable pero tiene algunos problemas logísticos. Es necesario tener una buena idea del tamaño de la población antes de cosechar, y calcular la tasa óptima de cosecha implica un buen conocimiento de la dinámica de la población. Sin embargo, pequeñas desviaciones en la estimación de la productividad máxima no tienen efectos tan catastróficos como en el modelo de cuota fija. Aunque a largo plazo este régimen produce mejores resultados, desde el punto de vista económico no maximiza los rendimientos a corto plazo, que es lo que más interesa a los explotadores de los recursos biológicos.
+
+## Ejercicios
+
+**1. Escarabajos.** Supongamos que estamos estudiando una población de escarabajos (colectados e identificados por Germán Amat, por supuesto). El tamaño inicial de la población es de 3000 individuos. Durante un mes de estudio nacen 400 escarabajos y mueren 150. Estime $r$ y proyecte el tamaño de la población dentro de 6 meses. Asuma crecimiento exponencial.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+$r=(400-150)/3000=0.083$ por individuo por mes, y $N(6)=3000\,e^{0.083\times6}\approx4950$ escarabajos.
+:::
+
+**2. Mariposas.** Una población de mariposas crece de acuerdo con la ecuación logística. Si la capacidad de carga de la población es de 500 mariposas y $r=0.1$ por individuo por mes, ¿cuál es la tasa de crecimiento máxima de la población? ¿Con cuántas mariposas se alcanza?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+12.5 mariposas por mes ($rK/4$), cuando hay 250 mariposas ($K/2$).
+:::
+
+**3. Charapas.** Supongamos que un estudio de charapas (*Podocnemis expansa*) encontró las siguientes relaciones entre la densidad ($N$, en individuos por kilómetro de río) y las tasas anuales de nacimiento ($b$) y muerte ($m$):
+
+$$
+\begin{aligned}
+b &= 0.10+0.03N-0.0005N^2 \\
+m &= 0.20+0.01N
+\end{aligned}
+$$
+
+a.  Dibuje estas dos funciones en la misma gráfica.
+b.  Encuentre los equilibrios de la población y determine cuáles son estables.
+c.  ¿Cómo difiere esta población de una en la que las tasas de nacimiento y mortalidad son lineales, como en la ecuación logística?
+d.  ¿Qué sucede si la caza reduce la población a 4 individuos por kilómetro?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+b.  $N=0$ (estable), $N=5.9$ (inestable) y $N=34.1$ (estable).
+c.  En la ecuación logística cualquier población, por pequeña que sea, crece hasta $K$. Aquí hay un efecto Allee: por debajo de 5.9 individuos por kilómetro las muertes superan a los nacimientos.
+d.  La población disminuye hasta extinguirse, aunque se deje de cazar.
+:::
+
+**4. Mosquitos y dantas.** Muchas poblaciones de animales tropicales experimentan variaciones estacionales en la lluvia y en la cantidad de alimento disponible. Supongamos que a lo largo del año la capacidad de carga oscila entre 250 y 750 individuos, con un promedio de 500, en dos poblaciones muy diferentes: las larvas de mosquito que viven en el agua de los huecos de los árboles, con $r=70$ por año, y las dantas (*Tapirus terrestris*) de una reserva, con $r=0.1$ por año.
+
+a.  Calcule el producto $rc$ para cada población, donde $c$ es la duración del ciclo.
+b.  ¿Cuál es el tamaño promedio de cada población?
+c.  ¿Qué tipo de fluctuaciones esperaría encontrar en cada una de ellas?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  70 para los mosquitos y 0.1 para las dantas.
+b.  Cerca de 500 larvas de mosquito y $\sqrt{500^2-250^2}=433$ dantas.
+c.  El número de larvas sigue de cerca los cambios en la capacidad de carga, entre 250 y 750. El número de dantas casi no cambia durante el año, pues la población crece tan despacio que promedia las variaciones del ambiente.
+:::
+
+**5. Truchas.** Unos criadores de trucha de la sabana cosechan una población de manera **óptima** en un lago, es decir, en el punto en el que la población crece más rápidamente. Esto da como resultado que la población se mantenga en 500 individuos. Calcule la tasa de crecimiento de esta población si se agregan 600 truchas más al lago y se suspende la cosecha. Asuma crecimiento logístico y $r=0.005$ por trucha por día. ¿Qué significa el signo del resultado?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+Si la cosecha es óptima, $K/2=500$ y $K=1000$. Con 1100 truchas, $dN/dt=0.005\times1100\,(1-1.1)$, es decir, $-0.55$ truchas por día. El signo negativo indica que la población disminuye, pues está por encima de su capacidad de carga.
+:::
+
+**6. Frailejones.** Una población de frailejones (*Espeletia*) en Sumapaz produce 1.6 plántulas por adulto por año, descontando las que mueren, cuando la densidad de estas rosetas es muy baja. Estime el crecimiento máximo de esta población si solamente caben 150 plantas en una hectárea de páramo.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+$rK/4=1.6\times150/4=60$ plantas por hectárea por año, cuando hay 75 plantas por hectárea.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

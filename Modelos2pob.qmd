@@ -653,3 +653,50 @@ Compárese el lado derecho con la @fig-similitud: es el mismo embudo de MacArthu
 Hay otra respuesta posible. En su **teoría neutral**, Stephen Hubbell propuso que los árboles de una selva son, en la práctica, competidores idénticos [@Hubbell2001]. Es el punto negro de la @fig-coexistencia. Ninguna especie tiene ventaja sobre otra, y sus abundancias suben y bajan al azar. Las especies terminan por desaparecer, pero tan lentamente que alcanzan a ser reemplazadas por especies nuevas que se originan o que llegan de otros sitios.
 
 La idea fue muy polémica, y pocos ecólogos creen que las especies sean realmente idénticas. Pero ha sido muy útil como punto de comparación: antes de decir que un patrón se debe a la competencia o al nicho, hay que mostrar que no se puede explicar por puro azar. Es la misma precaución que vimos con el fantasma de la competencia en el pasado.
+
+## Ejercicios
+
+**1. Chulos.** Dos especies de chulos (*Cathartes aura* y *Coragyps atratus*) son muy comunes en las zonas urbanas y campestres de Colombia, y compiten por carroña. Supongamos que como máximo pueden vivir 84 chulos de cada especie en 10 km² de una zona rural. El efecto de un individuo de *C. aura* sobre *C. atratus* es de 0.8 y el de uno de *C. atratus* sobre *C. aura* es de 1.2. La tasa de crecimiento natural ($r$) de *C. aura* es de 0.16 por individuo por año, mientras que la población de *C. atratus* crece mucho más lentamente (0.09 por individuo por año).
+
+a.  Dibuje las isoclinas de las dos especies.
+b.  Determine si estas dos poblaciones pueden coexistir de manera estable.
+c.  ¿Cambia el resultado por el hecho de que *C. aura* crece más rápidamente?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+b.  No. *C. atratus* termina excluyendo a *C. aura*. Cuando *C. atratus* está en su capacidad de carga su efecto sobre *C. aura* es de $1.2\times84=101$, mayor que 84, por lo que *C. aura* no puede crecer. En el caso contrario el efecto es de $0.8\times84=67$, y *C. atratus* sí puede crecer.
+c.  No. Los valores de $r$ no aparecen en las isoclinas. Solamente afectan la velocidad a la que se llega al resultado.
+:::
+
+**2. Chulos que coexisten.** Continuando con el ejercicio anterior,
+
+a.  Supongamos que el efecto de *C. atratus* sobre *C. aura* es de 0.9 y no de 1.2. ¿Pueden coexistir las dos especies? ¿Cuántos individuos habría de cada una en el equilibrio?
+b.  Supongamos ahora que el efecto es de 1.2, como al comienzo, pero que la capacidad de carga de *C. aura* es mayor que 84. ¿Entre qué valores debe estar para que las dos especies coexistan?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  Sí, con 30 individuos de *C. aura* y 60 de *C. atratus* en 10 km².
+b.  Entre 100.8 y 105. Por debajo de este rango *C. aura* desaparece ($K<1.2\times84$), y por encima desaparece *C. atratus* ($84<0.8K$). El rango es muy estrecho porque el producto de los dos coeficientes, 0.96, es casi igual a uno.
+:::
+
+**3. Dos árboles y dos nutrientes.** Dos géneros de árboles, la palma *Oenocarpus* y el laurel *Ocotea*, son comunes en los bosques húmedos tropicales. Supongamos que una especie de *Oenocarpus* necesita una concentración mínima de 1 ppm de nitrógeno y 4 ppm de fósforo en el suelo para poder sobrevivir, y que una de *Ocotea* requiere como mínimo 2 ppm de nitrógeno y 3 ppm de fósforo. Las dos especies también difieren en su tasa de consumo de estos nutrientes: *Oenocarpus* consume 0.25 ppm de nitrógeno y 0.5 ppm de fósforo por día, mientras que *Ocotea* consume 1 ppm de nitrógeno y 0.25 ppm de fósforo por día. Asumiendo que los dos recursos son esenciales, determine el resultado de la competencia (cuál especie domina el hábitat, o si ambas coexisten) con los siguientes puntos de abastecimiento:
+
+a.  2.5 ppm de nitrógeno y 6.0 ppm de fósforo
+b.  4.5 ppm de nitrógeno y 6.0 ppm de fósforo
+c.  4.5 ppm de nitrógeno y 3.5 ppm de fósforo
+
+¿Cuáles son las concentraciones mínimas de nitrógeno y fósforo que deben superarse para que las dos especies puedan coexistir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  Domina *Oenocarpus*.
+b.  Coexisten.
+c.  Domina *Ocotea*, pues *Oenocarpus* no puede sobrevivir con menos de 4 ppm de fósforo. Para que coexistan debe haber más de 2 ppm de nitrógeno y más de 4 ppm de fósforo, el punto donde se cruzan las dos isoclinas, aunque esto no es suficiente: el punto de abastecimiento también debe estar entre los dos vectores de consumo, y en (a) no lo está.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

@@ -33,6 +33,8 @@ El libro está dirigido al estudiante de pregrado en biología o ecología que p
 
 La mayoría de los capítulos contienen simulaciones interactivas, en las que el lector puede cambiar los parámetros de los modelos y ver inmediatamente el resultado. También incluyo mucho del código en R que utilicé para ilustrar los conceptos e ideas de la ecología de poblaciones. Para verlo basta con hacer clic en "Ver el código en R", encima de cada figura.
 
+Al final de los capítulos 2 al 10 se han incluido una serie de problemas para utilizar las herramientas discutidas en los mismos. Sugiero enfáticamente que el estudiante resuelva estos problemas a fondo para reforzar sus conocimientos, y que solamente después compare sus resultados con las respuestas cortas, que aparecen al hacer clic en "Respuesta".
+
 ::: {.callout-note appearance="simple"}
 Todo el código utilizado para crear el libro, incluyendo el texto, gráficas y unidades interactivas, se encuentra disponible en **Github** en [este repositorio](https://github.com/jaahumadap/Libro_IAEP), también accesible al hacer clic en el símbolo de **Github** en la parte superior izquierda de la pantalla.
 :::

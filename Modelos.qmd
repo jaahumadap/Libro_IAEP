@@ -347,3 +347,49 @@ donde $k$ es el número de parámetros y $L$ es la verosimilitud máxima. El mej
 En los próximos capítulos utilizaremos estas ideas para estudiar las poblaciones. Comenzaremos con las tablas de vida, que resumen la sobrevivencia y la reproducción de los individuos, y con modelos de una sola población, primero sin estructura de edades y después con ella. Más adelante veremos modelos con dos especies que compiten, que se consumen o que se benefician mutuamente, y modelos de enfermedades, donde los individuos se clasifican de acuerdo con su estado de salud. Por último consideraremos muchas poblaciones conectadas entre sí.
 
 La mayoría de estos modelos son mecanísticos, determinísticos y muy sencillos. Al estudiar cada uno de ellos es conveniente hacerse siempre las mismas preguntas. ¿Cuáles son las variables y cuáles los parámetros? ¿Qué se está suponiendo? ¿Qué predice el modelo, y qué datos necesitaríamos para saber si está equivocado?
+
+## Ejercicios
+
+**1. El escarabajo del Colorado.** Utilice la ecuación que ajustamos para el consumo de oxígeno del escarabajo, $O(T)=14.5\,T-60.7$.
+
+a.  ¿Cuánto oxígeno consume a 18 °C?
+b.  ¿A qué temperatura predice el modelo que el consumo es cero?
+c.  Calcule el consumo a 45 °C. ¿Confiaría en este resultado? ¿Por qué?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  200\.
+b.  4.2 °C.
+c.  El modelo predice 592, pero no es confiable, pues esta temperatura está muy por fuera del rango en el que se hizo el experimento (7 a 29 °C).
+:::
+
+**2. Renacuajos en charcos.** En un bosque se examinaron 12 charcos y en 9 de ellos se encontraron renacuajos de una especie de rana. Supongamos que todos los charcos tienen la misma probabilidad $p$ de tener renacuajos y que son independientes.
+
+a.  Escriba la verosimilitud de $p$, siguiendo el ejemplo de la @eq-verosimilitud.
+b.  ¿Cuántas veces más verosímil es $p=0.75$ que $p=0.5$?
+c.  ¿Cuál es el estimador de máxima verosimilitud?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $L(p)=p^9(1-p)^3$.
+b.  $L(0.75)/L(0.5)=4.8$ veces.
+c.  $9/12=0.75$.
+:::
+
+**3. La regla de Bayes a mano.** Consideremos los mismos charcos del ejercicio anterior, pero supongamos que $p$ solamente puede tener tres valores: 0.25, 0.5 o 0.75.
+
+a.  Si antes de ver los datos los tres valores son igualmente probables, calcule la probabilidad posterior de cada uno utilizando la @eq-bayes. *Ayuda:* multiplique la probabilidad previa por la verosimilitud y divida cada resultado por la suma de los tres.
+b.  Repita el cálculo si un estudio anterior sugiere que las probabilidades previas son 0.6, 0.3 y 0.1. ¿Por qué cambia el resultado? ¿Qué sucedería si se hubieran examinado 120 charcos y se hubieran encontrado renacuajos en 90?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  0.001, 0.17 y 0.83.
+b.  0.005, 0.38 y 0.61. El valor de 0.75 sigue siendo el más probable, pero menos que antes, pues la información previa favorecía los valores bajos. Con 120 charcos los datos tienen mucho más peso y el resultado es casi el mismo con las dos distribuciones previas.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

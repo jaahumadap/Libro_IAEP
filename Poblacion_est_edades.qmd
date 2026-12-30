@@ -389,3 +389,57 @@ Los modelos de este capítulo suponen que las tasas son constantes y se concentr
 **Ambientes variables.** Si las tasas cambian de un año a otro, cada año tiene su propia matriz. Igual que en el modelo exponencial con $r$ variable del [capítulo 4](Modelos1pob.qmd), la población crece a largo plazo más despacio que lo que indica la matriz promedio. Supongamos que en los años buenos la población se multiplica por 1.3 y en los malos por 0.7. En promedio $\lambda = 1$, pero después de un año bueno y uno malo queda $1.3 \times 0.7 = 0.91$ de la población original.
 
 **Tamaños continuos.** Dividir a los individuos en clases de tamaño es arbitrario: ¿dónde termina un árbol pequeño y comienza uno mediano? Los **modelos integrales de proyección** evitan este problema [@Easterling2000]. En vez de una matriz utilizan curvas que describen cómo la sobrevivencia, el crecimiento y la reproducción cambian de manera continua con el tamaño. Estas curvas se estiman con regresiones a partir de los datos de cada individuo, y el resultado se analiza igual que una matriz: tiene un $\lambda$, una distribución estable, un valor reproductivo y elasticidades [@Merow2014].
+
+## Ejercicios
+
+**1. Los caracoles otra vez.** Consideremos la tabla de vida de los caracoles del capítulo 3 (@tbl-caracoles).
+
+a.  Calcule la matriz de Leslie para esta población, suponiendo que se cuenta justo después de la reproducción.
+b.  Comenzando con 50 individuos en cada una de las tres clases, proyecte el vector de edades de la población 3 años más tarde.
+c.  ¿Qué error se comete si se utiliza $m_x$ directamente en la primera fila de la matriz?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $$
+    \mathbf{A}=\begin{bmatrix} 2 & 0.3 & 0 \\ 0.8 & 0 & 0 \\ 0 & 0.1 & 0 \end{bmatrix}
+    $$
+b.  Después de un año hay 115, 40 y 5 individuos; después de dos, 242, 92 y 4; y después de tres, 512, 194 y 9, para un total de 714.
+c.  Se olvida que los caracoles deben sobrevivir hasta el siguiente año para poder reproducirse, y además los recién nacidos aparecen sin crías un año después. La tasa finita de aumento sería de 1.47 en lugar de 2.11.
+:::
+
+**2. Jóvenes y adultos.** En una población de aves con dos clases, jóvenes y adultos, la matriz de Leslie es
+
+$$
+\mathbf{A}=\begin{bmatrix} 0.4 & 1.6 \\ 0.6 & 0 \end{bmatrix}
+$$
+
+a.  Si hay 100 jóvenes y 50 adultos, ¿cuántos habrá el próximo año?
+b.  A partir de este resultado, ¿cuál es la distribución de edad estable de la población? ¿Cuáles son los valores de $\lambda$ y de $r$?
+c.  ¿Hasta qué valor tendría que bajar la sobrevivencia de los jóvenes (0.6) para que la población dejara de crecer? Suponga que las fertilidades no cambian.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  120 jóvenes y 60 adultos.
+b.  Las dos clases aumentan en la misma proporción, por lo tanto la distribución estable es de dos jóvenes por cada adulto (67% y 33%), $\lambda=1.2$ y $r=\ln(1.2)=0.18$.
+c.  Hasta 0.375. Cuando $\lambda=1$ el número de adultos es $P_1N_1$, y el de jóvenes se mantiene constante si $0.4+1.6P_1=1$.
+:::
+
+**3. ¿Playas o redes?** Una organización que protege a la tortuga caguama puede escoger entre dos proyectos que cuestan lo mismo. El primero aumentaría la sobrevivencia de los huevos y recién nacidos en 30%, y el segundo aumentaría la sobrevivencia anual de los juveniles grandes en 10%.
+
+a.  Con las elasticidades de la @fig-elasticidad, estime en qué porcentaje aumentaría $\lambda$ con cada proyecto.
+b.  Si actualmente $\lambda=0.945$, ¿alguno de los dos es suficiente para que la población deje de disminuir?
+c.  ¿Por qué esta estimación es solamente aproximada?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  Con el primero, $30\times0.05\approx1.5\%$, y con el segundo, $10\times0.43\approx4.3\%$.
+b.  No. El valor de $\lambda$ subiría a 0.96 con el primero y a 0.985 con el segundo, y en los dos casos la población seguiría disminuyendo, aunque más despacio con el segundo.
+c.  La elasticidad mide el efecto de un cambio muy pequeño, y la respuesta de $\lambda$ no es una línea recta. Si se vuelve a calcular $\lambda$ con la matriz completa resulta en 0.958 y 0.986.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

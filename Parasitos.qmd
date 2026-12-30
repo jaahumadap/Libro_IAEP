@@ -14,6 +14,7 @@ format:
 
 library(ggplot2)
 library(patchwork)
+source("iconos/iconos.R")   # siluetas de animales
 
 azul    <- "#257de0"
 naranja <- "#f47230"
@@ -114,7 +115,7 @@ Los macroparásitos tienen generalmente dos formas: una que vive dentro del hosp
 
 ```{r}
 #| label: fig-macro
-#| fig-cap: "Modelo gráfico de un macroparásito. $H$: hospederos; $P$: parásitos dentro de los hospederos; $W$: forma libre del parásito."
+#| fig-cap: "Modelo gráfico de un macroparásito. $H$: hospederos; $P$: parásitos dentro de los hospederos; $W$: forma libre del parásito. El zaino es solo un ejemplo de hospedero."
 #| fig-width: 7
 #| fig-height: 3.6
 
@@ -128,7 +129,8 @@ ggplot() + diagrama(c(-2, 11), c(-3, 4)) +
   flecha(7, -0.6, 7, -2.4) + letra(7.4, -2.1, "mu") +
   flecha(6.4, 2.4, 6.4, 3.5) + letra(6.1, 3.2, "b") +
   flecha(7.6, 2.4, 7.6, 3.5) + letra(7.95, 3.2, "alpha") +
-  annotate("path", x = c(8.4, 8.4, 10.2, 10.2, 9.1), y = c(2.4, 3.2, 3.2, 1.4, 1.4), colour = "#333333", linewidth = 0.7, arrow = punta) + letra(10.6, 2.3, "a")
+  annotate("path", x = c(8.4, 8.4, 10.2, 10.2, 9.1), y = c(2.4, 3.2, 3.2, 1.4, 1.4), colour = "#333333", linewidth = 0.7, arrow = punta) + letra(10.6, 2.3, "a") +
+  icono("zaino", 0.79, 0.66, 0.8, azul) + icono("gusano", 0.8, 0.33, 0.7, naranja) + icono("gusano", 0.04, 0.43, 0.7, naranja)
 ```
 
 En esta figura, $H$, $P$ y $W$ son las poblaciones del hospedero, la forma interna del parásito y la forma libre del mismo; $b$ y $a$ son la mortalidad y la natalidad naturales del hospedero; $\alpha$ es la mortalidad del hospedero inducida por cada parásito; $\mu$ es la mortalidad natural de la forma interna del parásito; $\lambda$ es la tasa a la que cada parásito produce formas libres y $w$ es la mortalidad de éstas; y $\beta$ es la tasa de transmisión de la forma libre al hospedero. Este sistema se puede escribir como tres ecuaciones diferenciales que describen el cambio en el número de individuos por unidad de tiempo en el hospedero, la forma interna y la forma libre del parásito [@AndersonMay1978]:
@@ -159,7 +161,8 @@ n <- 0:40
 d <- rbind(data.frame(n, f = dpois(n, 10), caso = "Al azar"), data.frame(n, f = dnbinom(n, size = 0.5, mu = 10), caso = "Agregados"))
 d$caso <- factor(d$caso, c("Al azar", "Agregados"))
 ggplot(d, aes(n, 100 * f)) + geom_col(fill = naranja, width = 0.8) + facet_wrap(~caso) +
-  labs(x = "Parásitos en un hospedero", y = "Hospederos (%)")
+  labs(x = "Parásitos en un hospedero", y = "Hospederos (%)") +
+  icono("gusano", 0.85, 0.8, 1, naranja)
 ```
 
 La agregación tiene dos consecuencias. La primera es práctica: tratando a unos pocos hospederos se puede eliminar a la mayoría de los parásitos. La segunda es dinámica. Si los parásitos están concentrados en pocos hospederos, cada muerte de un hospedero se lleva a muchos parásitos. Este es el último término de la segunda ecuación, que aumenta entre menor sea $k$, y actúa como una denso-dependencia sobre el parásito que **estabiliza** la relación. Es la misma lección que nos dejaron los parasitoides en el capítulo anterior.
@@ -209,10 +212,11 @@ lagopodo <- function(mu, caso, a = 1.8, b = 1.05, c = 0.004, al = 0.0003, de = 0
 }
 d <- subset(rbind(lagopodo(1, "Sin tratamiento"), lagopodo(2.5, "Con tratamiento")), t >= 0)
 d$caso <- factor(d$caso, c("Sin tratamiento", "Con tratamiento"))
-p <- function(v, y) ggplot(d, aes(t, .data[[v]], linetype = caso, colour = caso)) + geom_line(linewidth = 0.9) +
+p <- function(v, y, alto) ggplot(d, aes(t, .data[[v]], linetype = caso, colour = caso)) + geom_line(linewidth = 0.9) +
   scale_colour_manual(values = c(naranja, azul)) + scale_linetype_manual(values = c("42", "solid")) +
-  labs(x = "Años", y = y) + coord_cartesian(ylim = c(0, NA))
-p("H", "Aves por kilómetro cuadrado") + p("g", "Gusanos por ave") + plot_layout(guides = "collect") & theme(legend.position = "top")
+  labs(x = "Años", y = y) + coord_cartesian(ylim = c(0, alto))
+(p("H", "Aves por kilómetro cuadrado", 120) + icono("lagopodo", 0.9, 0.89, 0.85)) +
+  (p("g", "Gusanos por ave", 3500) + icono("gusano", 0.9, 0.9, 0.75)) + plot_layout(guides = "collect") & theme(legend.position = "top")
 ```
 
 ::: {.content-visible when-format="html"}
@@ -536,9 +540,60 @@ d <- data.frame(sp = factor(rep(sp, 2), sp), n = c(522, 377, 85, 70, 226, 17), e
 ggplot(d, aes(sp, n, fill = e)) + geom_col(position = position_dodge(0.75), width = 0.7) +
   geom_text(aes(label = n), position = position_dodge(0.75), vjust = -0.5, size = 4, colour = "#333333") +
   scale_fill_manual(values = c(azul, naranja)) + labs(x = NULL, y = "Individuos") +
-  scale_y_continuous(limits = c(0, 570)) + theme(panel.grid.major.x = element_blank())
+  scale_y_continuous(limits = c(0, 570)) + theme(panel.grid.major.x = element_blank()) +
+  icono("aullador", 0.245, 0.36, 1.25) + icono("capuchino", 0.565, 0.66, 0.85) + icono("titi", 0.86, 0.36, 1.3)
 ```
 
 El intercambio también funciona en la otra dirección. Entre 1940 y 2004 aparecieron 335 enfermedades infecciosas nuevas o reemergentes en humanos. El 60% provenía de otros animales, y casi tres cuartas partes de éstas, de animales silvestres [@Jones2008]. La salud de las personas, la de los animales domésticos y la de los ecosistemas están conectadas, y los modelos de este capítulo sirven para las tres.
 
 Un parásito con varios hospederos, un vector o un reservorio ya no es una interacción entre dos especies. En las redes que veremos en el capítulo sobre mutualismo y redes de interacciones, los parásitos participan en cerca del 75% de los enlaces entre especies [@Dobson2008].
+
+## Ejercicios
+
+**1. Una enfermedad llega a una isla.** En una isla pequeña vive una población de 2000 pinzones que nunca ha estado expuesta a la viruela aviar. Un día llega del continente un ave infectada. Supongamos que la infección dura en promedio 10 días, que los pinzones se recuperan y quedan inmunes, y que la tasa de infección es $\beta=0.00025$ por individuo por día.
+
+a.  Calcule $\nu$ y $R_0$. ¿Habrá una epidemia?
+b.  ¿Cuántos pinzones susceptibles quedan cuando el número de infectados llega a su máximo?
+c.  Si existiera una vacuna, ¿qué fracción de la población habría que haber vacunado para evitar la epidemia? ¿Cuántos pinzones son?
+d.  En una isla vecina, más pequeña, viven 300 pinzones de la misma especie. ¿Habría una epidemia si llega allí un ave infectada? Suponga que $\beta$ y $\nu$ son iguales.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $\nu=1/10=0.1$ por día y $R_0=0.00025\times2000/0.1=5$. Sí, pues $R_0>1$.
+b.  $\nu/\beta=400$.
+c.  El 80%, es decir, 1600 pinzones.
+d.  No, pues $R_0=0.00025\times300/0.1=0.75$. Se necesitan más de 400 pinzones para que la enfermedad se propague.
+:::
+
+**2. Los que nunca se infectan.** Una enfermedad con $R_0=2$ llega a otra isla, donde vive una colonia de 10 000 piqueros de patas azules (*Sula nebouxii*). Ninguna de las aves es inmune.
+
+a.  Utilice la @eq-tamano para encontrar la fracción de la población que se infecta. *Ayuda:* escoja un valor de $z$ para el lado derecho de la ecuación, calcule un nuevo valor de $z$ con el lado izquierdo y repita hasta que no cambie.
+b.  ¿Cuántos piqueros nunca se infectan?
+c.  Si al terminar la epidemia llega otra ave infectada, ¿puede haber una segunda epidemia? Asuma que la inmunidad es permanente.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $z=0.80$.
+b.  Cerca de 2000.
+c.  No. Cada infectado contagiaría en promedio a $R_0(1-z)=0.4$ aves, menos de una.
+:::
+
+**3. Venados y nemátodos.** En una población de venados (*Odocoileus virginianus*) se quiere saber si un nemátodo intestinal puede establecerse. Supongamos que las tasas anuales son $\mu=1$ (mortalidad del parásito), $b=0.9$ (mortalidad del venado), $\alpha=0.1$ (mortalidad inducida por cada parásito), $\lambda=10$ (producción de formas libres), $w=8$ (mortalidad de las formas libres) y $\beta=0.1$ (transmisión, con la densidad en venados por km²).
+
+a.  Con la @eq-umbral, calcule la densidad mínima de venados necesaria para que el parásito se establezca.
+b.  La población tiene 40 venados por km². ¿Cuál es el valor de $R_0$?
+c.  Se propone un tratamiento que aumenta $\mu$ de 1 a 3. ¿Es suficiente para eliminar el parásito?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  20 venados por km².
+b.  $R_0=1.67$; el parásito puede establecerse.
+c.  Sí. La densidad mínima aumenta a 53 venados por km², mayor que la densidad actual, y $R_0$ baja a 0.83.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

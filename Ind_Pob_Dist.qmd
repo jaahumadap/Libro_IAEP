@@ -396,3 +396,66 @@ El mapa muestra 400 individuos en un terreno de 100 por 100 metros dividido en p
 ```
 :::
 ::::
+
+## Ejercicios
+
+**1. Otra población de caracoles.** Considere la siguiente tabla de vida para una población hipotética de caracoles con generaciones sobrepuestas:
+
+| Edad (años) | Número de individuos | Huevos por individuo |
+|:-----------:|---------------------:|---------------------:|
+|      0      |                  200 |                  0.0 |
+|      1      |                  120 |                  1.5 |
+|      2      |                   60 |                  2.0 |
+|      3      |                   12 |                  2.0 |
+|      4      |                    0 |                    – |
+
+a.  Complete la tabla calculando $l_x$ y calcule $R_0$, $G$ y $r$.
+b.  ¿Está creciendo esta población? ¿Por qué?
+c.  ¿Cuánto tarda en duplicarse?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $l_x$ = 1, 0.6, 0.3, 0.06 y 0; $R_0=1.62$; $G=1.52$ años; $r\approx0.32$ por individuo por año (el valor exacto es 0.33).
+b.  Sí, pues $R_0>1$ y por lo tanto $r>0$.
+c.  $\ln(2)/r\approx2.2$ años.
+:::
+
+**2. Tres maneras de morir.** La siguiente tabla muestra la proporción de individuos que sobreviven hasta cada edad ($l_x$) en tres especies hipotéticas:
+
+| Edad | Especie A | Especie B | Especie C |
+|:----:|----------:|----------:|----------:|
+|  0   |      1.00 |     1.000 |     1.000 |
+|  1   |      0.95 |     0.500 |     0.100 |
+|  2   |      0.90 |     0.250 |     0.080 |
+|  3   |      0.80 |     0.125 |     0.065 |
+|  4   |      0.10 |     0.063 |     0.055 |
+
+a.  Dibuje las tres curvas de sobrevivencia utilizando una escala logarítmica en el eje vertical.
+b.  Calcule para cada especie la probabilidad de morir entre las edades 0 y 1 y entre las edades 3 y 4.
+c.  ¿Cuál de las curvas se parece a la de un mamífero grande y cuál a la de un árbol que produce miles de semillas?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+b.  Especie A: 0.05 y 0.88; especie B: 0.50 y 0.50; especie C: 0.90 y 0.15.
+c.  La especie A se parece a un mamífero grande, pues casi todos llegan a viejos. La especie C se parece al árbol, pues la mortalidad se concentra en los primeros estados de la vida. En la especie B la probabilidad de morir es la misma a cualquier edad, y por eso su curva es una línea recta.
+:::
+
+**3. Plántulas de palma.** En un bosque se contó el número de plántulas de una palma en 10 parcelas del mismo tamaño, con los siguientes resultados: 0, 12, 1, 0, 9, 2, 0, 15, 1 y 0.
+
+a.  Calcule el promedio, la varianza y el cociente entre los dos.
+b.  ¿Es azarosa, regular o agregada la distribución de las plántulas? Tenga en cuenta el rango de valores que es compatible con una distribución azarosa cuando se examinan 10 parcelas.
+c.  Proponga dos mecanismos biológicos que puedan producir este resultado.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  Promedio 4, varianza 32.9 y cociente 8.2.
+b.  Agregada, pues con 10 parcelas los valores compatibles con una distribución azarosa van de 0.06 a 1.94.
+c.  Por ejemplo, la mayoría de las semillas caen cerca de la palma madre, los animales que las dispersan las dejan en grupos, o solo algunos sitios son adecuados para la germinación.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

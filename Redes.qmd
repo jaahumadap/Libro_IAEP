@@ -586,3 +586,53 @@ Los modelos de este capítulo muestran que los parámetros que utilizamos para d
 Esto no quiere decir que sea necesario estudiar todas las especies de una comunidad para entender la dinámica de una de ellas. En la mayoría de los ejemplos que vimos fue suficiente considerar tres o cuatro especies para explicar los cambios observados. El problema está en identificar cuáles son las interacciones más importantes, y para ello son indispensables tanto los modelos como los experimentos de campo.
 
 Hasta ahora hemos asumido que todos los individuos de una población viven en un mismo lugar. En el próximo capítulo consideraremos qué sucede cuando el hábitat está dividido en parches y las poblaciones están conectadas por individuos que se mueven entre ellos.
+
+## Ejercicios
+
+**1. Una planta y su abeja.** Una planta y la abeja que la poliniza interactúan de acuerdo con la @eq-mutualismo. Cuando la planta está sola tiene una capacidad de carga $K_1=100$ y la abeja, que también visita otras flores, $K_2=60$. El efecto de cada abeja sobre la planta es $\alpha_{21}=0.5$ y el de cada planta sobre la abeja es $\alpha_{12}=0.4$.
+
+a.  ¿Cuántos individuos hay de cada especie en el equilibrio?
+b.  ¿Qué predice el modelo si $\alpha_{21}=3$? ¿Es realista este resultado?
+c.  ¿Qué le sucede a la planta si se extingue la abeja? ¿Sería diferente si el mutualismo fuera obligatorio?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $130/0.8=162.5$ plantas y $100/0.8=125$ abejas, pues $1-\alpha_{12}\alpha_{21}=0.8$.
+b.  El producto $\alpha_{12}\alpha_{21}=1.2$ es mayor que uno, y las dos poblaciones crecen indefinidamente. No es realista, pues los beneficios se saturan.
+c.  Disminuye hasta $K_1=100$ individuos. Si el mutualismo fuera obligatorio la planta también se extinguiría.
+:::
+
+**2. La red de una sabana.** En una sabana inundable de los llanos de la Orinoquía el pasto es consumido por chigüiros y saltamontes. Los jaguares consumen chigüiros, las lagartijas consumen saltamontes, y las garzas consumen saltamontes y lagartijas.
+
+a.  Dibuje la red trófica. ¿Cuántas especies y cuántos enlaces hay? ¿Cuál es la conectancia?
+b.  ¿Qué efecto indirecto tienen los jaguares sobre el pasto?
+c.  ¿Cómo se denomina la interacción entre los chigüiros y los saltamontes?
+d.  Si desaparecen las garzas, ¿aumentan o disminuyen los saltamontes? ¿Por qué es difícil responder esta pregunta?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $S=6$, $L=6$ y $C=6/36=0.17$.
+b.  Positivo: al disminuir los chigüiros aumenta el pasto, una cascada trófica.
+c.  Competencia por un recurso.
+d.  Hay dos efectos opuestos. Las garzas consumen saltamontes, pero también consumen a las lagartijas, que son sus otros depredadores. El resultado depende de cuál de los dos efectos es más fuerte.
+:::
+
+**3. El límite de May.** Una comunidad armada al azar tiene 40 especies, una conectancia de 0.25 y una intensidad de las interacciones $\sigma=0.3$.
+
+a.  Según el criterio de May (@eq-criterio), ¿es estable?
+b.  Llegan 10 especies nuevas y la conectancia no cambia. ¿Sigue siendo estable?
+c.  ¿Cuál es el valor máximo de la conectancia para que la comunidad de 50 especies sea estable?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  Sí, pues $\sigma\sqrt{SC}=0.95<1$.
+b.  No, $\sigma\sqrt{SC}=1.06$. El máximo con esa conectancia es de 44 especies.
+c.  $C=1/(\sigma^2S)=0.22$.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

@@ -506,3 +506,59 @@ El experimento más conocido sobre este tema se realiza en la Amazonia, cerca de
 La teoría también sugiere una solución, que es aumentar la colonización conectando los fragmentos. En un experimento de 18 años con fragmentos de sabana de pinos en Carolina del Sur, los fragmentos unidos por corredores tuvieron tasas de colonización de plantas más altas y tasas de extinción más bajas que los fragmentos aislados, y al final tenían un 14% más de especies [@Damschen2019].
 
 Sin embargo, un fragmento no es exactamente igual a una isla. El hábitat que lo rodea no es un mar, pues muchas especies pueden utilizarlo o atravesarlo, y su calidad afecta tanto la colonización como la extinción. Además, no es fácil separar el efecto de la fragmentación del efecto de la pérdida de hábitat, pues generalmente ocurren al mismo tiempo. Fahrig [-@Fahrig2013] propuso que lo que determina el número de especies en un sitio es la cantidad total de hábitat que hay a su alrededor, sin importar si está dividida en muchos fragmentos o en pocos. Este tema todavía se discute. Un análisis reciente de 37 estudios en seis continentes encontró que los paisajes fragmentados tienen menos especies que los paisajes continuos, tanto en cada fragmento como en todo el paisaje [@GoncalvesSouza2025]. De cualquier manera, la pérdida de hábitat y la fragmentación casi siempre van juntas, y es importante tener en cuenta estas consideraciones a la hora de tomar decisiones que afecten la diversidad en hábitats fragmentados.
+
+## Ejercicios
+
+**1. Persistir en compañía.** Una rana vive en charcos temporales. La probabilidad de que la población de un charco se extinga en un año es de 0.4.
+
+a.  ¿Cuál es la probabilidad de que la población de un solo charco persista 5 años?
+b.  ¿Cuántos charcos se necesitan para que la probabilidad de persistencia regional en un año sea de por lo menos 0.99?
+c.  ¿Qué sucede con el cálculo anterior si una sequía afecta a todos los charcos al mismo tiempo?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $(1-0.4)^5=0.08$.
+b.  6 charcos. Con 6 la probabilidad es $1-0.4^6=0.996$, mientras que con 5 es de 0.9898, un poco menor que 0.99.
+c.  Las extinciones ya no son independientes y la @eq-regional no se cumple. La persistencia regional es menor de lo que predice, sin importar el número de charcos.
+:::
+
+**2. Un bosque fragmentado.** Una mariposa vive en los fragmentos de un bosque y sigue el modelo de colonización interna, con $i=0.25$ y $p_e=0.1$ por año.
+
+a.  ¿Qué proporción de los fragmentos está ocupada en el equilibrio?
+b.  Si se destruye el 30% de los fragmentos, ¿qué proporción de los fragmentos originales estará ocupada en el nuevo equilibrio?
+c.  ¿Qué proporción del hábitat hay que destruir para que la especie se extinga?
+d.  Una compañía argumenta que es posible destruir el 40% del bosque, pues este es el porcentaje de fragmentos que la mariposa no ocupa. ¿Qué le respondería?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  $1-0.1/0.25=0.6$.
+b.  $0.7-0.4=0.3$, la mitad de la que había.
+c.  El 60%.
+d.  Los fragmentos desocupados también son necesarios, pues es allí donde se establecen las poblaciones nuevas que reemplazan a las que se extinguen. Al destruir el 40% la proporción ocupada bajaría de 0.6 a 0.2.
+:::
+
+**3. Tres islas.** Tres islas reciben especies de un continente con $K=200$ especies. La siguiente tabla muestra la tasa máxima de colonización ($I$) y la tasa máxima de extinción ($E$) de cada una, en especies por año:
+
+| Isla | $I$ | $E$ |
+|:----:|----:|----:|
+|  A   |  10 |  15 |
+|  B   |   5 |  15 |
+|  C   |  10 |  30 |
+
+a.  Calcule el número de especies y la tasa de recambio de cada isla en el equilibrio.
+b.  De acuerdo con la teoría, ¿cuál es la isla más alejada del continente? ¿Cuál es la más pequeña?
+c.  Las islas B y C tienen el mismo número de especies. ¿En qué se diferencian?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  A: 80 especies y 6 especies por año; B: 50 y 3.75; C: 50 y 7.5.
+b.  La más alejada es B, pues tiene la menor tasa de colonización, y la más pequeña es C, pues tiene la mayor tasa de extinción.
+c.  En C las especies se reemplazan el doble de rápido que en B.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::

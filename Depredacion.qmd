@@ -14,6 +14,7 @@ format:
 
 library(ggplot2)
 library(patchwork)
+source("iconos/iconos.R")   # siluetas de animales
 
 azul    <- "#257de0"
 naranja <- "#f47230"
@@ -64,6 +65,11 @@ simula <- function(V0, P0, tiempo, K = Inf, h = 0, mu = 0.2, A = 0, q = 0, dt = 
 
 # Isoclina de la presa cuando hay denso-dependencia y respuesta funcional
 iso_presa <- function(V, K, h) r / alfa * (1 - V / K) * (1 + alfa * h * V)
+
+# El depredador y la presa en los ejes de un diagrama de fase
+animales <- function(x = 0.67, y = 0.72, bajo = -0.14, izq = -0.11) list(
+  icono("zaino", x, bajo, 0.62, azul), icono("jaguar", izq, y, 0.6, naranja),
+  theme(plot.margin = margin(8, 14, 18, 12)))
 
 camino <- function(d, col = "#333333") list(
   geom_path(data = d, aes(V, P), colour = col, linewidth = 0.6),
@@ -117,18 +123,18 @@ Gráficamente esto se ve de la siguiente forma en un diagrama de fase de depreda
 
 ```{r}
 #| label: fig-isoclinas-dp
-#| fig-cap: "Diagramas de fase mostrando la isoclina de la presa (izquierda, línea azul) y la del depredador (derecha, línea naranja punteada)."
+#| fig-cap: "Diagramas de fase mostrando la isoclina de la presa (izquierda, línea azul) y la del depredador (derecha, línea naranja punteada). El zaino y el jaguar son solo un ejemplo de presa ($V$) y depredador ($P$)."
 #| fig-width: 7.5
 #| fig-height: 3.3
 
 a <- ggplot() + recta(0, 4, 8, 4, azul) +
   flecha(5.5, 5.8, 2.5, 5.8) + flecha(2.5, 2, 5.5, 2) +
   scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = 4, labels = expression(r / alpha)) +
-  esquema(8, 8, "V", "P")
+  esquema(8, 8, "V", "P") + animales()
 b <- ggplot() + recta(4, 0, 4, 8, naranja, "42") +
   flecha(2, 5.5, 2, 2.5) + flecha(6, 2.5, 6, 5.5) +
   scale_y_continuous(breaks = NULL) + scale_x_continuous(breaks = 4, labels = expression(mu / beta)) +
-  esquema(8, 8, "V", "P")
+  esquema(8, 8, "V", "P") + animales()
 a + plot_spacer() + b + plot_layout(widths = c(1, 0.08, 1))
 ```
 
@@ -146,11 +152,12 @@ a <- ggplot() + recta(0, 25, 82, 25, azul) + recta(20, 0, 20, 68, naranja, "42")
   camino(simula(20, 18, 30), "#999999") + camino(d) + camino(simula(20, 7, 30), "#999999") +
   sentido(d, 2.5) + sentido(d, 12) +
   scale_x_continuous(breaks = 20, labels = expression(mu / beta)) + scale_y_continuous(breaks = 25, labels = expression(r / alpha)) +
-  esquema(82, 68, "V", "P")
+  esquema(82, 68, "V", "P") + animales()
 d <- simula(20, 11, 60)
 b <- ggplot(d, aes(t)) + geom_line(aes(y = V), colour = azul, linewidth = 1) +
   geom_line(aes(y = P), colour = naranja, linetype = "42", linewidth = 1) +
-  labs(x = "Tiempo", y = "Individuos") + coord_cartesian(ylim = c(0, NA))
+  labs(x = "Tiempo", y = "Individuos") + coord_cartesian(ylim = c(0, 62)) +
+  icono("zaino", 0.09, 0.93, 0.55, azul) + icono("jaguar", 0.25, 0.86, 0.55, naranja)
 a + b
 ```
 
@@ -175,7 +182,8 @@ pieles$especie <- factor(pieles$especie, levels = c("Liebre", "Lince"))
 ggplot(pieles, aes(anio, n, colour = especie, shape = especie)) +
   geom_line(linewidth = 0.9) + geom_point(size = 2.2) +
   scale_colour_manual(values = c(azul, naranja)) +
-  labs(x = "Año", y = "Pieles (miles)")
+  labs(x = "Año", y = "Pieles (miles)") +
+  icono("liebre", 0.545, 0.9, 1.1, azul) + icono("lince", 0.81, 0.8, 1, naranja)
 ```
 
 Los ciclos duran cerca de 10 años, y el lince llega a su máximo uno o dos años después que la liebre, como predice el modelo. Durante mucho tiempo esta gráfica se presentó como una prueba de que el lince causa los ciclos. Pero una gráfica no es un experimento. Entre los años 80 y 90 un grupo de ecólogos encabezado por Charles Krebs manipuló durante ocho años la comida y los depredadores en parcelas de un kilómetro cuadrado en el Yukón. Sin mamíferos depredadores, la densidad de liebres se duplicó durante el pico y el descenso del ciclo. Con comida adicional se triplicó. Con las dos cosas al mismo tiempo **aumentó 11 veces** [@Krebs1995]. El ciclo es entonces el resultado de tres niveles que interactúan: las plantas, las liebres y sus depredadores. De las liebres que se siguieron con radiocollares, el 95% murió por depredación [@Krebs2001], y no solo por el lince, sino también por coyotes, búhos y otras aves rapaces.
@@ -202,7 +210,7 @@ ggplot() + recta(0, 25, 100, 0, azul) + recta(20, 0, 20, 45, naranja, "42") +
   camino(simula(60, 8, 200, K = 100)) + annotate("point", x = 20, y = 20, size = 3.2) +
   scale_x_continuous(breaks = c(20, 100), labels = expression(mu / beta, K[V])) +
   scale_y_continuous(breaks = 25, labels = expression(r / alpha)) +
-  esquema(108, 45, "V", "P")
+  esquema(108, 45, "V", "P") + animales()
 ```
 
 Este cambio en la isoclina de la presa cambia totalmente la dinámica del sistema. Los ciclos neutrales desaparecen y son reemplazados por ciclos decrecientes que eventualmente llegan a un punto de equilibrio estable. La denso-dependencia estabiliza la relación entre depredador y presa.
@@ -280,7 +288,7 @@ ggplot() + recta(0, 25, 110, 25 * (1 + alfa * 110), azul) + recta(Ve, 0, Ve, 110
   camino(simula(30, 38, 33, h = 1)) +
   annotate("point", x = Ve, y = 25 * (1 + alfa * Ve), size = 3.2, shape = 21, fill = "white", stroke = 1.1) +
   scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = 25, labels = expression(r / alpha)) +
-  esquema(110, 110, "V", "P")
+  esquema(110, 110, "V", "P") + animales(y = 0.6, bajo = -0.055)
 ```
 
 Esto desestabilizaría la relación entre depredador y presa, ocasionando ciclos de amplitud creciente. Desde el punto de vista biológico esto tiene sentido, pues si el depredador solo es capaz de consumir un número limitado de presas y éstas están creciendo exponencialmente, llegará un momento en que el depredador no podrá controlar más a las presas, los ciclos se harán más amplios y uno de los dos se extinguirá.
@@ -476,7 +484,8 @@ d$caso <- factor(d$caso, levels = c("Al azar", "Agregados"))
 ggplot(d, aes(t, n, colour = especie, linetype = especie)) + geom_line(linewidth = 1) +
   facet_wrap(~caso, scales = "free_y") + scale_colour_manual(values = c(azul, naranja)) +
   scale_linetype_manual(values = c("solid", "42")) +
-  labs(x = "Generaciones", y = "Individuos") + theme(panel.spacing = unit(0.8, "cm"))
+  labs(x = "Generaciones", y = "Individuos") + theme(panel.spacing = unit(0.8, "cm")) +
+  icono("oruga", 0.4, 0.93, 0.3, azul) + icono("avispa", 0.6, 0.92, 0.8, naranja)
 ```
 
 Es la misma lección de la respuesta de tipo III: lo que estabiliza la relación es que una parte de las presas tenga dónde salvarse. Este modelo es la base teórica del **control biológico**, donde se liberan parasitoides para controlar plagas de los cultivos.
@@ -548,7 +557,8 @@ ggplot(d, aes(x, e, colour = dieta, linetype = dieta)) +
   annotate("text", x = c(0.31, 0.36), y = 3.35, label = c("Conviene ser\ngeneralista", "Conviene ser\nespecialista"), hjust = c(1, 0), size = 4, lineheight = 0.95) +
   coord_cartesian(ylim = c(0, 3.6), expand = FALSE) +
   labs(x = "Presas apetitosas encontradas por minuto de búsqueda", y = "Calorías por minuto") +
-  theme(legend.direction = "vertical", legend.key.width = unit(1.2, "cm"))
+  theme(legend.direction = "vertical", legend.key.width = unit(1.2, "cm")) +
+  icono("carbonero", 0.9, 0.2, 1.3)
 ```
 
 Todas las líneas se cruzan en el mismo punto, sin importar cuántas presas pequeñas haya. A la izquierda de ese punto conviene consumirlas y a la derecha conviene ignorarlas.
@@ -593,7 +603,8 @@ ggplot() +
   geom_line(data = data.frame(t, E = g(t - t0)), aes(t, E), colour = azul, linewidth = 1.1) +
   annotate("point", x = ts, y = es, size = c(2.2, 3.2, 2.2)) +
   scale_x_continuous(breaks = c(t0, ts), labels = expression(t[0], t[1], t^"*", t[2])) +
-  scale_y_continuous(breaks = es, labels = expression(e[1], e^"*", e[2])) + esquema(26, 90, "t", "E")
+  scale_y_continuous(breaks = es, labels = expression(e[1], e^"*", e[2])) + esquema(26, 90, "t", "E") +
+  icono("mono_arana", 0.6, 0.18, 1.2)
 ```
 
 El animal ha gastado un tiempo $t_0$ en llegar al parche. Si lo abandona en el tiempo $t_1$, ha acumulado una cierta cantidad de energía $e_1$. La tasa de adquisición de energía, contando el viaje, es pues $e_1/t_1$, que es la pendiente de la recta que une el origen con ese punto. Si el animal lo abandona en $t_2$, en el máximo de la curva, adquiere la cantidad $e_2$ con una tasa de adquisición $e_2/t_2$. Nótese que la tasa de adquisición de energía es máxima si el animal abandona el parche en el tiempo $t^*$ ($e^*/t^*$), es decir, después de pasar $t^* - t_0$ unidades de tiempo en él. Este punto coincide con el punto tangente a la curva de una recta que sale del origen de la gráfica. Este razonamiento corresponde al **teorema del valor marginal** [@Charnov1976], y predice el tiempo óptimo que un animal debe permanecer en un parche con recursos limitados y ganancia de energía decreciente. En palabras: **el animal debe irse cuando lo que está ganando en ese momento baja hasta lo que ganaría, en promedio, en el resto del hábitat.**
@@ -662,3 +673,70 @@ Las revisiones más recientes muestran dónde funciona y dónde no. En una revis
 En cuanto al modelo de parche, los animales responden en la dirección que predice la teoría, pero en 26 estudios tendieron a quedarse en el parche **más tiempo** del óptimo [@Nonacs2001]. Una explicación es que los animales no solo maximizan energía. Moverse entre parches puede ser peligroso, y un animal que tiene suficiente alimento puede preferir la seguridad. Volvemos entonces al miedo: un animal que forrajea casi siempre es, al mismo tiempo, la presa de alguien más.
 
 Hasta aquí hemos tratado a las especies de dos en dos. Pero un depredador puede determinar cuáles de sus presas coexisten, y los efectos de su presencia pueden llegar hasta las plantas. De esto hablaremos cuando lleguemos a las redes de interacciones.
+
+## Ejercicios
+
+**1. El jaguar y el zaino.** Una pareja de depredador y presa bastante popular en los trópicos es el jaguar (*Panthera onca*) y el zaino (*Pecari tajacu*). En general, los jaguares viven a densidades muy bajas (un solo animal puede tener un rango de hogar de 50 km² o más) y por lo tanto su crecimiento poblacional depende más de la disponibilidad de zainos que de su propia densidad. Los zainos, sin embargo, viven en grupos a densidades más altas y sus poblaciones están reguladas por denso-dependencia. Supongamos que una población de zainos tiene una tasa de crecimiento de 0.25 por individuo por año y una capacidad de carga de 10 individuos por km². La mortalidad natural de los jaguares es de 0.5 por año. La tasa de encuentro entre jaguares y zainos ($\alpha$) es de 6 y la tasa a la que esos encuentros se convierten en jaguares bebés ($\beta$) es de 0.1, con las densidades en individuos por km² y el tiempo en años.
+
+a.  Dibuje las isoclinas del depredador y la presa, mostrando si el equilibrio es estable o inestable.
+b.  Muestre analíticamente que la densidad del depredador en el equilibrio es
+
+$$
+\hat{P}=\frac{r}{\alpha}\left[1-\frac{\mu}{\beta K_V}\right]
+$$
+
+c.  ¿Cuántos km² hay por cada jaguar en el equilibrio? ¿Cuántos zainos consume cada jaguar en un año?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  La isoclina del depredador es una línea vertical en $V=\mu/\beta=5$ zainos por km². La de la presa es una recta que baja desde $P=r/\alpha=0.042$ hasta $V=K_V=10$. El equilibrio es estable, por la denso-dependencia de la presa.
+b.  Iguale a cero la @eq-presa-k, despeje $P$ y reemplace $V$ por $\mu/\beta$.
+c.  $\hat{P}=0.021$ jaguares por km², es decir, un jaguar por cada 48 km². Cada uno consume $\alpha V=30$ zainos por año.
+:::
+
+**2. Fertilizar un lago.** Un pez que se alimenta de zooplancton tiene una respuesta funcional de tipo II, y su presa crece con denso-dependencia (@eq-rm). La isoclina de la presa es
+
+$$
+P=\frac{r}{\alpha}\left[1-\frac{V}{K_V}\right](1+\alpha hV)
+$$
+
+con $\alpha=0.02$ y $h=1$. La isoclina del depredador es una línea vertical en $V=40$.
+
+a.  Encuentre el valor de $V$ en el que la isoclina de la presa llega a su punto más alto cuando $K_V=100$. ¿Es estable el equilibrio?
+b.  Se fertiliza el lago y la capacidad de carga de la presa aumenta a 200. ¿Qué le sucede al sistema?
+c.  ¿A partir de qué valor de $K_V$ se vuelve inestable el equilibrio?
+
+*Ayuda:* en el punto más alto la derivada es igual a cero (ver el [apéndice A](Apendice.qmd)).
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+El punto más alto se encuentra en $V=\frac{1}{2}\left(K_V-\frac{1}{\alpha h}\right)$.
+
+a.  En $V=25$. La isoclina del depredador queda a la derecha y el equilibrio es estable.
+b.  El punto más alto pasa a $V=75$, la isoclina del depredador queda a la izquierda y aparecen ciclos. Esta es la paradoja del enriquecimiento.
+c.  A partir de $K_V=130$.
+:::
+
+**3. Un mono en un árbol con frutos.** Un mono araña (*Ateles*) se alimenta en árboles con frutos. La siguiente tabla muestra la energía que ha acumulado después de cierto tiempo en un árbol:
+
+| Tiempo en el árbol (minutos) |  1 |  2 |  3 |  4 |  5 |  6 |
+|:-----------------------------|---:|---:|---:|---:|---:|---:|
+| Energía acumulada (kcal)     | 20 | 35 | 46 | 54 | 59 | 62 |
+
+a.  Si tarda 2 minutos en ir de un árbol a otro, ¿cuántos minutos debe quedarse en cada árbol para obtener la mayor cantidad de energía por minuto? No olvide incluir el tiempo de viaje.
+b.  ¿Y si los árboles están a 10 minutos de distancia?
+c.  ¿Está de acuerdo este resultado con las predicciones de los modelos de parche?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Respuesta
+
+a.  3 minutos, con una ganancia de $46/5=9.2$ kcal por minuto.
+b.  5 minutos, con una ganancia de $59/15=3.9$ kcal por minuto.
+c.  Sí. Entre más alejados se encuentran los parches, más tiempo conviene quedarse en cada uno.
+:::
+
+::: {.content-visible when-format="html"}
+## Referencias {.unnumbered}
+:::
