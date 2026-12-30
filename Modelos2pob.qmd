@@ -14,6 +14,7 @@ format:
 
 library(ggplot2)
 library(patchwork)
+source("iconos/iconos.R")   # siluetas de animales
 
 azul    <- "#257de0"
 naranja <- "#f47230"
@@ -44,6 +45,11 @@ flecha <- function(x, y, xend, yend, col = "#333333", ancho = 0.7)
 
 recta <- function(x, y, xend, yend, col, tipo = "solid", ancho = 1.1)
   annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = col, linetype = tipo, linewidth = ancho)
+
+# Las dos especies en los ejes de un diagrama de isoclinas
+animales <- function(x = 0.66, y = 0.72, izq = -0.12) list(
+  icono("zaino", x, -0.12, 0.62, azul), icono("danta", izq, y, 0.75, naranja),
+  theme(plot.margin = margin(8, 14, 14, 12)))
 ```
 
 Todos los modelos que hemos considerado hasta ahora conciernen lo que sucede dentro de una sola población. Sin embargo, la naturaleza está llena de interacciones entre poblaciones de diferentes especies cuyo resultado depende de la relación misma. Consideremos todas las posibles combinaciones de resultados para una interacción entre dos especies:
@@ -99,7 +105,8 @@ ggplot(na.omit(paramecios), aes(dia, n, colour = especie, shape = especie)) +
   facet_wrap(~cultivo) +
   scale_colour_manual(values = c(azul, naranja)) +
   labs(x = "Días", y = "Individuos por muestra (0.5 cm³)") +
-  theme(legend.text = element_text(face = "italic"), panel.spacing = unit(0.7, "cm"))
+  theme(legend.text = element_text(face = "italic"), panel.spacing = unit(0.7, "cm")) +
+  icono("paramecio", 0.14, 0.9, 0.28, azul) + icono("paramecio", 0.14, 0.74, 0.42, naranja)
 ```
 
 Cuando crecen solas, las dos especies aumentan hasta alcanzar su capacidad de carga. Cuando crecen juntas, a *Paramecium caudatum* le va bien durante la primera semana pero después comienza a desaparecer, y *P. aurelia* tampoco alcanza la densidad que tenía cuando estaba sola. De sus experimentos salió el **principio de exclusión competitiva** o principio de Gause: "Dos especies no pueden coexistir si tienen exactamente los mismos requerimientos".
@@ -149,7 +156,7 @@ donde $\alpha_{21}$ es el efecto de la especie 2 en la especie 1 y $\alpha_{12}$
 
 ```{r}
 #| label: fig-alfa
-#| fig-cap: "Diagrama que ilustra el concepto de $\\alpha$. El rectángulo exterior representa la capacidad de carga de la especie 1. El cuadrado pequeño es la cantidad de recursos que consume un individuo de la especie 1 por unidad de tiempo. El cuadrado grande representa la cantidad que consume uno de la especie 2. La especie 2 tiene un cuadrado 4 veces más grande que la especie 1; por lo tanto $\\alpha_{21} = 4$."
+#| fig-cap: "Diagrama que ilustra el concepto de $\\alpha$. El rectángulo exterior representa la capacidad de carga de la especie 1. El cuadrado pequeño es la cantidad de recursos que consume un individuo de la especie 1 por unidad de tiempo. El cuadrado grande representa la cantidad que consume uno de la especie 2. La especie 2 tiene un cuadrado 4 veces más grande que la especie 1; por lo tanto $\\alpha_{21} = 4$. El zaino (especie 1) y la danta (especie 2) son solo ejemplos."
 #| fig-width: 5.2
 #| fig-height: 2.9
 
@@ -159,6 +166,7 @@ ggplot() +
   annotate("rect", xmin = 4.4, xmax = 6.4, ymin = 0.8, ymax = 2.8, fill = "#fde0d0", colour = naranja, linewidth = 0.9) +
   annotate("text", x = c(2.1, 5.4), y = c(2.2, 3.2), label = c("Especie 1", "Especie 2"), size = 4.4) +
   annotate("text", x = 0.6, y = 4.4, label = "K[1]", parse = TRUE, size = 5.5) +
+  icono("zaino", 0.258, 0.282, 0.6, azul) + icono("danta", 0.591, 0.373, 1.25, naranja) +
   coord_equal() + theme_void()
 ```
 
@@ -198,7 +206,7 @@ ggplot() +
   flecha(0.8, 2.6, 2.4, 2.6) + flecha(6.4, 2.6, 4.8, 2.6) +
   scale_x_continuous(breaks = 7, labels = expression(K[1])) +
   scale_y_continuous(breaks = 6, labels = expression(K[1] / alpha[21])) +
-  esquema(9, 8, expression(N[1]), expression(N[2]))
+  esquema(9, 8, expression(N[1]), expression(N[2])) + animales(y = 0.92)
 ```
 
 Si hacemos lo mismo para la especie 2 obtenemos:
@@ -220,7 +228,7 @@ ggplot() +
   flecha(2.6, 0.7, 2.6, 2.3) + flecha(2.6, 6.8, 2.6, 5.2) +
   scale_x_continuous(breaks = 7, labels = expression(K[2] / alpha[12])) +
   scale_y_continuous(breaks = 6, labels = expression(K[2])) +
-  esquema(9, 8, expression(N[1]), expression(N[2]))
+  esquema(9, 8, expression(N[1]), expression(N[2])) + animales(x = 0.94, y = 0.92, izq = -0.085)
 ```
 
 Las flechas de la especie 1 son horizontales y las de la especie 2 son verticales, porque cada especie solamente se puede mover a lo largo de su propio eje. ¿Qué pasa cuando colocamos las dos isoclinas en la misma gráfica? Existen cuatro maneras diferentes de colocar las isoclinas. Las examinaremos una por una.
@@ -244,7 +252,7 @@ ggplot() +
   annotate("point", x = 8, y = 0, size = 3.5) +
   scale_x_continuous(breaks = c(5, 8), labels = expression(K[2] / alpha[12], K[1])) +
   scale_y_continuous(breaks = c(4, 7), labels = expression(K[2], K[1] / alpha[21])) +
-  esquema(9.5, 8, expression(N[1]), expression(N[2]))
+  esquema(9.5, 8, expression(N[1]), expression(N[2])) + animales()
 ```
 
 La @fig-caso1 está dividida en 3 regiones. En la región 1 ambas especies crecen pues están por debajo de sus respectivas isoclinas. Sin embargo, al entrar a la región 2, la especie 2 empieza a decrecer pues está por encima de su isoclina mientras que la especie 1 sigue creciendo pues está por debajo de su isoclina. En esta región la especie 2 disminuye hasta desaparecer y la especie 1 se fija en $K_1$. En la región 3 ambas especies decrecen hasta que entran a la región 2, donde sucede lo mismo. En conclusión, sin importar las condiciones iniciales, la especie 1 siempre desplazará a la especie 2. Si la isoclina de la especie 2 está por encima de la de la especie 1 se dará el caso contrario: la especie 2 siempre ganará.
@@ -266,7 +274,7 @@ ggplot() +
   annotate("point", x = 3.06, y = 2.71, size = 3.5) +
   scale_x_continuous(breaks = c(5, 8), labels = expression(K[1], K[2] / alpha[12])) +
   scale_y_continuous(breaks = c(4.4, 7), labels = expression(K[2], K[1] / alpha[21])) +
-  esquema(9.5, 8, expression(N[1]), expression(N[2]))
+  esquema(9.5, 8, expression(N[1]), expression(N[2])) + animales()
 ```
 
 Si se dan estas condiciones, ambas especies pueden coexistir de manera estable. ¿Cuáles son estas condiciones? Nótese que en la @fig-caso3,
@@ -311,7 +319,7 @@ ggplot() +
   annotate("point", x = c(0, 8), y = c(7, 0), size = 3.5) +
   scale_x_continuous(breaks = c(5, 8), labels = expression(K[2] / alpha[12], K[1])) +
   scale_y_continuous(breaks = c(4.4, 7), labels = expression(K[1] / alpha[21], K[2])) +
-  esquema(9.5, 8, expression(N[1]), expression(N[2]))
+  esquema(9.5, 8, expression(N[1]), expression(N[2])) + animales()
 ```
 
 ::: {.content-visible when-format="html"}
@@ -365,7 +373,8 @@ ggplot(nichos, aes(x, y, colour = sp, linetype = sp)) +
   annotate("segment", x = 6.2, xend = 7.2, y = 0.242, yend = 0.242, arrow = dos) +
   annotate("text", x = 6.7, y = 0.27, label = "w", fontface = "italic", size = 5) +
   scale_x_continuous(breaks = NULL) + scale_y_continuous(breaks = NULL) +
-  esquema(10, 0.5, "Recurso", "Frecuencia de uso")
+  esquema(10, 0.5, "Recurso", "Frecuencia de uso") +
+  icono("pinzon", 0.13, 0.55, 0.7, azul) + icono("pinzon", 0.87, 0.62, 1.15, naranja)
 ```
 
 donde $d$ es la distancia entre los promedios de uso de dos especies y $w$ es la desviación estándar de la distribución. Si las distribuciones son normales, la sobreposición entre las dos curvas ($\alpha$) es igual a:
