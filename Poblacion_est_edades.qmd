@@ -13,6 +13,7 @@ format:
 #| include: false
 
 library(ggplot2)
+source("iconos/iconos.R")   # siluetas de animales
 
 azul    <- "#257de0"
 naranja <- "#f47230"
@@ -65,9 +66,9 @@ Ya estamos en posición de escribir ecuaciones para cada clase de edad. Simpleme
 
 ```{r}
 #| label: fig-leslie
-#| fig-cap: "Representación de la dinámica de una población de cuatro clases de edad. Los individuos de la clase 1 no se reproducen, mientras que cada individuo de las clases 2, 3 y 4 contribuye con $F_2$, $F_3$ y $F_4$ individuos a la clase 1, respectivamente. $P_1$, $P_2$ y $P_3$ representan las probabilidades de transición de la clase 1 a la 2, de la 2 a la 3 y de la 3 a la 4, respectivamente."
+#| fig-cap: "Representación de la dinámica de una población de cuatro clases de edad. Los individuos de la clase 1 no se reproducen, mientras que cada individuo de las clases 2, 3 y 4 contribuye con $F_2$, $F_3$ y $F_4$ individuos a la clase 1, respectivamente. $P_1$, $P_2$ y $P_3$ representan las probabilidades de transición de la clase 1 a la 2, de la 2 a la 3 y de la 3 a la 4, respectivamente. El zaino es solo un ejemplo."
 #| fig-width: 7.5
-#| fig-height: 2.6
+#| fig-height: 3.2
 
 vuelta <- function(i) data.frame(x = c(i, i, 1.2 - 0.13 * (i - 2), 1.2 - 0.13 * (i - 2)),
                                  y = c(0.7, 0.42 - 0.24 * (i - 2), 0.42 - 0.24 * (i - 2), 0.7))
@@ -79,7 +80,8 @@ ggplot() +
   geom_text(aes(1:3 + 0.49, 1.14, label = paste0("P[", 1:3, "]")), parse = TRUE, size = 4.8) +
   lapply(2:4, function(i) geom_path(data = vuelta(i), aes(x, y), arrow = punta, colour = naranja, linewidth = 0.8)) +
   geom_text(aes(2:4 - 0.35, 0.52 - 0.24 * (0:2), label = paste0("F[", 2:4, "]")), parse = TRUE, size = 4.8) +
-  coord_cartesian(xlim = c(0.7, 4.3), ylim = c(-0.1, 1.3)) +
+  Map(function(i, alto) icono("zaino", (i - 0.7) / 3.6 * (1 / 1.1) + 0.05 / 1.1, 0.87, alto, azul), 1:4, c(0.45, 0.7, 0.95, 1.15)) +
+  coord_cartesian(xlim = c(0.7, 4.3), ylim = c(-0.1, 1.75)) +
   theme_void()
 ```
 
@@ -356,7 +358,8 @@ ggplot(elas, aes(e, tasa)) +
   geom_text(aes(label = formatC(e, digits = 2, format = "f")), hjust = -0.25, size = 4.2, colour = "#333333") +
   scale_x_continuous(limits = c(0, 0.48), expand = expansion(mult = 0)) +
   labs(x = expression("Elasticidad de " * lambda), y = NULL) +
-  theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 12, colour = "#333333"))
+  theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 12, colour = "#333333")) +
+  icono("caguama", 0.86, 0.17, 1.6, azul)
 ```
 
 El resultado puede sorprender. La sobrevivencia de los huevos es la que menos importa: aunque se salvaran *todos* los huevos y recién nacidos, $\lambda$ subiría apenas a 0.97 y la población seguiría disminuyendo. En cambio, basta con que la sobrevivencia anual de los juveniles grandes suba de 0.68 a 0.77 para que la población se estabilice. Los juveniles grandes, subadultos y adultas son los que se ahogan en las redes de arrastre camaroneras. La solución son los **dispositivos excluidores de tortugas**, una reja con una salida de escape en la red. Estados Unidos los exigió en la pesca de camarón a partir de 1992, y un segundo modelo predijo que la población aumentaría, pero muy lentamente: con las reglas de esa época tardaría unos 70 años en multiplicarse por diez [@Crowder1994].

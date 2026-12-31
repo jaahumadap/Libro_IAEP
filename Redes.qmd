@@ -14,6 +14,7 @@ format:
 
 library(ggplot2)
 library(patchwork)
+source("iconos/iconos.R")   # siluetas de animales
 
 azul    <- "#257de0"
 naranja <- "#f47230"
@@ -209,7 +210,7 @@ Cuando consideramos tres especies aparece un fenómeno que no es posible con dos
 
 ```{r}
 #| label: fig-modulos
-#| fig-cap: "Cuatro módulos de tres especies. Las flechas negras van del alimento al consumidor. Las líneas moradas cortadas son efectos indirectos, con su signo. La línea naranja es competencia directa. $R$: recurso; $V$: presas o herbívoros; $P$: depredadores."
+#| fig-cap: "Cuatro módulos de tres especies. Las flechas negras van del alimento al consumidor. Las líneas moradas cortadas son efectos indirectos, con su signo. La línea naranja es competencia directa. $R$: recurso; $V$: presas o herbívoros; $P$: depredadores. El jaguar, el zaino y la danta son solo ejemplos."
 #| fig-width: 8
 #| fig-height: 5.6
 
@@ -223,14 +224,20 @@ indirecto <- function(x, y, xend, yend, signo, xs, ys, curva = 0.4, ambos = FALS
   annotate("curve", x = x, y = y, xend = xend, yend = yend, curvature = curva, colour = morado, linetype = "42", linewidth = 0.8,
            arrow = arrow(length = unit(0.18, "cm"), type = "closed", ends = if (ambos) "both" else "last")),
   annotate("text", x = xs, y = ys, label = signo, colour = morado, size = 6.5))
+# Una silueta junto a un nodo, en las coordenadas del diagrama
+junto <- function(nombre, x, y, alto, color) icono(nombre, (x + 0.7) / 3.4, (y + 0.45) / 2.9, alto, color)
 m1 <- ggplot() + sube(1, 0.3, 0.2, 1.7) + sube(1, 0.3, 1.8, 1.7) + indirecto(0.5, 1.8, 1.5, 1.8, "\u2212", 1, 2.25, -0.4, TRUE) +
-  nodo(1, 0.3, "R") + nodo(0.2, 1.7, "V[1]") + nodo(1.8, 1.7, "V[2]") + modulo("Competencia por un recurso")
+  nodo(1, 0.3, "R") + nodo(0.2, 1.7, "V[1]") + nodo(1.8, 1.7, "V[2]") + modulo("Competencia por un recurso") +
+  junto("zaino", -0.42, 1.7, 0.6, azul) + junto("danta", 2.45, 1.7, 0.8, naranja)
 m2 <- ggplot() + sube(0.2, 0.3, 1, 1.7) + sube(1.8, 0.3, 1, 1.7) + indirecto(0.5, 0.2, 1.5, 0.2, "\u2212", 1, -0.27, 0.4, TRUE) +
-  nodo(1, 1.7, "P") + nodo(0.2, 0.3, "V[1]") + nodo(1.8, 0.3, "V[2]") + modulo("Competencia aparente")
+  nodo(1, 1.7, "P") + nodo(0.2, 0.3, "V[1]") + nodo(1.8, 0.3, "V[2]") + modulo("Competencia aparente") +
+  junto("zaino", -0.42, 0.3, 0.6, azul) + junto("danta", 2.45, 0.3, 0.8, naranja) + junto("jaguar", 0.3, 1.85, 0.75, gris)
 m3 <- ggplot() + sube(1, 0, 1, 1) + sube(1, 1, 1, 2) + indirecto(1.32, 2, 1.32, 0, "+", 2.05, 1, -0.5) +
-  nodo(1, 0, "R") + nodo(1, 1, "V") + nodo(1, 2, "P") + modulo("Cascada trófica")
+  nodo(1, 0, "R") + nodo(1, 1, "V") + nodo(1, 2, "P") + modulo("Cascada trófica") +
+  junto("zaino", 0.35, 1, 0.6, azul) + junto("jaguar", 0.3, 2, 0.75, gris)
 m4 <- ggplot() + sube(0.2, 0.3, 1, 1.7) + recta(0.55, 0.3, 1.45, 0.3, naranja) + indirecto(1.35, 1.75, 1.85, 0.68, "+", 2, 1.45, -0.35) +
-  nodo(1, 1.7, "P") + nodo(0.2, 0.3, "V[1]") + nodo(1.8, 0.3, "V[2]") + modulo("Depredador clave")
+  nodo(1, 1.7, "P") + nodo(0.2, 0.3, "V[1]") + nodo(1.8, 0.3, "V[2]") + modulo("Depredador clave") +
+  junto("zaino", -0.42, 0.3, 0.6, azul) + junto("danta", 2.45, 0.3, 0.8, naranja) + junto("jaguar", 0.3, 1.85, 0.75, gris)
 (m1 + m2) / (m3 + m4)
 ```
 
@@ -271,7 +278,9 @@ d <- rbind(d1, d2); l <- stack(d[-1]); l$t <- d$t
 l$ind <- factor(l$ind, c("X1", "X2", "X3"), c("Presa 1", "Presa 2", "Depredador"))
 ggplot(l, aes(t, values, colour = ind, linetype = ind)) + geom_hline(yintercept = 20, linetype = "dotted", colour = gris) +
   geom_line(linewidth = 1) + scale_colour_manual(values = c(azul, naranja, gris)) + scale_linetype_manual(values = c("solid", "42", "solid")) +
-  labs(x = "Tiempo", y = "Número de individuos") + theme(legend.key.width = unit(1.2, "cm"))
+  labs(x = "Tiempo", y = "Número de individuos") + theme(legend.key.width = unit(1.2, "cm")) +
+  coord_cartesian(ylim = c(0, 42)) +
+  icono("zaino", 0.8, 0.82, 0.6, azul) + icono("danta", 0.18, 0.83, 0.75, naranja) + icono("jaguar", 0.8, 0.565, 0.65, gris)
 ```
 
 Un ejemplo de este fenómeno se observó en las islas del Canal, frente a la costa de California [@Roemer2002], donde habita una especie de zorro que no se encuentra en ningún otro lugar. Los cerdos introducidos por los humanos no afectaban directamente a los zorros, pero sus crías constituían un alimento abundante para el águila real, que gracias a ellas pudo establecerse en las islas y empezó a consumir zorros también. Los cerdos pudieron soportar esta depredación debido a su alta tasa de reproducción, pero los zorros no. En la isla Santa Cruz su población disminuyó de más de 1400 individuos a solamente 55 [@FWS2016]. Al mismo tiempo aumentó la población de un zorrillo que competía con ellos.
@@ -313,7 +322,8 @@ d <- data.frame(K, n = c(R, V, P), e = factor(rep(c("Plantas", "Herbívoros", "D
 ggplot(d, aes(K, n, colour = e, linetype = e)) + geom_vline(xintercept = c(u1, u2), linetype = "dotted", colour = gris) + geom_line(linewidth = 1.1) +
   annotate("text", x = c(10, 23.4, 53), y = 63, label = c("1 nivel", "2", "3 niveles"), size = 4.2, colour = "#333333") +
   scale_colour_manual(values = c(verde, azul, naranja)) + scale_linetype_manual(values = c("solid", "solid", "42")) +
-  labs(x = "Capacidad de carga de las plantas (K)", y = "Abundancia en equilibrio") + theme(legend.key.width = unit(1.2, "cm"))
+  labs(x = "Capacidad de carga de las plantas (K)", y = "Abundancia en equilibrio") + theme(legend.key.width = unit(1.2, "cm")) +
+  icono("zaino", 0.47, 0.275, 0.6, azul) + icono("jaguar", 0.84, 0.41, 0.7, naranja)
 ```
 
 Uno de los ejemplos más conocidos de una cascada trófica es el de las nutrias marinas de las islas de Alaska. Las nutrias se alimentan de erizos de mar y éstos a su vez se alimentan de algas. En las islas con nutrias se encontraban bosques extensos de algas, mientras que en las islas sin nutrias los erizos eran muy abundantes y casi no había algas [@EstesPalmisano1974]. En los años noventa las orcas empezaron a consumir nutrias, con lo cual la cadena pasó de tres a cuatro niveles tróficos. Como era de esperarse, las nutrias disminuyeron, los erizos aumentaron y las algas desaparecieron nuevamente de muchos lugares [@Estes1998].
@@ -330,7 +340,8 @@ d <- data.frame(a = c("1997", "2002"), p = c(37, 25))
 ggplot(d, aes(a, p)) + geom_hline(yintercept = 100, linetype = "dotted", colour = gris) + geom_col(width = 0.5, fill = verde) +
   geom_text(aes(label = paste0(p, "%")), vjust = -0.5, size = 4.2, colour = "#333333") +
   annotate("text", x = 1.5, y = 94, label = "Sitios con depredadores", size = 4, colour = gris) +
-  scale_y_continuous(limits = c(0, 105)) + labs(x = NULL, y = "Árboles jóvenes (%)") + theme(panel.grid.major.x = element_blank())
+  scale_y_continuous(limits = c(0, 105)) + labs(x = NULL, y = "Árboles jóvenes (%)") + theme(panel.grid.major.x = element_blank()) +
+  icono("bosque", 0.5, 0.65, 1.5, verde)
 ```
 
 ### El depredador clave
@@ -365,7 +376,8 @@ d <- rbind(d1, d2); l <- stack(d[-1]); l$t <- d$t
 l$ind <- factor(l$ind, c("X1", "X2", "X3"), c("Presa 1", "Presa 2", "Depredador"))
 ggplot(l, aes(t, values, colour = ind, linetype = ind)) + geom_vline(xintercept = 150, linetype = "dotted", colour = gris) + geom_line(linewidth = 1) +
   scale_colour_manual(values = c(azul, naranja, gris)) + scale_linetype_manual(values = c("solid", "42", "solid")) +
-  labs(x = "Tiempo", y = "Número de individuos") + theme(legend.key.width = unit(1.2, "cm"))
+  labs(x = "Tiempo", y = "Número de individuos") + theme(legend.key.width = unit(1.2, "cm")) +
+  icono("zaino", 0.8, 0.8, 0.6, azul) + icono("danta", 0.28, 0.55, 0.75, naranja) + icono("jaguar", 0.28, 0.36, 0.65, gris)
 ```
 
 Nótese que este resultado depende de que el depredador consuma principalmente al competidor dominante. Si el depredador captura a las dos presas con la misma facilidad, o prefiere al competidor inferior, puede acelerar la extinción de este último. Por lo tanto, no es posible afirmar que los depredadores siempre aumentan el número de especies de una comunidad.
@@ -399,16 +411,20 @@ La @fig-red muestra una red trófica hipotética con 8 especies. Aun en una red 
 
 ```{r}
 #| label: fig-red
-#| fig-cap: "Una red trófica hipotética con 8 especies y 12 enlaces. Las flechas van del alimento al consumidor. Verde: plantas; azul: herbívoros; naranja: depredadores."
+#| fig-cap: "Una red trófica hipotética con 8 especies y 12 enlaces. Las flechas van del alimento al consumidor. Verde: plantas; azul: herbívoros; naranja: depredadores. Los animales y las plantas son solo ejemplos."
 #| fig-width: 6
 #| fig-height: 4
 
 n <- data.frame(id = 1:8, x = c(0, 2, 4, 0.3, 2, 3.7, 1, 3), y = c(0, 0, 0, 1.2, 1.2, 1.2, 2.4, 2.4), g = rep(c("a", "b", "c"), c(3, 3, 2)))
 e <- data.frame(de = c(1, 2, 2, 2, 3, 3, 4, 5, 5, 6, 4, 7), a = c(4, 4, 5, 6, 5, 6, 7, 7, 8, 8, 8, 8))
 s <- data.frame(x = n$x[e$de], y = n$y[e$de], xe = n$x[e$a], ye = n$y[e$a]); k <- 0.24 / sqrt((s$xe - s$x)^2 + (s$ye - s$y)^2)
+en <- function(nombre, x, y, alto, color) icono(nombre, ((x + 0.4) / 4.8 + 0.05) / 1.1, ((y + 0.3) / 3 + 0.05) / 1.1, alto, color)
 ggplot() + geom_segment(aes(x + k * (xe - x), y + k * (ye - y), xend = xe - k * (xe - x), yend = ye - k * (ye - y)), s, colour = "#777777", linewidth = 0.6, arrow = punta) +
   geom_point(aes(x, y, fill = g), n, size = 11, shape = 21, colour = "white", stroke = 1) + scale_fill_manual(values = c(verde, azul, naranja)) +
-  coord_equal(xlim = c(-0.4, 4.4), ylim = c(-0.3, 2.7), clip = "off") + theme_void() + theme(legend.position = "none")
+  coord_equal(xlim = c(-0.4, 4.4), ylim = c(-0.3, 2.7), clip = "off") + theme_void() + theme(legend.position = "none") +
+  en("agouti", -0.25, 1.35, 0.6, azul) + en("aullador", 2.45, 1.35, 0.9, azul) + en("zaino", 4.2, 1.35, 0.6, azul) +
+  en("ocelote", 0.45, 2.55, 0.65, naranja) + en("jaguar", 3.65, 2.55, 0.75, naranja) +
+  en("arbol", -0.4, 0.02, 0.72, verde) + en("palma", 2.36, -0.08, 1.05, verde) + en("hedyosmum", 4.36, 0.02, 0.9, verde)
 ```
 
 Para comparar diferentes redes se utilizan principalmente dos medidas. La primera es el número de especies, $S$. La segunda es la **conectancia**, $C$, que es la proporción de todos los enlaces posibles que realmente existen. En una red de $S$ especies, cada una puede consumir a cualquiera de las $S$ especies (incluyendo la suya, en el caso del canibalismo), de manera que hay $S^2$ enlaces posibles. Si $L$ es el número de enlaces observados,
@@ -427,7 +443,7 @@ Los mutualismos también se pueden representar como redes, aunque en este caso h
 
 ```{r}
 #| label: fig-polinizadores
-#| fig-cap: "Red de plantas (verde) y visitantes florales (azul) en un bosque cerca de Nahuel Huapi, Argentina. El grosor de cada línea aumenta con el número de visitas. En naranja, las visitas del abejorro nativo *Bombus dahlbomii*. Los nombres sin cursiva son familias; el número distingue especies sin identificar. Datos de Vázquez y Simberloff (2003), distribuidos con el paquete *bipartite* de R."
+#| fig-cap: "Red de plantas (verde) y visitantes florales (azul) en un bosque cerca de Nahuel Huapi, Argentina. El grosor de cada línea aumenta con el número de visitas. En naranja, las visitas del abejorro nativo *Bombus dahlbomii*. Los nombres sin cursiva son familias; el número distingue especies sin identificar. Datos de Vázquez y Simberloff (2003), distribuidos con el paquete *bipartite* de R. Silueta de abejorro (*B. soroeensis*): Arnstein Staverløkk, NINA, CC BY 4.0."
 #| fig-width: 7.5
 #| fig-height: 8
 
@@ -454,7 +470,8 @@ ggplot() + geom_segment(aes(0, y, xend = 1, yend = ye, linewidth = sqrt(n), colo
   annotate("text", x = -0.04, y = yp, label = plantas, hjust = 1, size = 3.9, fontface = "italic", colour = "#222222") +
   annotate("text", x = 1.04, y = ya, label = animales, hjust = 0, size = 3.7, fontface = cursiva(animales), colour = "#222222") +
   scale_linewidth(range = c(0.4, 6)) + scale_colour_manual(values = c("#aaaaaa", naranja)) +
-  coord_cartesian(xlim = c(-0.62, 1.62), ylim = c(0.5, 27.5), clip = "off") + theme_void() + theme(legend.position = "none")
+  coord_cartesian(xlim = c(-0.62, 1.62), ylim = c(0.5, 27.5), clip = "off") + theme_void() + theme(legend.position = "none") +
+  icono("bombus", 0.94, 0.87, 0.6, naranja)
 ```
 
 En esta red se observaron 39 enlaces de los $9\times27=243$ posibles, lo que equivale a una conectancia de 0.16 (nótese que en este caso el número de enlaces posibles es el número de plantas multiplicado por el número de animales). La red muestra además tres características que son comunes en este tipo de redes.

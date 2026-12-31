@@ -14,6 +14,7 @@ format:
 
 library(ggplot2)
 library(patchwork)
+source("iconos/iconos.R")   # siluetas de animales
 
 azul    <- "#257de0"
 naranja <- "#f47230"
@@ -160,16 +161,20 @@ donde $i$ mide la "fuerza" de la inmigración al aumentar la proporción de frag
 
 ```{r}
 #| label: fig-inmigracion
-#| fig-cap: "Dos orígenes de los inmigrantes. Izquierda: modelo de lluvia de propágulos, donde la inmigración es constante y proviene de un área de mayor tamaño. Derecha: modelo de colonización interna, donde los inmigrantes provienen de los fragmentos ocupados. Azul: fragmentos ocupados; blanco: desocupados."
+#| fig-cap: "Dos orígenes de los inmigrantes. Izquierda: modelo de lluvia de propágulos, donde la inmigración es constante y proviene de un área de mayor tamaño. Derecha: modelo de colonización interna, donde los inmigrantes provienen de los fragmentos ocupados. Azul: fragmentos ocupados; blanco: desocupados. El tití león es solo un ejemplo."
 #| fig-width: 8
 #| fig-height: 3.4
 
 paisaje <- function(titulo) list(coord_equal(xlim = c(0, 10), ylim = c(0, 7), expand = FALSE, clip = "off"), theme_void(base_size = 13),
   ggtitle(titulo), theme(plot.title = element_text(size = 13, hjust = 0.5), plot.margin = margin(4, 10, 4, 10)))
+en <- function(nombre, x, y, alto, color = "white") icono(nombre, x / 10, y / 7, alto, color)   # en las coordenadas del paisaje
 g1 <- ggplot() + mancha(8, 3.5, 2.2, 3, "#9cc4f3") + mancha(1.3, 3.3, 0.8, 5, azul) + mancha(3.6, 5.6, 0.75, 8, azul) + mancha(3.8, 1.2, 0.75, 11, "white") +
-  flecha(5.7, 4.6, 4.6, 5.3) + flecha(5.6, 3.4, 2.4, 3.35) + flecha(5.8, 2.3, 4.8, 1.6) + paisaje("Lluvia de propágulos")
+  flecha(5.7, 4.6, 4.6, 5.3) + flecha(5.6, 3.4, 2.4, 3.35) + flecha(5.8, 2.3, 4.8, 1.6) + paisaje("Lluvia de propágulos") +
+  en("leontopiteco", 1.3, 3.3, 0.75) + en("leontopiteco", 3.6, 5.6, 0.7) +
+  en("leontopiteco", 7.2, 4.2, 0.75, azul) + en("leontopiteco", 8.9, 3.9, 0.75, azul) + en("leontopiteco", 8, 2.5, 0.75, azul)
 g2 <- ggplot() + mancha(1.5, 4.6, 0.85, 5, azul) + mancha(5, 5.6, 0.85, 8, azul) + mancha(8.6, 2, 0.95, 9, azul) + mancha(8.4, 5.6, 0.85, 13, "white") + mancha(4.3, 1.6, 0.95, 11, "white") +
-  flecha(2.2, 3.7, 3.5, 2.4) + flecha(4.9, 4.5, 4.5, 2.8) + flecha(6.1, 5.65, 7.3, 5.65) + flecha(7.5, 1.9, 5.5, 1.65) + flecha(8.6, 3.1, 8.5, 4.5) + paisaje("Colonización interna")
+  flecha(2.2, 3.7, 3.5, 2.4) + flecha(4.9, 4.5, 4.5, 2.8) + flecha(6.1, 5.65, 7.3, 5.65) + flecha(7.5, 1.9, 5.5, 1.65) + flecha(8.6, 3.1, 8.5, 4.5) + paisaje("Colonización interna") +
+  en("leontopiteco", 1.5, 4.6, 0.75) + en("leontopiteco", 5, 5.6, 0.75) + en("leontopiteco", 8.6, 2, 0.75)
 g1 + g2
 ```
 
@@ -278,7 +283,8 @@ ggplot(d, aes(x)) + geom_line(aes(y = 1 - x), colour = gris, linewidth = 0.9) + 
   recta(0.6, 0, 0.6, 0.4, gris, "dotted", 0.7) + equilibrio(0.6, 0) +
   annotate("text", x = 0.52, y = 0.6, label = "Fragmentos que quedan", hjust = 0, size = 4.2, colour = "#333333") +
   annotate("text", x = 0.03, y = 0.2, label = "Fragmentos\nocupados", hjust = 0, size = 4.2, colour = "#333333", lineheight = 0.95) +
-  labs(x = "Proporción de hábitat destruido", y = "Proporción de los fragmentos originales") + coord_cartesian(ylim = c(0, 1), clip = "off")
+  labs(x = "Proporción de hábitat destruido", y = "Proporción de los fragmentos originales") + coord_cartesian(ylim = c(0, 1), clip = "off") +
+  icono("bosque", 0.72, 0.72, 0.9, gris) + icono("leontopiteco", 0.31, 0.17, 1.1, azul)
 ```
 
 Hay que tener en cuenta además que la metapoblación no llega a su nuevo equilibrio inmediatamente. Después de la destrucción del hábitat pueden pasar muchos años antes de que las poblaciones locales se extingan sin ser reemplazadas. A estas extinciones que ya son inevitables pero que todavía no han ocurrido se les denomina la **deuda de extinción** [@Tilman1994]. Por esta razón, la presencia de una especie en un paisaje fragmentado recientemente no garantiza que pueda persistir en él.
@@ -338,7 +344,8 @@ ggplot(data.frame(area, especies), aes(area, especies)) + geom_point(colour = az
   geom_line(aes(y = 10^fitted(recta_sa)), colour = naranja, linewidth = 1.1) +
   scale_x_log10(breaks = 10^(-2:3), labels = c("0.01", "0.1", "1", "10", "100", "1000")) + scale_y_log10(breaks = c(2, 5, 10, 20, 50, 100, 200, 400)) +
   annotate("text", x = c(4669, 904, 0.01), y = c(347, 444, 2), label = c("Isabela", "Santa Cruz", "Onslow"), size = 4, colour = "#333333", vjust = c(1.9, -0.8, -1), hjust = c(0.75, 0.9, 0.1)) +
-  labs(x = expression("Área (km"^2 * ")"), y = "Especies de plantas")
+  labs(x = expression("Área (km"^2 * ")"), y = "Especies de plantas") +
+  icono("compuesta", 0.12, 0.78, 2, verde, log = TRUE)
 ```
 
 ¿Cómo explicar estas relaciones? MacArthur y Wilson proponen que la colonización y la extinción de especies en una isla son los procesos claves que determinan el número de especies presentes. Podemos describir el cambio en el número de especies de una isla por unidad de tiempo como una ecuación diferencial que depende de estos dos procesos:
@@ -421,13 +428,16 @@ Este escenario está ilustrado en la @fig-area. La teoría de la biogeografía d
 
 ```{r}
 #| label: fig-area
-#| fig-cap: "Número de especies en el equilibrio en dos islas de áreas distintas, $P$ (pequeña) y $G$ (grande), según el modelo de MacArthur y Wilson. Azul: colonización; naranja, línea cortada: extinción."
+#| fig-cap: "Número de especies en el equilibrio en dos islas de áreas distintas, $P$ (pequeña) y $G$ (grande), según el modelo de MacArthur y Wilson. Las siluetas representan especies diferentes. Azul: colonización; naranja, línea cortada: extinción."
 #| fig-width: 8
 #| fig-height: 3.5
 
+en <- function(nombre, x, y, alto, color = "white") icono(nombre, (x + 1) / 12, y / 8, alto, color)   # en las coordenadas del mapa
 mapa <- function() list(coord_equal(xlim = c(-1, 11), ylim = c(0, 8), expand = FALSE, clip = "off"), theme_void(), mancha(2, 4.3, 2.3, 3, "#777777"),
-  annotate("text", x = 2, y = 0.9, label = "Continente", size = 4.4, colour = "#222222"))
-a <- ggplot() + mapa() + mancha(7.5, 6.3, 0.6, 5, verde) + mancha(7.8, 2.8, 1.5, 9, verde) + annotate("text", x = c(8.7, 9.75), y = c(6.3, 2.8), label = c("P", "G"), size = 5)
+  annotate("text", x = 2, y = 0.9, label = "Continente", size = 4.4, colour = "#222222"),
+  en("tucan", 1.2, 5.3, 0.6), en("colibri", 2.9, 5.3, 0.45), en("iguana", 2, 4.2, 0.4), en("pinzon", 1.3, 3.2, 0.4), en("leontopiteco", 2.9, 3.2, 0.75))
+a <- ggplot() + mapa() + mancha(7.5, 6.3, 0.6, 5, verde) + mancha(7.8, 2.8, 1.5, 9, verde) + annotate("text", x = c(8.7, 9.75), y = c(6.3, 2.8), label = c("P", "G"), size = 5) +
+  en("pinzon", 7.5, 6.3, 0.35) + en("colibri", 7.2, 3.4, 0.4) + en("iguana", 7.8, 2.6, 0.35) + en("pinzon", 8.5, 3.4, 0.35)
 b <- ggplot() + isla(8, 9) + isla(8, 3.5) + annotate("text", x = 10.5, y = c(9, 3.5), label = c("E[P]", "E[G]"), size = 4.6, parse = TRUE) +
   eje(c(sq(8, 9), sq(8, 3.5), 10), expression(hat(S)[P], hat(S)[G], K), c(tq(8, 3.5), tq(8, 9), 8), expression(hat(T)[G], hat(T)[P], I), "Tasa")
 a + b
@@ -441,11 +451,12 @@ Este escenario se ilustra en la @fig-distancia. En este caso las dos islas van a
 
 ```{r}
 #| label: fig-distancia
-#| fig-cap: "Efecto de la distancia de dos islas al continente en el número de especies en el equilibrio. $C$: isla cercana; $L$: isla lejana. Azul: colonización; naranja, línea cortada: extinción."
+#| fig-cap: "Efecto de la distancia de dos islas al continente en el número de especies en el equilibrio. $C$: isla cercana; $L$: isla lejana. Las siluetas representan especies diferentes. Azul: colonización; naranja, línea cortada: extinción."
 #| fig-width: 8
 #| fig-height: 3.5
 
-a <- ggplot() + mapa() + mancha(5.6, 6.2, 0.9, 5, verde) + mancha(9, 2.6, 0.9, 5, verde) + annotate("text", x = c(7.4, 9), y = c(6.2, 1.2), label = c("C", "L"), size = 5)
+a <- ggplot() + mapa() + mancha(5.6, 6.2, 0.9, 5, verde) + mancha(9, 2.6, 0.9, 5, verde) + annotate("text", x = c(7.4, 9), y = c(6.2, 1.2), label = c("C", "L"), size = 5) +
+  en("pinzon", 5.3, 6.5, 0.33) + en("iguana", 5.7, 5.9, 0.3) + en("pinzon", 9, 2.6, 0.33)
 b <- ggplot() + isla(9, 7) + isla(2.8, 7) + annotate("text", x = 10.4, y = 7, label = "E", size = 4.6) +
   eje(c(sq(2.8, 7), sq(9, 7), 10), expression(hat(S)[L], hat(S)[C], K), c(tq(2.8, 7), 2.8, tq(9, 7), 9), expression(hat(T)[L], I[L], hat(T)[C], I[C]), "Tasa")
 a + b

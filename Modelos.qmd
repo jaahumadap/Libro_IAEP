@@ -13,6 +13,7 @@ format:
 #| include: false
 
 library(ggplot2)
+source("iconos/iconos.R")   # siluetas de animales
 
 azul    <- "#257de0"
 naranja <- "#f47230"
@@ -57,6 +58,7 @@ ajuste <- lm(oxigeno ~ temperatura, escarabajo)
 
 ggplot(escarabajo, aes(temperatura, oxigeno)) +
   geom_line(aes(y = fitted(ajuste)), colour = azul, linewidth = 1.1) + geom_point(size = 2.8, colour = "#222222") +
+  icono("escarabajo", 0.17, 0.8, 1.6, azul) +
   labs(x = "Temperatura (°C)", y = "Consumo de oxígeno")
 ```
 
@@ -162,7 +164,7 @@ La verosimilitud se calcula igual que en la @eq-verosimilitud, con la diferencia
 
 ```{r}
 #| label: fig-presencia
-#| fig-cap: "Presencia (1) o ausencia (0) de la lagartija *Uta stansburiana* en 19 islas del Golfo de California según la razón entre su perímetro y su área. La curva es la regresión logística (@eq-logit) con $a=3.61$ y $b=-0.22$. Datos de Polis et al. (1998)."
+#| fig-cap: "Presencia (1) o ausencia (0) de la lagartija *Uta stansburiana* en 19 islas del Golfo de California según la razón entre su perímetro y su área. La curva es la regresión logística (@eq-logit) con $a=3.61$ y $b=-0.22$. Datos de Polis et al. (1998). Silueta de la lagartija: Sam Fellows ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), vía PhyloPic."
 #| fig-width: 6.5
 #| fig-height: 3.9
 
@@ -175,7 +177,8 @@ x <- seq(0, 65, 0.25)
 
 puntos <- list(geom_point(aes(razon, presente), islas, size = 2.6, colour = "#222222", alpha = 0.7),
   labs(x = "Razón perímetro/área (islas grandes a la izquierda)", y = "Probabilidad de presencia"))
-ggplot() + geom_line(aes(x, predict(regresion, data.frame(razon = x), type = "response")), colour = azul, linewidth = 1.1) + puntos
+ggplot() + geom_line(aes(x, predict(regresion, data.frame(razon = x), type = "response")), colour = azul, linewidth = 1.1) + puntos +
+  icono("uta", 0.62, 0.86, 1.1, azul)
 ```
 
 Esto da como resultado que las lagartijas están casi siempre en las islas grandes y casi nunca en las pequeñas. La probabilidad de presencia es de 0.80 en una isla con una razón de 10 y de 0.05 en una con una razón de 30. ¿Por qué? El modelo no lo dice, pues es descriptivo. Una posible explicación es que en las islas pequeñas las poblaciones son pequeñas y se extinguen con más frecuencia, un tema que veremos en el último capítulo.
@@ -289,7 +292,7 @@ Nótese que el resultado no es una sola curva sino un conjunto de curvas, una po
 
 ```{r}
 #| label: fig-bayes
-#| fig-cap: "Regresión logística bayesiana para las lagartijas del Golfo de California. Líneas azules delgadas: 100 de las curvas de la distribución posterior. Banda gris: intervalo de credibilidad del 95%. Línea gruesa: valor central. Línea naranja cortada: regresión logística de la @fig-presencia."
+#| fig-cap: "Regresión logística bayesiana para las lagartijas del Golfo de California. Líneas azules delgadas: 100 de las curvas de la distribución posterior. Banda gris: intervalo de credibilidad del 95%. Línea gruesa: valor central. Línea naranja cortada: regresión logística de la @fig-presencia. Silueta de la lagartija: Sam Fellows ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), vía PhyloPic."
 #| fig-width: 6.5
 #| fig-height: 4.1
 
@@ -298,7 +301,8 @@ cien <- do.call(rbind, lapply(1:100, function(j) data.frame(x, y = plogis(muestr
 ggplot() + geom_ribbon(aes(x, ymin = curva[1, ], ymax = curva[3, ]), fill = "#dddddd") +
   geom_line(aes(x, y, group = j), cien, colour = azul, alpha = 0.15, linewidth = 0.4) +
   geom_line(aes(x, curva[2, ]), colour = azul, linewidth = 1.3) +
-  geom_line(aes(x, predict(regresion, data.frame(razon = x), type = "response")), colour = naranja, linetype = "42", linewidth = 0.9) + puntos
+  geom_line(aes(x, predict(regresion, data.frame(razon = x), type = "response")), colour = naranja, linetype = "42", linewidth = 0.9) + puntos +
+  icono("uta", 0.68, 0.86, 1.1, azul)
 ```
 
 La curva central es casi igual a la que obtuvimos con la máxima verosimilitud. Esto sucede porque la distribución previa que escogimos es muy amplia y casi toda la información proviene de los datos. No siempre es así. Si hubiéramos utilizado una desviación estándar de 0.05 para $b$, es decir, si estuviéramos casi seguros de que el tamaño de la isla no importa, el valor central de $b$ sería de −0.08 en vez de −0.235. Por esta razón, siempre se debe decir cuál distribución previa se utilizó y verificar cuánto cambian los resultados con otra. Entre más datos se tengan, menor es su importancia.

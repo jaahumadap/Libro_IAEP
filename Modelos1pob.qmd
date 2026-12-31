@@ -13,6 +13,7 @@ format:
 #| include: false
 
 library(ggplot2)
+source("iconos/iconos.R")   # siluetas de animales
 
 azul    <- "#257de0"
 naranja <- "#f47230"
@@ -325,7 +326,7 @@ $$ {#eq-logsol}
 
 ```{r}
 #| label: fig-logistica
-#| fig-cap: "Forma de la ecuación logística. (a) Tamaño de la población en el tiempo. (b) Crecimiento de la población a diferentes densidades, con un máximo en $K/2$. En este modelo en particular $r = 0.24$, $K = 200$ y $N_0 = 1$."
+#| fig-cap: "Forma de la ecuación logística. (a) Tamaño de la población en el tiempo. (b) Crecimiento de la población a diferentes densidades, con un máximo en $K/2$. En este modelo en particular $r = 0.24$, $K = 200$ y $N_0 = 1$. El zaino es solo un ejemplo."
 #| fig-width: 7.5
 #| fig-height: 3.6
 
@@ -337,7 +338,13 @@ b <- data.frame(p = "(b)", x = n, y = r * n * (1 - n / K))
 ga <- ggplot(a, aes(x, y)) +
   geom_hline(yintercept = K, linetype = "22", colour = gris) +
   geom_line(colour = azul, linewidth = 1.1) +
-  annotate("text", x = 2, y = K * 1.05, label = "K", fontface = "italic") +
+  annotate("text", x = 2, y = K * 1.08, label = "K", fontface = "italic") +
+  scale_y_continuous(breaks = seq(0, 200, 50), limits = c(0, 280)) +
+  icono("zaino", 0.12, 0.12, 0.42, azul) +                                      # al comienzo hay pocos,
+  Map(function(x, y) icono("zaino", x, y, 0.42, azul),                          # después hay más
+      c(0.55, 0.66, 0.77, 0.605, 0.715), c(0.42, 0.42, 0.42, 0.32, 0.32)) +
+  Map(function(x, y) icono("zaino", x, y, 0.42, azul),                          # y al llegar a K hay muchos
+      rep(c(0.5, 0.61, 0.72, 0.83, 0.94), 2), rep(c(0.88, 0.78), each = 5)) +
   labs(title = "(a)", x = "Tiempo (t)", y = "Número de individuos (N)")
 gb <- ggplot(b, aes(x, y)) +
   geom_vline(xintercept = K / 2, linetype = "22", colour = gris) +
@@ -439,7 +446,7 @@ Es decir, entre más variable el ambiente ($\sigma_K^2$), más pequeño el tama�
 
 ```{r}
 #| label: fig-kvariable
-#| fig-cap: "Variaciones en el número de individuos de dos poblaciones con diferentes tasas de crecimiento cuando la capacidad de carga cambia al azar (escalones grises). La población con mayor $r$ es capaz de seguir las fluctuaciones en la capacidad de carga con mayor rapidez que la población con menor crecimiento."
+#| fig-cap: "Variaciones en el número de individuos de dos poblaciones con diferentes tasas de crecimiento cuando la capacidad de carga cambia al azar (escalones grises). La población con mayor $r$ es capaz de seguir las fluctuaciones en la capacidad de carga con mayor rapidez que la población con menor crecimiento. El mosquito y la danta son solo ejemplos de una especie que crece rápidamente y de otra que crece lentamente."
 #| fig-width: 7
 #| fig-height: 4
 
@@ -461,6 +468,8 @@ ggplot(d, aes(t, N)) +
   geom_step(data = data.frame(t = 0:30, N = c(Kt, Kt[30])), colour = "#bdbdbd", linewidth = 0.6) +
   geom_line(aes(colour = tipo), linewidth = 1.1) +
   scale_colour_manual(values = c(azul, naranja)) +
+  scale_x_continuous(breaks = seq(0, 30, 10), limits = c(0, 34)) +
+  icono("mosquito", 0.92, 0.75, 0.8, azul) + icono("danta", 0.92, 0.45, 0.8, naranja) +
   labs(x = "Tiempo", y = "Número de individuos")
 ```
 
@@ -583,7 +592,7 @@ donde $A$ es una densidad crítica, menor que $K$. Si $N$ es mayor que $A$ la po
 
 ```{r}
 #| label: fig-allee
-#| fig-cap: "El efecto Allee fuerte. (a) Tasa de crecimiento por individuo a diferentes densidades, comparada con el modelo logístico. Por debajo de $A$ la tasa es negativa. (b) Poblaciones con efecto Allee que comienzan con diferentes números de individuos: las que comienzan por debajo de $A$ se extinguen. $r = 0.2$, $K = 100$, $A = 30$."
+#| fig-cap: "El efecto Allee fuerte. (a) Tasa de crecimiento por individuo a diferentes densidades, comparada con el modelo logístico. Por debajo de $A$ la tasa es negativa. (b) Poblaciones con efecto Allee que comienzan con diferentes números de individuos: las que comienzan por debajo de $A$ se extinguen. $r = 0.2$, $K = 100$, $A = 30$. La mariposa (*Melitaea cinxia*) es solo un ejemplo."
 #| fig-width: 7.5
 #| fig-height: 3.9
 
@@ -609,6 +618,8 @@ gb <- ggplot(tray, aes(t, N, group = N0)) +
   geom_hline(yintercept = A, linetype = "22", colour = gris) +
   geom_line(colour = azul, linewidth = 0.9) +
   scale_y_continuous(breaks = c(0, A, K), labels = c("0", "A", "K"), limits = c(0, 105)) +
+  Map(function(x, y) icono("melitaea", x, y, 0.4, azul), c(0.66, 0.79, 0.92, 0.72, 0.85), c(0.7, 0.7, 0.7, 0.58, 0.58)) +
+  icono("melitaea", 0.85, 0.16, 0.4, azul) +
   labs(title = "(b)", x = "Tiempo", y = "Número de individuos (N)")
 patchwork::wrap_plots(ga, gb)
 ```
@@ -636,7 +647,7 @@ El modelo de cuota fija simplemente cosecha una cantidad fija de individuos de l
 
 ```{r}
 #| label: fig-cuota
-#| fig-cap: "Modelo de cosecha fija que ilustra la relación entre la productividad y la densidad de una población y tres cuotas de explotación a, b y c. Los círculos llenos son equilibrios estables y los vacíos son inestables."
+#| fig-cap: "Modelo de cosecha fija que ilustra la relación entre la productividad y la densidad de una población y tres cuotas de explotación a, b y c. Los círculos llenos son equilibrios estables y los vacíos son inestables. El pez es una anchoveta (*Engraulis ringens*)."
 #| fig-width: 6.5
 #| fig-height: 4
 
@@ -653,6 +664,7 @@ ggplot(prod, aes(n, y)) +
   annotate("text", x = 1.03, y = c(0.30, 0.25, hc) + 0.012, label = c("a", "b", "c"), fontface = "bold") +
   scale_x_continuous(breaks = eq, labels = expression(N^"*", N^"**"), limits = c(0, 1.04)) +
   scale_y_continuous(breaks = NULL, limits = c(0, 0.33)) +
+  icono("anchoveta", 0.48, 0.24, 0.55, azul) +
   labs(x = "Densidad", y = "Productividad o cosecha")
 ```
 
@@ -685,6 +697,7 @@ ggplot(prod, aes(n, y)) +
   geom_text(data = lineas, aes(x = xend + 0.02, y = yend + 0.012, label = id), fontface = "bold") +
   scale_x_continuous(breaks = Neq, labels = expression(N[a], N[b], N[c]), limits = c(0, 1.04)) +
   scale_y_continuous(breaks = NULL, limits = c(0, 0.33)) +
+  icono("anchoveta", 0.62, 0.15, 0.45, azul) +
   labs(x = "Densidad", y = "Productividad o cosecha")
 ```
 
