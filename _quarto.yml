@@ -41,5 +41,7 @@ format:
   pdf:
     documentclass: scrreprt
 
+execute:
+  warning: false
 editor: visual
 
